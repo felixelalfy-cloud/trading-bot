@@ -1,0 +1,20 @@
+{
+ "updated_ny": "2026-10-29 02:34",
+ "market_open": false,
+ "halted_today": false,
+ "equity": 100000.0,
+ "claude_pnl_today": 0.0,
+ "claude_pnl_total": 0,
+ "swing_pnl_total": 0.0,
+ "claude_positions": [],
+ "swing_positions": [],
+ "claude_open_orders": [],
+ "this_run": [],
+ "limits": {
+  "max_risk_per_trade": 1000,
+  "max_open_risk": 5000,
+  "daily_loss_stop": -2500,
+  "last_entry_ny": "15:30",
+  "flatten_ny": "15:45"
+ }
+}
