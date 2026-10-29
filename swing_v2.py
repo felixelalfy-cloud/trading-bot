@@ -3,7 +3,7 @@ Swing v2 "Core + Boost"  -  PAPER TRADING ONLY
 ================================================
 Runs once a day, about 30 min before the US close (GitHub Actions starts it).
 
-Two "families", each gets half of the account:
+Swing bot gets 50% of the account (the other 50% is the Claude bot). Two "families", 25% each:
     SPY family:  BIL (cash / T-bills)  |  SPY (1x)  |  SSO (2x)
     QQQ family:  BIL (cash / T-bills)  |  QQQ (1x)  |  QLD (2x)
 
@@ -45,7 +45,7 @@ FAMILIES = {
     "SPY": {0: "BIL", 1: "SPY", 2: "SSO"},
     "QQQ": {0: "BIL", 1: "QQQ", 2: "QLD"},
 }
-SHARE_PER_FAMILY = 0.5      # each family gets 50% of the account
+SHARE_PER_FAMILY = 0.25     # each family gets 25% (swing bot = 50% of the account, Claude bot = the other 50%)
 MIN_MINUTES_TO_CLOSE = 5
 MAX_MINUTES_TO_CLOSE = 60   # only trade in the last hour
 RSI_DIP_LEVEL = 10

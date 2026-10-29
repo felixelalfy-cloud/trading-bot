@@ -1,0 +1,474 @@
+"""
+Claude bot  -  PAPER TRADING ONLY
+==================================
+Executes the trade ideas Claude writes into ideas/ideas.json (hourly market watch),
+and manages the open trades. Runs on GitHub Actions:
+  - right after Claude pushes a new ideas.json
+  - every 15 min during US market hours (to manage trades, close at end of day)
+
+It gets 50% of the paper account. The other 50% belongs to the swing bot (swing_v2.py).
+
+ideas/ideas.json format:
+{
+  "written_at": "2026-10-29T10:40:00-04:00",
+  "ideas": [
+    {"id": "nvda1", "symbol": "NVDA", "side": "sell",          # buy = long, sell = short
+     "entry_type": "limit",                                    # market | limit | stop
+     "entry_price": 105.0,                                     # not needed for market
+     "stop": 106.0, "target": 100.0,
+     "risk_usd": 400,                                          # Claude picks this per trade
+     "valid_until": "15:00",                                   # NY time, unfilled entry is cancelled after
+     "reason": "fade at resistance, weak market"}
+  ],
+  "cancel": ["amd2"]                                           # ids of today's unfilled entries to cancel
+}
+
+SEATBELT (hard limits, cannot be changed by ideas.json):
+  - never trades the swing bot's symbols
+  - max $1,000 risk per trade
+  - max $5,000 risk in all open Claude trades together
+  - Claude positions together never bigger than 50% of the account
+  - day loss of -$2,500 -> cancel everything, close everything, no new trades today
+  - no new entries after 15:30 NY, everything closed from 15:45 NY (no overnight trades)
+  - every position always has a stop
+"""
+
+import os, sys, json, math, re, time
+from datetime import datetime, timedelta, time as dtime
+from zoneinfo import ZoneInfo
+
+from alpaca.trading.client import TradingClient
+from alpaca.trading.requests import (MarketOrderRequest, LimitOrderRequest, StopOrderRequest,
+                                     GetOrdersRequest, TakeProfitRequest, StopLossRequest)
+from alpaca.trading.enums import OrderSide, TimeInForce, OrderClass, QueryOrderStatus
+from alpaca.data.historical import StockHistoricalDataClient
+from alpaca.data.requests import StockLatestTradeRequest
+from alpaca.data.enums import DataFeed
+
+NY = ZoneInfo("America/New_York")
+SWING_SYMBOLS = {"SPY", "QQQ", "SSO", "QLD", "BIL"}
+
+SLEEVE_SHARE = 0.50
+MAX_RISK_PER_TRADE = 1000
+MAX_OPEN_RISK = 5000
+DAILY_LOSS_STOP = -2500
+LAST_ENTRY = dtime(15, 30)
+FLATTEN_AT = dtime(15, 45)
+
+KEY = os.environ.get("ALPACA_KEY", "").strip()
+SECRET = os.environ.get("ALPACA_SECRET", "").strip()
+ROOT = os.path.dirname(os.path.abspath(__file__))
+IDEAS = os.path.join(ROOT, "ideas", "ideas.json")
+STATE_DIR = os.path.join(ROOT, "state")
+LOG_DIR = os.path.join(ROOT, "logs")
+
+lines = []
+
+
+def log(msg=""):
+    print(msg, flush=True)
+    lines.append(msg)
+
+
+def f(x):
+    return float(x) if x is not None else 0.0
+
+
+def cid(day, idea_id, stop, target):
+    # stop/target are stored in the order id, so later runs can always re-attach a stop
+    safe = re.sub(r"[^a-z0-9]", "", str(idea_id).lower())[:12] or "x"
+    t = f"{target:.2f}" if target else "0"
+    return f"claude-{day:%Y%m%d}-{safe}-s{stop:.2f}-t{t}"
+
+
+def parse_cid(c):
+    m = re.match(r"claude-(\d{8})-([a-z0-9]+)-s([\d.]+)-t([\d.]+)$", c or "")
+    if not m:
+        return None
+    return {"day": m.group(1), "id": m.group(2), "stop": float(m.group(3)), "target": float(m.group(4)) or None}
+
+
+def side_enum(s):
+    return OrderSide.BUY if s == "buy" else OrderSide.SELL
+
+
+def main():
+    if not KEY or not SECRET:
+        log("ERROR: ALPACA_KEY / ALPACA_SECRET missing.")
+        sys.exit(1)
+    tc = TradingClient(KEY, SECRET, paper=True)   # PAPER ONLY
+    dc = StockHistoricalDataClient(KEY, SECRET)
+
+    now = datetime.now(NY)
+    today = now.date()
+    day_start = datetime.combine(today, dtime(4, 0), NY)
+    log(f"=== Claude bot | {now:%Y-%m-%d %H:%M} NY ===")
+
+    clock = tc.get_clock()
+    acct = tc.get_account()
+    equity = f(acct.equity)
+    sleeve = equity * SLEEVE_SHARE
+
+    def price_of(sym):
+        return f(dc.get_stock_latest_trade(StockLatestTradeRequest(
+            symbol_or_symbols=sym, feed=DataFeed.IEX))[sym].price)
+
+    def claude_positions():
+        return [p for p in tc.get_all_positions() if p.symbol not in SWING_SYMBOLS]
+
+    def open_orders():
+        return tc.get_orders(GetOrdersRequest(status=QueryOrderStatus.OPEN, limit=500, nested=True))
+
+    def today_closed_orders():
+        return tc.get_orders(GetOrdersRequest(status=QueryOrderStatus.CLOSED, after=day_start,
+                                              limit=500, nested=True))
+
+    def day_pnl():
+        """Claude's P&L today = cash flow of today's fills + value of what is still open.
+        (Claude never holds overnight, so the day starts at 0.)"""
+        cash = 0.0
+        for o in today_closed_orders():
+            for leg in [o] + list(o.legs or []):
+                if leg.symbol in SWING_SYMBOLS or not leg.filled_qty or f(leg.filled_qty) == 0:
+                    continue
+                v = f(leg.filled_qty) * f(leg.filled_avg_price)
+                cash += v if leg.side == OrderSide.SELL else -v
+        for o in open_orders():   # partially filled orders still open
+            for leg in [o] + list(o.legs or []):
+                if leg.symbol in SWING_SYMBOLS or not leg.filled_qty or f(leg.filled_qty) == 0:
+                    continue
+                v = f(leg.filled_qty) * f(leg.filled_avg_price)
+                cash += v if leg.side == OrderSide.SELL else -v
+        held = sum(f(p.qty) * f(p.current_price) for p in claude_positions())
+        return cash + held
+
+    def flatten(why):
+        log(f"FLATTEN ({why}): cancelling Claude orders and closing Claude positions")
+        for o in open_orders():
+            if o.symbol not in SWING_SYMBOLS:
+                try:
+                    tc.cancel_order_by_id(o.id)
+                except Exception as e:
+                    log(f"  cancel {o.symbol} failed: {e}")
+        time.sleep(2)
+        for p in claude_positions():
+            try:
+                tc.close_position(p.symbol)
+                log(f"  closed {p.symbol} {p.qty}")
+            except Exception as e:
+                log(f"  close {p.symbol} failed: {e}")
+
+    os.makedirs(STATE_DIR, exist_ok=True)
+    os.makedirs(LOG_DIR, exist_ok=True)
+    daily_path = os.path.join(STATE_DIR, "claude_daily.json")
+    try:
+        daily = json.load(open(daily_path))
+    except Exception:
+        daily = {}
+
+    halted = False
+    results = []
+
+    if not clock.is_open:
+        log("Market closed. Nothing to manage.")
+    else:
+        pnl = day_pnl()
+        log(f"Account equity ${equity:,.0f} | Claude sleeve ${sleeve:,.0f} | Claude P&L today ${pnl:,.2f}")
+
+        # ---- 1. Daily loss stop ----
+        if pnl <= DAILY_LOSS_STOP:
+            flatten(f"daily loss {pnl:,.0f} <= {DAILY_LOSS_STOP}")
+            halted = True
+
+        # ---- 2. End of day ----
+        elif now.time() >= FLATTEN_AT:
+            if claude_positions() or any(o.symbol not in SWING_SYMBOLS for o in open_orders()):
+                flatten("end of day, no overnight trades")
+
+        else:
+            # ---- 3. Cancel requests + expired entries ----
+            try:
+                ideas = json.load(open(IDEAS))
+            except Exception as e:
+                ideas = {"ideas": [], "cancel": []}
+                log(f"No readable ideas.json ({e})")
+            by_id = {re.sub(r"[^a-z0-9]", "", str(i.get("id", "")).lower())[:12]: i
+                     for i in ideas.get("ideas", [])}
+            cancel_ids = {re.sub(r"[^a-z0-9]", "", str(c).lower())[:12] for c in ideas.get("cancel", [])}
+
+            for o in open_orders():
+                info = parse_cid(o.client_order_id)
+                if not info or info["day"] != f"{today:%Y%m%d}":
+                    continue
+                if f(o.filled_qty) > 0:
+                    continue   # already in the trade
+                idea = by_id.get(info["id"], {})
+                vu = idea.get("valid_until")
+                expired = False
+                if vu:
+                    try:
+                        hh, mm = map(int, vu.split(":"))
+                        expired = now.time() >= dtime(hh, mm)
+                    except Exception:
+                        pass
+                if info["id"] in cancel_ids or expired:
+                    tc.cancel_order_by_id(o.id)
+                    log(f"Cancelled unfilled entry {o.symbol} ({'requested' if info['id'] in cancel_ids else 'expired'})")
+
+            # ---- 4. Safety: every Claude position must have a stop ----
+            time.sleep(1)
+            oo = open_orders()
+            live = {"new", "accepted", "held", "partially_filled", "pending_new", "accepted_for_bidding",
+                    "pending_replace", "replaced"}
+            all_today = tc.get_orders(GetOrdersRequest(status=QueryOrderStatus.ALL, after=day_start,
+                                                       limit=500, nested=True))
+            for p in claude_positions():
+                qty = abs(f(p.qty))
+                exit_side = OrderSide.SELL if f(p.qty) > 0 else OrderSide.BUY
+                has_exit = False
+                for o in list(all_today) + list(oo):
+                    for leg in [o] + list(o.legs or []):
+                        if (leg.symbol == p.symbol and leg.side == exit_side
+                                and str(getattr(leg.status, "value", leg.status)) in live):
+                            has_exit = True
+                if has_exit:
+                    continue
+                # find the entry order to read stop/target
+                info = None
+                for o in today_closed_orders() + list(oo):
+                    if o.symbol == p.symbol and parse_cid(o.client_order_id):
+                        info = parse_cid(o.client_order_id)
+                        break
+                if not info:
+                    log(f"{p.symbol}: position without stop and unknown plan -> closing for safety")
+                    tc.close_position(p.symbol)
+                    continue
+                try:
+                    if info["target"]:
+                        tc.submit_order(LimitOrderRequest(
+                            symbol=p.symbol, qty=int(qty), side=exit_side, time_in_force=TimeInForce.DAY,
+                            order_class=OrderClass.OCO, limit_price=info["target"],
+                            take_profit=TakeProfitRequest(limit_price=info["target"]),
+                            stop_loss=StopLossRequest(stop_price=info["stop"])))
+                    else:
+                        tc.submit_order(StopOrderRequest(symbol=p.symbol, qty=int(qty), side=exit_side,
+                                                         time_in_force=TimeInForce.DAY, stop_price=info["stop"]))
+                    log(f"{p.symbol}: attached stop {info['stop']} / target {info['target']}")
+                except Exception as e:
+                    log(f"{p.symbol}: could not attach stop ({e}) -> closing for safety")
+                    tc.close_position(p.symbol)
+
+            # ---- 5. New entries ----
+            if now.time() >= LAST_ENTRY:
+                log("After 15:30 NY: no new entries.")
+            else:
+                existing = set()
+                for o in today_closed_orders() + list(open_orders()):
+                    if o.client_order_id and o.client_order_id.startswith(f"claude-{today:%Y%m%d}-"):
+                        info = parse_cid(o.client_order_id)
+                        if info:
+                            existing.add(info["id"])
+
+                # current exposure and risk
+                def exposure_and_risk():
+                    gross, risk = 0.0, 0.0
+                    for p in claude_positions():
+                        gross += abs(f(p.market_value))
+                    for o in open_orders():
+                        info = parse_cid(o.client_order_id)
+                        if not info:
+                            continue
+                        q = f(o.qty) - f(o.filled_qty)
+                        px = f(o.limit_price) or f(o.stop_price)
+                        if q > 0 and px:
+                            gross += q * px
+                            risk += q * abs(px - info["stop"])
+                    for p in claude_positions():
+                        info = None
+                        for o in today_closed_orders():
+                            if o.symbol == p.symbol and parse_cid(o.client_order_id):
+                                info = parse_cid(o.client_order_id)
+                                break
+                        if info:
+                            risk += abs(f(p.qty)) * abs(f(p.current_price) - info["stop"])
+                        else:
+                            risk += MAX_RISK_PER_TRADE
+                    return gross, risk
+
+                for raw in ideas.get("ideas", []):
+                    iid = re.sub(r"[^a-z0-9]", "", str(raw.get("id", "")).lower())[:12]
+                    sym = str(raw.get("symbol", "")).upper().strip()
+                    tag = f"[{iid} {sym}]"
+                    if not iid or iid in existing:
+                        continue
+                    try:
+                        side = raw["side"].lower()
+                        etype = raw.get("entry_type", "market").lower()
+                        stop = float(raw["stop"])
+                        target = float(raw["target"]) if raw.get("target") else None
+                        risk_usd = float(raw["risk_usd"])
+                    except Exception as e:
+                        log(f"{tag} REJECTED: missing/invalid field ({e})")
+                        continue
+
+                    def reject(why):
+                        log(f"{tag} REJECTED: {why}")
+                        results.append({"id": iid, "symbol": sym, "status": "rejected", "why": why})
+
+                    if sym in SWING_SYMBOLS:
+                        reject("swing bot symbol"); continue
+                    if side not in ("buy", "sell") or etype not in ("market", "limit", "stop"):
+                        reject("side must be buy/sell, entry_type market/limit/stop"); continue
+                    if risk_usd <= 0 or risk_usd > MAX_RISK_PER_TRADE:
+                        reject(f"risk ${risk_usd:.0f} not between 0 and ${MAX_RISK_PER_TRADE}"); continue
+                    try:
+                        asset = tc.get_asset(sym)
+                    except Exception:
+                        reject("unknown symbol"); continue
+                    if not asset.tradable:
+                        reject("not tradable"); continue
+                    if side == "sell" and not (asset.shortable and asset.easy_to_borrow):
+                        reject("not shortable"); continue
+
+                    last = price_of(sym)
+                    entry = last if etype == "market" else float(raw.get("entry_price") or 0)
+                    if entry <= 0:
+                        reject("entry_price missing"); continue
+                    if abs(entry / last - 1) > 0.10:
+                        reject(f"entry {entry} is >10% away from price {last}"); continue
+                    long = side == "buy"
+                    if (long and stop >= entry) or (not long and stop <= entry):
+                        reject(f"stop {stop} on wrong side of entry {entry}"); continue
+                    if target and ((long and target <= entry) or (not long and target >= entry)):
+                        reject(f"target {target} on wrong side of entry {entry}"); continue
+                    if etype == "limit" and ((long and entry > last) or (not long and entry < last)):
+                        reject(f"limit {entry} would fill immediately (price {last}); use market"); continue
+                    if etype == "stop" and ((long and entry < last) or (not long and entry > last)):
+                        reject(f"stop-entry {entry} already passed (price {last})"); continue
+                    dist = abs(entry - stop)
+                    if dist / entry < 0.001 or dist / entry > 0.15:
+                        reject(f"stop distance {dist / entry:.2%} unrealistic"); continue
+                    qty = math.floor(risk_usd / dist)
+                    if qty < 1:
+                        reject("risk too small for 1 share"); continue
+
+                    gross, open_risk = exposure_and_risk()
+                    if open_risk + qty * dist > MAX_OPEN_RISK:
+                        reject(f"total open risk would be ${open_risk + qty * dist:,.0f} > ${MAX_OPEN_RISK:,}"); continue
+                    if gross + qty * entry > sleeve:
+                        reject(f"Claude positions would be ${gross + qty * entry:,.0f} > sleeve ${sleeve:,.0f}"); continue
+
+                    client_id = cid(today, iid, stop, target)
+                    common = dict(symbol=sym, qty=qty, side=side_enum(side), time_in_force=TimeInForce.DAY,
+                                  client_order_id=client_id)
+                    if target:
+                        common.update(order_class=OrderClass.BRACKET,
+                                      take_profit=TakeProfitRequest(limit_price=round(target, 2)),
+                                      stop_loss=StopLossRequest(stop_price=round(stop, 2)))
+                    else:
+                        common.update(order_class=OrderClass.OTO,
+                                      stop_loss=StopLossRequest(stop_price=round(stop, 2)))
+                    try:
+                        if etype == "market":
+                            req = MarketOrderRequest(**common)
+                        elif etype == "limit":
+                            req = LimitOrderRequest(limit_price=round(entry, 2), **common)
+                        else:
+                            req = StopOrderRequest(stop_price=round(entry, 2), **common)
+                        tc.submit_order(req)
+                    except Exception as e:
+                        if etype == "stop":
+                            # some brackets don't accept stop entries: plain stop entry, stop gets attached later
+                            common.pop("order_class", None); common.pop("take_profit", None); common.pop("stop_loss", None)
+                            try:
+                                tc.submit_order(StopOrderRequest(stop_price=round(entry, 2), **common))
+                            except Exception as e2:
+                                reject(f"Alpaca refused: {e2}"); continue
+                        else:
+                            reject(f"Alpaca refused: {e}"); continue
+                    log(f"{tag} PLACED {'LONG' if long else 'SHORT'} {qty} sh, {etype} entry ~{entry:.2f}, "
+                        f"stop {stop}, target {target}, risk ~${qty * dist:,.0f}  ({raw.get('reason', '')})")
+                    results.append({"id": iid, "symbol": sym, "status": "placed", "qty": qty,
+                                    "side": side, "entry": round(entry, 2), "stop": stop, "target": target,
+                                    "risk": round(qty * dist)})
+
+        daily[str(today)] = round(day_pnl(), 2)
+
+    # ---- 6. Status for Claude (state/claude_status.json) and the README scoreboard ----
+    acct = tc.get_account()
+    equity = f(acct.equity)
+    poss = tc.get_all_positions()
+    oo = open_orders()
+    claude_total = sum(daily.values())
+    total_pnl = equity - 100000
+    status = {
+        "updated_ny": now.strftime("%Y-%m-%d %H:%M"),
+        "market_open": clock.is_open,
+        "halted_today": halted,
+        "equity": round(equity, 2),
+        "claude_pnl_today": daily.get(str(today), 0.0),
+        "claude_pnl_total": round(claude_total, 2),
+        "swing_pnl_total": round(total_pnl - claude_total, 2),
+        "claude_positions": [{"symbol": p.symbol, "qty": f(p.qty), "avg": f(p.avg_entry_price),
+                              "price": f(p.current_price), "pnl": f(p.unrealized_pl)}
+                             for p in poss if p.symbol not in SWING_SYMBOLS],
+        "swing_positions": [{"symbol": p.symbol, "qty": f(p.qty), "value": f(p.market_value),
+                             "pnl": f(p.unrealized_pl)} for p in poss if p.symbol in SWING_SYMBOLS],
+        "claude_open_orders": [{"symbol": o.symbol, "side": o.side.value, "type": o.order_type.value,
+                                "qty": f(o.qty), "limit": f(o.limit_price), "stop": f(o.stop_price),
+                                "client_id": o.client_order_id}
+                               for o in oo if o.symbol not in SWING_SYMBOLS],
+        "this_run": results,
+        "limits": {"max_risk_per_trade": MAX_RISK_PER_TRADE, "max_open_risk": MAX_OPEN_RISK,
+                   "daily_loss_stop": DAILY_LOSS_STOP, "last_entry_ny": "15:30", "flatten_ny": "15:45"},
+    }
+    json.dump(status, open(os.path.join(STATE_DIR, "claude_status.json"), "w"), indent=1)
+    json.dump(daily, open(daily_path, "w"), indent=1)
+
+    with open(os.path.join(LOG_DIR, f"claude_{today}.md"), "a") as fh:
+        fh.write("\n```\n" + "\n".join(lines) + "\n```\n")
+
+    def money(x):
+        return f"{'+' if x >= 0 else '-'}${abs(x):,.2f}"
+
+    rows_c = "\n".join(f"| {p['symbol']} | {p['qty']:g} | {p['avg']:.2f} | {p['price']:.2f} | {money(p['pnl'])} |"
+                       for p in status["claude_positions"]) or "| – | | | | |"
+    rows_s = "\n".join(f"| {p['symbol']} | {p['qty']:.2f} | ${p['value']:,.0f} | {money(p['pnl'])} |"
+                       for p in status["swing_positions"]) or "| – | | | |"
+    days = "\n".join(f"| {d} | {money(v)} |" for d, v in sorted(daily.items(), reverse=True)[:15]) or "| – | |"
+    readme = f"""# 📊 Trading bot scoreboard (PAPER)
+
+_Last update: {status['updated_ny']} New York · market {'OPEN' if clock.is_open else 'closed'}_
+
+| | P&L since start |
+|---|---|
+| **Whole account** (${equity:,.0f}) | **{money(total_pnl)}** |
+| 🤖 Swing bot (50%) | {money(status['swing_pnl_total'])} |
+| 🧠 Claude bot (50%) | {money(claude_total)} |
+| Claude today | {money(status['claude_pnl_today'])}{'  ⛔ daily stop hit' if halted else ''} |
+
+## 🧠 Claude bot: open trades
+| Stock | Shares (− = short) | Entry | Now | P&L |
+|---|---|---|---|---|
+{rows_c}
+
+Waiting orders: {len(status['claude_open_orders'])}
+
+## 🤖 Swing bot: holdings
+| ETF | Shares | Value | P&L |
+|---|---|---|---|
+{rows_s}
+
+## 🧠 Claude bot: day by day
+| Day | P&L |
+|---|---|
+{days}
+
+Details: `logs/` (every run) · Rules: `swing_v2.py`, `claude_bot.py` · Claude's ideas: `ideas/ideas.json`
+"""
+    open(os.path.join(ROOT, "README.md"), "w").write(readme)
+    log("Status + README updated.")
+
+
+if __name__ == "__main__":
+    main()
