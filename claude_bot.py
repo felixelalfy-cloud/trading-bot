@@ -29,7 +29,7 @@ SEATBELT (hard limits, cannot be changed by ideas.json):
   - max $5,000 risk in all open Claude trades together
   - Claude positions together never bigger than 50% of the account
   - day loss of -$2,500 -> cancel everything, close everything, no new trades today
-  - no new entries after 15:30 NY, everything closed from 15:45 NY (no overnight trades)
+  - no new entries after 15:15 NY, everything closed from 15:35 NY (no overnight trades)
   - every position always has a stop
 """
 
@@ -52,8 +52,8 @@ SLEEVE_SHARE = 0.50
 MAX_RISK_PER_TRADE = 1000
 MAX_OPEN_RISK = 5000
 DAILY_LOSS_STOP = -2500
-LAST_ENTRY = dtime(15, 30)
-FLATTEN_AT = dtime(15, 45)
+LAST_ENTRY = dtime(15, 15)
+FLATTEN_AT = dtime(15, 35)
 
 KEY = os.environ.get("ALPACA_KEY", "").strip()
 SECRET = os.environ.get("ALPACA_SECRET", "").strip()

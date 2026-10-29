@@ -2,10 +2,11 @@ name: Swing v2 paper bot
 
 on:
   schedule:
-    # GitHub uses UTC. These two times cover both summer and winter time in New York.
-    # The bot itself checks the clock and only trades ~15:15-15:55 NY.
-    - cron: "15 19 * * 1-5"
-    - cron: "15 20 * * 1-5"
+    # GitHub uses UTC and often starts scheduled runs 30-50 min LATE.
+    # So we try every 10 min between 19:00 and 20:50 UTC (covers summer AND winter time in NY).
+    # The bot itself only trades in the last hour before the close (15:00-15:55 NY)
+    # and is safe to run many times: if it already holds the right ETF it just says HOLD.
+    - cron: "*/10 19-20 * * 1-5"
   workflow_dispatch:
     inputs:
       dry_run:

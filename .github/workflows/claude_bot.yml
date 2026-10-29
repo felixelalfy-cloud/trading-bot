@@ -5,7 +5,8 @@ on:
     paths:
       - "ideas/ideas.json"        # runs right after Claude writes new ideas
   schedule:
-    - cron: "*/15 13-21 * * 1-5"  # every 15 min around US hours (UTC): manage trades, close at end of day
+    - cron: "*/15 13-18 * * 1-5"  # every 15 min during US hours (UTC): manage trades
+    - cron: "*/10 19-21 * * 1-5"  # every 10 min near the close, so the end-of-day close-out is not missed
   workflow_dispatch:
 
 permissions:
