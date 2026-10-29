@@ -1,10 +1,10 @@
 {
- "updated_ny": "2026-10-29 02:34",
- "market_open": false,
+ "updated_ny": "2026-10-29 09:47",
+ "market_open": true,
  "halted_today": false,
  "equity": 100000.0,
  "claude_pnl_today": 0.0,
- "claude_pnl_total": 0,
+ "claude_pnl_total": 0.0,
  "swing_pnl_total": 0.0,
  "claude_positions": [],
  "swing_positions": [],

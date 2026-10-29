@@ -1,6 +1,6 @@
 # 📊 Trading bot scoreboard (PAPER)
 
-_Last update: 2026-10-29 02:34 New York · market closed_
+_Last update: 2026-10-29 09:47 New York · market OPEN_
 
 | | P&L since start |
 |---|---|
@@ -24,6 +24,6 @@ Waiting orders: 0
 ## 🧠 Claude bot: day by day
 | Day | P&L |
 |---|---|
-| – | |
+| 2026-10-29 | +$0.00 |
 
 Details: `logs/` (every run) · Rules: `swing_v2.py`, `claude_bot.py` · Claude's ideas: `ideas/ideas.json`
