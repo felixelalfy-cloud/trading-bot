@@ -260,7 +260,7 @@ def main():
 
             # ---- 5. New entries ----
             if now.time() >= LAST_ENTRY:
-                log("After 15:30 NY: no new entries.")
+                log("After 15:15 NY: no new entries.")
             else:
                 existing = set()
                 for o in today_closed_orders() + list(open_orders()):
@@ -420,7 +420,7 @@ def main():
                                for o in oo if o.symbol not in SWING_SYMBOLS],
         "this_run": results,
         "limits": {"max_risk_per_trade": MAX_RISK_PER_TRADE, "max_open_risk": MAX_OPEN_RISK,
-                   "daily_loss_stop": DAILY_LOSS_STOP, "last_entry_ny": "15:30", "flatten_ny": "15:45"},
+                   "daily_loss_stop": DAILY_LOSS_STOP, "last_entry_ny": "15:15", "flatten_ny": "15:35"},
     }
     json.dump(status, open(os.path.join(STATE_DIR, "claude_status.json"), "w"), indent=1)
     json.dump(daily, open(daily_path, "w"), indent=1)
