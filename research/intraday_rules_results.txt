@@ -1,0 +1,24 @@
+period 2023-12-06 to 2026-10-29
+## gap-and-go
+all                                n= 940  avg -0.06R  win  45%  total -52R
+  older half                       n= 511  avg -0.05R  win  46%  total -25R
+  short                            n= 431  avg +0.01R  win  47%  total +3R
+  long                             n= 509  avg -0.11R  win  43%  total -55R
+## hour-momentum
+all                                n=1710  avg -0.08R  win  43%  total -133R
+  newer half                       n= 898  avg -0.07R  win  42%  total -66R
+  older half                       n= 812  avg -0.08R  win  43%  total -67R
+  short                            n= 919  avg -0.10R  win  41%  total -91R
+  long                             n= 791  avg -0.05R  win  44%  total -42R
+  entry 11-12                      n=1160  avg -0.10R  win  41%  total -119R
+  entry 13                         n= 236  avg -0.02R  win  47%  total -5R
+  entry 14                         n= 151  avg +0.02R  win  44%  total +4R
+  entry 15-16                      n= 163  avg -0.07R  win  45%  total -12R
+
+## gap-and-go split (earnings reaction days vs other days)
+earnings days    n=188  avg -0.06R  win 52%  total -11R
+  earnings long  n= 73  avg -0.14R  win 49%  total -10R
+other days       n=752  avg -0.05R  win 43%  total -40R
+
+TAKEAWAY: as fixed intraday rules (enter after 1st hour / chase a 1.5% hour, stop at that bar, 2R target, exit at close)
+both types LOSE slightly after costs. The earnings edge (see earnings_results.txt) shows up over 5-20 DAYS, not intraday.
