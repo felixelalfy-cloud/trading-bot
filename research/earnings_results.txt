@@ -1,0 +1,46 @@
+Entry = close of reaction day. Returns = stock minus SPY. side=-1 means short.
+
+## Everyone (baseline)
+  ALL: n=1595  5d +0.11% (win 49%)  20d +0.64% (win 50%)
+  2020-23: n=767  5d +0.17% (win 50%)  20d +0.82% (win 51%)
+  2023-26: n=828  5d +0.06% (win 48%)  20d +0.48% (win 50%)
+
+## Gap UP >3% and HELD (close > open) -> LONG
+  ALL: n=208  5d +0.68% (win 58%)  20d +2.42% (win 54%)
+  2020-23: n= 96  5d +0.85% (win 64%)  20d +2.61% (win 55%)
+  2023-26: n=112  5d +0.54% (win 54%)  20d +2.27% (win 54%)
+
+## Gap UP >3% but FADED (close < open) -> LONG
+  ALL: n=238  5d +0.14% (win 52%)  20d +0.96% (win 55%)
+  2020-23: n=111  5d -0.11% (win 47%)  20d +0.86% (win 56%)
+  2023-26: n=127  5d +0.36% (win 57%)  20d +1.05% (win 54%)
+
+## Gap DOWN < -3% and kept falling -> SHORT
+  ALL: n=244  5d -0.06% (win 54%)  20d -0.33% (win 52%)
+  2020-23: n=100  5d +0.11% (win 52%)  20d +0.05% (win 56%)
+  2023-26: n=144  5d -0.19% (win 55%)  20d -0.59% (win 49%)
+
+## Gap DOWN < -3% but bounced -> LONG
+  ALL: n=175  5d -0.64% (win 42%)  20d -0.67% (win 50%)
+  2020-23: n= 71  5d -0.48% (win 46%)  20d -0.45% (win 51%)
+  2023-26: n=104  5d -0.75% (win 39%)  20d -0.82% (win 49%)
+
+## Big beat (surprise >10%) + gap up -> LONG
+  ALL: n=399  5d +0.17% (win 51%)  20d +0.93% (win 50%)
+  2020-23: n=222  5d -0.06% (win 47%)  20d +1.06% (win 51%)
+  2023-26: n=177  5d +0.45% (win 55%)  20d +0.78% (win 48%)
+
+## Miss (surprise <0) + gap down -> SHORT
+  ALL: n=170  5d -0.09% (win 54%)  20d +0.05% (win 52%)
+  2020-23: n=100  5d -0.23% (win 49%)  20d +0.09% (win 52%)
+  2023-26: n= 70  5d +0.10% (win 60%)  20d -0.01% (win 53%)
+
+## Big move day1 > +8% -> LONG
+  ALL: n=190  5d +1.00% (win 58%)  20d +2.55% (win 54%)
+  2020-23: n= 83  5d +1.19% (win 61%)  20d +2.63% (win 54%)
+  2023-26: n=107  5d +0.86% (win 56%)  20d +2.49% (win 53%)
+
+## Big drop day1 < -8% -> LONG (rebound?)
+  ALL: n=165  5d -0.40% (win 41%)  20d -0.63% (win 42%)
+  2020-23: n= 61  5d -0.44% (win 39%)  20d -1.22% (win 33%)
+  2023-26: n=104  5d -0.37% (win 41%)  20d -0.29% (win 48%)
