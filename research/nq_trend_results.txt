@@ -1,0 +1,28 @@
+NQ=F 2000-09-18 to 2026-10-30 (6595 days). Continuous contract, roll gaps NOT adjusted.
+Signal at close, trade next open. Cost NQ $25/RT, MNQ $3/RT (assumption). Split 2013-01-01.
+Buy & hold 1 NQ: total $+509,155 (2000-12 $-22,615, 2013-now $+529,875), max DD $-117,765
+
+## Rule 1 structure long-only
+  trades 159  win 39%  avg/trade NQ $+1,516 MNQ $+151  PF 1.73  total NQ $+241,010 (MNQ $+24,022)
+  max DD NQ $-90,830  MNQ $-9,084  longest losing streak 9  time in market 52%
+  2000-12: n=68 total $+14,365 avg $+211 PF 1.29 | 2013-now: n=91 total $+226,645 avg $+2,491 PF 1.81
+  VERDICT positive in BOTH periods AND PF>1.2: YES
+
+## Rule 2 structure long/short
+  trades 279  win 32%  avg/trade NQ $+342 MNQ $+34  PF 1.15  total NQ $+95,450 (MNQ $+9,406)
+  max DD NQ $-169,922  MNQ $-17,014  longest losing streak 10  time in market 75%
+  2000-12: n=121 total $+23,920 avg $+198 PF 1.27 | 2013-now: n=158 total $+71,530 avg $+453 PF 1.13
+  VERDICT positive in BOTH periods AND PF>1.2: NO
+
+## Rule 3 SMA50>SMA200 long
+  trades 16  win 75%  avg/trade NQ $+30,716 MNQ $+3,071  PF 36.46  total NQ $+491,455 (MNQ $+49,138)
+  max DD NQ $-102,715  MNQ $-10,272  longest losing streak 2  time in market 73%
+  2000-12: n=8 total $+21,305 avg $+2,663 PF 4.97 | 2013-now: n=8 total $+470,150 avg $+58,769 PF 56.31
+  VERDICT positive in BOTH periods AND PF>1.2: YES
+
+QQQ cross-check (1999-03-10 to 2026-10-30, % of price, cost 0.02%/RT; buy&hold CAGR +10.6% maxDD -83%):
+  Rule 1 structure long-only   trades  184 win  41% avg +1.00% PF 1.58 CAGR +5.4% maxDD -49% streak 8 | 2000-12 sum +96% | 2013-now sum +88%
+  Rule 2 structure long/short  trades  322 win  34% avg +0.20% PF 1.10 CAGR -1.9% maxDD -72% streak 13 | 2000-12 sum +102% | 2013-now sum -38%
+  Rule 3 SMA50>SMA200 long     trades   17 win  76% avg +20.79% PF 13.91 CAGR +10.9% maxDD -36% streak 1 | 2000-12 sum +86% | 2013-now sum +268%
+
+VERDICTS: Rule 1 structure long-only: YES | Rule 2 structure long/short: NO | Rule 3 SMA50>SMA200 long: YES

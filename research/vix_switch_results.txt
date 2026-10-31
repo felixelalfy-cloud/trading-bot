@@ -1,0 +1,9 @@
+Data 2006-07-17 to 2026-10-30 (first VIX3M date). Signal at close, trade next open. Cost 0.05%/switch. Cash = BIL. Sharpe = daily mean/std*sqrt(252), rf not subtracted.
+V1-V3: back to SPY when VIX < VIX3M. V2/V3 go to cash only when ratio > 1.05 (V3 also SPY < SMA200).
+
+strategy                           CAGR   maxDD Sharpe  inv% switch |   2008-16 CAGR/DD/Sh |  2017-now CAGR/DD/Sh | worst year
+SPY buy & hold                   +11.4%  -55.4%   0.67  100%      0 |  +7.1%  -52.0% 0.43 | +15.0%  -32.0% 0.89 | 2008 -36.8%
+SPY 200d filter (close>SMA200)    +8.5%  -24.7%   0.76   80%    116 |  +6.4%  -24.7% 0.62 | +11.1%  -20.0% 0.91 | 2022 -12.5%
+V1 VIX>VIX3M -> cash              +9.8%  -34.8%   0.75   89%    300 |  +7.4%  -29.5% 0.58 | +12.6%  -30.1% 0.92 | 2022 -25.4%
+V2 VIX/VIX3M>1.05 -> cash        +10.0%  -40.1%   0.72   94%     72 |  +6.7%  -32.9% 0.49 | +13.4%  -26.3% 0.93 | 2008 -24.5%
+V3 ratio>1.05 & SPY<SMA200       +10.6%  -41.8%   0.75   95%     40 |  +7.7%  -32.9% 0.55 | +13.7%  -26.3% 0.93 | 2008 -24.5%
