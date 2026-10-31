@@ -1,0 +1,53 @@
+Universe: 106 largest US stocks of Jan 2020; 99 with data. Missing (no Yahoo data): WBA ATVI TWTR XLNX RTN AGN CELG
+Earnings events since 2020-06-01: 2537. Cost 0.1%/round trip, max 10 positions, equal size.
+Returns per trade are net of cost; 'vs SPY' = minus SPY over the same days. Split at 2023-07-01.
+
+## gap > +3% & close > open, hold 5d   (signals 236, taken 236 under cap)
+  ALL     n=236  avg +1.00%  vs SPY +0.38%  win(vs SPY) 54%  t=+1.46
+  2020-23 n= 83  avg +0.78%  vs SPY +0.28%  win(vs SPY) 55%  t=+0.78
+  2023-26 n=153  avg +1.11%  vs SPY +0.43%  win(vs SPY) 53%  t=+1.23
+  Portfolio: total +26.0%, CAGR +3.7%, max DD -3.3% (SPY max DD same span -24.5%)
+  Without 5 best stocks (INTC CHTR LMT CVS TXN): n=218  avg +0.60%  vs SPY +0.01%  win(vs SPY) 51%  t=+0.04
+  >+1%/trade vs SPY in BOTH periods: NO
+
+## gap > +3% & close > open, hold 10d   (signals 233, taken 229 under cap)
+  ALL     n=229  avg +1.47%  vs SPY +0.37%  win(vs SPY) 52%  t=+0.93
+  2020-23 n= 83  avg +1.10%  vs SPY +0.12%  win(vs SPY) 49%  t=+0.26
+  2023-26 n=146  avg +1.68%  vs SPY +0.50%  win(vs SPY) 53%  t=+0.90
+  Portfolio: total +38.8%, CAGR +5.4%, max DD -7.5% (SPY max DD same span -24.5%)
+  Without 5 best stocks (INTC NVDA CHTR AVGO AMGN): n=209  avg +1.02%  vs SPY -0.22%  win(vs SPY) 49%  t=-0.67
+  >+1%/trade vs SPY in BOTH periods: NO
+
+## gap > +3% & close > open, hold 20d   (signals 233, taken 220 under cap)
+  ALL     n=220  avg +2.54%  vs SPY +0.61%  win(vs SPY) 51%  t=+1.32
+  2020-23 n= 83  avg +1.90%  vs SPY +0.69%  win(vs SPY) 48%  t=+1.07
+  2023-26 n=137  avg +2.92%  vs SPY +0.57%  win(vs SPY) 53%  t=+0.89
+  Portfolio: total +71.4%, CAGR +9.0%, max DD -9.5% (SPY max DD same span -24.5%)
+  Without 5 best stocks (INTC NVDA PFE BAC WFC): n=206  avg +2.04%  vs SPY +0.24%  win(vs SPY) 50%  t=+0.54
+  >+1%/trade vs SPY in BOTH periods: NO
+
+## gap > +5% & close > open, hold 5d   (signals 115, taken 115 under cap)
+  ALL     n=115  avg +1.56%  vs SPY +1.02%  win(vs SPY) 58%  t=+2.50
+  2020-23 n= 38  avg +0.79%  vs SPY +0.76%  win(vs SPY) 61%  t=+1.32
+  2023-26 n= 77  avg +1.94%  vs SPY +1.15%  win(vs SPY) 57%  t=+2.13
+  Portfolio: total +19.4%, CAGR +2.8%, max DD -2.7% (SPY max DD same span -24.5%)
+  Without 5 best stocks (INTC CHTR CVS GILD LMT): n=100  avg +0.88%  vs SPY +0.39%  win(vs SPY) 53%  t=+1.03
+  >+1%/trade vs SPY in BOTH periods: NO
+
+## gap > +5% & close > open, hold 10d   (signals 114, taken 114 under cap)
+  ALL     n=114  avg +2.21%  vs SPY +1.02%  win(vs SPY) 55%  t=+1.60
+  2020-23 n= 38  avg +1.07%  vs SPY +0.39%  win(vs SPY) 55%  t=+0.53
+  2023-26 n= 76  avg +2.78%  vs SPY +1.33%  win(vs SPY) 55%  t=+1.51
+  Portfolio: total +28.0%, CAGR +4.1%, max DD -4.7% (SPY max DD same span -24.5%)
+  Without 5 best stocks (INTC NVDA CHTR UPS VZ): n= 96  avg +1.01%  vs SPY -0.23%  win(vs SPY) 50%  t=-0.52
+  >+1%/trade vs SPY in BOTH periods: NO
+
+## gap > +5% & close > open, hold 20d   (signals 114, taken 114 under cap)
+  ALL     n=114  avg +3.56%  vs SPY +1.25%  win(vs SPY) 50%  t=+1.65
+  2020-23 n= 38  avg +1.27%  vs SPY +0.19%  win(vs SPY) 42%  t=+0.22
+  2023-26 n= 76  avg +4.70%  vs SPY +1.77%  win(vs SPY) 54%  t=+1.70
+  Portfolio: total +48.3%, CAGR +6.5%, max DD -8.0% (SPY max DD same span -24.5%)
+  Without 5 best stocks (INTC QCOM NVDA GILD CVS): n= 97  avg +2.23%  vs SPY -0.24%  win(vs SPY) 46%  t=-0.40
+  >+1%/trade vs SPY in BOTH periods: NO
+
+VERDICT (main rule gap>3%, hold 20d): NO | configs passing: none
