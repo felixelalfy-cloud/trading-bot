@@ -1,0 +1,35 @@
+Scheduled FOMC days 1994-2026 (unscheduled excluded). Entry = close of the day before.
+Costs: SPY 0.02%/RT, NQ 1.0 pt/RT. Returns net of cost. 'random day' = same window on every non-FOMC day, net of cost.
+
+## SPY daily V1 close->close  (% per trade)
+  ALL       n=262 avg +0.216 win 54% t=+3.01  | random day avg +0.022 (n=8022)
+  1994-2010: n=136 avg +0.329 win 60% t=+3.29 | random +0.008
+  2011-2026: n=126 avg +0.094 win 48% t=+0.92 | random +0.036
+  VERDICT positive & t>2 in BOTH periods: NO
+
+## SPY daily V2 close->open (overnight)  (% per trade)
+  ALL       n=262 avg +0.114 win 61% t=+3.10  | random day avg +0.017 (n=8022)
+  1994-2010: n=136 avg +0.093 win 60% t=+1.64 | random +0.021
+  2011-2026: n=126 avg +0.136 win 62% t=+2.97 | random +0.012
+  VERDICT positive & t>2 in BOTH periods: NO
+
+## NQ=F daily V1 close->close  (NQ points per trade)
+  ALL       n=209 avg +10.632 win 58% t=+1.09  | random day avg +2.517 (n=6385)
+  1994-2010: n= 83 avg +0.446 win 60% t=+0.10 | random -1.616
+  2011-2026: n=126 avg +17.341 win 56% t=+1.08 | random +5.228
+  total $ per 1 MNQ: $+4,444  (2000-10 $+74, 2011-now $+4,370).
+  VERDICT positive & t>2 in BOTH periods: NO (NQ data starts 2000)
+
+## NQ=F daily V2 close->open  (NQ points per trade)
+  ALL       n=209 avg -0.941 win 35% t=-0.51  | random day avg -0.427 (n=6385)
+  1994-2010: n= 83 avg -1.099 win 14% t=-3.88 | random -0.832
+  2011-2026: n=126 avg -0.837 win 49% t=-0.28 | random -0.162
+  total $ per 1 MNQ: $-394  (2000-10 $-182, 2011-now $-211). NOTE: NQ=F daily 'open' is the 18:00 ET Globex open of the prior evening, so V2 is ~1 hour, not overnight.
+  VERDICT positive & t>2 in BOTH periods: NO (NQ data starts 2000)
+
+## SPY 1-hour V3 close(day before) -> 13:30 ET  (% per trade)
+  ALL       n= 24 avg +0.063 win 50% t=+0.58  | random day avg +0.049 (n=702)
+  2024-2026: n= 23 avg +0.066 win 52% t=+0.59 | random +0.046
+  (only 2023-12-05 to 2026-10-30: ~2 years, no 1994-2010 period -> verdict NO by rule)
+
+VERDICTS: SPY V1: NO | SPY V2: NO | NQ V1: NO | NQ V2: NO | SPY V3: NO (only 2 years)
