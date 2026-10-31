@@ -1,0 +1,44 @@
+{
+ "days": {
+  "2026-10-28": {
+   "status": "news day - no trading"
+  },
+  "2026-10-29": {
+   "status": "ok",
+   "v0": {
+    "trades": [],
+    "day_R": 0
+   },
+   "v1": {
+    "trades": [],
+    "day_R": 0
+   }
+  },
+  "2026-10-30": {
+   "status": "ok",
+   "v0": {
+    "trades": [],
+    "day_R": 0
+   },
+   "v1": {
+    "trades": [],
+    "day_R": 0
+   }
+  }
+ },
+ "summary": {
+  "v0": {
+   "trades": 0,
+   "win_rate": null,
+   "total_R": 0,
+   "total_usd_1MNQ": 0
+  },
+  "v1": {
+   "trades": 0,
+   "win_rate": null,
+   "total_R": 0,
+   "total_usd_1MNQ": 0
+  }
+ },
+ "updated_ny": "2026-10-30 20:03"
+}
