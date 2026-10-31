@@ -1,0 +1,34 @@
+name: Research backtests A/B/C2 (ORB, VWAP pullback, pre-FOMC)
+
+on:
+  push:
+    paths:
+      - "research/orb_test.py"
+      - "research/vwap_pullback_test.py"
+      - "research/pre_fomc.py"
+      - "research/intraday_common.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install yfinance pandas numpy
+      - run: python research/orb_test.py
+      - run: python research/vwap_pullback_test.py
+      - run: python research/pre_fomc.py
+      - name: Commit results
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add research/orb_results.txt research/vwap_pullback_results.txt research/pre_fomc_results.txt
+          git commit -m "ORB, VWAP pullback, pre-FOMC results" || exit 0
+          git pull --rebase
+          git push
