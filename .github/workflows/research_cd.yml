@@ -1,0 +1,31 @@
+name: Research backtests C+D (VIX switch, NQ trend)
+
+on:
+  push:
+    paths:
+      - "research/vix_switch.py"
+      - "research/nq_trend.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install yfinance pandas numpy
+      - run: python research/vix_switch.py
+      - run: python research/nq_trend.py
+      - name: Commit results
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add research/vix_switch_results.txt research/nq_trend_results.txt
+          git commit -m "VIX switch + NQ trend results" || exit 0
+          git pull --rebase
+          git push
