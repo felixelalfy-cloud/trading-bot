@@ -1,7 +1,7 @@
 name: NQ paper log (free, no Claude)
 on:
   schedule:
-    - cron: "45 21 * * 1-5"   # after the US close (summer and winter time)
+    - cron: "30 17 * * 1-5"   # 12:30 EST / 13:30 EDT, after the 9:30-12:00 setup window
   workflow_dispatch:
 permissions:
   contents: write
