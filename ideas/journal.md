@@ -8,3 +8,6 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 
 ### 2026-11-02 18:51 NY (v2 task test)
 - Market closed: no screen, no alerts, no trades. Test that the new task (repo attached, no token) can push: see commit.
+
+### 2026-11-02 18:51 NY (pipeline test v2)
+- pipeline test: no trades, market closed
