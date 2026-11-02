@@ -1,24 +1,24 @@
 {
- "updated_ny": "2026-11-02 11:39",
+ "updated_ny": "2026-11-02 12:29",
  "market_open": true,
  "halted_today": false,
- "equity": 100983.86,
+ "equity": 100806.78,
  "claude_pnl_today": 0.0,
  "claude_pnl_total": 0.0,
- "swing_pnl_total": 983.86,
+ "swing_pnl_total": 806.78,
  "claude_positions": [],
  "swing_positions": [
   {
    "symbol": "QLD",
    "qty": 305.992900856,
-   "value": 25507.568215,
-   "pnl": 507.57827
+   "value": 25397.410771,
+   "pnl": 397.420826
   },
   {
    "symbol": "SSO",
    "qty": 372.189816882,
-   "value": 25476.281309,
-   "pnl": 476.291309
+   "value": 25409.36158,
+   "pnl": 409.37158
   }
  ],
  "claude_open_orders": [],
