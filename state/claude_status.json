@@ -1,37 +1,27 @@
 {
- "updated_ny": "2026-11-03 11:17",
+ "updated_ny": "2026-11-03 11:53",
  "market_open": true,
  "halted_today": false,
- "equity": 100237.57,
+ "equity": 100108.18,
  "claude_pnl_today": 0.0,
  "claude_pnl_total": 0.0,
- "swing_pnl_total": 237.57,
+ "swing_pnl_total": 108.18,
  "claude_positions": [],
  "swing_positions": [
   {
    "symbol": "QLD",
    "qty": 305.992900856,
-   "value": 25017.979574,
-   "pnl": 17.989629
+   "value": 24953.721065,
+   "pnl": -46.26888
   },
   {
    "symbol": "SSO",
    "qty": 372.189816882,
-   "value": 25219.581992,
-   "pnl": 219.591992
+   "value": 25154.448774,
+   "pnl": 154.458774
   }
  ],
- "claude_open_orders": [
-  {
-   "symbol": "PLTR",
-   "side": "sell",
-   "type": "stop",
-   "qty": 61.0,
-   "limit": 0.0,
-   "stop": 165.0,
-   "client_id": "claude-20261103-pltr0952-s169.90-t157.60"
-  }
- ],
+ "claude_open_orders": [],
  "this_run": [],
  "limits": {
   "max_risk_per_trade": 1000,
