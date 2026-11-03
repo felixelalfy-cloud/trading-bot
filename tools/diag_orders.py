@@ -1,0 +1,18 @@
+# Prints today's QQQ/BIL/SSO/QLD orders and the account's buying power (paper). Read-only.
+import os
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+from alpaca.trading.client import TradingClient
+from alpaca.trading.requests import GetOrdersRequest
+from alpaca.trading.enums import QueryOrderStatus
+tc = TradingClient(os.environ["ALPACA_KEY"], os.environ["ALPACA_SECRET"], paper=True)
+a = tc.get_account()
+print("equity", a.equity, "cash", a.cash, "buying_power", a.buying_power, "regt_bp", a.regt_buying_power,
+      "daytrading_bp", a.daytrading_buying_power, "multiplier", a.multiplier, "pdt", a.pattern_day_trader)
+since = datetime.now(ZoneInfo("America/New_York")) - timedelta(days=2)
+for o in tc.get_orders(GetOrdersRequest(status=QueryOrderStatus.ALL, after=since, limit=100)):
+    if o.symbol in ("QQQ", "BIL", "SSO", "QLD", "SPY"):
+        print(o.submitted_at, o.symbol, o.side, o.type, o.time_in_force, "qty", o.qty, "filled", o.filled_qty,
+              "avg", o.filled_avg_price, "status", o.status, "canceled_at", o.canceled_at, "failed_at", o.failed_at)
+for p in tc.get_all_positions():
+    print("POS", p.symbol, p.qty, p.market_value)
