@@ -1,5 +1,7 @@
 {
-    "written_at": "2026-11-02T18:51:09-05:00",
-    "ideas": [],
-    "cancel": []
+  "written_at": "2026-11-03T09:55:00-05:00",
+  "ideas": [
+    {"id": "pltr0952", "symbol": "PLTR", "side": "sell", "entry_type": "stop", "entry_price": 165.0, "stop": 169.9, "target": 157.6, "risk_usd": 300, "valid_until": "12:00", "reason": "[news-momentum] Post-earnings gap down -5.9%, rvol 7, new 20d low; short only if it breaks today's low 165.25 (gap-and-go in news direction). Stop above VWAP ~170 (~0.5 ATR), target 1.5R."}
+  ],
+  "cancel": []
 }
