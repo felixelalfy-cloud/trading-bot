@@ -80,7 +80,9 @@ def main():
     waiting = [o for o in tc.get_orders() if o.symbol in ("QQQ", "BIL")]
     if waiting and not DRY_RUN:
         log(f"{len(waiting)} QQQ/BIL order(s) still waiting (sent by an earlier run today) -> nothing to do."); return
-    use_moc = clock.is_open and mins_left >= MOC_CUTOFF
+    # 3 Nov 2026: Alpaca paper filled a 137-share MOC order only 27 shares, then expired it.
+    # Plain DAY market orders fill fully and immediately in paper, so MOC is off.
+    use_moc = False
     log(f"{mins_left:.0f} min to the close -> {'market-on-close orders (fill at the official close)' if use_moc else 'market orders'}")
 
     # daily bars (finished days) + today's bar from 5-min bars + live price
