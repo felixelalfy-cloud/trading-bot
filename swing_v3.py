@@ -11,6 +11,7 @@ Target QQQ exposure, as a share of the sleeve:
               END:   the first close above the previous day's high
     total = min(2.0, core + boost)        -> up to 2x the sleeve (= 1x the whole account), on margin
     idle part of the sleeve (if total < 1) -> BIL (T-bills)
+Orders are market-on-close when there is time (fill at the official close, like the backtest).
 Only trades if the target changed by more than 15% of the sleeve, or the IBS boost switched on/off.
 
 Backtest QQQ 1999-2026 (costs + T-bill rate + 1% margin cost): 26.0%/yr vs 10.6% buy & hold,
@@ -38,7 +39,8 @@ IBS_ENTRY = 0.10
 MAX_TOTAL = 2.0
 BAND = 0.15
 OLD = ["SPY", "SSO", "QLD"]           # swing v2 leftovers, always sold
-MIN_MIN, MAX_MIN = 5, 60
+MIN_MIN, MAX_MIN = 3, 45
+MOC_CUTOFF = 12   # Alpaca accepts market-on-close orders until ~15:50 NY; keep a margin
 DRY_RUN = os.environ.get("DRY_RUN", "false").strip().lower() == "true"
 KEY = os.environ.get("ALPACA_KEY", "").strip(); SECRET = os.environ.get("ALPACA_SECRET", "").strip()
 
@@ -73,6 +75,13 @@ def main():
         log(f"Only {mins_left:.0f} min left -> skip."); return
     if clock.is_open and mins_left > MAX_MIN and not DRY_RUN:
         log(f"{mins_left:.0f} min to the close -> too early, skip."); return
+
+    # already sent today's orders (e.g. market-on-close still waiting)? then do nothing
+    waiting = [o for o in tc.get_orders() if o.symbol in ("QQQ", "BIL")]
+    if waiting and not DRY_RUN:
+        log(f"{len(waiting)} QQQ/BIL order(s) still waiting (sent by an earlier run today) -> nothing to do."); return
+    use_moc = clock.is_open and mins_left >= MOC_CUTOFF
+    log(f"{mins_left:.0f} min to the close -> {'market-on-close orders (fill at the official close)' if use_moc else 'market orders'}")
 
     # daily bars (finished days) + today's bar from 5-min bars + live price
     d = data.get_stock_bars(StockBarsRequest(symbol_or_symbols="QQQ", timeframe=TimeFrame.Day,
@@ -124,10 +133,15 @@ def main():
         goal_q = total * sleeve; diff = goal_q - have_q
         side = OrderSide.BUY if diff > 0 else OrderSide.SELL
         qty = math.floor(abs(diff) / price)
+        if side == OrderSide.BUY:
+            bp = float(acct.buying_power) * 0.95
+            if qty * price > bp:
+                log(f"Buying power ${bp:,.0f} is less than the planned buy -> capped.")
+                qty = math.floor(bp / price)
         if qty >= 1:
             log(f"{side.value.upper()} {qty} QQQ (~${qty*price:,.0f}) -> target ${goal_q:,.0f}")
             if not DRY_RUN:
-                tc.submit_order(MarketOrderRequest(symbol="QQQ", qty=qty, side=side, time_in_force=TimeInForce.DAY))
+                tc.submit_order(MarketOrderRequest(symbol="QQQ", qty=qty, side=side, time_in_force=TimeInForce.CLS if use_moc else TimeInForce.DAY))
         bil_goal = max(0.0, 1 - total) * sleeve
     # 2) BIL for the idle part of the sleeve (only adjust if >10% of sleeve off)
     if abs(bil_goal - have_b) > 0.10 * sleeve:
@@ -138,7 +152,7 @@ def main():
             log(f"{sd.value.upper()} {q} BIL -> idle-cash target ${bil_goal:,.0f}")
             if not DRY_RUN:
                 time.sleep(3)
-                tc.submit_order(MarketOrderRequest(symbol="BIL", qty=q, side=sd, time_in_force=TimeInForce.DAY))
+                tc.submit_order(MarketOrderRequest(symbol="BIL", qty=q, side=sd, time_in_force=TimeInForce.CLS if use_moc else TimeInForce.DAY))
     log("Done." + ("  (DRY RUN: no orders sent)" if DRY_RUN else ""))
 
 

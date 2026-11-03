@@ -6,7 +6,8 @@ on:
     # So we try every 10 min between 19:00 and 20:50 UTC (covers summer AND winter time in NY).
     # The bot itself only trades in the last hour before the close (15:00-15:55 NY)
     # and is safe to run many times: if it already holds the right ETF it just says HOLD.
-    - cron: "*/10 19-20 * * 1-5"
+    - cron: "*/5 20 * * 1-5"    # 15:00-15:55 New York in winter (EST)
+    - cron: "*/5 19 * * 1-5"    # 15:00-15:55 New York in summer (EDT); in winter the bot just skips these
   workflow_dispatch:
     inputs:
       dry_run:
