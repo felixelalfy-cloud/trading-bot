@@ -1,5 +1,5 @@
 {
-  "written_at": "2026-11-03T11:55:00-05:00",
+  "written_at": "2026-11-03T14:55:00-05:00",
   "ideas": [
     {
       "id": "pltr0952",
@@ -14,7 +14,5 @@
       "reason": "[news-momentum] Post-earnings gap down -5.9%, rvol 7, new 20d low; short only if it breaks today's low 165.25 (gap-and-go in news direction). Stop above VWAP ~170 (~0.5 ATR), target 1.5R."
     }
   ],
-  "cancel": [
-    "pltr0952"
-  ]
+  "cancel": []
 }
