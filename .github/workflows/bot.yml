@@ -15,9 +15,14 @@ on:
         type: boolean
         default: true
 
+concurrency:
+  group: swing-bot
+  cancel-in-progress: false   # one run waits for ~15:54 NY; later runs queue behind it and then find nothing to do
+
 jobs:
   run-bot:
     runs-on: ubuntu-latest
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

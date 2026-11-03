@@ -11,7 +11,7 @@ Target QQQ exposure, as a share of the sleeve:
               END:   the first close above the previous day's high
     total = min(2.0, core + boost)        -> up to 2x the sleeve (= 1x the whole account), on margin
     idle part of the sleeve (if total < 1) -> BIL (T-bills)
-Orders are market-on-close when there is time (fill at the official close, like the backtest).
+Trades at ~15:54 NY with market orders (a run that starts earlier waits). MOC is off: paper MOC filled only 27/137 on 3 Nov.
 Only trades if the target changed by more than 15% of the sleeve, or the IBS boost switched on/off.
 
 Backtest QQQ 1999-2026 (costs + T-bill rate + 1% margin cost): 26.0%/yr vs 10.6% buy & hold,
@@ -39,8 +39,9 @@ IBS_ENTRY = 0.10
 MAX_TOTAL = 2.0
 BAND = 0.15
 OLD = ["SPY", "SSO", "QLD"]           # swing v2 leftovers, always sold
-MIN_MIN, MAX_MIN = 3, 45
-MOC_CUTOFF = 12   # Alpaca accepts market-on-close orders until ~15:50 NY; keep a margin
+EXEC_LEFT = 6     # trade when 6 min are left (~15:54 NY): close to the official close, like the backtest
+WAIT_MAX = 50     # a run that starts up to 50 min before that waits for it (GitHub starts runs ~25-30 min late)
+MIN_LEFT = 1      # a late run still trades if >= 1 min is left
 DRY_RUN = os.environ.get("DRY_RUN", "false").strip().lower() == "true"
 KEY = os.environ.get("ALPACA_KEY", "").strip(); SECRET = os.environ.get("ALPACA_SECRET", "").strip()
 
@@ -71,10 +72,20 @@ def main():
     clock = tc.get_clock(); mins_left = (clock.next_close - clock.timestamp).total_seconds() / 60
     if not clock.is_open and not DRY_RUN:
         log("Market closed. Bye."); return
-    if clock.is_open and mins_left < MIN_MIN:
-        log(f"Only {mins_left:.0f} min left -> skip."); return
-    if clock.is_open and mins_left > MAX_MIN and not DRY_RUN:
-        log(f"{mins_left:.0f} min to the close -> too early, skip."); return
+    if clock.is_open and mins_left < MIN_LEFT:
+        log(f"Only {mins_left:.1f} min left -> skip."); return
+    if clock.is_open and mins_left > EXEC_LEFT and not DRY_RUN:
+        # Test 4 Nov 2026 (QQQ 1h, 722 days): IBS traded at 15:30 made +8.0%/yr vs +14.9%/yr at the close.
+        # So wait inside this run until ~15:54 NY instead of trading whenever GitHub happens to start us.
+        wait = mins_left - EXEC_LEFT
+        if wait > WAIT_MAX:
+            log(f"{mins_left:.0f} min to the close -> too early, skip."); return
+        log(f"{mins_left:.0f} min to the close -> waiting {wait:.0f} min, trading at ~{EXEC_LEFT} min before the close.")
+        time.sleep(wait * 60)
+        now = datetime.now(NY)
+        clock = tc.get_clock(); mins_left = (clock.next_close - clock.timestamp).total_seconds() / 60
+        if not clock.is_open:
+            log("Market closed while waiting?! Bye."); return
 
     # already sent today's orders (e.g. market-on-close still waiting)? then do nothing
     waiting = [o for o in tc.get_orders() if o.symbol in ("QQQ", "BIL")]
@@ -131,7 +142,8 @@ def main():
         log(f"HOLD: change {total - cur:+.2f}x is inside the {BAND:.2f} band, no boost switch.")
         bil_goal = max(0.0, 1 - total) * sleeve
     else:
-        if not DRY_RUN and any(s in pos for s in OLD): time.sleep(5)
+        if not DRY_RUN and any(s in pos for s in OLD):
+            time.sleep(5); acct = tc.get_account()   # buying power AFTER the sells
         goal_q = total * sleeve; diff = goal_q - have_q
         side = OrderSide.BUY if diff > 0 else OrderSide.SELL
         qty = math.floor(abs(diff) / price)
@@ -143,7 +155,11 @@ def main():
         if qty >= 1:
             log(f"{side.value.upper()} {qty} QQQ (~${qty*price:,.0f}) -> target ${goal_q:,.0f}")
             if not DRY_RUN:
-                tc.submit_order(MarketOrderRequest(symbol="QQQ", qty=qty, side=side, time_in_force=TimeInForce.CLS if use_moc else TimeInForce.DAY))
+                o = tc.submit_order(MarketOrderRequest(symbol="QQQ", qty=qty, side=side, time_in_force=TimeInForce.CLS if use_moc else TimeInForce.DAY))
+                for _ in range(12):   # check the fill (paper market orders normally fill in seconds)
+                    time.sleep(5); o = tc.get_order_by_id(o.id)
+                    if str(o.status).lower().endswith(("filled", "canceled", "expired", "rejected")) and "partially" not in str(o.status).lower(): break
+                log(f"QQQ order: {o.status} | filled {o.filled_qty}/{o.qty} @ {o.filled_avg_price}")
         bil_goal = max(0.0, 1 - total) * sleeve
     # 2) BIL for the idle part of the sleeve (only adjust if >10% of sleeve off)
     if abs(bil_goal - have_b) > 0.10 * sleeve:
