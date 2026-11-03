@@ -1,0 +1,146 @@
+"""
+Swing v3 "Vol core + IBS boost"  -  PAPER TRADING ONLY
+=======================================================
+Replaces swing_v2 (which tested at -0.6%/yr vs buy & hold). Runs in the last hour before the US close.
+
+The swing bot gets 50% of the paper account ("sleeve"). It only holds QQQ (and BIL for idle cash).
+Target QQQ exposure, as a share of the sleeve:
+    core  = min(1.0, 20% / QQQ's realized volatility of the last 20 days)    (calm market -> more, wild -> less)
+    boost = +1.0 while an IBS trade is on:
+              START: QQQ closes in the bottom 10% of its day range   (IBS = (close-low)/(high-low) < 0.1)
+              END:   the first close above the previous day's high
+    total = min(2.0, core + boost)        -> up to 2x the sleeve (= 1x the whole account), on margin
+    idle part of the sleeve (if total < 1) -> BIL (T-bills)
+Only trades if the target changed by more than 15% of the sleeve, or the IBS boost switched on/off.
+
+Backtest QQQ 1999-2026 (costs + T-bill rate + 1% margin cost): 26.0%/yr vs 10.6% buy & hold,
+worst drop -66% vs -83%, ~40 trades/yr. Today's "close" is the live price ~15:15-15:55 NY (small error).
+
+Safety: paper=True hard-coded. Only touches SPY, QQQ, SSO, QLD, BIL (it sells the old v2 holdings SPY/SSO/QLD).
+DRY_RUN=true -> only prints.
+"""
+import os, sys, time, math
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+import numpy as np, pandas as pd
+from alpaca.trading.client import TradingClient
+from alpaca.trading.requests import MarketOrderRequest
+from alpaca.trading.enums import OrderSide, TimeInForce
+from alpaca.data.historical import StockHistoricalDataClient
+from alpaca.data.requests import StockBarsRequest, StockLatestTradeRequest
+from alpaca.data.timeframe import TimeFrame, TimeFrameUnit
+from alpaca.data.enums import DataFeed, Adjustment
+
+NY = ZoneInfo("America/New_York")
+SLEEVE = 0.50
+VOL_TARGET = 0.20
+IBS_ENTRY = 0.10
+MAX_TOTAL = 2.0
+BAND = 0.15
+OLD = ["SPY", "SSO", "QLD"]           # swing v2 leftovers, always sold
+MIN_MIN, MAX_MIN = 5, 60
+DRY_RUN = os.environ.get("DRY_RUN", "false").strip().lower() == "true"
+KEY = os.environ.get("ALPACA_KEY", "").strip(); SECRET = os.environ.get("ALPACA_SECRET", "").strip()
+
+
+def log(m=""): print(m, flush=True)
+
+
+def ibs_state(df):
+    """Walk the last ~40 days: is an IBS trade on after the last row? df has high/low/close (last row = today)."""
+    on = False; start = None
+    h, l, c = df["high"].values, df["low"].values, df["close"].values
+    for i in range(1, len(df)):
+        if on and c[i] > h[i - 1]:
+            on = False
+        elif not on and h[i] > l[i] and (c[i] - l[i]) / (h[i] - l[i]) < IBS_ENTRY:
+            on = True; start = df.index[i]
+    return on, start
+
+
+def main():
+    if not KEY or not SECRET:
+        log("ERROR: ALPACA_KEY / ALPACA_SECRET missing."); sys.exit(1)
+    tc = TradingClient(KEY, SECRET, paper=True)
+    data = StockHistoricalDataClient(KEY, SECRET)
+    now = datetime.now(NY); today = now.date()
+    log(f"=== Swing v3 Vol core + IBS boost | {now:%Y-%m-%d %H:%M} NY | {'DRY RUN' if DRY_RUN else 'LIVE PAPER'} ===")
+
+    clock = tc.get_clock(); mins_left = (clock.next_close - clock.timestamp).total_seconds() / 60
+    if not clock.is_open and not DRY_RUN:
+        log("Market closed. Bye."); return
+    if clock.is_open and mins_left < MIN_MIN:
+        log(f"Only {mins_left:.0f} min left -> skip."); return
+    if clock.is_open and mins_left > MAX_MIN and not DRY_RUN:
+        log(f"{mins_left:.0f} min to the close -> too early, skip."); return
+
+    # daily bars (finished days) + today's bar from 5-min bars + live price
+    d = data.get_stock_bars(StockBarsRequest(symbol_or_symbols="QQQ", timeframe=TimeFrame.Day,
+                                             start=now - timedelta(days=90), feed=DataFeed.IEX,
+                                             adjustment=Adjustment.ALL)).df.xs("QQQ", level="symbol")
+    d.index = [ts.astimezone(NY).date() for ts in d.index]
+    d = d[d.index < today][["high", "low", "close"]]
+    price = float(data.get_stock_latest_trade(StockLatestTradeRequest(symbol_or_symbols="QQQ", feed=DataFeed.IEX))["QQQ"].price)
+    try:
+        m = data.get_stock_bars(StockBarsRequest(symbol_or_symbols="QQQ", timeframe=TimeFrame(5, TimeFrameUnit.Minute),
+                                                 start=datetime(today.year, today.month, today.day, 9, 30, tzinfo=NY),
+                                                 feed=DataFeed.IEX)).df.xs("QQQ", level="symbol")
+        hi, lo = max(float(m["high"].max()), price), min(float(m["low"].min()), price)
+    except Exception as e:
+        log(f"(no intraday bars: {e}; using live price only)"); hi = lo = price
+    if clock.is_open or DRY_RUN:
+        d.loc[today] = [hi, lo, price]
+
+    rets = d["close"].pct_change().dropna().tail(20)
+    vol = float(rets.std() * np.sqrt(252))
+    core = min(1.0, VOL_TARGET / vol) if vol > 0 else 1.0
+    on, since = ibs_state(d.tail(45))
+    ibs_today = (price - lo) / (hi - lo) if hi > lo else 0.5
+    total = min(MAX_TOTAL, core + (1.0 if on else 0.0))
+    log(f"QQQ {price:.2f} | day H/L {hi:.2f}/{lo:.2f} | IBS today {ibs_today:.2f} | 20d vol {vol*100:.1f}% -> core {core:.2f}")
+    log(f"IBS boost: {'ON since ' + str(since) if on else 'off'} -> target exposure {total:.2f}x of sleeve")
+
+    acct = tc.get_account(); equity = float(acct.equity); sleeve = equity * SLEEVE
+    pos = {p.symbol: p for p in tc.get_all_positions()}
+    have_q = float(pos["QQQ"].market_value) if "QQQ" in pos else 0.0
+    have_b = float(pos["BIL"].market_value) if "BIL" in pos else 0.0
+    cur = have_q / sleeve if sleeve else 0
+    log(f"Equity ${equity:,.0f} | sleeve ${sleeve:,.0f} | QQQ now ${have_q:,.0f} ({cur:.2f}x) | BIL ${have_b:,.0f}")
+
+    # 1) always sell swing v2 leftovers
+    for s in OLD:
+        if s in pos:
+            log(f"SELL all {s} (old v2 holding, ${float(pos[s].market_value):,.0f})")
+            if not DRY_RUN: tc.close_position(s)
+
+    # was the boost on yesterday? (to force a trade when it switches)
+    on_yday, _ = ibs_state(d.iloc[:-1].tail(45)) if len(d) > 2 else (on, None)
+    switched = on != on_yday
+    if abs(total - cur) <= BAND and not switched and not any(s in pos for s in OLD):
+        log(f"HOLD: change {total - cur:+.2f}x is inside the {BAND:.2f} band, no boost switch.")
+        bil_goal = max(0.0, 1 - total) * sleeve
+    else:
+        if not DRY_RUN and any(s in pos for s in OLD): time.sleep(5)
+        goal_q = total * sleeve; diff = goal_q - have_q
+        side = OrderSide.BUY if diff > 0 else OrderSide.SELL
+        qty = math.floor(abs(diff) / price)
+        if qty >= 1:
+            log(f"{side.value.upper()} {qty} QQQ (~${qty*price:,.0f}) -> target ${goal_q:,.0f}")
+            if not DRY_RUN:
+                tc.submit_order(MarketOrderRequest(symbol="QQQ", qty=qty, side=side, time_in_force=TimeInForce.DAY))
+        bil_goal = max(0.0, 1 - total) * sleeve
+    # 2) BIL for the idle part of the sleeve (only adjust if >10% of sleeve off)
+    if abs(bil_goal - have_b) > 0.10 * sleeve:
+        bpx = float(data.get_stock_latest_trade(StockLatestTradeRequest(symbol_or_symbols="BIL", feed=DataFeed.IEX))["BIL"].price)
+        q = math.floor(abs(bil_goal - have_b) / bpx)
+        if q >= 1:
+            sd = OrderSide.BUY if bil_goal > have_b else OrderSide.SELL
+            log(f"{sd.value.upper()} {q} BIL -> idle-cash target ${bil_goal:,.0f}")
+            if not DRY_RUN:
+                time.sleep(3)
+                tc.submit_order(MarketOrderRequest(symbol="BIL", qty=q, side=sd, time_in_force=TimeInForce.DAY))
+    log("Done." + ("  (DRY RUN: no orders sent)" if DRY_RUN else ""))
+
+
+if __name__ == "__main__":
+    main()

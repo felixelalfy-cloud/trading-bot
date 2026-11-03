@@ -6,7 +6,7 @@ and manages the open trades. Runs on GitHub Actions:
   - right after Claude pushes a new ideas.json
   - every 15 min during US market hours (to manage trades, close at end of day)
 
-It gets 50% of the paper account. The other 50% belongs to the swing bot (swing_v2.py).
+It gets 50% of the paper account. The other 50% belongs to the swing bot (swing_v3.py).
 
 ideas/ideas.json format:
 {
@@ -464,7 +464,7 @@ Waiting orders: {len(status['claude_open_orders'])}
 |---|---|
 {days}
 
-Details: `logs/` (every run) · Rules: `swing_v2.py`, `claude_bot.py` · Claude's ideas: `ideas/ideas.json`
+Details: `logs/` (every run) · Rules: `swing_v3.py`, `claude_bot.py` · Claude's ideas: `ideas/ideas.json`
 """
     open(os.path.join(ROOT, "README.md"), "w").write(readme)
     log("Status + README updated.")

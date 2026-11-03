@@ -1,4 +1,4 @@
-name: Swing v2 paper bot
+name: Swing v3 paper bot (vol core + IBS)
 
 on:
   schedule:
@@ -28,4 +28,4 @@ jobs:
           ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
-        run: python swing_v2.py
+        run: python swing_v3.py
