@@ -29,3 +29,7 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - No trade. ANET +3.5% (rvol 4.5) and RBLX +6.9%: no news found, late-day hourly moves = the setup that fails. SHOP/PLTR earnings gaps: no trade (no buying earnings crashes; PLTR short thesis already failed).
 - Context: election day. QQQ +0.5%, SPY +0.3%, both slightly under VWAP into the close. Data ~15 min delayed.
 - DAY SUMMARY: 0 Claude trades (1 entry idea, PLTR sell stop, never triggered, cancelled 11:52). Claude P&L today $0 / total $0; swing bot total +$21.59. Alerts today 2/5 bias right (ORCL, AAPL barely; PLTR, COIN, TXN wrong; SHOP unclear; ANET/RBLX not graded). Running alerts 18/40; only gap-and-go (9/14) is near 15 samples, still too few to judge.
+
+### 2026-11-04 review of 3 Nov (Claude, main chat)
+- Swing: MOC buy 137 QQQ filled only 27 (paper), expired. Fix: market orders. Also GitHub started only 1-2 of 12 scheduled runs per day, ~25-30 min late; test: IBS traded at 15:30 = +8.0%/yr vs +14.9%/yr at the close (722 days). Fix: the run waits and trades at ~15:54 NY.
+- Claude bot: PLTR sell stop = continuation entry on an earnings gap. Test on 498 earnings gaps (3%+, 2y, 1h): 0.0% avg, no edge either way after 10:30. New rule in the prompt: no earnings-gap trades entering after 10:30.
