@@ -38,3 +38,10 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - 0 fills in the first 4 days. New: at least 1 fillable trade per day (11:52 run, else 14:52), $150 risk for data-collection trades, candidates from tools/setup_scan.py.
 - 3 Nov missed trade by the new rule: TGT short at 11:55 (rs -3.0 vs QQQ, below VWAP) -> +0.20R.
 - Tests: last 60d 5m: weak_S +0.08R (t 2.4); momentum longs lose (-0.16R midday). 2y 1h: all setups ~0 after costs; choosing by trailing 20-120d = random (-0.06R).
+
+### 2026-11-04 09:52 NY
+- PLTR: cancel sell stop 165 (pltr0952). Bug: yesterday's ideas.json was still there, so the bot re-placed it today with the same id. Also breaks the new earnings-gap rule.
+- TSLA: buy market, stop 377.10, target 396.86, risk $150. [gapfade_L] gap -4.7% on a strong day, back above VWAP.
+- DELL: sell market, stop 396.04, target 358.54, risk $150. [weak_S] gap -5.8%, new 20d low, RS -7 vs QQQ. No news found.
+- No trade: ANET +10.6% (rvol 4.9, likely earnings), AMD +5% rvol 5.7, AMZN +7.6%: don't chase momentum longs. LMT/RTX weak (defense selling after midterms?), not below VWAP enough.
+- Context: day after midterms, broad rally. QQQ +1.8%, SPY +1.7%, IWM +1.7%. Data ~15 min delayed.
