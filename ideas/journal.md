@@ -45,3 +45,10 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - DELL: sell market, stop 396.04, target 358.54, risk $150. [weak_S] gap -5.8%, new 20d low, RS -7 vs QQQ. No news found.
 - No trade: ANET +10.6% (rvol 4.9, likely earnings), AMD +5% rvol 5.7, AMZN +7.6%: don't chase momentum longs. LMT/RTX weak (defense selling after midterms?), not below VWAP enough.
 - Context: day after midterms, broad rally. QQQ +1.8%, SPY +1.7%, IWM +1.7%. Data ~15 min delayed.
+
+### 2026-11-04 11:52 NY
+- Already filled today: DELL short (+~$110) and TSLA long (~-$28). Rule met; adding 2 weak_S shorts to collect data.
+- LMT: sell market, stop 605.80, target 579, risk $200. [weak_S] -6.6%, RS -7.6, below VWAP; defense selling after midterms.
+- OXY: sell market, stop 57.75, target 55.00, risk $150. [weak_S] -6%, new 20d low, below VWAP; energy down with crude.
+- No trade: MRVL (only 0.7% below VWAP, bounced last hour), CAT (at VWAP). UBER/ISRG/MSFT/AAPL up big: no momentum longs (the losing setup).
+- Context: broad rally holds. QQQ +1.5%, SPY +1.8%, IWM +1.5%, all just above VWAP. Energy and defense the weak spots. Data ~15 min delayed.
