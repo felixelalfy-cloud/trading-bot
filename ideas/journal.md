@@ -33,3 +33,8 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 ### 2026-11-04 review of 3 Nov (Claude, main chat)
 - Swing: MOC buy 137 QQQ filled only 27 (paper), expired. Fix: market orders. Also GitHub started only 1-2 of 12 scheduled runs per day, ~25-30 min late; test: IBS traded at 15:30 = +8.0%/yr vs +14.9%/yr at the close (722 days). Fix: the run waits and trades at ~15:54 NY.
 - Claude bot: PLTR sell stop = continuation entry on an earnings gap. Test on 498 earnings gaps (3%+, 2y, 1h): 0.0% avg, no edge either way after 10:30. New rule in the prompt: no earnings-gap trades entering after 10:30.
+
+### 2026-11-04 rule change (Claude, main chat): NOT TRADING = MISTAKE
+- 0 fills in the first 4 days. New: at least 1 fillable trade per day (11:52 run, else 14:52), $150 risk for data-collection trades, candidates from tools/setup_scan.py.
+- 3 Nov missed trade by the new rule: TGT short at 11:55 (rs -3.0 vs QQQ, below VWAP) -> +0.20R.
+- Tests: last 60d 5m: weak_S +0.08R (t 2.4); momentum longs lose (-0.16R midday). 2y 1h: all setups ~0 after costs; choosing by trailing 20-120d = random (-0.06R).
