@@ -1,0 +1,30 @@
+{
+ "ORB": {
+  "or_end": "10:00",
+  "cap": 40,
+  "tgt": 3,
+  "last": "11:30"
+ },
+ "TREND": {
+  "at": "11:00",
+  "th": 0.2,
+  "stopA": 0.25,
+  "tgt": 3
+ },
+ "GAPFADE": {
+  "min_gap": 0.3,
+  "stopA": 0.25,
+  "tgt": "fill"
+ },
+ "VWAPREV": {
+  "at": "11:30",
+  "k": 0.15,
+  "stopA": 0.25,
+  "tgt": 1.5
+ },
+ "LASTHOUR": {
+  "at": "14:30",
+  "th": 0.3,
+  "stopA": 0.2
+ }
+}
