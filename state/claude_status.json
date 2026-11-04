@@ -1,87 +1,56 @@
 {
- "updated_ny": "2026-11-04 15:32",
- "market_open": true,
+ "updated_ny": "2026-11-04 16:24",
+ "market_open": false,
  "halted_today": false,
- "equity": 100408.45,
+ "equity": 100352.79,
  "claude_pnl_today": 217.62,
  "claude_pnl_total": 217.62,
- "swing_pnl_total": 190.83,
+ "swing_pnl_total": 135.17,
  "claude_positions": [
   {
    "symbol": "DELL",
    "qty": -9.0,
    "avg": 380.318889,
-   "price": 370.18,
-   "pnl": 91.250001
+   "price": 373.5,
+   "pnl": 61.370001
   },
   {
    "symbol": "LMT",
    "qty": -25.0,
    "avg": 597.27,
-   "price": 593.335,
-   "pnl": 98.375
+   "price": 594.5145,
+   "pnl": 68.8875
   },
   {
    "symbol": "OXY",
    "qty": -185.0,
    "avg": 56.918595,
-   "price": 56.985,
-   "pnl": -12.284925
+   "price": 57.3,
+   "pnl": -70.559925
   },
   {
    "symbol": "TSLA",
    "qty": 21.0,
    "avg": 384.131905,
-   "price": 386.05,
-   "pnl": 40.279995
+   "price": 384.45,
+   "pnl": 6.679995
   }
  ],
  "swing_positions": [
   {
+   "symbol": "BIL",
+   "qty": 71.0,
+   "value": 6491.175,
+   "pnl": -0.355
+  },
+  {
    "symbol": "QQQ",
-   "qty": 27.0,
-   "value": 18728.82,
-   "pnl": 225.99
+   "qty": 63.0,
+   "value": 43694.28,
+   "pnl": 321.93
   }
  ],
- "claude_open_orders": [
-  {
-   "symbol": "OXY",
-   "side": "buy",
-   "type": "limit",
-   "qty": 185.0,
-   "limit": 55.0,
-   "stop": 0.0,
-   "client_id": "e92bbcdc-c954-442a-900d-21e6c491d532"
-  },
-  {
-   "symbol": "LMT",
-   "side": "buy",
-   "type": "limit",
-   "qty": 25.0,
-   "limit": 579.0,
-   "stop": 0.0,
-   "client_id": "0c4d0abf-02a9-4df7-9da9-331267fb0e7a"
-  },
-  {
-   "symbol": "DELL",
-   "side": "buy",
-   "type": "limit",
-   "qty": 9.0,
-   "limit": 358.54,
-   "stop": 0.0,
-   "client_id": "bbe7e4bb-a124-4da6-ada9-9cd7c2adeb2d"
-  },
-  {
-   "symbol": "TSLA",
-   "side": "sell",
-   "type": "limit",
-   "qty": 21.0,
-   "limit": 396.86,
-   "stop": 0.0,
-   "client_id": "b9846552-13d0-4283-872e-898e13a7acdd"
-  }
- ],
+ "claude_open_orders": [],
  "this_run": [],
  "limits": {
   "max_risk_per_trade": 1000,
