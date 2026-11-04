@@ -1,64 +1,56 @@
 {
- "updated_ny": "2026-11-04 09:54",
+ "updated_ny": "2026-11-04 10:32",
  "market_open": true,
  "halted_today": false,
- "equity": 100252.66,
- "claude_pnl_today": 0.0,
- "claude_pnl_total": 0.0,
- "swing_pnl_total": 252.66,
- "claude_positions": [],
+ "equity": 100300.57,
+ "claude_pnl_today": 37.91,
+ "claude_pnl_total": 37.91,
+ "swing_pnl_total": 262.66,
+ "claude_positions": [
+  {
+   "symbol": "DELL",
+   "qty": -9.0,
+   "avg": 380.318889,
+   "price": 385.75,
+   "pnl": -48.879999
+  },
+  {
+   "symbol": "TSLA",
+   "qty": 21.0,
+   "avg": 384.131905,
+   "price": 388.265,
+   "pnl": 86.794995
+  }
+ ],
  "swing_positions": [
   {
    "symbol": "QQQ",
    "qty": 27.0,
-   "value": 18790.65,
-   "pnl": 287.82
+   "value": 18800.64,
+   "pnl": 297.81
   }
  ],
  "claude_open_orders": [
   {
    "symbol": "DELL",
-   "side": "sell",
-   "type": "market",
+   "side": "buy",
+   "type": "limit",
    "qty": 9.0,
-   "limit": 0.0,
+   "limit": 358.54,
    "stop": 0.0,
-   "client_id": "claude-20261104-dell0952-s396.04-t358.54"
+   "client_id": "bbe7e4bb-a124-4da6-ada9-9cd7c2adeb2d"
   },
   {
    "symbol": "TSLA",
-   "side": "buy",
-   "type": "market",
-   "qty": 21.0,
-   "limit": 0.0,
-   "stop": 0.0,
-   "client_id": "claude-20261104-tsla0952-s377.10-t396.86"
-  }
- ],
- "this_run": [
-  {
-   "id": "tsla0952",
-   "symbol": "TSLA",
-   "status": "placed",
-   "qty": 21,
-   "side": "buy",
-   "entry": 384.13,
-   "stop": 377.1,
-   "target": 396.86,
-   "risk": 148
-  },
-  {
-   "id": "dell0952",
-   "symbol": "DELL",
-   "status": "placed",
-   "qty": 9,
    "side": "sell",
-   "entry": 380.31,
-   "stop": 396.04,
-   "target": 358.54,
-   "risk": 142
+   "type": "limit",
+   "qty": 21.0,
+   "limit": 396.86,
+   "stop": 0.0,
+   "client_id": "b9846552-13d0-4283-872e-898e13a7acdd"
   }
  ],
+ "this_run": [],
  "limits": {
   "max_risk_per_trade": 1000,
   "max_open_risk": 5000,
