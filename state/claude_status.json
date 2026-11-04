@@ -1,36 +1,54 @@
 {
- "updated_ny": "2026-11-04 11:30",
+ "updated_ny": "2026-11-04 11:54",
  "market_open": true,
  "halted_today": false,
- "equity": 100198.15,
- "claude_pnl_today": 81.29,
- "claude_pnl_total": 81.29,
- "swing_pnl_total": 116.86,
+ "equity": 100355.39,
+ "claude_pnl_today": 85.45,
+ "claude_pnl_total": 85.45,
+ "swing_pnl_total": 269.94,
  "claude_positions": [
   {
    "symbol": "DELL",
    "qty": -9.0,
    "avg": 380.318889,
-   "price": 368.12,
-   "pnl": 109.790001
+   "price": 373.69,
+   "pnl": 59.660001
   },
   {
    "symbol": "TSLA",
    "qty": 21.0,
    "avg": 384.131905,
-   "price": 382.775,
-   "pnl": -28.495005
+   "price": 385.36,
+   "pnl": 25.789995
   }
  ],
  "swing_positions": [
   {
    "symbol": "QQQ",
    "qty": 27.0,
-   "value": 18654.84,
-   "pnl": 152.01
+   "value": 18807.93,
+   "pnl": 305.1
   }
  ],
  "claude_open_orders": [
+  {
+   "symbol": "OXY",
+   "side": "sell",
+   "type": "market",
+   "qty": 185.0,
+   "limit": 0.0,
+   "stop": 0.0,
+   "client_id": "claude-20261104-oxy1152-s57.75-t55.00"
+  },
+  {
+   "symbol": "LMT",
+   "side": "sell",
+   "type": "market",
+   "qty": 25.0,
+   "limit": 0.0,
+   "stop": 0.0,
+   "client_id": "claude-20261104-lmt1152-s605.80-t579.00"
+  },
   {
    "symbol": "DELL",
    "side": "buy",
@@ -50,7 +68,30 @@
    "client_id": "b9846552-13d0-4283-872e-898e13a7acdd"
   }
  ],
- "this_run": [],
+ "this_run": [
+  {
+   "id": "lmt1152",
+   "symbol": "LMT",
+   "status": "placed",
+   "qty": 25,
+   "side": "sell",
+   "entry": 598.0,
+   "stop": 605.8,
+   "target": 579.0,
+   "risk": 195
+  },
+  {
+   "id": "oxy1152",
+   "symbol": "OXY",
+   "status": "placed",
+   "qty": 185,
+   "side": "sell",
+   "entry": 56.94,
+   "stop": 57.75,
+   "target": 55.0,
+   "risk": 150
+  }
+ ],
  "limits": {
   "max_risk_per_trade": 1000,
   "max_open_risk": 5000,
