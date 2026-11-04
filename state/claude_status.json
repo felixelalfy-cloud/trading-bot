@@ -1,47 +1,47 @@
 {
- "updated_ny": "2026-11-04 13:16",
+ "updated_ny": "2026-11-04 14:25",
  "market_open": true,
  "halted_today": false,
- "equity": 100431.65,
- "claude_pnl_today": 196.0,
- "claude_pnl_total": 196.0,
- "swing_pnl_total": 235.65,
+ "equity": 100477.27,
+ "claude_pnl_today": 286.31,
+ "claude_pnl_total": 286.31,
+ "swing_pnl_total": 190.96,
  "claude_positions": [
   {
    "symbol": "DELL",
    "qty": -9.0,
    "avg": 380.318889,
-   "price": 373.515,
-   "pnl": 61.235001
+   "price": 368.895,
+   "pnl": 102.815001
   },
   {
    "symbol": "LMT",
    "qty": -25.0,
    "avg": 597.27,
-   "price": 595.759,
-   "pnl": 37.775
+   "price": 593.39,
+   "pnl": 97.0
   },
   {
    "symbol": "OXY",
    "qty": -185.0,
    "avg": 56.918595,
-   "price": 56.99,
-   "pnl": -13.209925
+   "price": 57.2026,
+   "pnl": -52.540925
   },
   {
    "symbol": "TSLA",
    "qty": 21.0,
    "avg": 384.131905,
-   "price": 389.3797,
-   "pnl": 110.203695
+   "price": 390.7525,
+   "pnl": 139.032495
   }
  ],
  "swing_positions": [
   {
    "symbol": "QQQ",
    "qty": 27.0,
-   "value": 18773.64,
-   "pnl": 270.81
+   "value": 18728.955,
+   "pnl": 226.125
   }
  ],
  "claude_open_orders": [
