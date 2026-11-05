@@ -10,50 +10,54 @@
    "no": 1,
    "start": "2026-11-02",
    "days": 3,
-   "bal": 50445.799999999996,
-   "peak": 51428.6,
-   "best": 1428.6,
+   "bal": 50436.799999999996,
+   "peak": 51425.6,
+   "best": 1425.6,
    "trades": [
     {
      "date": "2026-11-02",
+     "id": "ORB",
+     "side": "LONG",
+     "mnq": 6,
      "t_in": "10:15",
      "t_out": "10:25",
-     "side": "LONG",
      "entry": 28770.75,
-     "exit": 28890.5,
-     "stop_pts": 40,
-     "pts": 119.75,
+     "exit": 28890.25,
+     "pts": 119.5,
+     "pnl": 1425.6,
      "why": "target",
-     "mnq": 6,
-     "pnl": 1428.6
+     "reason": "ORB rule"
     },
     {
      "date": "2026-11-03",
+     "id": "ORB",
+     "side": "LONG",
+     "mnq": 6,
      "t_in": "11:00",
      "t_out": "11:15",
-     "side": "LONG",
      "entry": 28418.5,
-     "exit": 28378.25,
-     "stop_pts": 40,
-     "pts": -40.25,
+     "exit": 28378.0,
+     "pts": -40.5,
+     "pnl": -494.4,
      "why": "stop",
-     "mnq": 6,
-     "pnl": -491.4
+     "reason": "ORB rule"
     },
     {
      "date": "2026-11-04",
+     "id": "ORB",
+     "side": "LONG",
+     "mnq": 6,
      "t_in": "10:10",
      "t_out": "10:10",
-     "side": "LONG",
      "entry": 28891.75,
-     "exit": 28851.5,
-     "stop_pts": 40,
-     "pts": -40.25,
+     "exit": 28851.25,
+     "pts": -40.5,
+     "pnl": -494.4,
      "why": "stop",
-     "mnq": 6,
-     "pnl": -491.4
+     "reason": "ORB rule"
     }
-   ]
+   ],
+   "log": []
   },
   "cost": 49,
   "passes": 0,
@@ -70,28 +74,38 @@
    "no": 1,
    "start": "2026-11-02",
    "days": 3,
-   "bal": 49217.24,
+   "bal": 49215.725,
    "peak": 50000,
    "best": 0.0,
    "trades": [
     {
      "date": "2026-11-03",
+     "id": "TREND",
+     "side": "LONG",
+     "mnq": 3,
      "t_in": "11:00",
      "t_out": "11:30",
-     "side": "LONG",
      "entry": 28418.5,
-     "exit": 28288.74,
-     "stop_pts": 129.5,
-     "pts": -129.76,
+     "exit": 28288.49,
+     "pts": -130.01,
+     "pnl": -784.28,
      "why": "stop",
-     "mnq": 3,
-     "pnl": -782.76
+     "reason": "TREND rule"
     }
-   ]
+   ],
+   "log": []
   },
   "cost": 49,
   "passes": 0,
   "fails": 0
  },
- "updated": "2026-11-05T01:13+00:00"
+ "CLAUDE": {
+  "done_days": [],
+  "attempts": [],
+  "cur": null,
+  "cost": 0,
+  "passes": 0,
+  "fails": 0
+ },
+ "updated": "2026-11-04T21:27-05:00"
 }
