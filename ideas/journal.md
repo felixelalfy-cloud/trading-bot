@@ -71,3 +71,9 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - LRCX: sell market, stop 200.47, target 183.33, risk $150. [weak_S] -12%, RS -8.6, 2% below VWAP. Forced daily trade; will likely be REJECTED by the halt (bug, not a real loss).
 - NQ: sell limit 27355 at VWAP retest (stop 27480, tgt 27105, $250) [trend]. 09:52 ORB short (27720) likely filled; result after the close.
 - Context: big tech/chip selloff. QQQ -5.0%, SPY -3.2%, IWM -3.4%, all below VWAP after a midday bounce. Data ~15 min delayed.
+
+### 2026-11-05 14:52 NY
+- MRVL: sell market, stop 147.61, target 127.71, risk $150. [weak_S] -11.8%, RS -8.4, below VWAP. Forced daily trade; likely REJECTED by the bug halt.
+- NQ: no new idea (little time left; 3 ideas written today, results after the close).
+- Context: QQQ -4.9%, SPY -3.4%, IWM -3.8%, new 20d lows; QQQ bounced back above VWAP last hour. Data ~15 min delayed.
+- DAY SUMMARY: FAILURE: 0 Claude stock fills today. Cause: claude_bot.py day_pnl() bug counted the buy-to-cover of yesterday's overnight shorts as a -$21,410 loss -> daily halt all day. Root problem also: yesterday's positions were not flattened at 15:35. Real overnight result approx -$600 (TSLA ~-800, DELL ~+330, OXY ~-160, LMT ~0). Claude real total approx -$400 to -$500 vs swing bot total +$18,375 (status figure). Alerts today 4/4 decided right (AMD, MU, LRCX bearish right; TSLA flat = wrong), 2 unclear. Running 24/49; gap-and-go 9/15. 4 Claude trades total: far too few to judge. Needs code fix in claude_bot.py (not ideas/).

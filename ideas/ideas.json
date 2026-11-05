@@ -1,5 +1,5 @@
 {
-  "written_at": "2026-11-05T11:56:00-05:00",
+  "written_at": "2026-11-05T14:56:00-05:00",
   "ideas": [
     {
       "id": "mu0952",
@@ -22,6 +22,17 @@
       "risk_usd": 150,
       "valid_until": "14:30",
       "reason": "[weak_S] -12%, RS -8.6 vs QQQ, 2% below VWAP, chip-equipment selloff. Forced data-collection trade (bot is halted by the P&L bug, likely rejected)."
+    },
+    {
+      "id": "mrvl1452",
+      "symbol": "MRVL",
+      "side": "sell",
+      "entry_type": "market",
+      "stop": 147.61,
+      "target": 127.71,
+      "risk_usd": 150,
+      "valid_until": "15:15",
+      "reason": "[weak_S] -11.8%, RS -8.4 vs QQQ, below VWAP, chip selloff. Forced daily trade; bot halted by P&L bug, will likely be REJECTED."
     }
   ],
   "cancel": []
