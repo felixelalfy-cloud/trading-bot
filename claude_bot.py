@@ -54,6 +54,7 @@ MAX_OPEN_RISK = 5000
 DAILY_LOSS_STOP = -2500
 LAST_ENTRY = dtime(15, 15)
 FLATTEN_AT = dtime(15, 35)
+WAIT_FLATTEN_MIN = 30   # a run starting up to 30 min before FLATTEN_AT waits and flattens on time
 
 KEY = os.environ.get("ALPACA_KEY", "").strip()
 SECRET = os.environ.get("ALPACA_SECRET", "").strip()
@@ -169,9 +170,32 @@ def main():
     halted = False
     results = []
 
+    # 5 Nov 2026 fix: GitHub started runs at 15:31 and 16:23 NY, so no run hit 15:35-16:00 and
+    # 4 positions stayed open overnight. A run that starts in the 30 min before FLATTEN_AT now waits for it.
+    if clock.is_open and claude_positions():
+        secs = (datetime.combine(today, FLATTEN_AT, NY) - now).total_seconds()
+        if 0 < secs <= WAIT_FLATTEN_MIN * 60:
+            log(f"Positions open, {secs/60:.0f} min to the {FLATTEN_AT:%H:%M} close-out -> waiting for it in this run.")
+            time.sleep(secs + 5)
+            now = datetime.now(NY); clock = tc.get_clock()
+
     if not clock.is_open:
-        log("Market closed. Nothing to manage.")
+        log("Market closed. Nothing to manage." + (" WARNING: Claude positions still open (will be closed at the next open)." if claude_positions() else ""))
     else:
+        # leftovers from an earlier day (missed close-out) -> close at once
+        entered_today = set()
+        for o in today_closed_orders():
+            if o.client_order_id and o.client_order_id.startswith(f"claude-{today:%Y%m%d}-") and f(o.filled_qty) > 0:
+                entered_today.add(o.symbol)
+        for p_ in claude_positions():
+            if p_.symbol not in entered_today:
+                log(f"{p_.symbol}: position from an earlier day (no overnight trades allowed) -> closing now")
+                try:
+                    for o in open_orders():
+                        if o.symbol == p_.symbol: tc.cancel_order_by_id(o.id)
+                    time.sleep(1); tc.close_position(p_.symbol)
+                except Exception as e:
+                    log(f"  close {p_.symbol} failed: {e}")
         pnl = day_pnl()
         log(f"Account equity ${equity:,.0f} | Claude sleeve ${sleeve:,.0f} | Claude P&L today ${pnl:,.2f}")
 
@@ -192,6 +216,9 @@ def main():
             except Exception as e:
                 ideas = {"ideas": [], "cancel": []}
                 log(f"No readable ideas.json ({e})")
+            if str(ideas.get("written_at", ""))[:10] != f"{today:%Y-%m-%d}":
+                if ideas.get("ideas"): log(f"ideas.json is from {str(ideas.get('written_at',''))[:10]}, not today -> ignored")
+                ideas = {"ideas": [], "cancel": []}
             by_id = {re.sub(r"[^a-z0-9]", "", str(i.get("id", "")).lower())[:12]: i
                      for i in ideas.get("ideas", [])}
             cancel_ids = {re.sub(r"[^a-z0-9]", "", str(c).lower())[:12] for c in ideas.get("cancel", [])}
