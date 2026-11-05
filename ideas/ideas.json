@@ -1,5 +1,5 @@
 {
-  "written_at": "2026-11-05T09:56:00-05:00",
+  "written_at": "2026-11-05T11:56:00-05:00",
   "ideas": [
     {
       "id": "mu0952",
@@ -11,6 +11,17 @@
       "risk_usd": 150,
       "valid_until": "10:45",
       "reason": "[weak_S] -9.5%, RS -7.7 vs QQQ, ~3% below VWAP, new 20d low in a broad chip selloff (AMD outlook, QCOM/ARM earnings). Data-collection trade. Stop 0.5 ATR, target 2R."
+    },
+    {
+      "id": "lrcx1152",
+      "symbol": "LRCX",
+      "side": "sell",
+      "entry_type": "market",
+      "stop": 200.47,
+      "target": 183.33,
+      "risk_usd": 150,
+      "valid_until": "14:30",
+      "reason": "[weak_S] -12%, RS -8.6 vs QQQ, 2% below VWAP, chip-equipment selloff. Forced data-collection trade (bot is halted by the P&L bug, likely rejected)."
     }
   ],
   "cancel": []
