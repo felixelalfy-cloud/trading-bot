@@ -1,49 +1,16 @@
 {
-  "written_at": "2026-11-04T14:55:00-05:00",
+  "written_at": "2026-11-05T09:56:00-05:00",
   "ideas": [
     {
-      "id": "tsla0952",
-      "symbol": "TSLA",
-      "side": "buy",
+      "id": "mu0952",
+      "symbol": "MU",
+      "side": "sell",
       "entry_type": "market",
-      "stop": 377.1,
-      "target": 396.86,
+      "stop": 739.77,
+      "target": 679.16,
       "risk_usd": 150,
       "valid_until": "10:45",
-      "reason": "[gapfade_L] Gap -4.7% on a strong up day (QQQ +1.8%), already back above VWAP 379.4. Data-collection trade. Stop 0.5 ATR, target 2R."
-    },
-    {
-      "id": "dell0952",
-      "symbol": "DELL",
-      "side": "sell",
-      "entry_type": "market",
-      "stop": 396.04,
-      "target": 358.54,
-      "risk_usd": 150,
-      "valid_until": "10:45",
-      "reason": "[weak_S] Gap -5.8%, new 20d low, ~7% weaker than QQQ on a strong tape, at VWAP. No clear news found. Data-collection trade. Stop 0.5 ATR, target 2R."
-    },
-    {
-      "id": "lmt1152",
-      "symbol": "LMT",
-      "side": "sell",
-      "entry_type": "market",
-      "stop": 605.8,
-      "target": 579.0,
-      "risk_usd": 200,
-      "valid_until": "12:45",
-      "reason": "[weak_S] -6.6%, RS -7.6 vs QQQ, 1.5% below VWAP 605.8. Defense selling after midterms (sector-wide, RTX weak too). Stop at VWAP, target ~2R."
-    },
-    {
-      "id": "oxy1152",
-      "symbol": "OXY",
-      "side": "sell",
-      "entry_type": "market",
-      "stop": 57.75,
-      "target": 55.0,
-      "risk_usd": 150,
-      "valid_until": "12:45",
-      "reason": "[weak_S] -6%, new 20d low, 1.5% below VWAP 57.7, at day low; energy down with crude. Data-collection trade. Stop at VWAP (~0.6 ATR), target 2R."
+      "reason": "[weak_S] -9.5%, RS -7.7 vs QQQ, ~3% below VWAP, new 20d low in a broad chip selloff (AMD outlook, QCOM/ARM earnings). Data-collection trade. Stop 0.5 ATR, target 2R."
     }
   ],
   "cancel": []

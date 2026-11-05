@@ -57,3 +57,10 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - No new trade: rule already met (4 fills). Entries after 14:52 have <40 min before the 15:35 flatten, too little time for a 2R target. MRVL weak_S (-9.3%, 2% below VWAP) was the best candidate; skipped for that reason.
 - Context: QQQ +1.1%, SPY +1.7%, QQQ slightly under VWAP late. Retail (HD, LOW) and MSFT/ISRG strong; chips (MRVL, MU), DELL, energy, defense weak. Data ~15 min delayed.
 - DAY SUMMARY: 4 Claude trades filled (first ever). Unrealized at 14:44: DELL short +$101 [weak_S], LMT short +$48 [weak_S], OXY short -$41 [weak_S], TSLA long +$121 [gapfade_L]. Claude P&L today/total +$228 vs swing bot total +$183 (final after 15:35 flatten). Alerts today 3/5 bias right (DELL, LMT, MRVL right; ANET, OXY wrong; UBER unclear). Running 21/45; gap-and-go hit 15 samples: 9/15 = 60%, only slightly above chance. All 3 runs reached GitHub. 4 trades = far too few to judge anything.
+
+### 2026-11-05 09:52 NY
+- PROBLEM: yesterday's 4 Claude positions (DELL/LMT/OXY short, TSLA long) were NOT flattened at 15:35 and stayed overnight. TSLA gapped -9.7% through its stop (~-$760 now), DELL short ~+$400. The bot's new "earlier-day position -> close now" check should close them on this push's run.
+- MU: sell market, stop 739.77, target 679.16, risk $150. [weak_S] -9.5%, RS -7.7, below VWAP, chip selloff.
+- No trade: QCOM/ARM gapfade_L (earnings crashes 8%+, never buy), TSLA/DELL (old positions being closed), AMD (similar to MU, one chip short is enough).
+- NQ: sell stop 27720 below OR low (stop 27840, tgt 27480, $300) [orb]; sell limit 27940 at VWAP (stop 28060, tgt 27700, $200) [trend].
+- Context: big AI/chip selloff. QQQ -3.3%, SPY -1.4%, IWM -1.1%, all below VWAP. AMD outlook, QCOM/ARM earnings. Data ~15 min delayed.

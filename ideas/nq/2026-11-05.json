@@ -1,0 +1,4 @@
+{"ideas":[
+ {"id":"nq0952a","written_at":"2026-11-05T09:56:00-05:00","side":"sell","entry_type":"stop","entry_price":27720.0,"stop":27840.0,"target":27480.0,"risk_usd":300,"valid_until":"11:30","reason":"[orb] Trend-down day: gap -1.3%, NQ 150 pts under VWAP. Sell a break of the day/opening-range low 27733. Stop 120 pts (~0.23 ATR), target 2R."},
+ {"id":"nq0952b","written_at":"2026-11-05T09:56:00-05:00","side":"sell","entry_type":"limit","entry_price":27940.0,"stop":28060.0,"target":27700.0,"risk_usd":200,"valid_until":"11:30","reason":"[trend] Sell a pullback to VWAP ~27945 on a trend-down day. Stop 120 pts above, target 2R."}
+]}
