@@ -1,41 +1,12 @@
 {
- "updated_ny": "2026-11-05 09:55",
+ "updated_ny": "2026-11-05 10:00",
  "market_open": true,
  "halted_today": true,
- "equity": 98040.01,
- "claude_pnl_today": -21399.84,
- "claude_pnl_total": -21182.22,
- "swing_pnl_total": 19222.23,
- "claude_positions": [
-  {
-   "symbol": "DELL",
-   "qty": -2.0,
-   "avg": 380.318889,
-   "price": 336.035,
-   "pnl": 88.567778
-  },
-  {
-   "symbol": "LMT",
-   "qty": -3.0,
-   "avg": 597.27,
-   "price": 594.88,
-   "pnl": 7.17
-  },
-  {
-   "symbol": "OXY",
-   "qty": -185.0,
-   "avg": 56.918595,
-   "price": 58.19,
-   "pnl": -235.209925
-  },
-  {
-   "symbol": "TSLA",
-   "qty": 21.0,
-   "avg": 384.131905,
-   "price": 346.76,
-   "pnl": -784.810005
-  }
- ],
+ "equity": 98071.97,
+ "claude_pnl_today": -21410.4,
+ "claude_pnl_total": -21192.78,
+ "swing_pnl_total": 19264.75,
+ "claude_positions": [],
  "swing_positions": [
   {
    "symbol": "BIL",
@@ -46,48 +17,11 @@
   {
    "symbol": "QQQ",
    "qty": 63.0,
-   "value": 42029.82,
-   "pnl": -1342.53
+   "value": 42072.345,
+   "pnl": -1300.005
   }
  ],
- "claude_open_orders": [
-  {
-   "symbol": "TSLA",
-   "side": "sell",
-   "type": "market",
-   "qty": 21.0,
-   "limit": 0.0,
-   "stop": 0.0,
-   "client_id": "301906df-29c0-41d9-b748-31e8aa2c75ec"
-  },
-  {
-   "symbol": "OXY",
-   "side": "buy",
-   "type": "market",
-   "qty": 185.0,
-   "limit": 0.0,
-   "stop": 0.0,
-   "client_id": "6da09827-6be9-4fa4-ba6d-a2137a943326"
-  },
-  {
-   "symbol": "LMT",
-   "side": "buy",
-   "type": "market",
-   "qty": 3.0,
-   "limit": 0.0,
-   "stop": 0.0,
-   "client_id": "57ffee7b-8a4a-4a45-8316-08232a0d7311"
-  },
-  {
-   "symbol": "DELL",
-   "side": "buy",
-   "type": "market",
-   "qty": 2.0,
-   "limit": 0.0,
-   "stop": 0.0,
-   "client_id": "7e055c1f-e71c-4999-bfdf-e2166ca3dc1d"
-  }
- ],
+ "claude_open_orders": [],
  "this_run": [],
  "limits": {
   "max_risk_per_trade": 1000,
