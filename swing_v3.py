@@ -26,7 +26,8 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 import numpy as np, pandas as pd
 from alpaca.trading.client import TradingClient
-from alpaca.trading.requests import MarketOrderRequest
+from alpaca.trading.requests import MarketOrderRequest, StopOrderRequest, GetOrdersRequest
+from alpaca.trading.enums import QueryOrderStatus
 from alpaca.trading.enums import OrderSide, TimeInForce
 from alpaca.data.historical import StockHistoricalDataClient
 from alpaca.data.requests import StockBarsRequest, StockLatestTradeRequest
@@ -187,6 +188,17 @@ def main():
     cur = have_q / sleeve if sleeve else 0
     log(f"Equity ${equity:,.0f} | sleeve ${sleeve:,.0f} | QQQ now ${have_q:,.0f} ({cur:.2f}x) | BIL ${have_b:,.0f}")
 
+    # 6 Nov 2026: protective stop. Cancel yesterday's QQQ stop first (it reserves the shares), re-place it after trading.
+    STOP_PCT = 0.03
+    if not DRY_RUN:
+        for o in tc.get_orders(GetOrdersRequest(status=QueryOrderStatus.OPEN, symbols=["QQQ"])):
+            if "stop" in str(o.order_type).lower():
+                try:
+                    tc.cancel_order_by_id(o.id); log(f"Cancelled old QQQ protective stop @ {o.stop_price}")
+                except Exception as e:
+                    log(f"(cancel stop failed: {e})")
+        time.sleep(2)
+
     # 1) always sell swing v2 leftovers
     for s in OLD:
         if s in pos:
@@ -235,6 +247,23 @@ def main():
             if not DRY_RUN:
                 time.sleep(3)
                 tc.submit_order(MarketOrderRequest(symbol="BIL", qty=q, side=sd, time_in_force=TimeInForce.CLS if use_moc else TimeInForce.DAY))
+    # 3) protective stop for tomorrow: 3% beyond today's price (backtest 2002-2026 with the new rules: last 2y +22.0%/yr
+    #    vs +19.5% without, last 11 months +5.4% vs +1.0%, worst day about -6% instead of -10%; 2002-13 a bit lower)
+    try:
+        time.sleep(3 if not DRY_RUN else 0)
+        qpos = 0.0
+        if not DRY_RUN:
+            qpos = float(next((p.qty for p in tc.get_all_positions() if p.symbol == "QQQ"), 0) or 0)
+        else:
+            qpos = round(total * sleeve / price)
+        if abs(qpos) >= 1:
+            sp = round(price * (1 - STOP_PCT), 2) if qpos > 0 else round(price * (1 + STOP_PCT), 2)
+            sd = OrderSide.SELL if qpos > 0 else OrderSide.BUY
+            log(f"Protective stop: {sd.value.upper()} {abs(int(qpos))} QQQ if price hits {sp} (GTC)")
+            if not DRY_RUN:
+                tc.submit_order(StopOrderRequest(symbol="QQQ", qty=abs(int(qpos)), side=sd, stop_price=sp, time_in_force=TimeInForce.GTC))
+    except Exception as e:
+        log(f"(protective stop failed: {e})")
     log("Done." + ("  (DRY RUN: no orders sent)" if DRY_RUN else ""))
 
 
