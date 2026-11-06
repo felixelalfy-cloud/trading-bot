@@ -91,3 +91,10 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - No new stock trade: setup_scan 0 candidates, QQQ grinding up above VWAP, no news thesis. Not forcing.
 - NQ: buy limit 27230 at VWAP (stop 27080, tgt 27530, $150) [trend]. 09:52 ORB buy stop 27320 likely filled (high 27425); result after close.
 - Context: QQQ +2.2% (+0.45% from open), SPY +1.1%, SMH +4.1% but -1.5% from open, TSLA +5%, VXN -13%. Data ~15 min delayed.
+
+### 2026-11-06 14:52 NY
+- X 0.25 (news 0.75: relief rally faded to flat from open, chips mixed, software weak, Dec Fed hike odds high; VXN still high). event_risk 0.2 down: no scheduled policy hit; weekend AI-regulation headline risk. Swing mult 0.8, no inverse.
+- ISRG: sell market, stop 459.60, target 436.00, base $300 (x0.25). [weak_S] -3.6%, RS -3.5, 1.3% below VWAP. Data-collection; only ~35 min to flatten.
+- No trade: INTU/CRM weak_S (sitting right at VWAP, no edge).
+- NQ: no new idea (choppy: ORB short signal 12:50 vs TREND long, price at VWAP, late day).
+- Context: QQQ +1.7% (flat from open, faded from +2.6%), SPY +0.6%, IWM +1.1%, all just below VWAP. DKNG -23%, ABNB +12.5%, AMD +10%. Data ~15 min delayed.

@@ -1,5 +1,5 @@
 {
-  "written_at": "2026-11-06T11:55:00-05:00",
+  "written_at": "2026-11-06T14:58:00-05:00",
   "ideas": [
     {
       "id": "abnb0952",
@@ -11,6 +11,17 @@
       "risk_usd": 300,
       "valid_until": "11:30",
       "reason": "[gapfade_S] earnings gap +11% fading: now 184.8, below VWAP 187.5 and open 191.7 while QQQ is up 2.6%. Stop above VWAP, target ~2R. Small (X=0.25)."
+    },
+    {
+      "id": "isrg1452",
+      "symbol": "ISRG",
+      "side": "sell",
+      "entry_type": "market",
+      "stop": 459.6,
+      "target": 436.0,
+      "risk_usd": 300,
+      "valid_until": "15:15",
+      "reason": "[weak_S] -3.6% vs QQQ +1.7% (RS -3.5), 1.3% below VWAP 457.8 late day. Stop above VWAP. Small data-collection trade; little time before 15:35 flatten."
     }
   ],
   "cancel": []

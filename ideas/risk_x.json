@@ -1,20 +1,20 @@
 {
  "date": "2026-11-06",
- "updated_utc": "2026-11-06 16:54",
+ "updated_utc": "2026-11-06 19:55",
  "X": 0.25,
  "X_data": 0.25,
- "S": 2.44,
+ "S": 2.31,
  "news_mult": 0.75,
- "news_note": "relief rally holding but fading in chips (SMH -1.5% from open); Dec Fed hike odds high; very high vol",
+ "news_note": "relief rally after 5 Nov crash faded: QQQ +1.7% but flat from open, chips mixed, software weak, Dec Fed hike odds high",
  "event_risk": 0.2,
  "event_dir": "down",
- "event_note": "no scheduled policy hit next 1-2 days; weekend headline risk on AI/data-center regulation after Dem Congress win",
+ "event_note": "no scheduled policy hit next 1-2 days; weekend headline risk on AI/data-center regulation after Dem Congress win; NVDA earnings 17 Nov",
  "swing_mult": 0.8,
  "swing_inverse": false,
  "components": {
-  "vxn_lvl": 2.52,
-  "semi_rel": 2.69,
-  "gap": 2.11
+  "vxn_lvl": 2.51,
+  "semi_rel": 2.73,
+  "gap": 1.7
  },
  "meaning": "size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction"
 }
