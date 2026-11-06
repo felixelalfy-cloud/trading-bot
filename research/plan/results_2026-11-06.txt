@@ -1,0 +1,63 @@
+days 50 2026-08-27 2026-11-05
+ORB30 45 trades mean -0.03R win 40%
+TREND11 37 trades mean 0.14R win 41%
+BASE: 24/40 pass, 0 breach
+
+ORB30 by opening range / 10d avg range (quartiles):
+                count  mean
+orr                        
+(0.233, 0.364]     12 -0.14
+(0.364, 0.457]     11 -0.17
+(0.457, 0.537]     11 -0.52
+(0.537, 1.506]     11  0.72
+skip ORB if range>0.3x avg: 13/40 pass, 0 breach | skip ORB if range<0.15: 13/40 pass, 0 breach
+skip ORB if range>0.35x avg: 16/40 pass, 0 breach | skip ORB if range<0.15: 16/40 pass, 0 breach
+skip ORB if range>0.4x avg: 15/40 pass, 0 breach | skip ORB if range<0.15: 15/40 pass, 0 breach
+skip ORB if range>0.5x avg: 17/40 pass, 0 breach | skip ORB if range<0.15: 17/40 pass, 0 breach
+
+By prior-5-day efficiency (trend-week) tercile:
+               count  mean
+setup   ert               
+ORB30   chop      14 -0.18
+        mid       13 -0.09
+        trend     13  0.05
+TREND11 chop      11 -0.22
+        mid       11  0.24
+        trend     10  0.40
+trade only if 5d efficiency>0.2: 24/40 pass, 0 breach
+trade only if 5d efficiency>0.3: 16/40 pass, 0 breach
+trade only if 5d efficiency>0.4: 16/40 pass, 0 breach
+
+TREND11 only: 12/40 pass, 0 breach | ORB30 only: 9/40 pass, 0 breach
+ORB only if range>=0.45x (rest TREND): 19/40 pass, 0 breach
+ORB30 1st half -0.21R (n23) 2nd half 0.16R (n22)
+TREND11 1st half -0.01R (n19) 2nd half 0.30R (n18)
+             d    setup  side     R   orr
+70  2026-10-26  TREND11     1 -1.00  0.38
+71  2026-10-27    ORB30    -1 -1.00  0.35
+72  2026-10-27  TREND11     1  0.90  0.35
+73  2026-10-28  TREND11    -1 -1.00  0.39
+74  2026-10-29    ORB30     1 -1.00  0.50
+75  2026-10-30    ORB30    -1 -1.00  0.46
+76  2026-11-02    ORB30     1 -1.00  0.23
+77  2026-11-03    ORB30     1 -1.00  0.33
+78  2026-11-03  TREND11     1 -1.00  0.33
+79  2026-11-04    ORB30     1 -1.00  0.95
+80  2026-11-05    ORB30    -1  1.56  1.51
+81  2026-11-05  TREND11    -1 -1.00  1.51
+
+take TREND11 even if ORB open (full size)     16/40 pass, 0 breach
+TREND11 half size if ORB open                 17/40 pass, 0 breach
+TREND11 only if same direction as open ORB    16/40 pass, 0 breach
+no 2nd trade while one is open                13/40 pass, 0 breach
+both, TREND11 only in yesterday direction     13/40 pass, 0 breach
+TREND11 only if open ORB is in profit         20/40 pass, 0 breach
+close ORB at 11:00, then TREND11 if no loss   13/40 pass, 0 breach
+
+478 trades, mean 0.07R
+       count  mean   std
+kind                    
+CPI       15  0.34  1.54
+FOMC      11 -0.77  0.62
+PPI       14  0.07  1.09
+other    438  0.08  1.34
