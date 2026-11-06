@@ -98,3 +98,5 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - No trade: INTU/CRM weak_S (sitting right at VWAP, no edge).
 - NQ: no new idea (choppy: ORB short signal 12:50 vs TREND long, price at VWAP, late day).
 - Context: QQQ +1.7% (flat from open, faded from +2.6%), SPY +0.6%, IWM +1.1%, all just below VWAP. DKNG -23%, ABNB +12.5%, AMD +10%. Data ~15 min delayed.
+- 14:58 bot: ISRG short PLACED (9 sh @ ~452, stop 459.6, risk $68).
+- DAY SUMMARY 6 Nov: Claude bot 2 trades: ABNB gapfade_S stopped (-$78, VWAP reclaim), ISRG weak_S open into the 15:35 flatten. Day -$78 + ISRG; Claude total -$421 vs swing total -$2,257 (status). goal_10d: day 7 of 10, -$421 vs +$2,500 -> BEHIND, very likely a failed block; no sizing up. Alerts today 0/3 right (ABNB, AMD, DKNG all reversed against the bias: a reversal day). Running 24/52; gap-and-go 9/16. NQ: 3 long ideas (ORB 27320 likely filled, VWAP buys likely filled; day closed near flat/VWAP), results after close; CLAUDE eval day 1, profit $0, room $2,000. event_risk tally: 6 Nov 0.2 down -> no policy hit, market bounced -> call OK (1/1 since log start). All 3 runs reached GitHub.
