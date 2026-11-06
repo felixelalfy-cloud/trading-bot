@@ -1,51 +1,33 @@
 {
- "updated_ny": "2026-11-06 11:12",
+ "updated_ny": "2026-11-06 11:54",
  "market_open": true,
  "halted_today": false,
- "equity": 97303.62,
- "claude_pnl_today": -63.06,
- "claude_pnl_total": -406.1,
- "swing_pnl_total": -2290.28,
- "claude_positions": [
-  {
-   "symbol": "ABNB",
-   "qty": -27.0,
-   "avg": 185.074445,
-   "price": 187.41,
-   "pnl": -63.059985
-  }
- ],
+ "equity": 97455.79,
+ "claude_pnl_today": -77.85,
+ "claude_pnl_total": -420.89,
+ "swing_pnl_total": -2123.32,
+ "claude_positions": [],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 172.0,
-   "value": 15731.12,
-   "pnl": 4.150016
+   "value": 15732.84,
+   "pnl": 5.870016
   },
   {
    "symbol": "QQQ",
    "qty": 51.0,
-   "value": 33539.64,
-   "pnl": -1609.229979
+   "value": 33704.88,
+   "pnl": -1443.989979
   }
  ],
- "claude_open_orders": [
-  {
-   "symbol": "ABNB",
-   "side": "buy",
-   "type": "limit",
-   "qty": 27.0,
-   "limit": 179.0,
-   "stop": 0.0,
-   "client_id": "36fcb10d-a763-4885-b64a-0482e540cec4"
-  }
- ],
+ "claude_open_orders": [],
  "this_run": [],
  "risk_x": 0.25,
- "losers_today": 0,
+ "losers_today": 1,
  "goal_10d": {
   "block_days": 7,
-  "pnl": -406.1,
+  "pnl": -420.89,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
