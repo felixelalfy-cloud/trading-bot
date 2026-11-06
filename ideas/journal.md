@@ -77,3 +77,10 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - NQ: no new idea (little time left; 3 ideas written today, results after the close).
 - Context: QQQ -4.9%, SPY -3.4%, IWM -3.8%, new 20d lows; QQQ bounced back above VWAP last hour. Data ~15 min delayed.
 - DAY SUMMARY: FAILURE: 0 Claude stock fills today. Cause: claude_bot.py day_pnl() bug counted the buy-to-cover of yesterday's overnight shorts as a -$21,410 loss -> daily halt all day. Root problem also: yesterday's positions were not flattened at 15:35. Real overnight result approx -$600 (TSLA ~-800, DELL ~+330, OXY ~-160, LMT ~0). Claude real total approx -$400 to -$500 vs swing bot total +$18,375 (status figure). Alerts today 4/4 decided right (AMD, MU, LRCX bearish right; TSLA flat = wrong), 2 unclear. Running 24/49; gap-and-go 9/15. 4 Claude trades total: far too few to judge. Needs code fix in claude_bot.py (not ideas/).
+
+### 2026-11-06 09:52 NY
+- X 0.25 (data 0.25: VXN high, chip swings, gap; news 0.75: relief rally after the 5 Nov crash, Polymarket Dec Fed HIKE 77%). event_risk 0.2 down: no scheduled policy hit next 1-2 days, only weekend headline risk on AI/data-center regulation.
+- ABNB: sell market, stop 187.90, target 179.00, base risk $300 (x0.25). [gapfade_S] earnings gap +11% fading below VWAP/open while QQQ +2.6%.
+- No trade: DKNG weak_S (-27% earnings crash, sitting at VWAP, no edge), AVGO gapfade_S (fading a chip into a +5.5% chip rally), INTU/ADBE/CRM weak_S (software weak but right at VWAP; recheck midday).
+- NQ: buy stop 27320 above OR high (stop 27180, tgt 27600, $200) [orb]; buy limit 27170 at VWAP (stop 27030, tgt 27450, $150) [trend].
+- Context: big relief rally. QQQ +2.6%, SPY +1.2%, SMH +5.5%, AMD +13%, NVDA +6.5%, all above VWAP. Data ~15 min delayed.

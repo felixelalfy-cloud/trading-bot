@@ -1,0 +1,20 @@
+{
+ "date": "2026-11-06",
+ "updated_utc": "2026-11-06 14:54",
+ "X": 0.25,
+ "X_data": 0.25,
+ "S": 2.37,
+ "news_mult": 0.75,
+ "news_note": "relief rally after 5 Nov AI/chip crash; Dec Fed hike odds 77% (Polymarket); very high vol",
+ "event_risk": 0.2,
+ "event_dir": "down",
+ "event_note": "no specific scheduled policy hit next 1-2 days; weekend headline risk on AI/data-center regulation after Dem Congress win stays, but chips rebounding +5%",
+ "swing_mult": 0.8,
+ "swing_inverse": false,
+ "components": {
+  "vxn_lvl": 2.61,
+  "semi_rel": 2.29,
+  "gap": 2.22
+ },
+ "meaning": "size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction"
+}

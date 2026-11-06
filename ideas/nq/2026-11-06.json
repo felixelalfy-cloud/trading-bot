@@ -1,0 +1,4 @@
+{"ideas":[
+ {"id":"nq0952a","written_at":"2026-11-06T09:56:00-05:00","side":"buy","entry_type":"stop","entry_price":27320.0,"stop":27180.0,"target":27600.0,"risk_usd":200,"valid_until":"11:30","reason":"[orb] relief/trend day after 5 Nov crash (gap +1.6%, chips +5.5%, VXN -12%): buy break of OR high 27308. Base 800 x X 0.25."},
+ {"id":"nq0952b","written_at":"2026-11-06T09:56:00-05:00","side":"buy","entry_type":"limit","entry_price":27170.0,"stop":27030.0,"target":27450.0,"risk_usd":150,"valid_until":"12:00","reason":"[trend] buy pullback to VWAP ~27163, stop under OR low 27038. Base 600 x X 0.25."}
+]}
