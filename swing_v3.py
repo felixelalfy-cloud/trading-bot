@@ -153,6 +153,18 @@ def main():
         below20 = price < float(cq.tail(20).mean())
     except Exception as e:
         log(f"(X_swing not computed: {e}; plain swing v3)")
+    # ---- 6 Nov 2026 (Felix): EVENT RISK from Claude's news judgment (ideas/risk_x.json, set by the market watch,
+    # incl. Polymarket/Kalshi odds). exposure x (1 - event_risk); event_risk >= 0.75 (direction down) -> SHORT 0.5 sleeve.
+    # Example: 4 Nov 2026 close, event_risk 1.0 would have meant no QQQ (-$0 instead of ~-$2,800 on 5 Nov) and the
+    # short leg ~+$1,600. Judgment-based: can't be backtested, it is logged in logs/risk_x_log.csv and judged forward.
+    ev, ev_inv, ev_note = 0.0, False, ""
+    try:
+        import json as _j
+        rx = _j.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ideas", "risk_x.json")))
+        if rx.get("date") == str(today):
+            ev = min(1.0, max(0.0, float(rx.get("event_risk", 0.0)))); ev_inv = bool(rx.get("swing_inverse")); ev_note = rx.get("event_note", "")
+    except Exception:
+        pass
     if S_sw is not None:
         x_gate = 0.5 if S_sw > 2.0 else 1.0
         total = total * x_gate
@@ -160,6 +172,11 @@ def main():
         total = max(-1.0, min(MAX_TOTAL, total + inv))
         log(f"X_swing: S={S_sw:.2f} ({', '.join(f'{k} {v:+.2f}' for k, v in s_parts.items())}) -> gate x{x_gate}"
             f"{' | INVERSE LEG -0.5 (stressed + below 20-day avg)' if inv else ''}")
+    if ev > 0:
+        total = total * (1 - ev)
+        if ev_inv:
+            total = -0.5
+        log(f"EVENT RISK {ev:.2f} ({ev_note}) -> exposure x{1-ev:.2f}{' -> INVERSE: short 0.5 sleeve QQQ' if ev_inv else ''}")
     log(f"QQQ {price:.2f} | day H/L {hi:.2f}/{lo:.2f} | IBS today {ibs_today:.2f} | 20d vol {vol*100:.1f}% -> core {core:.2f}")
     log(f"IBS boost: {'ON since ' + str(since) if on else 'off'} -> target exposure {total:.2f}x of sleeve")
 

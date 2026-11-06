@@ -1,0 +1,20 @@
+{
+ "date": "2026-11-06",
+ "updated_utc": "2026-11-06 12:44",
+ "X": 0.25,
+ "X_data": 0.25,
+ "S": 2.75,
+ "news_mult": 1.0,
+ "news_note": "",
+ "event_risk": 0.8,
+ "event_dir": "down",
+ "event_note": "TEST ONLY - removed after dry run",
+ "swing_mult": 0.2,
+ "swing_inverse": true,
+ "components": {
+  "vxn_lvl": 3.96,
+  "semi_rel": 2.92,
+  "gap": 1.38
+ },
+ "meaning": "size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction"
+}

@@ -25,6 +25,11 @@ import numpy as np, pandas as pd, yfinance as yf
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "ideas", "risk_x.json"); LOG = os.path.join(ROOT, "logs", "risk_x_log.csv")
 ap = argparse.ArgumentParser(); ap.add_argument("--news", type=float); ap.add_argument("--note", default="")
+ap.add_argument("--event_risk", type=float, help="0..1 Claude's judgment of a predictable policy/political/news hit to Nasdaq/AI/chips "
+                "in the next 1-2 days (uses news, Polymarket/Kalshi odds, sector moves). Swing bot exposure x (1 - event_risk); "
+                ">= 0.75 -> swing bot goes SHORT half a sleeve of QQQ (inverse leg).")
+ap.add_argument("--event_dir", default="down", help="down (default) or up")
+ap.add_argument("--event_note", default="")
 a = ap.parse_args()
 
 def z_last(s, n=252):
@@ -57,12 +62,17 @@ news = a.news if a.news is not None else (old.get("news_mult", 1.0) if old.get("
 news = float(np.clip(news, 0.5, 1.25))
 note = a.note or (old.get("news_note", "") if old.get("date") == today_s else "")
 X = float(np.clip(x_data * news, 0.25, 1.5))
+ev = a.event_risk if a.event_risk is not None else (old.get("event_risk", 0.0) if old.get("date") == today_s else 0.0)
+ev = float(np.clip(ev, 0.0, 1.0))
+ev_note = a.event_note or (old.get("event_note", "") if old.get("date") == today_s else "")
+ev_dir = a.event_dir if a.event_risk is not None else (old.get("event_dir", "down") if old.get("date") == today_s else "down")
 out = dict(date=today_s, updated_utc=dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M"), X=round(X, 2), X_data=round(x_data, 2),
-           S=round(S, 2), news_mult=news, news_note=note, components={k: (round(v, 2) if isinstance(v, float) else v) for k, v in comp.items()},
+           S=round(S, 2), news_mult=news, news_note=note, event_risk=ev, event_dir=ev_dir, event_note=ev_note,
+           swing_mult=round(1 - ev, 2), swing_inverse=(ev >= 0.75 and ev_dir == "down"), components={k: (round(v, 2) if isinstance(v, float) else v) for k, v in comp.items()},
            meaning="size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction")
 os.makedirs(os.path.dirname(OUT), exist_ok=True); json.dump(out, open(OUT, "w"), indent=1)
 os.makedirs(os.path.dirname(LOG), exist_ok=True); new = not os.path.exists(LOG)
 with open(LOG, "a") as fh:
-    if new: fh.write("date,utc,X,X_data,S,news_mult,vxn_lvl,semi_rel,gap,note\n")
-    fh.write(f"{today_s},{out['updated_utc']},{out['X']},{out['X_data']},{out['S']},{news},{comp['vxn_lvl']:.2f},{comp['semi_rel']:.2f},{comp['gap']:.2f},\"{note[:120]}\"\n")
+    if new: fh.write("date,utc,X,X_data,S,news_mult,event_risk,vxn_lvl,semi_rel,gap,note\n")
+    fh.write(f"{today_s},{out['updated_utc']},{out['X']},{out['X_data']},{out['S']},{news},{ev},{comp['vxn_lvl']:.2f},{comp['semi_rel']:.2f},{comp['gap']:.2f},\"{(note + ' | ' + ev_note)[:160]}\"\n")
 print(json.dumps(out, indent=1))
