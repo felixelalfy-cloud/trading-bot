@@ -10,7 +10,7 @@ Target QQQ exposure, as a share of the sleeve:
               START: QQQ closes in the bottom 10% of its day range   (IBS = (close-low)/(high-low) < 0.1)
               END:   the first close above the previous day's high
     total = min(2.0, core + boost)        -> up to 2x the sleeve (= 1x the whole account), on margin
-    total = min(2.0, total x X)           -> 6 Nov 2026: daily risk multiplier X (ideas/risk_x.json)
+    6 Nov 2026: X_swing gate (S>2 -> x0.5) + inverse leg (-0.5 short when stressed and in a downtrend), see code
     idle part of the sleeve (if total < 1) -> BIL (T-bills)
 Trades at ~15:54 NY with market orders (a run that starts earlier waits). MOC is off: paper MOC filled only 27/137 on 3 Nov.
 Only trades if the target changed by more than 15% of the sleeve, or the IBS boost switched on/off.
@@ -120,19 +120,46 @@ def main():
     on, since = ibs_state(d.tail(45))
     ibs_today = (price - lo) / (hi - lo) if hi > lo else 0.5
     total = min(MAX_TOTAL, core + (1.0 if on else 0.0))
-    # 6 Nov 2026 (Felix): scale by the daily risk multiplier X (ideas/risk_x.json, 0.25 stressed .. 1.5 calm).
-    # Backtest: lowered the worst drop (-32% -> -22%, Nov 2023-Dec 2025) but cost return in the last 11 months
-    # (+3.4% -> -6.7%). Forward test decides; remove if it keeps lagging.
-    X = 1.0
+    # ---- 6 Nov 2026: swing-only risk variable X_swing + inverse (short) leg -------------------------------
+    # S = stress at the close = mean of z-scores (last 252 days) of: VXN level, chips weaker than QQQ over
+    # 3 days (SMH vs QQQ), |QQQ return today|.  (Separate from the Claude bot's X.)
+    #   X_swing gate : S > 2.0  -> exposure x 0.5
+    #   inverse leg  : S > 1.5 and QQQ below its 20-day average and exposure < 1 -> -0.5 (short QQQ, half sleeve)
+    # Backtest 2002-2026 (picked on 2002-13): Sharpe 0.87->0.89 (2002-13), 1.23->1.34 (2014-24), 0.71->0.81 (last 2y),
+    # worse in the last 11 months (0.32->0.16). 29 Oct-5 Nov 2026: -8.0% instead of -8.7% of the sleeve (no
+    # tested rule would have turned that week positive: S at the 4 Nov close was only 0.6).
+    S_sw, s_parts = None, {}
     try:
-        import json as _j
-        rx = _j.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ideas", "risk_x.json")))
-        if rx.get("date") == str(now.date()):
-            X = min(1.5, max(0.25, float(rx["X"])))
-    except Exception:
-        pass
-    total = min(MAX_TOTAL, total * X)
-    log(f"Risk multiplier X = {X:.2f} -> exposure x{X:.2f}")
+        def zl(x):
+            x = x.dropna(); w = x.iloc[-252:]
+            return float((x.iloc[-1] - w.mean()) / w.std()) if len(w) > 60 and w.std() > 0 else 0.0
+        bars = data.get_stock_bars(StockBarsRequest(symbol_or_symbols=["QQQ", "SMH"], timeframe=TimeFrame.Day,
+                                                    start=now - timedelta(days=420), feed=DataFeed.IEX,
+                                                    adjustment=Adjustment.ALL)).df
+        cq = bars.xs("QQQ", level="symbol")["close"]; cs = bars.xs("SMH", level="symbol")["close"]
+        cq.index = [t.astimezone(NY).date() for t in cq.index]; cs.index = [t.astimezone(NY).date() for t in cs.index]
+        cq = cq[cq.index < today]; cs = cs[cs.index < today]
+        ps = float(data.get_stock_latest_trade(StockLatestTradeRequest(symbol_or_symbols="SMH", feed=DataFeed.IEX))["SMH"].price)
+        cq.loc[today] = price; cs.loc[today] = ps
+        rq = cq.pct_change(); rel3 = (cs.pct_change() - rq).rolling(3).sum()
+        s_parts["semi_rel"] = zl(-rel3); s_parts["abs_ret"] = zl(rq.abs())
+        try:
+            import yfinance as yf
+            vx = yf.download("^VXN", period="2y", interval="1d", progress=False, auto_adjust=True)["Close"].squeeze()
+            s_parts["vxn"] = zl(vx)
+        except Exception as e:
+            log(f"(VXN not available: {e}; S uses 2 parts)")
+        S_sw = float(np.mean(list(s_parts.values())))
+        below20 = price < float(cq.tail(20).mean())
+    except Exception as e:
+        log(f"(X_swing not computed: {e}; plain swing v3)")
+    if S_sw is not None:
+        x_gate = 0.5 if S_sw > 2.0 else 1.0
+        total = total * x_gate
+        inv = -0.5 if (S_sw > 1.5 and below20 and total < 1.0) else 0.0
+        total = max(-1.0, min(MAX_TOTAL, total + inv))
+        log(f"X_swing: S={S_sw:.2f} ({', '.join(f'{k} {v:+.2f}' for k, v in s_parts.items())}) -> gate x{x_gate}"
+            f"{' | INVERSE LEG -0.5 (stressed + below 20-day avg)' if inv else ''}")
     log(f"QQQ {price:.2f} | day H/L {hi:.2f}/{lo:.2f} | IBS today {ibs_today:.2f} | 20d vol {vol*100:.1f}% -> core {core:.2f}")
     log(f"IBS boost: {'ON since ' + str(since) if on else 'off'} -> target exposure {total:.2f}x of sleeve")
 
@@ -154,11 +181,17 @@ def main():
     switched = on != on_yday
     if abs(total - cur) <= BAND and not switched and not any(s in pos for s in OLD):
         log(f"HOLD: change {total - cur:+.2f}x is inside the {BAND:.2f} band, no boost switch.")
-        bil_goal = max(0.0, 1 - total) * sleeve
+        bil_goal = max(0.0, 1 - max(total, 0.0)) * sleeve
     else:
         if not DRY_RUN and any(s in pos for s in OLD):
             time.sleep(5); acct = tc.get_account()   # buying power AFTER the sells
-        goal_q = total * sleeve; diff = goal_q - have_q
+        goal_q = total * sleeve
+        if (goal_q < 0 < have_q) or (have_q < 0 <= goal_q):   # long <-> short: close first, then open the rest
+            log(f"Flip QQQ {'long -> short' if goal_q < 0 else 'short -> long'}: closing ${have_q:,.0f} first")
+            if not DRY_RUN:
+                tc.close_position("QQQ"); time.sleep(5); acct = tc.get_account()
+            have_q = 0.0
+        diff = goal_q - have_q
         side = OrderSide.BUY if diff > 0 else OrderSide.SELL
         qty = math.floor(abs(diff) / price)
         if side == OrderSide.BUY:
@@ -174,7 +207,7 @@ def main():
                     time.sleep(5); o = tc.get_order_by_id(o.id)
                     if str(o.status).lower().endswith(("filled", "canceled", "expired", "rejected")) and "partially" not in str(o.status).lower(): break
                 log(f"QQQ order: {o.status} | filled {o.filled_qty}/{o.qty} @ {o.filled_avg_price}")
-        bil_goal = max(0.0, 1 - total) * sleeve
+        bil_goal = max(0.0, 1 - max(total, 0.0)) * sleeve
     # 2) BIL for the idle part of the sleeve (only adjust if >10% of sleeve off)
     if abs(bil_goal - have_b) > 0.10 * sleeve:
         bpx = float(data.get_stock_latest_trade(StockLatestTradeRequest(symbol_or_symbols="BIL", feed=DataFeed.IEX))["BIL"].price)
