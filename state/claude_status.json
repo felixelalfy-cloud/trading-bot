@@ -1,55 +1,51 @@
 {
- "updated_ny": "2026-11-06 14:55",
+ "updated_ny": "2026-11-06 15:35",
  "market_open": true,
  "halted_today": false,
- "equity": 97308.75,
- "claude_pnl_today": -77.85,
- "claude_pnl_total": -420.89,
- "swing_pnl_total": -2270.36,
- "claude_positions": [],
+ "equity": 97349.05,
+ "claude_pnl_today": -85.14,
+ "claude_pnl_total": -428.18,
+ "swing_pnl_total": -2222.77,
+ "claude_positions": [
+  {
+   "symbol": "ISRG",
+   "qty": -9.0,
+   "avg": 451.0,
+   "price": 451.81,
+   "pnl": -7.29
+  }
+ ],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 172.0,
-   "value": 15732.1692,
-   "pnl": 5.199216
+   "value": 15732.84,
+   "pnl": 5.870016
   },
   {
    "symbol": "QQQ",
    "qty": 51.0,
-   "value": 33558.51,
-   "pnl": -1590.359979
+   "value": 33605.43,
+   "pnl": -1543.439979
   }
  ],
  "claude_open_orders": [
   {
    "symbol": "ISRG",
-   "side": "sell",
+   "side": "buy",
    "type": "market",
    "qty": 9.0,
    "limit": 0.0,
    "stop": 0.0,
-   "client_id": "claude-20261106-isrg1452-s459.60-t436.00"
+   "client_id": "9172a7c3-8775-4172-92d3-49ddffff12a7"
   }
  ],
- "this_run": [
-  {
-   "id": "isrg1452",
-   "symbol": "ISRG",
-   "status": "placed",
-   "qty": 9,
-   "side": "sell",
-   "entry": 452.0,
-   "stop": 459.6,
-   "target": 436.0,
-   "risk": 68
-  }
- ],
+ "this_run": [],
  "risk_x": 0.25,
  "losers_today": 1,
  "goal_10d": {
   "block_days": 7,
-  "pnl": -420.89,
+  "pnl": -428.18,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
