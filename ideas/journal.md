@@ -84,3 +84,10 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - No trade: DKNG weak_S (-27% earnings crash, sitting at VWAP, no edge), AVGO gapfade_S (fading a chip into a +5.5% chip rally), INTU/ADBE/CRM weak_S (software weak but right at VWAP; recheck midday).
 - NQ: buy stop 27320 above OR high (stop 27180, tgt 27600, $200) [orb]; buy limit 27170 at VWAP (stop 27030, tgt 27450, $150) [trend].
 - Context: big relief rally. QQQ +2.6%, SPY +1.2%, SMH +5.5%, AMD +13%, NVDA +6.5%, all above VWAP. Data ~15 min delayed.
+
+### 2026-11-06 11:52 NY
+- X 0.25 (news 0.75: relief rally holds, chips fading from open, Dec Fed hike odds high, VXN 33). event_risk 0.2 down: no scheduled policy hit; weekend AI-regulation headline risk.
+- ABNB short [gapfade_S]: price 189.4 now above stop 187.90 -> likely stopped out (~-$300 x0.25 = ~-$80). gapfade failed: stock reclaimed VWAP.
+- No new stock trade: setup_scan 0 candidates, QQQ grinding up above VWAP, no news thesis. Not forcing.
+- NQ: buy limit 27230 at VWAP (stop 27080, tgt 27530, $150) [trend]. 09:52 ORB buy stop 27320 likely filled (high 27425); result after close.
+- Context: QQQ +2.2% (+0.45% from open), SPY +1.1%, SMH +4.1% but -1.5% from open, TSLA +5%, VXN -13%. Data ~15 min delayed.
