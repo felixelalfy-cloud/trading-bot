@@ -1,5 +1,5 @@
 # Virtual Topstep 50K evaluations on NQ (paper, no money)
-Updated 2026-11-05T17:27-05:00 NY.
+Updated 2026-11-06T07:51-05:00 NY.
 
 ## ORB: 0 passed, 0 failed, virtual cost $49
 - Current attempt #1 (since 2026-11-02): day 4/10, profit $1,862, best day $1,426, floor $49,862
