@@ -8,7 +8,10 @@ Writes state/plan_forward.json and logs/plan_forward.md."""
 import json, os, datetime as dt, numpy as np, pandas as pd, yfinance as yf
 PT, COST, MAXC, START, TARGET, DD, LOCK, RISK, BUF, W = 2.0, 2.4, 30, 50000, 3000, 2000, 50100, 750, 150, 10
 FIRST = dt.date(2026, 11, 5)
-S = "state/plan_forward.json"; L = "logs/plan_forward.md"
+VAR = os.environ.get("PLAN", "v1")   # v1 = ORB30 + TREND11 ; v2 = TREND-A (10:30) + TREND11 (added 6 Nov 2026)
+SUF = "" if VAR == "v1" else "_v2"
+S = f"state/plan_forward{SUF}.json"; L = f"logs/plan_forward{SUF}.md"
+TITLE = "ORB30 + TREND11" if VAR == "v1" else "TREND-A 10:30 + TREND11 (v2: ORB30 dropped, no edge over 10 years)"
 x = yf.download("NQ=F", period="60d", interval="5m", progress=False, auto_adjust=False)
 x.columns = [c[0] for c in x.columns]; x.index = x.index.tz_convert("America/New_York")
 r = x.between_time("09:30", "15:55")
@@ -38,7 +41,12 @@ def day_sim(d, bal, floor):
         if not lost and t[i] == "11:00":
             c_, v = g.Close.iloc[i - 1], vw.iloc[i - 1]; side = 1 if (c_ > o and c_ > v) else (-1 if (c_ < o and c_ < v) else 0)
             if side: s_ = 0.25 * atr; enter("TREND11", side, b.Open, b.Open - side * s_, b.Open + side * 3 * s_, i)
-        if not lost and not orb_done and 6 <= i - 1 < i12:
+        if VAR == "v2" and not lost and t[i] == "10:30":
+            # TREND-A: at 10:30 NY, move from the open >= 0.4% and price on that side of VWAP; stop 0.25 x range, 2R
+            c_, v = g.Close.iloc[i - 1], vw.iloc[i - 1]; mv = c_ / o - 1
+            side = 1 if (mv >= 0.004 and c_ > v) else (-1 if (mv <= -0.004 and c_ < v) else 0)
+            if side: s_ = 0.25 * atr; enter("TREND-A", side, b.Open, b.Open - side * s_, b.Open + side * 2 * s_, i)
+        if VAR == "v1" and not lost and not orb_done and 6 <= i - 1 < i12:
             cp = g.Close.iloc[i - 1]
             if cp > hi or cp < lo:
                 orb_done = True; side = 1 if cp > hi else -1; e = b.Open
@@ -68,7 +76,7 @@ for d in [d for d in D if d >= FIRST and str(d) not in st["done_days"] and d < d
     else: st["cur"] = a
     st["done_days"].append(str(d))
 json.dump(st, open(S, "w"), indent=1, default=str)
-lines = ["# Plan forward test: ORB30 + TREND11, Top One 50K rules (paper, no money)", f"Updated {dt.datetime.now():%Y-%m-%d %H:%M} UTC. Started {FIRST}.", ""]
+lines = [f"# Plan forward test: {TITLE}, Top One 50K rules (paper, no money)", f"Updated {dt.datetime.now():%Y-%m-%d %H:%M} UTC. Started {FIRST}.", ""]
 n = len(st["attempts"]); p = sum(a["result"] == "PASS" for a in st["attempts"]); b = sum(a["result"] == "BREACH" for a in st["attempts"])
 lines.append(f"Finished attempts: {n} | passed {p} | breached {b} | timed out {n-p-b}")
 if st["cur"]:
