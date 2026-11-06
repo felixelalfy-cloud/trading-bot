@@ -1,11 +1,11 @@
 {
- "updated_ny": "2026-11-06 07:28",
+ "updated_ny": "2026-11-06 08:57",
  "market_open": false,
  "halted_today": false,
- "equity": 97413.79,
+ "equity": 97403.59,
  "claude_pnl_today": 0.0,
  "claude_pnl_total": -343.04,
- "swing_pnl_total": -2243.17,
+ "swing_pnl_total": -2253.37,
  "claude_positions": [],
  "swing_positions": [
   {
@@ -17,8 +17,8 @@
   {
    "symbol": "QQQ",
    "qty": 51.0,
-   "value": 33585.03,
-   "pnl": -1563.839979
+   "value": 33574.83,
+   "pnl": -1574.039979
   }
  ],
  "claude_open_orders": [],
