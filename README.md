@@ -1,6 +1,6 @@
 # 📊 Trading bot scoreboard (PAPER)
 
-_Last update: 2026-11-06 16:43 New York · market closed_
+_Last update: 2026-11-06 17:23 New York · market closed_
 
 | | P&L since start |
 |---|---|
