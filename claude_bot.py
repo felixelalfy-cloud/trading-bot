@@ -25,10 +25,15 @@ ideas/ideas.json format:
 
 SEATBELT (hard limits, cannot be changed by ideas.json):
   - never trades the swing bot's symbols
-  - max $1,000 risk per trade
-  - max $5,000 risk in all open Claude trades together
+  - max $2,000 risk per trade (risk_usd x X, see below)
+  - max $10,000 risk in all open Claude trades together
   - Claude positions together never bigger than 50% of the account
-  - day loss of -$2,500 -> cancel everything, close everything, no new trades today
+  - day loss of -$1,500 -> cancel everything, close everything, no new trades today
+  - NO REVENGE TRADING: after 2 losing trades in a day -> no new entries today
+  - risk multiplier X (ideas/risk_x.json, written by the market watch with tools/risk_x.py):
+    the bot trades risk_usd x X  (X 0.25 stressed .. 1.5 calm; stale/missing -> 0.75)
+  - 10-day goal: +5% of the sleeve per 10 trading days (shown in the status; missing it = a failed block.
+    Never size up to catch up: the risk rules above don't change when behind)
   - no new entries after 15:15 NY, everything closed from 15:35 NY (no overnight trades)
   - every position always has a stop
 """
@@ -49,9 +54,12 @@ NY = ZoneInfo("America/New_York")
 SWING_SYMBOLS = {"SPY", "QQQ", "SSO", "QLD", "BIL"}
 
 SLEEVE_SHARE = 0.50
-MAX_RISK_PER_TRADE = 1000
-MAX_OPEN_RISK = 5000
-DAILY_LOSS_STOP = -2500
+MAX_RISK_PER_TRADE = 2000     # 6 Nov 2026: doubled (Felix), scaled by X
+MAX_OPEN_RISK = 10000
+DAILY_LOSS_STOP = -1500       # 6 Nov 2026: stricter
+MAX_LOSERS_PER_DAY = 2        # no revenge trading
+GOAL_10D = 0.05               # +5% of the sleeve per 10 trading days
+X_DEFAULT = 0.75
 LAST_ENTRY = dtime(15, 15)
 FLATTEN_AT = dtime(15, 35)
 WAIT_FLATTEN_MIN = 30   # a run starting up to 30 min before FLATTEN_AT waits and flattens on time
@@ -141,7 +149,21 @@ def main():
                 v = f(leg.filled_qty) * f(leg.filled_avg_price)
                 cash += v if leg.side == OrderSide.SELL else -v
         held = sum(f(p.qty) * f(p.current_price) for p in claude_positions())
-        return cash + held
+        # 6 Nov 2026 fix: positions carried in from an earlier day were opened (cash out) yesterday, so the
+        # cash method counted their whole value as today's loss (5 Nov showed -$21,410 instead of about -$560
+        # and halted the bot all day). Subtract their value at the start of the day.
+        return cash + held - start_value
+
+    def losers_today():
+        """Today's Claude trades that hit their stop (stop legs of today's brackets that filled)."""
+        n = 0
+        for o in today_closed_orders():
+            if not (o.client_order_id or "").startswith(f"claude-{today:%Y%m%d}-"):
+                continue
+            for leg in list(o.legs or []):
+                if leg.filled_qty and f(leg.filled_qty) > 0 and leg.order_type is not None and "stop" in str(leg.order_type.value):
+                    n += 1
+        return n
 
     def flatten(why):
         log(f"FLATTEN ({why}): cancelling Claude orders and closing Claude positions")
@@ -169,6 +191,36 @@ def main():
 
     halted = False
     results = []
+
+    # start-of-day value of positions carried in from an earlier day (marks = last status of that day)
+    sv_path = os.path.join(STATE_DIR, "claude_daystart.json")
+    try:
+        sv = json.load(open(sv_path))
+    except Exception:
+        sv = {}
+    if sv.get("date") != str(today):
+        start_value = 0.0
+        try:
+            prev = json.load(open(os.path.join(STATE_DIR, "claude_status.json")))
+            if not str(prev.get("updated_ny", "")).startswith(str(today)):
+                start_value = sum(float(p["qty"]) * float(p["price"]) for p in prev.get("claude_positions", []))
+        except Exception:
+            pass
+        sv = {"date": str(today), "start_value": round(start_value, 2)}
+        json.dump(sv, open(sv_path, "w"), indent=1)
+    start_value = float(sv.get("start_value", 0.0))
+    if start_value:
+        log(f"Carried-in positions worth ${start_value:,.2f} at the start of the day (subtracted from today's P&L).")
+
+    # risk multiplier X
+    X, x_note = X_DEFAULT, "stale/missing -> default"
+    try:
+        rx = json.load(open(os.path.join(ROOT, "ideas", "risk_x.json")))
+        if rx.get("date") == str(today):
+            X, x_note = min(1.5, max(0.25, float(rx["X"]))), rx.get("news_note", "")
+    except Exception:
+        pass
+    log(f"Risk multiplier X = {X:.2f} ({x_note})")
 
     # 5 Nov 2026 fix: GitHub started runs at 15:31 and 16:23 NY, so no run hit 15:35-16:00 and
     # 4 positions stayed open overnight. A run that starts in the 30 min before FLATTEN_AT now waits for it.
@@ -346,8 +398,11 @@ def main():
                         reject("swing bot symbol"); continue
                     if side not in ("buy", "sell") or etype not in ("market", "limit", "stop"):
                         reject("side must be buy/sell, entry_type market/limit/stop"); continue
-                    if risk_usd <= 0 or risk_usd > MAX_RISK_PER_TRADE:
-                        reject(f"risk ${risk_usd:.0f} not between 0 and ${MAX_RISK_PER_TRADE}"); continue
+                    if risk_usd <= 0:
+                        reject("risk must be > 0"); continue
+                    risk_usd = min(risk_usd * X, MAX_RISK_PER_TRADE)
+                    if losers_today() >= MAX_LOSERS_PER_DAY:
+                        reject(f"{MAX_LOSERS_PER_DAY} losing trades today -> no new entries (no revenge trading)"); continue
                     try:
                         asset = tc.get_asset(sym)
                     except Exception:
@@ -421,6 +476,13 @@ def main():
 
         daily[str(today)] = round(day_pnl(), 2)
 
+    def goal10():
+        days = sorted(daily)[-10:]
+        got = sum(daily[d] for d in days)
+        target = GOAL_10D * 50000
+        return {"block_days": len(days), "pnl": round(got, 2), "target": target,
+                "status": "on track" if got >= target * len(days) / 10 else "BEHIND (do not size up to catch up)"}
+
     # ---- 6. Status for Claude (state/claude_status.json) and the README scoreboard ----
     acct = tc.get_account()
     equity = f(acct.equity)
@@ -446,8 +508,12 @@ def main():
                                 "client_id": o.client_order_id}
                                for o in oo if o.symbol not in SWING_SYMBOLS],
         "this_run": results,
+        "risk_x": X,
+        "losers_today": losers_today() if clock.is_open else None,
+        "goal_10d": goal10(),
         "limits": {"max_risk_per_trade": MAX_RISK_PER_TRADE, "max_open_risk": MAX_OPEN_RISK,
-                   "daily_loss_stop": DAILY_LOSS_STOP, "last_entry_ny": "15:15", "flatten_ny": "15:35"},
+                   "daily_loss_stop": DAILY_LOSS_STOP, "max_losers_per_day": MAX_LOSERS_PER_DAY,
+                   "last_entry_ny": "15:15", "flatten_ny": "15:35"},
     }
     json.dump(status, open(os.path.join(STATE_DIR, "claude_status.json"), "w"), indent=1)
     json.dump(daily, open(daily_path, "w"), indent=1)

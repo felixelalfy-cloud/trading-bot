@@ -72,7 +72,7 @@ def claude_ideas(d):
             vu = pd.Timestamp(f"{d} {i.get('valid_until', '15:15')}").tz_localize(NY)
             out.append(dict(id=i.get("id"), written=w, valid=vu, side=1 if i["side"].lower() == "buy" else -1, etype=i.get("entry_type", "market").lower(),
                             price=float(i.get("entry_price") or 0), stop=float(i["stop"]), target=float(i["target"]) if i.get("target") else None,
-                            risk=min(float(i.get("risk_usd", 300)), 1000), reason=str(i.get("reason", ""))[:160]))
+                            risk=min(float(i.get("risk_usd", 300)), 2000), reason=str(i.get("reason", ""))[:160]))
         except Exception as e:
             print("bad NQ idea", i, e)
     return sorted(out, key=lambda z: z["written"])

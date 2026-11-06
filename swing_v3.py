@@ -10,6 +10,7 @@ Target QQQ exposure, as a share of the sleeve:
               START: QQQ closes in the bottom 10% of its day range   (IBS = (close-low)/(high-low) < 0.1)
               END:   the first close above the previous day's high
     total = min(2.0, core + boost)        -> up to 2x the sleeve (= 1x the whole account), on margin
+    total = min(2.0, total x X)           -> 6 Nov 2026: daily risk multiplier X (ideas/risk_x.json)
     idle part of the sleeve (if total < 1) -> BIL (T-bills)
 Trades at ~15:54 NY with market orders (a run that starts earlier waits). MOC is off: paper MOC filled only 27/137 on 3 Nov.
 Only trades if the target changed by more than 15% of the sleeve, or the IBS boost switched on/off.
@@ -119,6 +120,19 @@ def main():
     on, since = ibs_state(d.tail(45))
     ibs_today = (price - lo) / (hi - lo) if hi > lo else 0.5
     total = min(MAX_TOTAL, core + (1.0 if on else 0.0))
+    # 6 Nov 2026 (Felix): scale by the daily risk multiplier X (ideas/risk_x.json, 0.25 stressed .. 1.5 calm).
+    # Backtest: lowered the worst drop (-32% -> -22%, Nov 2023-Dec 2025) but cost return in the last 11 months
+    # (+3.4% -> -6.7%). Forward test decides; remove if it keeps lagging.
+    X = 1.0
+    try:
+        import json as _j
+        rx = _j.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ideas", "risk_x.json")))
+        if rx.get("date") == str(now.date()):
+            X = min(1.5, max(0.25, float(rx["X"])))
+    except Exception:
+        pass
+    total = min(MAX_TOTAL, total * X)
+    log(f"Risk multiplier X = {X:.2f} -> exposure x{X:.2f}")
     log(f"QQQ {price:.2f} | day H/L {hi:.2f}/{lo:.2f} | IBS today {ibs_today:.2f} | 20d vol {vol*100:.1f}% -> core {core:.2f}")
     log(f"IBS boost: {'ON since ' + str(since) if on else 'off'} -> target exposure {total:.2f}x of sleeve")
 
