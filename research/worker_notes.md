@@ -1,0 +1,40 @@
+# Night worker notes (read first every run)
+
+Data: NQ 1-min 2015-01 .. 2025-07-24 (HuggingFace mdelcristo/NQ-F_1min_OHLCV_Parquet), rebuilt to 5-min RTH bars NY time
+(research/worker/build.py). Costs 1.5 NQ pts per trade. atr = mean RTH range of prior 10 days. vr = atr10 / atr60 (vol expansion).
+Scripts: research/worker/*.py
+
+## 1. Tested so far (count = multiple testing)
+Inherited (before 7 Nov, other sessions): ORB30 -0.015R 4/11 yrs (no edge); TREND11 +0.05R 8/11; TREND-A +0.16R 11/11;
+pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%; FOMC days -0.77R (n=11) -> skip.
+
+7 Nov 2026 (run 1) — ~100 cells in 4 families, all NQ only, no ES (no ES 1-min data yet):
+- T1 reproduction: TREND-A 989 trades +0.133R, 9/11 yrs (15-20 +0.094, 21-25 +0.168). TREND11 2091 trades +0.014R, 6/11 yrs
+  (15-20 -0.027, 21-25 +0.065). => TREND11 is WEAKER than the inherited figure; close to zero edge.
+- T2 regime splits (vr quartiles, prior-day |ret| bins, atr/price quartiles) x 2 setups = 6 slices.
+  TREND-A when vr>=1.5: -0.17R (n=101, 2/10 yrs, both halves negative, 20 separate episodes). TREND11 after a >3% day: -0.36R (n=96).
+- T3 neighbour grid for vr>=1.5 (entry 10:00/10:30/11:00 x stop 0.2/0.25/0.33 x target 2/3R = 90 cells): 10:30 negative in all 12 variants;
+  10:00 and 11:00 ~0. vr 1.3-1.5 band strongly positive (+0.2..+0.45R, n~65) — likely noise, non-monotonic.
+- T4 eval pass rate (v2 = TREND-A + TREND11, $750, done after 1st loss, size <= room-150, 10 days):
+  all starts 34.0% | starts with vr>=1.5: 39% | episode test (start 2 days after first vr>=1.5 day): 8/20 = 40%.
+  SAME days/times/stops but RANDOM direction: 19.8% all, 19.1% high-vol  => v2 direction adds ~+14..20 pts pass rate.
+  $500 risk instead of $750: 25.5% all, 32.6% high-vol (worse).
+  Skip TREND-A when vr>=1.5: 33.3% all, 28.3% high-vol (worse). Skip when vr>=1.4: 32.9% / 23.5%. Skip both >=1.5: 33.2%/33.2%.
+  => DEAD PATH: no vol filter for the eval. Fewer trades = fewer chances; pass rate is variance-driven.
+- Breaches in sim: 0 (size rule). Typical failure = 3 losers -> room too small for even 1 MNQ (~$310 risk at 154-pt stop) -> dead account until timeout.
+
+## 2. Open paths (ranked)
+1. ES 1-min history (another HF dataset / free source) so NQ findings can be checked on ES (required check 3b).
+2. Is TREND11 just a variance adder? Compare v2 vs TREND-A + random-direction 11:00 trade vs TREND-A + 2nd TREND-A-like signal at 11:30.
+3. Size ladder for the eval: $750 first trades, larger after a winner / when room grows (pass rate vs breach), under current wide stops.
+4. News-day rules for 9-20 Nov: CPI Tue 10 Nov 14:30 Berlin (CPI days TREND +0.34R n=15 — keep trading), NVDA earnings ~18 Nov after close (check next-day TREND results on NVDA/mega-cap earnings days).
+5. Fresh-data check (Aug-Nov 2026 via yfinance 5m 60d) of TREND-A vs TREND11 on current regime; plan_forward v1/v2 already logs this live.
+6. Paper bots: Claude-bot setup tags too few trades to judge (weak_S, gapfade_S); swing_v3 event_risk needs 10+ days of calls.
+
+## 3. Forward / scoring
+Plan forward (attempt #1 from 5 Nov): after 6 Nov  v1 -$1,128 (ORB skipped 5 Nov: 426-pt stop; TREND11 -517, -611) | v2 -$109 (TREND-A +1,019; TREND11 -517, -611).
+Claude bot: total -$428 (6 Nov -$85: ABNB gapfade_S -$78, ISRG weak_S ~-$7). Swing total -$2,316.
+event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. Running 1/1. X calls: 0.25 all day 6 Nov (no score yet; need rule for scoring X).
+
+## 4. Usefulness log
+- 2026-11-07 (Sat): systems OK (all workflows green 6 Nov, no Claude positions overnight; swing holds 96 QQQ). Actionable: vol-spike regime (vr 1.54 now) does NOT lower v2 pass odds (39-40% vs 34% overall, random 19%); vol filter/half size both make it worse -> keep v2 at $750, GO for Monday unless news changes. TREND11 weaker than thought (+0.01R, 6/11). CPI Tue 10 Nov 14:30 Berlin.
