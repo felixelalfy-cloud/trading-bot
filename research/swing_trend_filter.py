@@ -41,3 +41,6 @@ for n in [100,150,200,250]:
         w=(core+on.astype(float)).clip(upper=2).shift(1).fillna(0); lev=(w-1).clip(lower=0); cash=(1-w).clip(lower=0)
         ret=(w*r+cash*rf-lev*(rf+0.01/252)-0.0003*w.diff().abs().fillna(0)).fillna(0)
         m(ret,f'MA{n} core x{k} below')
+# 8 Nov 2026: protective-stop retest (daily approx: stopped -> return to stop price, flat rest of day):
+# MA200 + no stop: CAGR 23.1% Sharpe 0.92 maxDD -42% | stop 2%: 17.6% 0.79 -56% | 3%: 19.2% 0.81 -50% | 4%: 19.1% 0.80 -50%
+# -> protective stop removed from swing_v3.py.

@@ -198,7 +198,10 @@ def main():
     log(f"Equity ${equity:,.0f} | sleeve ${sleeve:,.0f} | QQQ now ${have_q:,.0f} ({cur:.2f}x) | BIL ${have_b:,.0f}")
 
     # 6 Nov 2026: protective stop. Cancel yesterday's QQQ stop first (it reserves the shares), re-place it after trading.
-    STOP_PCT = 0.03
+    # 8 Nov 2026: protective stop OFF (STOP_PCT=None). Retest QQQ 2000-2026 daily: 3% stop CAGR 23.1% -> 19.2%,
+    # Sharpe 0.92 -> 0.81, max drop -42% -> -50%; 2% and 4% also worse in every period except ~flat in the last 2y.
+    # Old stops are still cancelled below, so no stale stop stays open.
+    STOP_PCT = None
     if not DRY_RUN:
         for o in tc.get_orders(GetOrdersRequest(status=QueryOrderStatus.OPEN, symbols=["QQQ"])):
             if "stop" in str(o.order_type).lower():
@@ -265,7 +268,7 @@ def main():
             qpos = float(next((p.qty for p in tc.get_all_positions() if p.symbol == "QQQ"), 0) or 0)
         else:
             qpos = round(total * sleeve / price)
-        if abs(qpos) >= 1:
+        if STOP_PCT and abs(qpos) >= 1:
             sp = round(price * (1 - STOP_PCT), 2) if qpos > 0 else round(price * (1 + STOP_PCT), 2)
             sd = OrderSide.SELL if qpos > 0 else OrderSide.BUY
             log(f"Protective stop: {sd.value.upper()} {abs(int(qpos))} QQQ if price hits {sp} (GTC)")
