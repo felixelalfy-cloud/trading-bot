@@ -10,6 +10,7 @@ Target QQQ exposure, as a share of the sleeve:
               START: QQQ closes in the bottom 10% of its day range   (IBS = (close-low)/(high-low) < 0.1)
               END:   the first close above the previous day's high
     total = min(2.0, core + boost)        -> up to 2x the sleeve (= 1x the whole account), on margin
+    8 Nov 2026: core = 0 while QQQ < 200-day average (trend filter).
     6 Nov 2026: X_swing gate (S>2 -> x0.5) + inverse leg (-0.5 short when stressed and in a downtrend), see code
     idle part of the sleeve (if total < 1) -> BIL (T-bills)
 Trades at ~15:54 NY with market orders (a run that starts earlier waits). MOC is off: paper MOC filled only 27/137 on 3 Nov.
@@ -100,7 +101,7 @@ def main():
 
     # daily bars (finished days) + today's bar from 5-min bars + live price
     d = data.get_stock_bars(StockBarsRequest(symbol_or_symbols="QQQ", timeframe=TimeFrame.Day,
-                                             start=now - timedelta(days=90), feed=DataFeed.IEX,
+                                             start=now - timedelta(days=330), feed=DataFeed.IEX,
                                              adjustment=Adjustment.ALL)).df.xs("QQQ", level="symbol")
     d.index = [ts.astimezone(NY).date() for ts in d.index]
     d = d[d.index < today][["high", "low", "close"]]
@@ -118,6 +119,14 @@ def main():
     rets = d["close"].pct_change().dropna().tail(20)
     vol = float(rets.std() * np.sqrt(252))
     core = min(1.0, VOL_TARGET / vol) if vol > 0 else 1.0
+    # 8 Nov 2026: TREND FILTER on the core. QQQ below its 200-day average (incl. today's live price) -> core = 0
+    # (the IBS boost still runs: dip-buying works in downtrends too). Backtest QQQ 2000-2026, costs incl.:
+    # Sharpe 0.82 -> 0.92, max drop -66.6% -> -42.1%, CAGR 23.5% -> 23.1%. Neighbours MA100/150/250 and "core x0.5"
+    # all better than no filter (Sharpe 0.85-0.95, max drop -40..-58%). research/swing_trend_filter.py
+    ma200 = float(d["close"].tail(200).mean()) if len(d) >= 200 else None
+    if ma200 is not None and price < ma200:
+        log(f"TREND FILTER: QQQ {price:.2f} below 200-day avg {ma200:.2f} -> core {core:.2f} -> 0 (IBS boost unaffected)")
+        core = 0.0
     on, since = ibs_state(d.tail(45))
     ibs_today = (price - lo) / (hi - lo) if hi > lo else 0.5
     total = min(MAX_TOTAL, core + (1.0 if on else 0.0))
