@@ -46,19 +46,35 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
 - Firm facts checked 8 Nov (toponefutures.com): Elite Access $39 + Buy-1-Get-1 with code (2 accounts), $35 eval reset, activation on pass 50K = $189, 30-day window.
   Two SEQUENTIAL attempts at ~25% each -> ~44% at least one pass. Do NOT run both accounts at once (copy/multi-account rule risk).
 
-## 2. Open paths (ranked)
-1. NEW idea family for the eval: is there a second setup with its own edge at a time NOT overlapping TREND-A (e.g. 13:30-14:30 NY) to add trades without stacking risk? Check NQ + ES (ES file now known).
-2. Intraday breach risk: model open-trade drawdown vs floor with 4 MNQ on (forward tester does this; sim does not).
-3. Size ladder for the eval: $750 first trades, larger after a winner / when room grows (pass rate vs breach), under current wide stops.
-4. News-day rules for 9-20 Nov: CPI Tue 10 Nov 14:30 Berlin (CPI days TREND +0.34R n=15 — keep trading), NVDA earnings ~18 Nov after close (check next-day TREND results on NVDA/mega-cap earnings days).
-5. Fresh-data check (Aug-Nov 2026 via yfinance 5m 60d) of TREND-A vs TREND11 on current regime; plan_forward v1/v2 already logs this live.
-6. Paper bots: Claude-bot setup tags too few trades to judge (weak_S, gapfade_S); swing_v3 event_risk needs 10+ days of calls.
 
+8 Nov 2026 (chat session, 06:00-07:00 Berlin) - ~90 more cells (battery.py, t3grid.py, port.py, swing_trend_filter.py):
+- NQ battery 2015-25 (cost 1.5 pt): last-30-min momentum (Gao et al.) NEGATIVE t-3.9 (dead, gross ~0); gap fade 0; lunch fade -;
+  open drive +1.7bp ns; overnight long +2.5bp t1.5; after -1%/-2% day long intraday +12/+23bp t1.6/1.8 but QQQ 1999-2014 = 0 -> dead;
+  Monday long +10bp t2.1 10/11 yrs but QQQ 1999-2014 -5.9bp -> dead (multiple testing).
+- PM trend at 13:30 (move from open >=0.5% + VWAP side, hold to close): all 36 grid cells positive, 13:30 0.5% +6.7bp t3.05, Sharpe 0.95 alone,
+  corr to B&H 0; BUT fresh QQQ 1h (Jul 2025-Nov 2026, n~150) -3.5bp t-0.9 and 2024 negative -> NOT adopted. Re-check after 6 more months.
+- Eval size ladders (q3 sim): none beat flat $750 (25.3%): up after +1000 24.3%, start 1000 25.0% but breach 3.2%, flat 1000 25.5% breach 3.7%,
+  flat 500 20.2%. DEAD path.
+- NVDA earnings next day: TREND-A +0.24R n=17, TREND11 -0.18R n=33 (tiny) -> trade normally.
+- SWING (QQQ daily 2000-2026, costs 3bp + margin): v3 23.6%/yr Sharpe 0.82 maxDD -67%; + core=0 below 200d MA: 23.1% 0.92 -42%
+  (MA100/150/250, x0.5 all better; SPY 0.75->0.92; both halves; ibs 0.05-0.20 and vt 0.15-0.25 neighbours 0.79-0.94; no-margin cap 1.0: 18.1% 0.87 -35%).
+  B&H QQQ 8.3% 0.43 -83%. ADOPTED in swing_v3.py (8 Nov).
+  3% protective stop (added 6 Nov): CAGR 23.1->19.2, Sharpe 0.92->0.81, maxDD -42->-50; 2%/4% also worse -> REMOVED.
+  With X_swing+inverse (2002-26, VXN): MA200+X 26.2% Sharpe 1.14 maxDD -29% vs old live (no MA, X) 28.5% 1.05 -38%. Keep X_swing.
+
+## 2. Open paths (ranked)
+1. Swing: forward-track the new MA200 version vs backtest weekly; real-money candidate = no-margin version (cap 1.0) on IBKR with fractional QQQ, after 2-3 months of paper matching the backtest.
+2. Eval: second setup that does not stack on TREND-A. PM13:30 failed fresh data; next try ES-confirmed afternoon variants or a 12:00 setup only on days WITHOUT a TREND-A signal.
+3. Claude bot: judge only forward (needs 60+ trades); compare per setup tag vs swing; if it stays <= 0 after 60 trades, shrink its sleeve.
+4. Swing: test IBS boost on SPY as a 2nd sleeve (SPY v3+MA200 Sharpe 0.92) for diversification.
+5. Intraday breach risk with 4 MNQ open (forward tester covers it; sim does not).
+6. Re-test PM13:30 in May 2027 with 6 more months of fresh data.
 ## 3. Forward / scoring
 Plan forward (no trading 7-8 Nov weekend; attempt #1 from 5 Nov): after 6 Nov  v1 -$1,128 (ORB skipped 5 Nov: 426-pt stop; TREND11 -517, -611) | v2 -$109 (TREND-A +1,019; TREND11 -517, -611).
 Claude bot: total -$428 (6 Nov -$85: ABNB gapfade_S -$78, ISRG weak_S ~-$7). Swing total -$2,316.
 event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. Running 1/1. X calls: 0.25 all day 6 Nov (no score yet; need rule for scoring X).
 
 ## 4. Usefulness log
+- 2026-11-08 (chat): ACTIONABLE: swing_v3 got a 200d trend filter and lost the 3% stop (both multi-year tested). No new NQ eval edge (PM13:30 failed fresh), size ladders dead.
 - 2026-11-07 (Sat): systems OK (all workflows green 6 Nov, no Claude positions overnight; swing holds 96 QQQ). Actionable: vol-spike regime (vr 1.54 now) does NOT lower v2 pass odds (39-40% vs 34% overall, random 19%); vol filter/half size both make it worse -> keep v2 at $750, GO for Monday unless news changes. TREND11 weaker than thought (+0.01R, 6/11). CPI Tue 10 Nov 14:30 Berlin.
 - 2026-11-08 (Sun): systems OK (no runs on weekend, all green Fri). Actionable: realistic v2 pass odds are ~25% (random ~20%), not 37% - TREND11 mostly stacks onto an open TREND-A. No variant beats plain v2 $750. GO Monday with v2, 2 MNQ (154-pt stop). ES data found (2020-24): TREND-A weakly confirmed.
