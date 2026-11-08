@@ -23,18 +23,31 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
   => DEAD PATH: no vol filter for the eval. Fewer trades = fewer chances; pass rate is variance-driven.
 - Breaches in sim: 0 (size rule). Typical failure = 3 losers -> room too small for even 1 MNQ (~$310 risk at 154-pt stop) -> dead account until timeout.
 
+8 Nov 2026 (run 2) — ~25 more cells (total ~125 own + inherited). Scripts t2/q1/q2/q3/fresh/es.py.
+- OVERLAP: on 688 of 833 days with both signals, TREND-A is STILL OPEN at 11:00 and TREND11 is the SAME side (0 opposite) -> TREND11 is mostly an add-on.
+  TREND11 same side as A +0.10R (805, 8/11 yrs); opposite -0.32R (n=28); on days without A -0.03R (1258, 3/11 yrs).
+- REALISTIC pass sim (overlap; B sized on room minus A's open risk; done-after-loss only blocks new entries):
+  v2 $750 = 25.3% pass / 0.7% breach (15-20 23.6%, 21-25 27.4%). The old 34-37% was a sequential-sim artefact.
+  RANDOM direction, same times/stops: 18-22%. => v2 edge adds ~+5 pts.
+  Variants (all worse or equal): skip B if A open 21.3%; B only on A days 24.4% (0 breach); B half if A open 23.5%; A only 9.8%;
+  A $1000 + B $750 25.5% but breach 2%; A $1200 no add 24.7%; A $1500 only 22.4%. => keep v2 $750 as is. DEAD: size/variant tweaks.
+- Fresh data yfinance 28 Aug-6 Nov 2026: TREND-A -0.15R n=17, TREND11 +0.23R n=29 (tiny samples, not a signal). ATR10 616 pts -> stop 154 -> 2 MNQ.
+- ES check (HF Khanhpham1992/es-futures-1m, 2020-11..2024-07, only 458 full days, cost 0.5 pt): TREND-A 0.4% +0.03R n=105 (2/4 yrs);
+  scaled 0.3% +0.13R n=142 (4/4 yrs); TREND11 -0.02R n=344. => TREND-A weakly confirmed on ES; TREND11 alone not.
+
 ## 2. Open paths (ranked)
-1. ES 1-min history (another HF dataset / free source) so NQ findings can be checked on ES (required check 3b).
-2. Is TREND11 just a variance adder? Compare v2 vs TREND-A + random-direction 11:00 trade vs TREND-A + 2nd TREND-A-like signal at 11:30.
+1. NEW idea family for the eval: is there a second setup with its own edge at a time NOT overlapping TREND-A (e.g. 13:30-14:30 NY) to add trades without stacking risk? Check NQ + ES (ES file now known).
+2. Intraday breach risk: model open-trade drawdown vs floor with 4 MNQ on (forward tester does this; sim does not).
 3. Size ladder for the eval: $750 first trades, larger after a winner / when room grows (pass rate vs breach), under current wide stops.
 4. News-day rules for 9-20 Nov: CPI Tue 10 Nov 14:30 Berlin (CPI days TREND +0.34R n=15 — keep trading), NVDA earnings ~18 Nov after close (check next-day TREND results on NVDA/mega-cap earnings days).
 5. Fresh-data check (Aug-Nov 2026 via yfinance 5m 60d) of TREND-A vs TREND11 on current regime; plan_forward v1/v2 already logs this live.
 6. Paper bots: Claude-bot setup tags too few trades to judge (weak_S, gapfade_S); swing_v3 event_risk needs 10+ days of calls.
 
 ## 3. Forward / scoring
-Plan forward (attempt #1 from 5 Nov): after 6 Nov  v1 -$1,128 (ORB skipped 5 Nov: 426-pt stop; TREND11 -517, -611) | v2 -$109 (TREND-A +1,019; TREND11 -517, -611).
+Plan forward (no trading 7-8 Nov weekend; attempt #1 from 5 Nov): after 6 Nov  v1 -$1,128 (ORB skipped 5 Nov: 426-pt stop; TREND11 -517, -611) | v2 -$109 (TREND-A +1,019; TREND11 -517, -611).
 Claude bot: total -$428 (6 Nov -$85: ABNB gapfade_S -$78, ISRG weak_S ~-$7). Swing total -$2,316.
 event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. Running 1/1. X calls: 0.25 all day 6 Nov (no score yet; need rule for scoring X).
 
 ## 4. Usefulness log
 - 2026-11-07 (Sat): systems OK (all workflows green 6 Nov, no Claude positions overnight; swing holds 96 QQQ). Actionable: vol-spike regime (vr 1.54 now) does NOT lower v2 pass odds (39-40% vs 34% overall, random 19%); vol filter/half size both make it worse -> keep v2 at $750, GO for Monday unless news changes. TREND11 weaker than thought (+0.01R, 6/11). CPI Tue 10 Nov 14:30 Berlin.
+- 2026-11-08 (Sun): systems OK (no runs on weekend, all green Fri). Actionable: realistic v2 pass odds are ~25% (random ~20%), not 37% - TREND11 mostly stacks onto an open TREND-A. No variant beats plain v2 $750. GO Monday with v2, 2 MNQ (154-pt stop). ES data found (2020-24): TREND-A weakly confirmed.
