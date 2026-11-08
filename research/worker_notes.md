@@ -35,6 +35,17 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
 - ES check (HF Khanhpham1992/es-futures-1m, 2020-11..2024-07, only 458 full days, cost 0.5 pt): TREND-A 0.4% +0.03R n=105 (2/4 yrs);
   scaled 0.3% +0.13R n=142 (4/4 yrs); TREND11 -0.02R n=344. => TREND-A weakly confirmed on ES; TREND11 alone not.
 
+
+8 Nov 2026 (chat session, 05:30 Berlin) - scen.py + window test (~13 cells):
+- Monday-scenario test of v2 on ANALOG days (a -3% NQ day in prior 3 sessions AND vr>=1.3; n=82 days, ~13 episodes, 2015-2025):
+  v2 -0.07R/day (all days +0.06R); TREND-A -0.10R (n=47), TREND11 -0.02R (n=66); both lose on 23% of days (all days 14%) -> ~-$1,500 days more common.
+  Worst analog scenarios: morning move then reversal -1.39R/day (n=5), gap down V -1.07R (n=7), chop -0.82R (n=7). Best: flat open trend up +0.80R (n=8).
+  Tiny samples. NOT a reason to change rules (vol filters already tested worse for pass rate, see 7 Nov). Use as expectation-setting only.
+- Window length (firm allows 30 calendar days, plan uses 10 trading): v2 pass 10d 25.4% | 15d 27.2% | 21d 27.4% (random 19-21%), breach 0.7% all.
+  => longer window adds ~2 pts only; most fails are "dead account" (room too small for 1 MNQ), not timeouts.
+- Firm facts checked 8 Nov (toponefutures.com): Elite Access $39 + Buy-1-Get-1 with code (2 accounts), $35 eval reset, activation on pass 50K = $189, 30-day window.
+  Two SEQUENTIAL attempts at ~25% each -> ~44% at least one pass. Do NOT run both accounts at once (copy/multi-account rule risk).
+
 ## 2. Open paths (ranked)
 1. NEW idea family for the eval: is there a second setup with its own edge at a time NOT overlapping TREND-A (e.g. 13:30-14:30 NY) to add trades without stacking risk? Check NQ + ES (ES file now known).
 2. Intraday breach risk: model open-trade drawdown vs floor with 4 MNQ on (forward tester does this; sim does not).
