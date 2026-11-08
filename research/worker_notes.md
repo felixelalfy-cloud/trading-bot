@@ -62,6 +62,13 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
   3% protective stop (added 6 Nov): CAGR 23.1->19.2, Sharpe 0.92->0.81, maxDD -42->-50; 2%/4% also worse -> REMOVED.
   With X_swing+inverse (2002-26, VXN): MA200+X 26.2% Sharpe 1.14 maxDD -29% vs old live (no MA, X) 28.5% 1.05 -38%. Keep X_swing.
 
+
+8 Nov 2026 (chat, 08:00) - eval-legal overnight + no-TREND-A afternoon:
+- Top One rule (official help): flat by 4:10 PM ET (auto-close ~4:00), trading resumes 18:00 ET -> holding 18:00 -> next day is LEGAL within one trading day.
+- NQ long windows 2015-25, cost 2 pt: 18:01->09:29 +1.55bp t1.1, 2021-25 -0.44bp (dead); 18:01->02:59 +1.1bp t1.1; 03:00->09:29 -2.4bp t-2.2 (short side ~+0.8bp after costs: dead); 20:00->09:29 +0.7bp. No eval-usable overnight edge.
+- PM13:30 only on days WITHOUT a TREND-A signal: NQ th0.5% n=457 +7.9bp t2.5 8/11 yrs; QQQ fresh n=63 -0.3bp (flat, not negative). Candidate for a zero-cost forward log, not for real use.
+- Claude bot so far: 3 active days +218 / -561 / -85 = -428 (too few trades to judge).
+
 ## 2. Open paths (ranked)
 1. Swing: forward-track the new MA200 version vs backtest weekly; real-money candidate = no-margin version (cap 1.0) on IBKR with fractional QQQ, after 2-3 months of paper matching the backtest.
 2. Eval: second setup that does not stack on TREND-A. PM13:30 failed fresh data; next try ES-confirmed afternoon variants or a 12:00 setup only on days WITHOUT a TREND-A signal.
@@ -69,6 +76,7 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
 4. Swing: test IBS boost on SPY as a 2nd sleeve (SPY v3+MA200 Sharpe 0.92) for diversification.
 5. Intraday breach risk with 4 MNQ open (forward tester covers it; sim does not).
 6. Re-test PM13:30 in May 2027 with 6 more months of fresh data.
+7. Forward-log PM13:30 (no-TREND-A days only) daily in plan_forward (zero cost).
 ## 3. Forward / scoring
 Plan forward (no trading 7-8 Nov weekend; attempt #1 from 5 Nov): after 6 Nov  v1 -$1,128 (ORB skipped 5 Nov: 426-pt stop; TREND11 -517, -611) | v2 -$109 (TREND-A +1,019; TREND11 -517, -611).
 Claude bot: total -$428 (6 Nov -$85: ABNB gapfade_S -$78, ISRG weak_S ~-$7). Swing total -$2,316.
