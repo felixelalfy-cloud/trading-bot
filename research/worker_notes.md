@@ -69,6 +69,14 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
 - PM13:30 only on days WITHOUT a TREND-A signal: NQ th0.5% n=457 +7.9bp t2.5 8/11 yrs; QQQ fresh n=63 -0.3bp (flat, not negative). Candidate for a zero-cost forward log, not for real use.
 - Claude bot so far: 3 active days +218 / -561 / -85 = -428 (too few trades to judge).
 
+
+8 Nov 2026 (chat, 08:30) - paths 2+6:
+- PATH2 fresh NQ 5m (31 Aug-6 Nov 2026): PM13:30 on no-TREND-A days n=9, -17.8 pts avg, total -160 pts. Stays NOT adopted.
+- PATH6 funded Elite Access 50K sim (v2 daily R 2015-25, EOD DD $2,000 locking at +$100, DLL $1,000 soft, buffer $2,000 + $500 min,
+  5 days >= $250, best day <= 40% of profit, 60-day horizon): risk $300 -> first payout 34% (breach 61%), $500 26%, $750 31% (breach 67%),
+  avg first payout ~$1,700-2,000 gross. Per account (pass 25%): EV ~ +$70 if activation $189; ~ -$6 if activation $499 (sources disagree -> check at checkout).
+- Austria: not on Top One restricted list (Armenia -> Azerbaijan, no Austria). Never use a VPN.
+
 ## 2. Open paths (ranked)
 1. Swing: forward-track the new MA200 version vs backtest weekly; real-money candidate = no-margin version (cap 1.0) on IBKR with fractional QQQ, after 2-3 months of paper matching the backtest.
 2. Eval: second setup that does not stack on TREND-A. PM13:30 failed fresh data; next try ES-confirmed afternoon variants or a 12:00 setup only on days WITHOUT a TREND-A signal.
