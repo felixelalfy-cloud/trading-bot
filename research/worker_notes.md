@@ -114,3 +114,17 @@ event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. Running 1/1. X calls:
   Fresh NQ 5m Sep 15-Nov 6: TREND-A -0.14R n17, PRE10:00 -0.05R n13, TREND11 +0.13R n28 (tiny). Not adopted as a change; offered as a practical alternative.
 - Firm check 9 Nov (search only, site fetch not possible in session): Elite Access $39 any size, activation 25K $139 / 50K $189, 30 days, no DLL in eval,
   max 3 minis/30 micros (50K), funded DLL $1,000 soft, 40% consistency, 5 profitable days >= $250, buffer, close by 16:10 ET (auto ~16:00), NO bots/EAs (manual only).
+
+9 Nov 2026 (chat, 08:15-08:30 Berlin) - chop.py/chop2.py/fade.py/tradeoff.py + ES check (~70 cells):
+- Entry-time chop detectors (NQ 2015-25): efficiency ratio ER = |close-open| / sum|5m moves| since 9:30 is monotonic for both setups.
+  TREND-A: ER q1 -0.08R, q4 +0.34R (both halves). TREND11: <=1 VWAP cross +0.13R, >=4 crosses -0.06R. Trades in gap direction better (A +0.24 vs +0.03).
+- Filters raise R/trade but usually LOWER pass rate (fewer trades). Exception: A ER>=0.36 (pass 25.3->26.5%).
+- ADOPTED as paper variant v3 (PLAN=v3, logs/plan_forward_v3.md, from 9 Nov): TREND-A only if ER>=0.36; TREND11 only if <=4 VWAP crosses (9:30 RTH VWAP).
+  10-yr: pass 27.5% / breach 0.3% vs v2 25.3% / 0.7%; 15-20 26.7 vs 23.6; 21-25 28.4 vs 27.4; neighbours (ER .30-.42, vx 3-5) 24.9-27.8%.
+  Flat-open chop days: -$357/day vs v2 -$457. ES 2020-24 (independent): TREND-A ER>=.36 +0.23R vs <.36 -0.10R; TREND11 vx>4 -0.36R (n60) vs <=4 +0.04R.
+  NOT re-measured vs random direction with filters. Thresholds chosen in-sample -> expect less live.
+- DEAD: VWAP fade on low-ER mornings (10:30/11:00/11:30, 36 cells): negative or inconsistent.
+- FRESH WARNING: forward sim 15 Sep-6 Nov 2026 (yfinance 5m): v2 and v3 both 0/3 passes (timeouts -$793, -$1,750/-$1,793, +$275), 4th attempt -$1.1k/-$1.2k.
+  0/3 at a true 25% pass rate has ~42% probability -> not proof the plan is broken, but no live evidence it works.
+- tools/eval_helper_v3.pine: TradingView indicator (9:30 VWAP, ER, VWAP crosses, stop, MNQ, v3 labels at 10:30/11:00 NY). Untested in TradingView.
+- Open path added: blind replay of the Claude bot on post-knowledge-cutoff days (Jul-Oct 2026) with point-in-time info only.

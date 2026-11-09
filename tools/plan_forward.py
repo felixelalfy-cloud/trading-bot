@@ -12,8 +12,10 @@ VAR = os.environ.get("PLAN", "v1")   # v1 = ORB30 + TREND11 ; v2 = TREND-A (10:3
 SUF = "" if VAR == "v1" else "_" + VAR
 if VAR == "v2live":   # 9 Nov 2026: exact shadow of Felix's REAL eval (bought 9 Nov): same rules as v2, attempt starts 9 Nov
     VAR, FIRST = "v2", dt.date(2026, 11, 9)
+if VAR == "v3":       # 9 Nov 2026: v2 + chop filters (TREND-A only if efficiency ratio >= 0.36; TREND11 only if <= 4 VWAP crosses)
+    FIRST = dt.date(2026, 11, 9)
 S = f"state/plan_forward{SUF}.json"; L = f"logs/plan_forward{SUF}.md"
-TITLE = "ORB30 + TREND11" if VAR == "v1" else ("TREND-A 10:30 + TREND11 (v2: ORB30 dropped, no edge over 10 years)" + (" | SHADOW of the real eval started 9 Nov" if SUF == "_v2live" else ""))
+TITLE = "v3 = v2 + chop filters (TREND-A only if ER>=0.36, TREND11 only if <=4 VWAP crosses)" if VAR == "v3" else "ORB30 + TREND11" if VAR == "v1" else ("TREND-A 10:30 + TREND11 (v2: ORB30 dropped, no edge over 10 years)" + (" | SHADOW of the real eval started 9 Nov" if SUF == "_v2live" else ""))
 x = yf.download("NQ=F", period="60d", interval="5m", progress=False, auto_adjust=False)
 x.columns = [c[0] for c in x.columns]; x.index = x.index.tz_convert("America/New_York")
 r = x.between_time("09:30", "15:55")
@@ -42,11 +44,17 @@ def day_sim(d, bal, floor):
         b = g.iloc[i]
         if not lost and t[i] == "11:00":
             c_, v = g.Close.iloc[i - 1], vw.iloc[i - 1]; side = 1 if (c_ > o and c_ > v) else (-1 if (c_ < o and c_ < v) else 0)
+            if side and VAR == "v3":
+                cc, vv = g.Close.iloc[:i].values, vw.iloc[:i].values; sd = np.sign(cc - vv)
+                if int((np.diff(sd) != 0).sum()) > 4: log.append(f"{d} TREND11 skipped (chop filter: >4 VWAP crosses)"); side = 0
             if side: s_ = 0.25 * atr; enter("TREND11", side, b.Open, b.Open - side * s_, b.Open + side * 3 * s_, i)
-        if VAR == "v2" and not lost and t[i] == "10:30":
+        if VAR in ("v2", "v3") and not lost and t[i] == "10:30":
             # TREND-A: at 10:30 NY, move from the open >= 0.4% and price on that side of VWAP; stop 0.25 x range, 2R
             c_, v = g.Close.iloc[i - 1], vw.iloc[i - 1]; mv = c_ / o - 1
             side = 1 if (mv >= 0.004 and c_ > v) else (-1 if (mv <= -0.004 and c_ < v) else 0)
+            if side and VAR == "v3":
+                cc = g.Close.iloc[:i].values; er = abs(cc[-1] - o) / max(np.abs(np.diff(np.r_[o, cc])).sum(), 1e-9)
+                if er < 0.36: log.append(f"{d} TREND-A skipped (chop filter: ER {er:.2f} < 0.36)"); side = 0
             if side: s_ = 0.25 * atr; enter("TREND-A", side, b.Open, b.Open - side * s_, b.Open + side * 2 * s_, i)
         if VAR == "v1" and not lost and not orb_done and 6 <= i - 1 < i12:
             cp = g.Close.iloc[i - 1]
