@@ -113,3 +113,11 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - No trade: BABA/PDD weak_S (right at VWAP, early; recheck midday), MSFT/GE/LOW gapfade_S (fading a strong broad rally, not yet below VWAP enough), MSTR gapfade_L (crypto, no thesis).
 - NQ: buy limit 27515 at VWAP (stop 27395, tgt 27755, $300) [trend]; buy stop 27700 above OR high (stop 27560, tgt 27980, $250) [orb]. Small: room to floor $1,367.
 - Context: strong rally. QQQ +2.5%, SPY +1.7%, IWM +2.0%, all above VWAP. AMD/AMAT +8.5%, AVGO +6.7%; NVDA -4.5% (gap -7.9%). Data ~15 min delayed. Local clone was stale (divergent); reset to origin/main.
+
+### 2026-11-09 11:52 NY
+- X 0.33 (news 1.0: relief rally after last week's AI rout; data stressed: big gap, VXN high). event_risk 0.25 down: CPI Tue 08:30, Dec hike ~80% priced (Polymarket no-change 19.5%); NVDA/Huang probe follow-ups possible. No event mode. Swing mult 0.75, no inverse.
+- NVDA long (09:52, filled ~177.43) now ~flat; stock fell back to VWAP, new 20d low, last hour -1.6%: lagging the chip rally on its own news. Stop 174.30 stays (can't move).
+- BABA: sell market, stop 106.74, target 103.14, base $300. [weak_S] -3.6% vs QQQ +3.1% (RS -5.7), below VWAP midday.
+- No trade: PDD (same China theme, one is enough), INTU/WMT/DKNG weak_S (sitting on VWAP, RS only -3). No momentum longs in the chip rally (losing setup).
+- NQ: buy limit 27770 at VWAP (stop 27650, tgt 28010, $200) [trend]; buy stop 28040 above HOD (stop 27920, tgt 28280, $200) [trend]. 09:52 ideas: VWAP buy 27515 probably not touched; ORB buy stop 27700 likely filled.
+- Context: QQQ +3.1%, SPY +2.1%, IWM +2.8%, all just above VWAP. AMAT/AMD +11%, MRVL +10%; NVDA -5.3%. Data ~15 min delayed.

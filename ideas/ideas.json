@@ -1,5 +1,5 @@
 {
-  "written_at": "2026-11-09T09:56:00-05:00",
+  "written_at": "2026-11-09T11:57:00-05:00",
   "ideas": [
     {
       "id": "nvda0952",
@@ -11,6 +11,17 @@
       "risk_usd": 300,
       "valid_until": "11:00",
       "reason": "[gapfade_L] gap -7.9% on Huang probe headline (not earnings), reclaimed VWAP 174.6 (+2% above) while chips +6-8% and QQQ +2.5%. Stop below VWAP, target ~prev close gap fill (~2R+). Small: headline risk."
+    },
+    {
+      "id": "baba1152",
+      "symbol": "BABA",
+      "side": "sell",
+      "entry_type": "market",
+      "stop": 106.74,
+      "target": 103.14,
+      "risk_usd": 300,
+      "valid_until": "13:30",
+      "reason": "[weak_S] -3.6% on a +3% QQQ day (RS -5.7), below VWAP 106.0 at midday; China ADRs weak (PDD too). Stop 0.5 ATR above VWAP, target 2R. Data-collection size."
     }
   ],
   "cancel": []
