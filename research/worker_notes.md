@@ -105,3 +105,12 @@ event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. Running 1/1. X calls:
 - 2026-11-08 (chat): ACTIONABLE: swing_v3 got a 200d trend filter and lost the 3% stop (both multi-year tested). No new NQ eval edge (PM13:30 failed fresh), size ladders dead.
 - 2026-11-07 (Sat): systems OK (all workflows green 6 Nov, no Claude positions overnight; swing holds 96 QQQ). Actionable: vol-spike regime (vr 1.54 now) does NOT lower v2 pass odds (39-40% vs 34% overall, random 19%); vol filter/half size both make it worse -> keep v2 at $750, GO for Monday unless news changes. TREND11 weaker than thought (+0.01R, 6/11). CPI Tue 10 Nov 14:30 Berlin.
 - 2026-11-08 (Sun): systems OK (no runs on weekend, all green Fri). Actionable: realistic v2 pass odds are ~25% (random ~20%), not 37% - TREND11 mostly stacks onto an open TREND-A. No variant beats plain v2 $750. GO Monday with v2, 2 MNQ (154-pt stop). ES data found (2020-24): TREND-A weakly confirmed.
+
+9 Nov 2026 (chat session, 08:00 Berlin) - scen25.py + classtime.py/ct2.py (~45 cells):
+- 25 scenarios (5 gap buckets x 5 open->close buckets, NQ 2015-25): v2 wins on strong trend days (+0.65..+1.95R), loses on chop (-0.5..-1.25R);
+  flat open + chop = 17% of days, -0.70R. Post-crash analogs n=82 -0.07R/day (tiny cells).
+- PRE-CLASS entry (his classes start 16:00 Berlin Mon-Thu): A at 10:00 NY th0.3% 3R + TREND11 = pass 25.7% / breach 0.3% vs v2 25.3% / 0.7%;
+  09:55 th0.3 3R +B 26.3%; neighbours 25.4-26.3%. Random 17.5-21%. Single-trade-only variants 7-22% (too few trades). => timing-NEUTRAL option, not an edge.
+  Fresh NQ 5m Sep 15-Nov 6: TREND-A -0.14R n17, PRE10:00 -0.05R n13, TREND11 +0.13R n28 (tiny). Not adopted as a change; offered as a practical alternative.
+- Firm check 9 Nov (search only, site fetch not possible in session): Elite Access $39 any size, activation 25K $139 / 50K $189, 30 days, no DLL in eval,
+  max 3 minis/30 micros (50K), funded DLL $1,000 soft, 40% consistency, 5 profitable days >= $250, buffer, close by 16:10 ET (auto ~16:00), NO bots/EAs (manual only).
