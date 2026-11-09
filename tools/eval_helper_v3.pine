@@ -2,7 +2,7 @@
 // Felix eval helper v3 (Top One 50K, MNQ). Use on a 5-minute NQ or MNQ chart.
 // Shows: VWAP from the 9:30 NY open (NOT TradingView's default 18:00 VWAP), efficiency ratio (ER),
 // VWAP crosses since 9:30, move from the open, stop size and contracts at $750 risk,
-// and the plan v3 signal at 10:30 NY (TREND-A) and 11:00 NY (TREND11).
+// and the plan v3s signal (VWAP-cross filters) at 10:30 NY (TREND-A) and 11:00 NY (TREND11).
 indicator("Eval helper v3 (Felix)", overlay=true, max_labels_count=50)
 
 inS = not na(time(timeframe.period, "0930-1600", "America/New_York"))
@@ -59,8 +59,8 @@ isA = inS and hm == 1025   // this bar closes at 10:30 NY = 16:30 Berlin
 isB = inS and hm == 1055   // this bar closes at 11:00 NY = 17:00 Berlin
 
 if isA
-    sigA = mv >= 0.004 and close > rv and er >= 0.36 ? "BUY" : mv <= -0.004 and close < rv and er >= 0.36 ? "SELL" : "NO TRADE"
-    label.new(bar_index, high, "TREND-A: " + sigA + "\nER " + str.tostring(er, "#.##") + " (need >= 0.36)\nmove " + str.tostring(mv * 100, "#.##") + "%\nstop " + str.tostring(stopPts, "#") + " pts, tgt 2R\n" + str.tostring(contracts) + " MNQ", color=sigA == "NO TRADE" ? color.gray : sigA == "BUY" ? color.green : color.red, textcolor=color.white, size=size.small)
+    sigA = mv >= 0.004 and close > rv and crosses <= 2 ? "BUY" : mv <= -0.004 and close < rv and crosses <= 2 ? "SELL" : "NO TRADE"
+    label.new(bar_index, high, "TREND-A: " + sigA + "\nVWAP crosses " + str.tostring(crosses) + " (max 2)\nmove " + str.tostring(mv * 100, "#.##") + "%\nstop " + str.tostring(stopPts, "#") + " pts, tgt 2R\n" + str.tostring(contracts) + " MNQ", color=sigA == "NO TRADE" ? color.gray : sigA == "BUY" ? color.green : color.red, textcolor=color.white, size=size.small)
 
 if isB
     sigB = close > dayO and close > rv and crosses <= 4 ? "BUY" : close < dayO and close < rv and crosses <= 4 ? "SELL" : "NO TRADE"
@@ -70,9 +70,9 @@ var tbl = table.new(position.top_right, 2, 6, bgcolor=color.new(color.black, 15)
 if barstate.islast
     table.cell(tbl, 0, 0, "Move from 9:30 open", text_color=color.white)
     table.cell(tbl, 1, 0, na(mv) ? "-" : str.tostring(mv * 100, "#.##") + "%", text_color=color.white)
-    table.cell(tbl, 0, 1, "ER (A needs >= 0.36)", text_color=color.white)
+    table.cell(tbl, 0, 1, "ER (info only)", text_color=color.white)
     table.cell(tbl, 1, 1, na(er) ? "-" : str.tostring(er, "#.##"), text_color=color.white)
-    table.cell(tbl, 0, 2, "VWAP crosses (B max 4)", text_color=color.white)
+    table.cell(tbl, 0, 2, "VWAP crosses (A max 2, B max 4)", text_color=color.white)
     table.cell(tbl, 1, 2, str.tostring(crosses), text_color=color.white)
     table.cell(tbl, 0, 3, "Price vs 9:30 VWAP", text_color=color.white)
     table.cell(tbl, 1, 3, side > 0 ? "above" : side < 0 ? "below" : "-", text_color=color.white)

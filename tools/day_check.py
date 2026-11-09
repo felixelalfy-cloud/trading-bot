@@ -39,8 +39,8 @@ for name, at, tgt_r in (("TREND-A", "10:30", 2), ("TREND11", "11:00", 3)):
     pos = "above" if c[-1] > vv[-1] else "below"
     if name == "TREND-A":
         side = 1 if (mv >= 0.004 and c[-1] > vv[-1]) else (-1 if (mv <= -0.004 and c[-1] < vv[-1]) else 0)
-        why = f"move {mv*100:+.2f}% (need +-0.40%), price {pos} VWAP, ER {er:.2f} (need >= 0.36)"
-        if side and er < 0.36: side = 0; why += " -> FILTERED (chop)"
+        why = f"move {mv*100:+.2f}% (need +-0.40%), price {pos} VWAP, VWAP crosses {crosses} (max 2), ER {er:.2f} (info)"
+        if side and crosses > 2: side = 0; why += " -> FILTERED (chop)"
     else:
         side = 1 if (c[-1] > o and c[-1] > vv[-1]) else (-1 if (c[-1] < o and c[-1] < vv[-1]) else 0)
         why = f"price {'above' if c[-1] > o else 'below'} open, {pos} VWAP, VWAP crosses {crosses} (max 4)"
