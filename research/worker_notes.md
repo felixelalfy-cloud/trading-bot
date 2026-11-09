@@ -77,6 +77,15 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
   avg first payout ~$1,700-2,000 gross. Per account (pass 25%): EV ~ +$70 if activation $189; ~ -$6 if activation $499 (sources disagree -> check at checkout).
 - Austria: not on Top One restricted list (Armenia -> Azerbaijan, no Austria). Never use a VPN.
 
+
+9 Nov 2026 (run 3, 04:47) - news830.py (~12 cells: data-day split x 2 setups, shock tercile, weekday):
+- 8:30 ET data days detected from NQ 1-min (08:30 bar volume >= 3x pre-8:30 mean; 21% of days; catches all 2024-25 CPI/PPI dates).
+  TREND-A: data days +0.145R n=231 (9/11 yrs) vs other +0.129R. Big shock top 1/3 +0.205R n=76. TREND11: data days +0.083R vs other -0.005R.
+  Real CPI dates 2024-25: TREND-A +0.45R n=9, TREND11 +0.13R n=12. PPI: +0.48R n=6 / +0.15R n=13.
+  Post-hoc weekday split: TREND-A on Tue/Wed data days -0.19R n=66 (3/10 yrs, halves +0.20 / -0.31) - not robust; mid-month Tue-Thu -0.02R n=67.
+  => NO CPI/PPI skip rule. Trade CPI Tue 10 Nov and PPI Fri 13 Nov normally (release is 14:30 Berlin, before any entry). DEAD: news-day filters.
+- ADDED (paper): PLAN=v2live in tools/plan_forward.py + eval_forward.yml = exact shadow of the real eval from 9 Nov (logs/plan_forward_v2live.md).
+
 ## 2. Open paths (ranked)
 1. Swing: forward-track the new MA200 version vs backtest weekly; real-money candidate = no-margin version (cap 1.0) on IBKR with fractional QQQ, after 2-3 months of paper matching the backtest.
 2. Eval: second setup that does not stack on TREND-A. PM13:30 failed fresh data; next try ES-confirmed afternoon variants or a 12:00 setup only on days WITHOUT a TREND-A signal.
@@ -85,12 +94,14 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
 5. Intraday breach risk with 4 MNQ open (forward tester covers it; sim does not).
 6. Re-test PM13:30 in May 2027 with 6 more months of fresh data.
 7. Forward-log PM13:30 (no-TREND-A days only) daily in plan_forward (zero cost).
+8. Compare his REAL eval fills each day vs logs/plan_forward_v2live.md (slippage, missed entries due to classes 16-18 Berlin).
 ## 3. Forward / scoring
 Plan forward (no trading 7-8 Nov weekend; attempt #1 from 5 Nov): after 6 Nov  v1 -$1,128 (ORB skipped 5 Nov: 426-pt stop; TREND11 -517, -611) | v2 -$109 (TREND-A +1,019; TREND11 -517, -611).
 Claude bot: total -$428 (6 Nov -$85: ABNB gapfade_S -$78, ISRG weak_S ~-$7). Swing total -$2,316.
 event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. Running 1/1. X calls: 0.25 all day 6 Nov (no score yet; need rule for scoring X).
 
 ## 4. Usefulness log
+- 2026-11-09 (Mon): systems OK (all green Fri; weekend only 2 manual swing dry runs; swing will SELL ~21 QQQ Mon close: new MA200 filter, QQQ 657 < 680). Actionable: CPI/PPI days are NOT worse for v2 (CPI dates 2024-25 TREND-A +0.45R n=9) -> trade normally; added v2live shadow of the real eval. ATR10 616 -> stop 154 -> 2 MNQ.
 - 2026-11-08 (chat): ACTIONABLE: swing_v3 got a 200d trend filter and lost the 3% stop (both multi-year tested). No new NQ eval edge (PM13:30 failed fresh), size ladders dead.
 - 2026-11-07 (Sat): systems OK (all workflows green 6 Nov, no Claude positions overnight; swing holds 96 QQQ). Actionable: vol-spike regime (vr 1.54 now) does NOT lower v2 pass odds (39-40% vs 34% overall, random 19%); vol filter/half size both make it worse -> keep v2 at $750, GO for Monday unless news changes. TREND11 weaker than thought (+0.01R, 6/11). CPI Tue 10 Nov 14:30 Berlin.
 - 2026-11-08 (Sun): systems OK (no runs on weekend, all green Fri). Actionable: realistic v2 pass odds are ~25% (random ~20%), not 37% - TREND11 mostly stacks onto an open TREND-A. No variant beats plain v2 $750. GO Monday with v2, 2 MNQ (154-pt stop). ES data found (2020-24): TREND-A weakly confirmed.

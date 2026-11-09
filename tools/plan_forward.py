@@ -9,9 +9,11 @@ import json, os, datetime as dt, numpy as np, pandas as pd, yfinance as yf
 PT, COST, MAXC, START, TARGET, DD, LOCK, RISK, BUF, W = 2.0, 2.4, 30, 50000, 3000, 2000, 50100, 750, 150, 10
 FIRST = dt.date(2026, 11, 5)
 VAR = os.environ.get("PLAN", "v1")   # v1 = ORB30 + TREND11 ; v2 = TREND-A (10:30) + TREND11 (added 6 Nov 2026)
-SUF = "" if VAR == "v1" else "_v2"
+SUF = "" if VAR == "v1" else "_" + VAR
+if VAR == "v2live":   # 9 Nov 2026: exact shadow of Felix's REAL eval (bought 9 Nov): same rules as v2, attempt starts 9 Nov
+    VAR, FIRST = "v2", dt.date(2026, 11, 9)
 S = f"state/plan_forward{SUF}.json"; L = f"logs/plan_forward{SUF}.md"
-TITLE = "ORB30 + TREND11" if VAR == "v1" else "TREND-A 10:30 + TREND11 (v2: ORB30 dropped, no edge over 10 years)"
+TITLE = "ORB30 + TREND11" if VAR == "v1" else ("TREND-A 10:30 + TREND11 (v2: ORB30 dropped, no edge over 10 years)" + (" | SHADOW of the real eval started 9 Nov" if SUF == "_v2live" else ""))
 x = yf.download("NQ=F", period="60d", interval="5m", progress=False, auto_adjust=False)
 x.columns = [c[0] for c in x.columns]; x.index = x.index.tz_convert("America/New_York")
 r = x.between_time("09:30", "15:55")
