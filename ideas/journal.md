@@ -106,3 +106,10 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - Week: CPI Tue 10 Nov 08:30 NY; Veterans Day Wed 11 Nov (bonds closed, stocks open); PPI Fri 13 Nov. Dec Fed hike odds ~75%. VXN 34 (from 38), VIX 25.6. ATR10 616 pts -> eval stop 154 pts -> 2 MNQ at $750.
 - NVDA-specific headline risk (congressional follow-ups possible): idiosyncratic, not a Nasdaq-wide policy hit by itself. Prefer NOT to hold NVDA overnight-style theses; trade it only with price confirmation (VWAP side) like any other stock.
 - 25-scenario backtest of eval plan v2 (research/worker/scen25.py): flat open + chop is the most common day (17%) and costs ~-0.70R; strong trend days pay +1.2..+2.0R. Post-crash analog days avg -0.07R/day.
+
+### 2026-11-09 09:52 NY
+- X 0.37 (data 0.37: VXN high, big gap; news 1.0: broad rally). event_risk 0.25 down: CPI Tue 08:30 with Dec hike ~77% priced; NVDA/Huang probe may draw congressional follow-ups. No clear policy hit -> no event mode. Swing mult 0.75, no inverse.
+- NVDA: buy market, stop 174.30, target 186.30, base $300. [gapfade_L] gap -7.9% on probe headline (not earnings), back 2% above VWAP while chips rip. Small for headline risk.
+- No trade: BABA/PDD weak_S (right at VWAP, early; recheck midday), MSFT/GE/LOW gapfade_S (fading a strong broad rally, not yet below VWAP enough), MSTR gapfade_L (crypto, no thesis).
+- NQ: buy limit 27515 at VWAP (stop 27395, tgt 27755, $300) [trend]; buy stop 27700 above OR high (stop 27560, tgt 27980, $250) [orb]. Small: room to floor $1,367.
+- Context: strong rally. QQQ +2.5%, SPY +1.7%, IWM +2.0%, all above VWAP. AMD/AMAT +8.5%, AVGO +6.7%; NVDA -4.5% (gap -7.9%). Data ~15 min delayed. Local clone was stale (divergent); reset to origin/main.

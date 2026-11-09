@@ -1,0 +1,4 @@
+{"ideas":[
+ {"id":"nq0952a","written_at":"2026-11-09T09:56:00-05:00","side":"buy","entry_type":"limit","entry_price":27515.0,"stop":27395.0,"target":27755.0,"risk_usd":300,"valid_until":"11:30","reason":"[trend] gap-up trend day (+1% gap, +1.1% from open, chips leading); buy first pullback to VWAP ~27507. Small: X 0.37, room to floor $1,367."},
+ {"id":"nq0952b","written_at":"2026-11-09T09:56:00-05:00","side":"buy","entry_type":"stop","entry_price":27700.0,"stop":27560.0,"target":27980.0,"risk_usd":250,"valid_until":"11:30","reason":"[orb] buy stop above OR high 27676 for trend continuation; stop back inside range."}
+]}
