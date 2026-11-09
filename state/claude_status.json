@@ -1,59 +1,59 @@
 {
- "updated_ny": "2026-11-09 14:59",
+ "updated_ny": "2026-11-09 15:35",
  "market_open": true,
  "halted_today": false,
- "equity": 99391.15,
- "claude_pnl_today": 2.25,
- "claude_pnl_total": -425.93,
- "swing_pnl_total": -182.92,
+ "equity": 99610.23,
+ "claude_pnl_today": 17.81,
+ "claude_pnl_total": -410.37,
+ "swing_pnl_total": 20.6,
  "claude_positions": [
   {
    "symbol": "BABA",
-   "qty": -88.0,
+   "qty": -46.0,
    "avg": 105.61,
-   "price": 105.37,
-   "pnl": 21.12
+   "price": 105.595,
+   "pnl": 0.69
   },
   {
    "symbol": "NVDA",
    "qty": 34.0,
    "avg": 177.43,
-   "price": 176.895,
-   "pnl": -18.19
+   "price": 177.915,
+   "pnl": 16.49
   }
  ],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 1.0,
-   "value": 91.48,
-   "pnl": 0.04
+   "value": 91.475,
+   "pnl": 0.035
   },
   {
    "symbol": "QQQ",
    "qty": 96.0,
-   "value": 65176.32,
-   "pnl": 499.349952
+   "value": 65379.84,
+   "pnl": 702.869952
   }
  ],
  "claude_open_orders": [
   {
-   "symbol": "BABA",
-   "side": "buy",
-   "type": "limit",
-   "qty": 88.0,
-   "limit": 103.14,
-   "stop": 0.0,
-   "client_id": "c7be0121-061f-4786-b91d-09abdb2c46b7"
-  },
-  {
    "symbol": "NVDA",
    "side": "sell",
-   "type": "limit",
+   "type": "market",
    "qty": 34.0,
-   "limit": 186.3,
+   "limit": 0.0,
    "stop": 0.0,
-   "client_id": "fbc11504-a552-42ca-916f-8ec22be93fbd"
+   "client_id": "a69b20ce-4fce-4d64-9531-dca55ba78e4a"
+  },
+  {
+   "symbol": "BABA",
+   "side": "buy",
+   "type": "market",
+   "qty": 88.0,
+   "limit": 0.0,
+   "stop": 0.0,
+   "client_id": "884902cd-4a5f-4ec0-bb06-5bacd46824e3"
   }
  ],
  "this_run": [],
@@ -61,7 +61,7 @@
  "losers_today": 0,
  "goal_10d": {
   "block_days": 8,
-  "pnl": -425.93,
+  "pnl": -410.37,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
