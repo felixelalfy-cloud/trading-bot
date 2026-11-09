@@ -107,7 +107,12 @@ def run_day(name, d, a):
         e = e0 + side * SLIP; dist = abs(e - stop)
         R = min(c["risk"], DLL, 0.85 * (a["bal"] + day - floor)); n = min(50, int(R / max(dist * PT, 1e-9)))
         if n < 1:
-            a["log"].append(f"{d}: size 0 (too close to the max-loss floor)"); continue
+            one = dist * PT + FEE; room = 0.85 * (a["bal"] + day - floor)
+            # 9 Nov 2026: Claude's ideas were all sized below 1 MNQ (risk x X 0.25 vs ~140-pt stops) -> the CLAUDE eval never traded.
+            # Round up to 1 MNQ when one contract risks <= $600 and fits the room; otherwise say why it was skipped.
+            if one <= min(600.0, room): n = 1; a["log"].append(f"{d} {c.get('id', name)}: risk ${c['risk']:.0f} < 1 MNQ (${one:.0f}) -> rounded up to 1 MNQ")
+            else:
+                a["log"].append(f"{d} {c.get('id', name)}: size 0 (1 MNQ = ${one:.0f} risk, allowed ${R:.0f}, room ${room:.0f})"); continue
         ex, t_out, why, mae = manage(d, t_fill, side, e, stop, tgt)
         pnl = n * side * (ex - e) * PT - n * FEE
         a["trades"].append(dict(date=str(d), id=c.get("id", name), side="LONG" if side > 0 else "SHORT", mnq=n, t_in=hm(t_fill), t_out=hm(t_out),

@@ -65,8 +65,8 @@
      "mnq": 6,
      "t_in": "10:10",
      "t_out": "10:15",
-     "entry": 27415.75,
-     "exit": 27296.25,
+     "entry": 27415.0,
+     "exit": 27295.5,
      "pts": 119.5,
      "pnl": 1425.6,
      "why": "target",
@@ -117,8 +117,8 @@
      "mnq": 3,
      "t_in": "11:00",
      "t_out": "11:10",
-     "entry": 26974.25,
-     "exit": 27102.71,
+     "entry": 26974.0,
+     "exit": 27102.46,
      "pts": -128.46,
      "pnl": -774.98,
      "why": "stop",
@@ -155,22 +155,50 @@
    "no": 1,
    "start": "2026-11-05",
    "days": 2,
-   "bal": 50000.0,
+   "bal": 49367.2,
    "peak": 50000,
    "best": 0.0,
-   "trades": [],
+   "trades": [
+    {
+     "date": "2026-11-06",
+     "id": "nq0952a",
+     "side": "LONG",
+     "mnq": 1,
+     "t_in": "10:00",
+     "t_out": "10:25",
+     "entry": 27355.75,
+     "exit": 27179.75,
+     "pts": -176.0,
+     "pnl": -353.4,
+     "why": "stop",
+     "reason": "[orb] relief/trend day after 5 Nov crash (gap +1.6%, chips +5.5%, VXN -12%): buy break of OR high 27308. Base 800 x X 0.25."
+    },
+    {
+     "date": "2026-11-06",
+     "id": "nq0952b",
+     "side": "LONG",
+     "mnq": 1,
+     "t_in": "10:30",
+     "t_out": "12:35",
+     "entry": 27168.75,
+     "exit": 27029.75,
+     "pts": -139.0,
+     "pnl": -279.4,
+     "why": "stop",
+     "reason": "[trend] buy pullback to VWAP ~27163, stop under OR low 27038. Base 600 x X 0.25."
+    }
+   ],
    "log": [
-    "2026-11-05: size 0 (too close to the max-loss floor)",
+    "2026-11-05 nq0952a: size 0 (1 MNQ = $613 risk, allowed $300, room $1700)",
     "2026-11-05 nq0952b: not filled",
     "2026-11-05 nq1152a: not filled",
-    "2026-11-06: size 0 (too close to the max-loss floor)",
-    "2026-11-06: size 0 (too close to the max-loss floor)",
-    "2026-11-06: size 0 (too close to the max-loss floor)"
+    "2026-11-06 nq0952a: risk $200 < 1 MNQ ($353) -> rounded up to 1 MNQ",
+    "2026-11-06 nq0952b: risk $150 < 1 MNQ ($279) -> rounded up to 1 MNQ"
    ]
   },
   "cost": 49,
   "passes": 0,
   "fails": 0
  },
- "updated": "2026-11-08T22:54-05:00"
+ "updated": "2026-11-09T03:07-05:00"
 }

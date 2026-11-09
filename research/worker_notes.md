@@ -128,3 +128,26 @@ event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. Running 1/1. X calls:
   0/3 at a true 25% pass rate has ~42% probability -> not proof the plan is broken, but no live evidence it works.
 - tools/eval_helper_v3.pine: TradingView indicator (9:30 VWAP, ER, VWAP crosses, stop, MNQ, v3 labels at 10:30/11:00 NY). Untested in TradingView.
 - Open path added: blind replay of the Claude bot on post-knowledge-cutoff days (Jul-Oct 2026) with point-in-time info only.
+
+9 Nov 2026 (chat, 09:10-09:30 Berlin) - "test all paths":
+- BUG FIXED (tools/eval_forward.py): the CLAUDE virtual NQ eval never traded. Ideas had risk_usd $150-200 (base x X 0.25) vs ~140-pt stops = $280+/MNQ
+  -> int(R/dist) = 0 -> logged misleadingly as "too close to the max-loss floor". Now rounds up to 1 MNQ if 1 contract <= $600 and fits the room,
+  else logs the real reason. Rebuilt state: 6 Nov ideas would have been -$353 and -$279 (1 MNQ each). ORB/TREND accounts unchanged.
+- PATH 3 (second setup on non-TREND-A days, path3.py, 44 cells): late trend 11:00-12:30 with move+VWAP side is ~0 without filter;
+  with ER>=0.4: +0.17..+0.23R but only 66-96 trades in 10.5 yrs (~0.35 per 10-day eval) and ER>=0.3 neighbours ~0 -> NOT adopted (noise risk, too rare).
+- PATH 5 (swing QQQ vs 50/50 QQQ+SPY, path5.py, MA200 version, costs incl.): cap2 QQQ 22.7%/Sharpe 0.91/maxDD -42% vs 50/50 20.3%/0.97/-32%;
+  both sub-periods better Sharpe (0.67 vs 0.61; 1.31 vs 1.29). No-margin cap1: QQQ 17.8%/0.86/-35% vs 50/50 16.3%/0.95/-26%.
+  DECISION: adopt 50/50 QQQ+SPY in the PAPER swing bot, implemented by the night worker AFTER today's close (do not touch swing_v3.py before the
+  9 Nov 15:54 NY run: it must sell ~21 QQQ). Spec: two sleeves, identical rules per ETF, 50% capital each, SPY own MA200/IBS/vol; dry-run 3x.
+- PATH 4: Claude stock bot 8 trades (weak_S 4, gapfade 2+, others) = far below 60; nothing to judge.
+- PATH 1 (blind replay): web search cannot give point-in-time news (articles written after the close leak). Cleaner source: GDELT (timestamped
+  headlines, free) for Jul-Oct 2026 + yfinance prices. Not started.
+
+## Open paths (ranked, 9 Nov)
+1. Implement swing 50/50 QQQ+SPY (paper) after 9 Nov close; real-money candidate = 50/50 cap 1.0 after 2-3 months paper matching backtest.
+2. Track eval v2 vs v3 nightly (logs/plan_forward_v2live.md vs _v3.md) and his real fills.
+3. CLAUDE NQ virtual eval now trades: score after 20 ideas (by setup tag) vs ORB/TREND rule accounts.
+4. Blind replay of Claude decisions on Jul-Oct 2026 using GDELT timestamped headlines (no look-ahead).
+5. Forward-log late trend (ER>=0.4, non-TREND-A days) at zero cost; judge after 30 signals.
+6. Claude stock bot per-setup score after 60 trades.
+7. Re-test PM13:30 in May 2027.
