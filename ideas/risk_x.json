@@ -1,20 +1,20 @@
 {
  "date": "2026-11-09",
- "updated_utc": "2026-11-09 16:56",
- "X": 0.33,
- "X_data": 0.33,
- "S": 1.9,
+ "updated_utc": "2026-11-09 19:58",
+ "X": 0.29,
+ "X_data": 0.29,
+ "S": 2.03,
  "news_mult": 1.0,
- "news_note": "relief rally after last week's AI rout: QQQ +3.1%, chips +6-11%; NVDA -5% on Huang board probe, back at VWAP; CPI Tue 08:30",
+ "news_note": "relief rally holds into close (QQQ +3.5%, chips +9-13%); NVDA lags on Huang probe",
  "event_risk": 0.25,
  "event_dir": "down",
- "event_note": "CPI Tue 08:30 with Dec hike ~80% priced (Polymarket no-change 19.5%); NVDA/Huang probe may draw congressional follow-ups. No clear policy hit.",
+ "event_note": "CPI Tue 08:30 with Dec hike ~80% priced (Polymarket); NVDA/Huang congressional follow-ups possible; no clear policy hit",
  "swing_mult": 0.75,
  "swing_inverse": false,
  "components": {
-  "vxn_lvl": 1.48,
-  "semi_rel": 0.58,
-  "gap": 3.65
+  "vxn_lvl": 1.34,
+  "semi_rel": 0.59,
+  "gap": 4.14
  },
  "meaning": "size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction"
 }
