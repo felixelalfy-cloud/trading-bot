@@ -161,3 +161,15 @@ event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. Running 1/1. X calls:
 5. Forward-log late trend (ER>=0.4, non-TREND-A days) at zero cost; judge after 30 signals.
 6. Claude stock bot per-setup score after 60 trades.
 7. Re-test PM13:30 in May 2027.
+
+9 Nov 2026 evening (chat) - scenario/analog work:
+- STATIC DRAWDOWN: Top One checkout says Elite Access bought 2-16 Nov has a STATIC eval drawdown (floor fixed at $48,000). Pass sim (q3 with
+  static floor): v2 32.0% / breach 0.6%, v3s 31.8% / 0.4% (trailing was 25.3 / 26.5). Random-direction static ~21-26%. Activation 25% off with ACTIVATE25 to 1 Dec ($142).
+- ANALOG MODEL (analog.py, kNN K=100 on 8 features at 10:00/10:30/11:00/12:00 NY; fit 2015-20, test 2021-25): rest-of-day DIRECTION hit 50-54%,
+  corr -0.06..+0.07 -> no skill. 'Strong' subsets 60-62% at n 114-185 (likely noise, 4 checkpoints). Momentum sign at 10:30 = 56% (n 1133).
+  RANGE forecast corr ~0.3 -> useful for expected remaining move. Tool: tools/live_analog.py (prints analog stats for today's latest checkpoint).
+- 8:30 RELEASE MORNINGS (news830.py, top 15% 8:30-8:45 ranges, n 386): v3s TREND-A +0.17R (same as normal days), TREND11 +0.05R, day range 1.16x.
+  -> CPI/PPI days: trade normally (confirms earlier).
+- PLAYBOOK (playbook.py, v3s by opening gap): flat open +-0.3% (41% of days) ~ +$12/day (no edge); gap days +$170..+$220/day.
+  TREND-A triggers on 30% of days, wins 45%, +0.17R. TREND11 WITHOUT a TREND-A day: +0.00R (n 1039) -> its value is only variance for the pass.
+  No trade at all on 29% of days.
