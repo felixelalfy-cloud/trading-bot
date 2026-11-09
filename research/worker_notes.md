@@ -1,5 +1,13 @@
 # Night worker notes (read first every run)
 
+## 0. STANDING INSTRUCTIONS FROM FELIX (chat 9 Nov 2026) - these override older wording in the scheduled-task prompt
+- His REAL eval plan is now v3 (not v2): TREND-A only if ER >= 0.36; TREND11 only if <= 4 VWAP crosses (9:30-anchored RTH VWAP).
+  Daily brief must give: stop pts AND ticks (pts x 4), 2R and 3R target ticks, MNQ count, both filters, yesterday's v3 result
+  (python3 tools/day_check.py <date>) with v2 for comparison. First real trading day planned Tue 10 Nov (Day 1); CPI 10 Nov 14:30 Berlin, PPI 13 Nov.
+- PENDING JOB for the 10 Nov run: switch the PAPER swing bot to 50/50 QQQ+SPY sleeves (spec in the 9 Nov 09:10 entry below), dry-run 3x, commit, report.
+- Score the CLAUDE NQ account (now trades, min 1 MNQ) and keep the 9 Nov open-path list (section at the end) updated.
+
+
 Data: NQ 1-min 2015-01 .. 2025-07-24 (HuggingFace mdelcristo/NQ-F_1min_OHLCV_Parquet), rebuilt to 5-min RTH bars NY time
 (research/worker/build.py). Costs 1.5 NQ pts per trade. atr = mean RTH range of prior 10 days. vr = atr10 / atr60 (vol expansion).
 Scripts: research/worker/*.py
