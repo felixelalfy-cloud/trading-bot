@@ -1,7 +1,9 @@
 # Night worker notes (read first every run)
 
 ## 0. STANDING INSTRUCTIONS FROM FELIX (chat 9 Nov 2026) - these override older wording in the scheduled-task prompt
-- His REAL eval plan is now v3 (not v2): TREND-A only if ER >= 0.36; TREND11 only if <= 4 VWAP crosses (9:30-anchored RTH VWAP).
+- His REAL eval plan is now v3s (eye-countable): TREND-A only if <= 2 VWAP crosses (9:30-10:30 NY), TREND11 only if <= 4 crosses (9:30-11:00), 9:30-anchored RTH VWAP.
+  10-yr: v3s pass 26.5% / breach 0.3% / chop day -$356 (v3 ER version 27.5/0.3/-357, v2 25.3/0.7/-457). Fresh Sep-Nov 2026: 0/3 like v2. Forward: logs/plan_forward_v3s.md.
+  Reason: free TradingView CME data is 10 min delayed, so ER can't be read live; crosses can be counted on his real-time Tradovate chart.
   Daily brief must give: stop pts AND ticks (pts x 4), 2R and 3R target ticks, MNQ count, both filters, yesterday's v3 result
   (python3 tools/day_check.py <date>) with v2 for comparison. First real trading day planned Tue 10 Nov (Day 1); CPI 10 Nov 14:30 Berlin, PPI 13 Nov.
 - PENDING JOB for the 10 Nov run: switch the PAPER swing bot to 50/50 QQQ+SPY sleeves (spec in the 9 Nov 09:10 entry below), dry-run 3x, commit, report.
