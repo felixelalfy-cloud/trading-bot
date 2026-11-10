@@ -137,3 +137,11 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - No trade: LULU/NKE (same consumer theme), CAT/MRVL/MSTR/COIN gapfade_L (buying dips on a hot-CPI day, no thesis).
 - NQ: sell stop 27630 below OR low (stop 27760, tgt 27370, $400) [orb]; buy stop 27875 above OR high (stop 27765, tgt 28095, $250) [orb].
 - Context: QQQ -0.6% (gap -1%, back above VWAP), SPY -0.6%, IWM -1.1%. NQ 27830, VWAP 27774. Data ~15 min delayed. Pre-cloned folder diverged again (reset blocked); used a fresh clone.
+
+### 2026-11-10 11:52 NY
+- X 0.65 (news 0.75: hot CPI, Dec hike 84.5% on Polymarket; NVDA -6% on Huang probe; AI infra weak, AMD reversed from +). event_risk 0.35 down: CoreWeave earnings after close today (AI capex read, CRWV -40% in a month) + NVDA probe headlines. No event mode. Swing mult 0.65, no inverse.
+- DELL: sell market, stop 340.63, target 301.78, base $600. [weak_S] RS -5.1, 2.3% below VWAP at day low, AI-server name ahead of CRWV.
+- Holding NVDA short (~+$700, new 20d low) and TGT short (back above VWAP, ~-$130). Stops/targets unchanged.
+- No trade: ARM/SMCI (same AI theme, enough), COIN/MSTR (crypto, no thesis), SHOP/SOFI/CAT (no news thesis).
+- NQ: sell limit 27820 on bounce to VWAP (stop 27940, tgt 27580, $390) [trend]; sell stop 27620 below day low (stop 27740, tgt 27380, $290) [trend]. 09:52: buy stop 27875 probably filled and stopped; sell stop 27630 likely missed (low 27637).
+- Context: QQQ -1.3%, SPY -0.8%, IWM -1.4%, all below VWAP. NQ 27723 vs VWAP 27858. Data ~15 min delayed. Pre-cloned folder diverged again; used fresh clone.

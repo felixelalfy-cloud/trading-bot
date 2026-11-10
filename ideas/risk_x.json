@@ -1,20 +1,20 @@
 {
  "date": "2026-11-10",
- "updated_utc": "2026-11-10 14:55",
- "X": 0.78,
- "X_data": 1.04,
- "S": -0.1,
+ "updated_utc": "2026-11-10 16:55",
+ "X": 0.65,
+ "X_data": 0.87,
+ "S": 0.37,
  "news_mult": 0.75,
- "news_note": "Hot Oct CPI (0.4/core 0.3) lifts Dec hike bets; NVDA -4% on Huang probe (FBI looking)",
- "event_risk": 0.3,
+ "news_note": "Hot CPI lifts Dec hike bets (Polymarket +25bp 84.5%); NVDA -6% on Huang probe, AI infra (DELL, ARM, SMCI) weak, AMD reversed",
+ "event_risk": 0.35,
  "event_dir": "down",
- "event_note": "Polymarket Dec +25bp 84.5%, +50bp 13%; Waller 50bp threshold hit; CoreWeave earnings (AI capex read) and NVDA probe headlines next 1-2 days",
- "swing_mult": 0.7,
+ "event_note": "CoreWeave earnings after close today (AI capex read, CRWV -40% in a month) + NVDA probe headlines; Dec hike 84.5%/+50bp 10.6% on Polymarket",
+ "swing_mult": 0.65,
  "swing_inverse": false,
  "components": {
   "vxn_lvl": 1.3,
-  "semi_rel": -1.47,
-  "gap": -0.14
+  "semi_rel": -0.95,
+  "gap": 0.74
  },
  "meaning": "size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction"
 }
