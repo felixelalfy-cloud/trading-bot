@@ -1,27 +1,27 @@
 {
-  "written_at": "2026-11-09T15:03:00-05:00",
+  "written_at": "2026-11-10T09:58:00-05:00",
   "ideas": [
     {
       "id": "nvda0952",
       "symbol": "NVDA",
-      "side": "buy",
-      "entry_type": "market",
-      "stop": 174.3,
-      "target": 186.3,
-      "risk_usd": 300,
-      "valid_until": "11:00",
-      "reason": "[gapfade_L] gap -7.9% on Huang probe headline (not earnings), reclaimed VWAP 174.6 (+2% above) while chips +6-8% and QQQ +2.5%. Stop below VWAP, target ~prev close gap fill (~2R+). Small: headline risk."
-    },
-    {
-      "id": "baba1152",
-      "symbol": "BABA",
       "side": "sell",
       "entry_type": "market",
-      "stop": 106.74,
-      "target": 103.14,
+      "stop": 174.79,
+      "target": 164.68,
+      "risk_usd": 600,
+      "valid_until": "11:30",
+      "reason": "[weak_S] -4.1%, RS -4.5 vs QQQ, below VWAP, 2nd day down on Huang probe (FBI looking) + hot CPI hurts high-multiple tech. Stop above VWAP +0.5 ATR, target 2R."
+    },
+    {
+      "id": "tgt0952",
+      "symbol": "TGT",
+      "side": "sell",
+      "entry_type": "market",
+      "stop": 160.96,
+      "target": 152.78,
       "risk_usd": 300,
-      "valid_until": "13:30",
-      "reason": "[weak_S] -3.6% on a +3% QQQ day (RS -5.7), below VWAP 106.0 at midday; China ADRs weak (PDD too). Stop 0.5 ATR above VWAP, target 2R. Data-collection size."
+      "valid_until": "11:30",
+      "reason": "[weak_S] -4.6%, RS -5.1 vs QQQ, below VWAP; hot CPI hits consumer/retail (LULU, NKE also weak). Data-collection size. Target 2R."
     }
   ],
   "cancel": []
