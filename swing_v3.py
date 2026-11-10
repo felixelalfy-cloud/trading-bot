@@ -3,7 +3,8 @@ Swing v3 "Vol core + IBS boost"  -  PAPER TRADING ONLY
 =======================================================
 Replaces swing_v2 (which tested at -0.6%/yr vs buy & hold). Runs in the last hour before the US close.
 
-The swing bot gets 50% of the paper account ("sleeve"). It only holds QQQ (and BIL for idle cash).
+The swing bot gets 50% of the paper account ("sleeve"). 10 Nov 2026: split 50/50 into a QQQ part and a SPY part,
+identical rules on each ETF's own data (and BIL for idle cash).
 Target QQQ exposure, as a share of the sleeve:
     core  = min(1.0, 20% / QQQ's realized volatility of the last 20 days)    (calm market -> more, wild -> less)
     boost = +1.0 while an IBS trade is on:
@@ -19,7 +20,7 @@ Only trades if the target changed by more than 15% of the sleeve, or the IBS boo
 Backtest QQQ 1999-2026 (costs + T-bill rate + 1% margin cost): 26.0%/yr vs 10.6% buy & hold,
 worst drop -66% vs -83%, ~40 trades/yr. Today's "close" is the live price ~15:15-15:55 NY (small error).
 
-Safety: paper=True hard-coded. Only touches SPY, QQQ, SSO, QLD, BIL (it sells the old v2 holdings SPY/SSO/QLD).
+Safety: paper=True hard-coded. Only touches SPY, QQQ, SSO, QLD, BIL (it sells the old v2 holdings SSO/QLD).
 DRY_RUN=true -> only prints.
 """
 import os, sys, time, math
@@ -41,7 +42,11 @@ VOL_TARGET = 0.20
 IBS_ENTRY = 0.10
 MAX_TOTAL = 2.0
 BAND = 0.15
-OLD = ["SPY", "SSO", "QLD"]           # swing v2 leftovers, always sold
+OLD = ["SSO", "QLD"]                  # swing v2 leftovers, always sold
+# 10 Nov 2026: two sleeves, 50% QQQ + 50% SPY, same rules each (research/worker/path5.py, QQQ+SPY 2000-2026, MA200 version,
+# costs incl.: CAGR 22.7% -> 20.3%, Sharpe 0.91 -> 0.97, max drop -42% -> -32%; Sharpe better in both halves).
+SYMS = ["QQQ", "SPY"]
+SPLIT = {"QQQ": 0.5, "SPY": 0.5}
 EXEC_LEFT = 6     # trade when 6 min are left (~15:54 NY): close to the official close, like the backtest
 WAIT_MAX = 50     # a run that starts up to 50 min before that waits for it (GitHub starts runs ~25-30 min late)
 MIN_LEFT = 1      # a late run still trades if >= 1 min is left
@@ -90,54 +95,59 @@ def main():
         if not clock.is_open:
             log("Market closed while waiting?! Bye."); return
 
-    # already sent today's orders (e.g. market-on-close still waiting)? then do nothing
-    waiting = [o for o in tc.get_orders() if o.symbol in ("QQQ", "BIL")]
+    # already sent today's orders (e.g. market-on-close still waiting)? then do nothing.
+    # 10 Nov 2026 fix: ignore STOP orders here. A leftover GTC protective stop (stops are off since 8 Nov) made every
+    # run since 9 Nov exit at this line, so the 9 Nov trade (MA200 filter) never happened. Stops are cancelled below.
+    waiting = [o for o in tc.get_orders() if o.symbol in SYMS + ["BIL"] and "stop" not in str(o.order_type).lower()]
     if waiting and not DRY_RUN:
-        log(f"{len(waiting)} QQQ/BIL order(s) still waiting (sent by an earlier run today) -> nothing to do."); return
+        log(f"{len(waiting)} {'/'.join(SYMS)}/BIL order(s) still waiting (sent by an earlier run today) -> nothing to do."); return
     # 3 Nov 2026: Alpaca paper filled a 137-share MOC order only 27 shares, then expired it.
     # Plain DAY market orders fill fully and immediately in paper, so MOC is off.
     use_moc = False
     log(f"{mins_left:.0f} min to the close -> {'market-on-close orders (fill at the official close)' if use_moc else 'market orders'}")
 
-    # daily bars (finished days) + today's bar from 5-min bars + live price
-    d = data.get_stock_bars(StockBarsRequest(symbol_or_symbols="QQQ", timeframe=TimeFrame.Day,
-                                             start=now - timedelta(days=330), feed=DataFeed.IEX,
-                                             adjustment=Adjustment.ALL)).df.xs("QQQ", level="symbol")
-    d.index = [ts.astimezone(NY).date() for ts in d.index]
-    d = d[d.index < today][["high", "low", "close"]]
-    price = float(data.get_stock_latest_trade(StockLatestTradeRequest(symbol_or_symbols="QQQ", feed=DataFeed.IEX))["QQQ"].price)
-    try:
-        m = data.get_stock_bars(StockBarsRequest(symbol_or_symbols="QQQ", timeframe=TimeFrame(5, TimeFrameUnit.Minute),
-                                                 start=datetime(today.year, today.month, today.day, 9, 30, tzinfo=NY),
-                                                 feed=DataFeed.IEX)).df.xs("QQQ", level="symbol")
-        hi, lo = max(float(m["high"].max()), price), min(float(m["low"].min()), price)
-    except Exception as e:
-        log(f"(no intraday bars: {e}; using live price only)"); hi = lo = price
-    if clock.is_open or DRY_RUN:
-        d.loc[today] = [hi, lo, price]
+    # ---- per-ETF signal (identical rules for QQQ and SPY, each on its own data) --------------------------------
+    sig = {}
+    for sym in SYMS:
+        d = data.get_stock_bars(StockBarsRequest(symbol_or_symbols=sym, timeframe=TimeFrame.Day,
+                                                 start=now - timedelta(days=330), feed=DataFeed.IEX,
+                                                 adjustment=Adjustment.ALL)).df.xs(sym, level="symbol")
+        d.index = [ts.astimezone(NY).date() for ts in d.index]
+        d = d[d.index < today][["high", "low", "close"]]
+        price = float(data.get_stock_latest_trade(StockLatestTradeRequest(symbol_or_symbols=sym, feed=DataFeed.IEX))[sym].price)
+        try:
+            m = data.get_stock_bars(StockBarsRequest(symbol_or_symbols=sym, timeframe=TimeFrame(5, TimeFrameUnit.Minute),
+                                                     start=datetime(today.year, today.month, today.day, 9, 30, tzinfo=NY),
+                                                     feed=DataFeed.IEX)).df.xs(sym, level="symbol")
+            hi, lo = max(float(m["high"].max()), price), min(float(m["low"].min()), price)
+        except Exception as e:
+            log(f"({sym}: no intraday bars: {e}; using live price only)"); hi = lo = price
+        if clock.is_open or DRY_RUN:
+            d.loc[today] = [hi, lo, price]
+        rets = d["close"].pct_change().dropna().tail(20)
+        vol = float(rets.std() * np.sqrt(252))
+        core = min(1.0, VOL_TARGET / vol) if vol > 0 else 1.0
+        # 8 Nov 2026: TREND FILTER on the core: below its 200-day average (incl. today's live price) -> core = 0
+        # (IBS boost still runs). Backtest QQQ 2000-2026: Sharpe 0.82 -> 0.92, max drop -67% -> -42%. research/swing_trend_filter.py
+        ma200 = float(d["close"].tail(200).mean()) if len(d) >= 200 else None
+        if ma200 is not None and price < ma200:
+            log(f"TREND FILTER: {sym} {price:.2f} below 200-day avg {ma200:.2f} -> core {core:.2f} -> 0 (IBS boost unaffected)")
+            core = 0.0
+        on, since = ibs_state(d.tail(45))
+        on_yday, _ = ibs_state(d.iloc[:-1].tail(45)) if len(d) > 2 else (on, None)
+        ibs_today = (price - lo) / (hi - lo) if hi > lo else 0.5
+        total = min(MAX_TOTAL, core + (1.0 if on else 0.0))
+        below20 = price < float(d["close"].tail(20).mean())
+        log(f"{sym} {price:.2f} | day H/L {hi:.2f}/{lo:.2f} | IBS today {ibs_today:.2f} | 20d vol {vol*100:.1f}% -> core {core:.2f}"
+            f" | IBS boost {'ON since ' + str(since) if on else 'off'} -> {total:.2f}x")
+        sig[sym] = dict(price=price, total=total, switched=(on != on_yday), below20=below20)
 
-    rets = d["close"].pct_change().dropna().tail(20)
-    vol = float(rets.std() * np.sqrt(252))
-    core = min(1.0, VOL_TARGET / vol) if vol > 0 else 1.0
-    # 8 Nov 2026: TREND FILTER on the core. QQQ below its 200-day average (incl. today's live price) -> core = 0
-    # (the IBS boost still runs: dip-buying works in downtrends too). Backtest QQQ 2000-2026, costs incl.:
-    # Sharpe 0.82 -> 0.92, max drop -66.6% -> -42.1%, CAGR 23.5% -> 23.1%. Neighbours MA100/150/250 and "core x0.5"
-    # all better than no filter (Sharpe 0.85-0.95, max drop -40..-58%). research/swing_trend_filter.py
-    ma200 = float(d["close"].tail(200).mean()) if len(d) >= 200 else None
-    if ma200 is not None and price < ma200:
-        log(f"TREND FILTER: QQQ {price:.2f} below 200-day avg {ma200:.2f} -> core {core:.2f} -> 0 (IBS boost unaffected)")
-        core = 0.0
-    on, since = ibs_state(d.tail(45))
-    ibs_today = (price - lo) / (hi - lo) if hi > lo else 0.5
-    total = min(MAX_TOTAL, core + (1.0 if on else 0.0))
     # ---- 6 Nov 2026: swing-only risk variable X_swing + inverse (short) leg -------------------------------
     # S = stress at the close = mean of z-scores (last 252 days) of: VXN level, chips weaker than QQQ over
-    # 3 days (SMH vs QQQ), |QQQ return today|.  (Separate from the Claude bot's X.)
+    # 3 days (SMH vs QQQ), |QQQ return today|.  One market-stress number, applied to BOTH ETFs.
     #   X_swing gate : S > 2.0  -> exposure x 0.5
-    #   inverse leg  : S > 1.5 and QQQ below its 20-day average and exposure < 1 -> -0.5 (short QQQ, half sleeve)
-    # Backtest 2002-2026 (picked on 2002-13): Sharpe 0.87->0.89 (2002-13), 1.23->1.34 (2014-24), 0.71->0.81 (last 2y),
-    # worse in the last 11 months (0.32->0.16). 29 Oct-5 Nov 2026: -8.0% instead of -8.7% of the sleeve (no
-    # tested rule would have turned that week positive: S at the 4 Nov close was only 0.6).
+    #   inverse leg  : S > 1.5 and the ETF below its 20-day average and exposure < 1 -> -0.5 (short, half its sleeve)
+    # Backtest 2002-2026 (QQQ, picked on 2002-13): Sharpe 0.87->0.89 (2002-13), 1.23->1.34 (2014-24), 0.71->0.81 (last 2y).
     S_sw, s_parts = None, {}
     try:
         def zl(x):
@@ -150,7 +160,7 @@ def main():
         cq.index = [t.astimezone(NY).date() for t in cq.index]; cs.index = [t.astimezone(NY).date() for t in cs.index]
         cq = cq[cq.index < today]; cs = cs[cs.index < today]
         ps = float(data.get_stock_latest_trade(StockLatestTradeRequest(symbol_or_symbols="SMH", feed=DataFeed.IEX))["SMH"].price)
-        cq.loc[today] = price; cs.loc[today] = ps
+        cq.loc[today] = sig["QQQ"]["price"]; cs.loc[today] = ps
         rq = cq.pct_change(); rel3 = (cs.pct_change() - rq).rolling(3).sum()
         s_parts["semi_rel"] = zl(-rel3); s_parts["abs_ret"] = zl(rq.abs())
         try:
@@ -160,13 +170,11 @@ def main():
         except Exception as e:
             log(f"(VXN not available: {e}; S uses 2 parts)")
         S_sw = float(np.mean(list(s_parts.values())))
-        below20 = price < float(cq.tail(20).mean())
     except Exception as e:
         log(f"(X_swing not computed: {e}; plain swing v3)")
     # ---- 6 Nov 2026 (Felix): EVENT RISK from Claude's news judgment (ideas/risk_x.json, set by the market watch,
-    # incl. Polymarket/Kalshi odds). exposure x (1 - event_risk); event_risk >= 0.75 (direction down) -> SHORT 0.5 sleeve.
-    # Example: 4 Nov 2026 close, event_risk 1.0 would have meant no QQQ (-$0 instead of ~-$2,800 on 5 Nov) and the
-    # short leg ~+$1,600. Judgment-based: can't be backtested, it is logged in logs/risk_x_log.csv and judged forward.
+    # incl. Polymarket/Kalshi odds). exposure x (1 - event_risk); swing_inverse -> SHORT 0.5 sleeve.
+    # Judgment-based: can't be backtested, it is logged in logs/risk_x_log.csv and judged forward.
     ev, ev_inv, ev_note = 0.0, False, ""
     try:
         import json as _j
@@ -177,36 +185,30 @@ def main():
         pass
     if S_sw is not None:
         x_gate = 0.5 if S_sw > 2.0 else 1.0
-        total = total * x_gate
-        inv = -0.5 if (S_sw > 1.5 and below20 and total < 1.0) else 0.0
-        total = max(-1.0, min(MAX_TOTAL, total + inv))
-        log(f"X_swing: S={S_sw:.2f} ({', '.join(f'{k} {v:+.2f}' for k, v in s_parts.items())}) -> gate x{x_gate}"
-            f"{' | INVERSE LEG -0.5 (stressed + below 20-day avg)' if inv else ''}")
+        log(f"X_swing: S={S_sw:.2f} ({', '.join(f'{k} {v:+.2f}' for k, v in s_parts.items())}) -> gate x{x_gate}")
+        for sym in SYMS:
+            t = sig[sym]["total"] * x_gate
+            inv = -0.5 if (S_sw > 1.5 and sig[sym]["below20"] and t < 1.0) else 0.0
+            if inv: log(f"{sym}: INVERSE LEG -0.5 (stressed + below 20-day avg)")
+            sig[sym]["total"] = max(-1.0, min(MAX_TOTAL, t + inv))
     if ev > 0:
-        total = total * (1 - ev)
-        if ev_inv:
-            total = -0.5
-        log(f"EVENT RISK {ev:.2f} ({ev_note}) -> exposure x{1-ev:.2f}{' -> INVERSE: short 0.5 sleeve QQQ' if ev_inv else ''}")
-    log(f"QQQ {price:.2f} | day H/L {hi:.2f}/{lo:.2f} | IBS today {ibs_today:.2f} | 20d vol {vol*100:.1f}% -> core {core:.2f}")
-    log(f"IBS boost: {'ON since ' + str(since) if on else 'off'} -> target exposure {total:.2f}x of sleeve")
+        for sym in SYMS:
+            sig[sym]["total"] = -0.5 if ev_inv else sig[sym]["total"] * (1 - ev)
+        log(f"EVENT RISK {ev:.2f} ({ev_note}) -> exposure x{1-ev:.2f}{' -> INVERSE: short 0.5 of each sleeve' if ev_inv else ''}")
 
     acct = tc.get_account(); equity = float(acct.equity); sleeve = equity * SLEEVE
     pos = {p.symbol: p for p in tc.get_all_positions()}
-    have_q = float(pos["QQQ"].market_value) if "QQQ" in pos else 0.0
     have_b = float(pos["BIL"].market_value) if "BIL" in pos else 0.0
-    cur = have_q / sleeve if sleeve else 0
-    log(f"Equity ${equity:,.0f} | sleeve ${sleeve:,.0f} | QQQ now ${have_q:,.0f} ({cur:.2f}x) | BIL ${have_b:,.0f}")
+    log(f"Equity ${equity:,.0f} | swing sleeve ${sleeve:,.0f} = " + " + ".join(f"{SPLIT[s]:.0%} {s}" for s in SYMS) + f" | BIL ${have_b:,.0f}")
 
-    # 6 Nov 2026: protective stop. Cancel yesterday's QQQ stop first (it reserves the shares), re-place it after trading.
-    # 8 Nov 2026: protective stop OFF (STOP_PCT=None). Retest QQQ 2000-2026 daily: 3% stop CAGR 23.1% -> 19.2%,
-    # Sharpe 0.92 -> 0.81, max drop -42% -> -50%; 2% and 4% also worse in every period except ~flat in the last 2y.
-    # Old stops are still cancelled below, so no stale stop stays open.
+    # 6 Nov 2026: protective stop; 8 Nov 2026: OFF (retest: CAGR 23.1% -> 19.2%, Sharpe 0.92 -> 0.81, max drop -42% -> -50%).
+    # Old stops are still cancelled here, so no stale stop stays open.
     STOP_PCT = None
     if not DRY_RUN:
-        for o in tc.get_orders(GetOrdersRequest(status=QueryOrderStatus.OPEN, symbols=["QQQ"])):
+        for o in tc.get_orders(GetOrdersRequest(status=QueryOrderStatus.OPEN, symbols=SYMS)):
             if "stop" in str(o.order_type).lower():
                 try:
-                    tc.cancel_order_by_id(o.id); log(f"Cancelled old QQQ protective stop @ {o.stop_price}")
+                    tc.cancel_order_by_id(o.id); log(f"Cancelled old {o.symbol} protective stop @ {o.stop_price}")
                 except Exception as e:
                     log(f"(cancel stop failed: {e})")
         time.sleep(2)
@@ -216,40 +218,47 @@ def main():
         if s in pos:
             log(f"SELL all {s} (old v2 holding, ${float(pos[s].market_value):,.0f})")
             if not DRY_RUN: tc.close_position(s)
+    if not DRY_RUN and any(s in pos for s in OLD):
+        time.sleep(5); acct = tc.get_account()
 
-    # was the boost on yesterday? (to force a trade when it switches)
-    on_yday, _ = ibs_state(d.iloc[:-1].tail(45)) if len(d) > 2 else (on, None)
-    switched = on != on_yday
-    if abs(total - cur) <= BAND and not switched and not any(s in pos for s in OLD):
-        log(f"HOLD: change {total - cur:+.2f}x is inside the {BAND:.2f} band, no boost switch.")
-        bil_goal = max(0.0, 1 - max(total, 0.0)) * sleeve
-    else:
-        if not DRY_RUN and any(s in pos for s in OLD):
-            time.sleep(5); acct = tc.get_account()   # buying power AFTER the sells
-        goal_q = total * sleeve
-        if (goal_q < 0 < have_q) or (have_q < 0 <= goal_q):   # long <-> short: close first, then open the rest
-            log(f"Flip QQQ {'long -> short' if goal_q < 0 else 'short -> long'}: closing ${have_q:,.0f} first")
+    # 2) each ETF on its own part of the sleeve. Sells first, so buys can use the freed buying power.
+    plan = []
+    bil_goal = 0.0
+    for sym in SYMS:
+        sub = sleeve * SPLIT[sym]; g = sig[sym]
+        have = float(pos[sym].market_value) if sym in pos else 0.0
+        cur = have / sub if sub else 0
+        bil_goal += max(0.0, 1 - max(g["total"], 0.0)) * sub
+        log(f"{sym}: now ${have:,.0f} ({cur:.2f}x of ${sub:,.0f}) -> target {g['total']:.2f}x")
+        if abs(g["total"] - cur) <= BAND and not g["switched"]:
+            log(f"{sym} HOLD: change {g['total'] - cur:+.2f}x is inside the {BAND:.2f} band, no boost switch.")
+            continue
+        plan.append((sym, g["total"] * sub, have, g["price"]))
+    plan.sort(key=lambda r: r[1] - r[2])   # biggest sells first
+    for sym, goal, have, price in plan:
+        if (goal < 0 < have) or (have < 0 <= goal):   # long <-> short: close first, then open the rest
+            log(f"Flip {sym} {'long -> short' if goal < 0 else 'short -> long'}: closing ${have:,.0f} first")
             if not DRY_RUN:
-                tc.close_position("QQQ"); time.sleep(5); acct = tc.get_account()
-            have_q = 0.0
-        diff = goal_q - have_q
+                tc.close_position(sym); time.sleep(5)
+            have = 0.0
+        diff = goal - have
         side = OrderSide.BUY if diff > 0 else OrderSide.SELL
         qty = math.floor(abs(diff) / price)
         if side == OrderSide.BUY:
+            if not DRY_RUN: acct = tc.get_account()
             bp = float(acct.buying_power) * 0.95
             if qty * price > bp:
                 log(f"Buying power ${bp:,.0f} is less than the planned buy -> capped.")
                 qty = math.floor(bp / price)
         if qty >= 1:
-            log(f"{side.value.upper()} {qty} QQQ (~${qty*price:,.0f}) -> target ${goal_q:,.0f}")
+            log(f"{side.value.upper()} {qty} {sym} (~${qty*price:,.0f}) -> target ${goal:,.0f}")
             if not DRY_RUN:
-                o = tc.submit_order(MarketOrderRequest(symbol="QQQ", qty=qty, side=side, time_in_force=TimeInForce.CLS if use_moc else TimeInForce.DAY))
+                o = tc.submit_order(MarketOrderRequest(symbol=sym, qty=qty, side=side, time_in_force=TimeInForce.CLS if use_moc else TimeInForce.DAY))
                 for _ in range(12):   # check the fill (paper market orders normally fill in seconds)
                     time.sleep(5); o = tc.get_order_by_id(o.id)
                     if str(o.status).lower().endswith(("filled", "canceled", "expired", "rejected")) and "partially" not in str(o.status).lower(): break
-                log(f"QQQ order: {o.status} | filled {o.filled_qty}/{o.qty} @ {o.filled_avg_price}")
-        bil_goal = max(0.0, 1 - max(total, 0.0)) * sleeve
-    # 2) BIL for the idle part of the sleeve (only adjust if >10% of sleeve off)
+                log(f"{sym} order: {o.status} | filled {o.filled_qty}/{o.qty} @ {o.filled_avg_price}")
+    # 3) BIL for the idle part of the sleeve (only adjust if >10% of sleeve off)
     if abs(bil_goal - have_b) > 0.10 * sleeve:
         bpx = float(data.get_stock_latest_trade(StockLatestTradeRequest(symbol_or_symbols="BIL", feed=DataFeed.IEX))["BIL"].price)
         q = math.floor(abs(bil_goal - have_b) / bpx)
@@ -259,23 +268,6 @@ def main():
             if not DRY_RUN:
                 time.sleep(3)
                 tc.submit_order(MarketOrderRequest(symbol="BIL", qty=q, side=sd, time_in_force=TimeInForce.CLS if use_moc else TimeInForce.DAY))
-    # 3) protective stop for tomorrow: 3% beyond today's price (backtest 2002-2026 with the new rules: last 2y +22.0%/yr
-    #    vs +19.5% without, last 11 months +5.4% vs +1.0%, worst day about -6% instead of -10%; 2002-13 a bit lower)
-    try:
-        time.sleep(3 if not DRY_RUN else 0)
-        qpos = 0.0
-        if not DRY_RUN:
-            qpos = float(next((p.qty for p in tc.get_all_positions() if p.symbol == "QQQ"), 0) or 0)
-        else:
-            qpos = round(total * sleeve / price)
-        if STOP_PCT and abs(qpos) >= 1:
-            sp = round(price * (1 - STOP_PCT), 2) if qpos > 0 else round(price * (1 + STOP_PCT), 2)
-            sd = OrderSide.SELL if qpos > 0 else OrderSide.BUY
-            log(f"Protective stop: {sd.value.upper()} {abs(int(qpos))} QQQ if price hits {sp} (GTC)")
-            if not DRY_RUN:
-                tc.submit_order(StopOrderRequest(symbol="QQQ", qty=abs(int(qpos)), side=sd, stop_price=sp, time_in_force=TimeInForce.GTC))
-    except Exception as e:
-        log(f"(protective stop failed: {e})")
     log("Done." + ("  (DRY RUN: no orders sent)" if DRY_RUN else ""))
 
 
