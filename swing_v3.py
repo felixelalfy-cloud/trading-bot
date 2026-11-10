@@ -98,7 +98,7 @@ def main():
     # already sent today's orders (e.g. market-on-close still waiting)? then do nothing.
     # 10 Nov 2026 fix: ignore STOP orders here. A leftover GTC protective stop (stops are off since 8 Nov) made every
     # run since 9 Nov exit at this line, so the 9 Nov trade (MA200 filter) never happened. Stops are cancelled below.
-    waiting = [o for o in tc.get_orders() if o.symbol in SYMS + ["BIL"] and "stop" not in str(o.order_type).lower()]
+    waiting = [o for o in tc.get_orders() if o.symbol in SYMS + ["BIL"] and "stop" not in str(getattr(o, "type", None) or o.order_type).lower()]
     if waiting and not DRY_RUN:
         log(f"{len(waiting)} {'/'.join(SYMS)}/BIL order(s) still waiting (sent by an earlier run today) -> nothing to do."); return
     # 3 Nov 2026: Alpaca paper filled a 137-share MOC order only 27 shares, then expired it.
@@ -206,7 +206,7 @@ def main():
     STOP_PCT = None
     if not DRY_RUN:
         for o in tc.get_orders(GetOrdersRequest(status=QueryOrderStatus.OPEN, symbols=SYMS)):
-            if "stop" in str(o.order_type).lower():
+            if "stop" in str(getattr(o, "type", None) or o.order_type).lower():
                 try:
                     tc.cancel_order_by_id(o.id); log(f"Cancelled old {o.symbol} protective stop @ {o.stop_price}")
                 except Exception as e:
