@@ -145,3 +145,4 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - No trade: ARM/SMCI (same AI theme, enough), COIN/MSTR (crypto, no thesis), SHOP/SOFI/CAT (no news thesis).
 - NQ: sell limit 27820 on bounce to VWAP (stop 27940, tgt 27580, $390) [trend]; sell stop 27620 below day low (stop 27740, tgt 27380, $290) [trend]. 09:52: buy stop 27875 probably filled and stopped; sell stop 27630 likely missed (low 27637).
 - Context: QQQ -1.3%, SPY -0.8%, IWM -1.4%, all below VWAP. NQ 27723 vs VWAP 27858. Data ~15 min delayed. Pre-cloned folder diverged again; used fresh clone.
+- DELL rejected (sleeve cap $50.5k > $49.6k with NVDA+TGT shorts); re-sent as dell1200 with base $300, same stop/target.
