@@ -1,32 +1,32 @@
 # 📊 Trading bot scoreboard (PAPER)
 
-_Last update: 2026-11-10 14:23 New York · market OPEN_
+_Last update: 2026-11-10 14:39 New York · market OPEN_
 
 | | P&L since start |
 |---|---|
-| **Whole account** ($98,862) | **-$1,138.07** |
-| 🤖 Swing bot (50%) | -$858.31 |
-| 🧠 Claude bot (50%) | -$279.76 |
-| Claude today | +$130.61 |
+| **Whole account** ($98,967) | **-$1,032.73** |
+| 🤖 Swing bot (50%) | -$860.99 |
+| 🧠 Claude bot (50%) | -$171.74 |
+| Claude today | +$238.63 |
 
 ## 🧠 Claude bot: open trades
 | Stock | Shares (− = short) | Entry | Now | P&L |
 |---|---|---|---|---|
-| DELL | -34 | 323.97 | 330.02 | -$205.78 |
-| NVDA | -154 | 171.80 | 167.90 | +$601.59 |
+| DELL | -34 | 323.97 | 329.82 | -$199.15 |
+| NVDA | -154 | 171.80 | 167.25 | +$701.26 |
 
 Waiting orders: 3
 
 ## 🤖 Swing bot: holdings
 | ETF | Shares | Value | P&L |
 |---|---|---|---|
-| BIL | 1.00 | $91 | +$0.05 |
-| QQQ | 96.00 | $64,502 | -$174.57 |
+| BIL | 1.00 | $91 | +$0.06 |
+| QQQ | 96.00 | $64,501 | -$175.53 |
 
 ## 🧠 Claude bot: day by day
 | Day | P&L |
 |---|---|
-| 2026-11-10 | +$130.61 |
+| 2026-11-10 | +$238.63 |
 | 2026-11-09 | +$17.81 |
 | 2026-11-06 | -$85.14 |
 | 2026-11-05 | -$560.66 |

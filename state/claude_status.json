@@ -1,39 +1,39 @@
 {
- "updated_ny": "2026-11-10 14:23",
+ "updated_ny": "2026-11-10 14:39",
  "market_open": true,
  "halted_today": false,
- "equity": 98861.93,
- "claude_pnl_today": 130.61,
- "claude_pnl_total": -279.76,
- "swing_pnl_total": -858.31,
+ "equity": 98967.27,
+ "claude_pnl_today": 238.63,
+ "claude_pnl_total": -171.74,
+ "swing_pnl_total": -860.99,
  "claude_positions": [
   {
    "symbol": "DELL",
    "qty": -34.0,
    "avg": 323.967647,
-   "price": 330.02,
-   "pnl": -205.780002
+   "price": 329.825,
+   "pnl": -199.150002
   },
   {
    "symbol": "NVDA",
    "qty": -154.0,
    "avg": 171.804805,
-   "price": 167.8984,
-   "pnl": 601.58637
+   "price": 167.2512,
+   "pnl": 701.25517
   }
  ],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 1.0,
-   "value": 91.4901,
-   "pnl": 0.0501
+   "value": 91.495,
+   "pnl": 0.055
   },
   {
    "symbol": "QQQ",
    "qty": 96.0,
-   "value": 64502.4,
-   "pnl": -174.570048
+   "value": 64501.44,
+   "pnl": -175.530048
   }
  ],
  "claude_open_orders": [
@@ -70,7 +70,7 @@
  "losers_today": 1,
  "goal_10d": {
   "block_days": 9,
-  "pnl": -279.76,
+  "pnl": -171.74,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
