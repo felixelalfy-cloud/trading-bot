@@ -1,4 +1,9 @@
 # Plan forward test: TREND-A 10:30 + TREND11 (v2: ORB30 dropped, no edge over 10 years) | SHADOW of the real eval started 9 Nov, Top One 50K rules (paper, no money)
-Updated 2026-11-09 08:19 UTC. Started 2026-11-09.
+Updated 2026-11-10 03:48 UTC. Started 2026-11-09.
 
 Finished attempts: 0 | passed 0 | breached 0 | timed out 0
+Current attempt #1 (since 2026-11-09): day 1/10, profit $+53, max-loss line $48,053
+
+## Attempt #1 running
+- 2026-11-09 TREND11 LONG 2 MNQ 11:00-11:25 NY $-621
+- 2026-11-09 TREND-A LONG 2 MNQ 10:30-15:55 NY $+674
