@@ -1,13 +1,13 @@
 # 📊 Trading bot scoreboard (PAPER)
 
-_Last update: 2026-11-09 17:08 New York · market closed_
+_Last update: 2026-11-10 08:56 New York · market closed_
 
 | | P&L since start |
 |---|---|
-| **Whole account** ($99,495) | **-$505.16** |
-| 🤖 Swing bot (50%) | -$94.79 |
+| **Whole account** ($98,646) | **-$1,354.11** |
+| 🤖 Swing bot (50%) | -$943.74 |
 | 🧠 Claude bot (50%) | -$410.37 |
-| Claude today | +$17.81 |
+| Claude today | +$0.00 |
 
 ## 🧠 Claude bot: open trades
 | Stock | Shares (− = short) | Entry | Now | P&L |
@@ -20,7 +20,7 @@ Waiting orders: 0
 | ETF | Shares | Value | P&L |
 |---|---|---|---|
 | BIL | 1.00 | $91 | +$0.04 |
-| QQQ | 96.00 | $65,266 | +$588.63 |
+| QQQ | 96.00 | $64,417 | -$259.99 |
 
 ## 🧠 Claude bot: day by day
 | Day | P&L |
