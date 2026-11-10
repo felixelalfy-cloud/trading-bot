@@ -16,3 +16,6 @@ for o in tc.get_orders(GetOrdersRequest(status=QueryOrderStatus.ALL, after=since
               "avg", o.filled_avg_price, "status", o.status, "canceled_at", o.canceled_at, "failed_at", o.failed_at)
 for p in tc.get_all_positions():
     print("POS", p.symbol, p.qty, p.market_value)
+# 10 Nov 2026: also list ALL still-open orders, whatever their age (an old GTC stop blocked the swing bot on 9 Nov)
+for o in tc.get_orders(GetOrdersRequest(status=QueryOrderStatus.OPEN, limit=100)):
+    print("OPEN", o.submitted_at, o.symbol, o.side, o.type, o.time_in_force, "qty", o.qty, "stop", o.stop_price, "limit", o.limit_price)
