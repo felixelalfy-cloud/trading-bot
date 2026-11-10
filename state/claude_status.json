@@ -1,50 +1,57 @@
 {
- "updated_ny": "2026-11-10 11:58",
+ "updated_ny": "2026-11-10 11:59",
  "market_open": true,
  "halted_today": false,
- "equity": 99157.1,
- "claude_pnl_today": 608.37,
- "claude_pnl_total": 198.0,
- "swing_pnl_total": -1040.9,
+ "equity": 99145.74,
+ "claude_pnl_today": 619.85,
+ "claude_pnl_total": 209.48,
+ "swing_pnl_total": -1063.74,
  "claude_positions": [
+  {
+   "symbol": "DELL",
+   "qty": -13.0,
+   "avg": 326.29,
+   "price": 326.88,
+   "pnl": -7.67
+  },
   {
    "symbol": "NVDA",
    "qty": -154.0,
    "avg": 171.804805,
-   "price": 166.99,
-   "pnl": 741.47997
+   "price": 166.82,
+   "pnl": 767.65997
   },
   {
    "symbol": "TGT",
    "qty": -102.0,
    "avg": 158.52,
-   "price": 159.825,
-   "pnl": -133.11
+   "price": 159.92,
+   "pnl": -142.8
   }
  ],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 1.0,
-   "value": 91.49,
-   "pnl": 0.05
+   "value": 91.495,
+   "pnl": 0.055
   },
   {
    "symbol": "QQQ",
    "qty": 96.0,
-   "value": 64319.808,
-   "pnl": -357.162048
+   "value": 64296.96,
+   "pnl": -380.010048
   }
  ],
  "claude_open_orders": [
   {
    "symbol": "DELL",
-   "side": "sell",
-   "type": "market",
+   "side": "buy",
+   "type": "limit",
    "qty": 13.0,
-   "limit": 0.0,
+   "limit": 301.78,
    "stop": 0.0,
-   "client_id": "claude-20261110-dell1200-s340.63-t301.78"
+   "client_id": "7b718149-2470-4ca4-9a9f-ae9618fa0804"
   },
   {
    "symbol": "NVDA",
@@ -70,25 +77,14 @@
    "id": "dell1152",
    "symbol": "DELL",
    "status": "rejected",
-   "why": "Claude positions would be $50,833 > sleeve $49,582"
-  },
-  {
-   "id": "dell1200",
-   "symbol": "DELL",
-   "status": "placed",
-   "qty": 13,
-   "side": "sell",
-   "entry": 326.45,
-   "stop": 340.63,
-   "target": 301.78,
-   "risk": 184
+   "why": "Claude positions would be $55,046 > sleeve $49,576"
   }
  ],
  "risk_x": 0.65,
  "losers_today": 0,
  "goal_10d": {
   "block_days": 9,
-  "pnl": 198.0,
+  "pnl": 209.48,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
