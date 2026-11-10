@@ -1,25 +1,25 @@
 {
- "updated_ny": "2026-11-10 11:14",
+ "updated_ny": "2026-11-10 11:56",
  "market_open": true,
  "halted_today": false,
- "equity": 99174.57,
- "claude_pnl_today": 243.57,
- "claude_pnl_total": -166.8,
- "swing_pnl_total": -658.63,
+ "equity": 99150.67,
+ "claude_pnl_today": 620.95,
+ "claude_pnl_total": 210.58,
+ "swing_pnl_total": -1059.91,
  "claude_positions": [
   {
    "symbol": "NVDA",
    "qty": -154.0,
    "avg": 171.804805,
-   "price": 169.435,
-   "pnl": 364.94997
+   "price": 166.9183,
+   "pnl": 752.52177
   },
   {
    "symbol": "TGT",
    "qty": -102.0,
    "avg": 158.52,
-   "price": 159.71,
-   "pnl": -121.38
+   "price": 159.83,
+   "pnl": -133.62
   }
  ],
  "swing_positions": [
@@ -32,8 +32,8 @@
   {
    "symbol": "QQQ",
    "qty": 96.0,
-   "value": 64702.08,
-   "pnl": 25.109952
+   "value": 64300.8,
+   "pnl": -376.170048
   }
  ],
  "claude_open_orders": [
@@ -56,12 +56,19 @@
    "client_id": "dd2cfccc-bb1a-48c2-bd7c-0cbb8578493d"
   }
  ],
- "this_run": [],
- "risk_x": 0.78,
+ "this_run": [
+  {
+   "id": "dell1152",
+   "symbol": "DELL",
+   "status": "rejected",
+   "why": "Claude positions would be $50,473 > sleeve $49,574"
+  }
+ ],
+ "risk_x": 0.65,
  "losers_today": 0,
  "goal_10d": {
   "block_days": 9,
-  "pnl": -166.8,
+  "pnl": 210.58,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
