@@ -1,68 +1,59 @@
 {
- "updated_ny": "2026-11-10 14:57",
+ "updated_ny": "2026-11-10 15:35",
  "market_open": true,
  "halted_today": false,
- "equity": 99041.56,
- "claude_pnl_today": 268.0,
- "claude_pnl_total": -142.37,
- "swing_pnl_total": -816.07,
+ "equity": 98910.83,
+ "claude_pnl_today": -10.1,
+ "claude_pnl_total": -420.47,
+ "swing_pnl_total": -668.7,
  "claude_positions": [
   {
    "symbol": "DELL",
    "qty": -34.0,
    "avg": 323.967647,
-   "price": 330.69,
-   "pnl": -228.560002
+   "price": 332.43,
+   "pnl": -287.720002
   },
   {
    "symbol": "NVDA",
    "qty": -154.0,
    "avg": 171.804805,
-   "price": 166.8583,
-   "pnl": 761.76177
+   "price": 168.28,
+   "pnl": 542.81997
   }
  ],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 1.0,
-   "value": 91.4901,
-   "pnl": 0.0501
+   "value": 91.4999,
+   "pnl": 0.0599
   },
   {
    "symbol": "QQQ",
    "qty": 96.0,
-   "value": 64544.64,
-   "pnl": -132.330048
+   "value": 64692.0,
+   "pnl": 15.029952
   }
  ],
  "claude_open_orders": [
   {
-   "symbol": "DELL",
-   "side": "buy",
-   "type": "limit",
-   "qty": 21.0,
-   "limit": 301.78,
-   "stop": 0.0,
-   "client_id": "3ac045e4-4c4e-464b-b5fe-21749b8d3327"
-  },
-  {
-   "symbol": "DELL",
-   "side": "buy",
-   "type": "limit",
-   "qty": 13.0,
-   "limit": 301.78,
-   "stop": 0.0,
-   "client_id": "7b718149-2470-4ca4-9a9f-ae9618fa0804"
-  },
-  {
    "symbol": "NVDA",
    "side": "buy",
-   "type": "limit",
+   "type": "market",
    "qty": 154.0,
-   "limit": 164.68,
+   "limit": 0.0,
    "stop": 0.0,
-   "client_id": "d6493512-661a-4345-96d6-82c896d24d2c"
+   "client_id": "4dc8c90b-83d8-4648-9d69-a0b91819b5e7"
+  },
+  {
+   "symbol": "DELL",
+   "side": "buy",
+   "type": "market",
+   "qty": 34.0,
+   "limit": 0.0,
+   "stop": 0.0,
+   "client_id": "ee3f18a0-af4c-4824-8e6c-d0efa897305f"
   }
  ],
  "this_run": [],
@@ -70,7 +61,7 @@
  "losers_today": 1,
  "goal_10d": {
   "block_days": 9,
-  "pnl": -142.37,
+  "pnl": -420.47,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
