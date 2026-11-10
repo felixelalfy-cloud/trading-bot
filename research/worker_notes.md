@@ -6,7 +6,7 @@
   Reason: free TradingView CME data is 10 min delayed, so ER can't be read live; crosses can be counted on his real-time Tradovate chart.
   Daily brief must give: stop pts AND ticks (pts x 4), 2R and 3R target ticks, MNQ count, both filters, yesterday's v3 result
   (python3 tools/day_check.py <date>) with v2 for comparison. First real trading day planned Tue 10 Nov (Day 1); CPI 10 Nov 14:30 Berlin, PPI 13 Nov.
-- PENDING JOB for the 10 Nov run: switch the PAPER swing bot to 50/50 QQQ+SPY sleeves (spec in the 9 Nov 09:10 entry below), dry-run 3x, commit, report.
+- DONE 10 Nov: PAPER swing bot switched to 50/50 QQQ+SPY sleeves (commit d3384a4).
 - Score the CLAUDE NQ account (now trades, min 1 MNQ) and keep the 9 Nov open-path list (section at the end) updated.
 
 
@@ -96,6 +96,14 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
   => NO CPI/PPI skip rule. Trade CPI Tue 10 Nov and PPI Fri 13 Nov normally (release is 14:30 Berlin, before any entry). DEAD: news-day filters.
 - ADDED (paper): PLAN=v2live in tools/plan_forward.py + eval_forward.yml = exact shadow of the real eval from 9 Nov (logs/plan_forward_v2live.md).
 
+10 Nov 2026 (run 4) - static.py/static2.py (~16 cells, v3s filters, INTEGER MNQ contracts, max 30, room-150 rule):
+- STATIC floor $48,000 (Elite Access bought 2-16 Nov). Pass/breach % (all | 15-20 | 21-25), random-direction pass in [] (3 seeds):
+  trailing $750 10d 25.3/0.2 | static $750 10d 29.6/0.3 (29.3, 29.9) [21,16,21] | $1000 32.1/0.8 [25,20,24] | $1250 32.7/0.7 [27,22,25] | $1500 32.7/0.8 | $2000 32.1/0.9
+  A$1250+B$750 31.9/0.3 | room/3 22.3/0 | room/2 26.9/0.
+  WINDOW (static): $750 15d 36.2/0.3 | 21d 40.6/0.3 (38.8, 43.0) [31,24,30] | $1000 21d 38.0/0.8 | $625 21d 40.7/0.2 | $500 21d 34.9/0.0 | trailing $750 21d 31.7.
+  => With a static floor, TIME is the lever, not size. Keep $750 (2 MNQ now) and keep trading the whole 30-calendar-day window (to ~8-9 Dec) if not passed by 20 Nov.
+     Bigger size adds +2-3 pts at 10d but less edge over random and 3x breach. Recommendation for him, not a rule change by me.
+
 ## 2. Open paths (ranked)
 1. Swing: forward-track the new MA200 version vs backtest weekly; real-money candidate = no-margin version (cap 1.0) on IBKR with fractional QQQ, after 2-3 months of paper matching the backtest.
 2. Eval: second setup that does not stack on TREND-A. PM13:30 failed fresh data; next try ES-confirmed afternoon variants or a 12:00 setup only on days WITHOUT a TREND-A signal.
@@ -111,6 +119,7 @@ Claude bot: total -$428 (6 Nov -$85: ABNB gapfade_S -$78, ISRG weak_S ~-$7). Swi
 event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. Running 1/1. X calls: 0.25 all day 6 Nov (no score yet; need rule for scoring X).
 
 ## 4. Usefulness log
+- 2026-11-10 (Tue, Day 1): ACTIONABLE. (1) BUG: swing_v3 did NOT trade 9 Nov (MA200 sell of ~21 QQQ missed): a leftover GTC stop from 6 Nov counted as a 'waiting order' -> every run exited. Fixed (stops ignored in that check, then cancelled) + 50/50 QQQ+SPY done. (2) BUG: eval_forward push failed 9 Nov (v3/v3s files not git-added -> 'unstaged changes'); fixed + push failure now fails the job; re-run pushed. (3) Static floor: using the full 30-day window (~20 trading days) instead of stopping at day 10 = pass 29.6% -> 40.6% (static.py). nq_log 9 Nov scheduled run failed with 0 jobs (GitHub startup glitch), manual re-run OK.
 - 2026-11-09 (Mon): systems OK (all green Fri; weekend only 2 manual swing dry runs; swing will SELL ~21 QQQ Mon close: new MA200 filter, QQQ 657 < 680). Actionable: CPI/PPI days are NOT worse for v2 (CPI dates 2024-25 TREND-A +0.45R n=9) -> trade normally; added v2live shadow of the real eval. ATR10 616 -> stop 154 -> 2 MNQ.
 - 2026-11-08 (chat): ACTIONABLE: swing_v3 got a 200d trend filter and lost the 3% stop (both multi-year tested). No new NQ eval edge (PM13:30 failed fresh), size ladders dead.
 - 2026-11-07 (Sat): systems OK (all workflows green 6 Nov, no Claude positions overnight; swing holds 96 QQQ). Actionable: vol-spike regime (vr 1.54 now) does NOT lower v2 pass odds (39-40% vs 34% overall, random 19%); vol filter/half size both make it worse -> keep v2 at $750, GO for Monday unless news changes. TREND11 weaker than thought (+0.01R, 6/11). CPI Tue 10 Nov 14:30 Berlin.
