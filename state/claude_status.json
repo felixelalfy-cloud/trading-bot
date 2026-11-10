@@ -1,12 +1,20 @@
 {
- "updated_ny": "2026-11-10 09:39",
+ "updated_ny": "2026-11-10 09:56",
  "market_open": true,
  "halted_today": false,
- "equity": 98919.48,
- "claude_pnl_today": 0.0,
- "claude_pnl_total": -410.37,
- "swing_pnl_total": -670.15,
- "claude_positions": [],
+ "equity": 99243.15,
+ "claude_pnl_today": -13915.39,
+ "claude_pnl_total": -14325.76,
+ "swing_pnl_total": 13568.91,
+ "claude_positions": [
+  {
+   "symbol": "NVDA",
+   "qty": -81.0,
+   "avg": 171.78,
+   "price": 171.79,
+   "pnl": -0.81
+  }
+ ],
  "swing_positions": [
   {
    "symbol": "BIL",
@@ -17,17 +25,59 @@
   {
    "symbol": "QQQ",
    "qty": 96.0,
-   "value": 64690.56,
-   "pnl": 13.589952
+   "value": 65015.04,
+   "pnl": 338.069952
   }
  ],
- "claude_open_orders": [],
- "this_run": [],
- "risk_x": 0.75,
+ "claude_open_orders": [
+  {
+   "symbol": "TGT",
+   "side": "sell",
+   "type": "market",
+   "qty": 102.0,
+   "limit": 0.0,
+   "stop": 0.0,
+   "client_id": "claude-20261110-tgt0952-s160.96-t152.78"
+  },
+  {
+   "symbol": "NVDA",
+   "side": "sell",
+   "type": "market",
+   "qty": 154.0,
+   "limit": 0.0,
+   "stop": 0.0,
+   "client_id": "claude-20261110-nvda0952-s174.79-t164.68"
+  }
+ ],
+ "this_run": [
+  {
+   "id": "nvda0952",
+   "symbol": "NVDA",
+   "status": "placed",
+   "qty": 154,
+   "side": "sell",
+   "entry": 171.77,
+   "stop": 174.79,
+   "target": 164.68,
+   "risk": 465
+  },
+  {
+   "id": "tgt0952",
+   "symbol": "TGT",
+   "status": "placed",
+   "qty": 102,
+   "side": "sell",
+   "entry": 158.68,
+   "stop": 160.96,
+   "target": 152.78,
+   "risk": 233
+  }
+ ],
+ "risk_x": 0.78,
  "losers_today": 0,
  "goal_10d": {
   "block_days": 9,
-  "pnl": -410.37,
+  "pnl": -14325.76,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
