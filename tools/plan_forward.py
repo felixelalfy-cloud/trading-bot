@@ -16,6 +16,10 @@ if VAR == "v3s":      # 9 Nov 2026: eye-countable version he trades: TREND-A onl
     FIRST = dt.date(2026, 11, 9)
 if VAR == "v3":       # 9 Nov 2026: v2 + chop filters (TREND-A only if efficiency ratio >= 0.36; TREND11 only if <= 4 VWAP crosses)
     FIRST = dt.date(2026, 11, 9)
+# 10 Nov 2026 (audit): Elite ACCESS Static = max-loss line fixed at $48,000 for the whole eval (checked in real time), and the firm
+# gives 30 calendar days (~21 trading days). Applies to the variants that shadow the real eval; v1/v2 keep the old trailing rule for comparison.
+STATIC = SUF in ("_v2live", "_v3", "_v3s")
+if STATIC: W = 21
 S = f"state/plan_forward{SUF}.json"; L = f"logs/plan_forward{SUF}.md"
 TITLE = "v3s = v2 + VWAP-cross filters (TREND-A <=2, TREND11 <=4) = the version Felix trades" if VAR == "v3s" else "v3 = v2 + chop filters (TREND-A only if ER>=0.36, TREND11 only if <=4 VWAP crosses)" if VAR == "v3" else "ORB30 + TREND11" if VAR == "v1" else ("TREND-A 10:30 + TREND11 (v2: ORB30 dropped, no edge over 10 years)" + (" | SHADOW of the real eval started 9 Nov" if SUF == "_v2live" else ""))
 x = yf.download("NQ=F", period="60d", interval="5m", progress=False, auto_adjust=False)
@@ -82,20 +86,22 @@ def day_sim(d, bal, floor):
 st = json.load(open(S)) if os.path.exists(S) else dict(done_days=[], attempts=[], cur=None)
 for d in [d for d in D if d >= FIRST and str(d) not in st["done_days"] and d < dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))).date() + dt.timedelta(days=1)]:
     if d == D[-1] and dt.datetime.now(tz=x.index.tz).time() < dt.time(16, 0) and d == dt.datetime.now(tz=x.index.tz).date(): break
+    if STATIC and st["cur"]: st["cur"]["floor"] = START - DD
     a = st["cur"] or dict(no=len(st["attempts"]) + 1, start=str(d), days=0, bal=START, hic=START, floor=START - DD, trades=[])
     a["days"] += 1
     a["bal"], lg, res = day_sim(d, a["bal"], a["floor"]); a["trades"] += lg
-    a["hic"] = max(a["hic"], a["bal"]); a["floor"] = max(a["floor"], min(a["hic"] - DD, LOCK))
-    if not res and a["days"] >= W: res = "TIMEOUT (10 days)"
+    a["hic"] = max(a["hic"], a["bal"]); a["floor"] = (START - DD) if STATIC else max(a["floor"], min(a["hic"] - DD, LOCK))
+    if not res and a["days"] >= W: res = f"TIMEOUT ({W} days)"
     if res: a["result"] = res; a["end"] = str(d); st["attempts"].append(a); st["cur"] = None
     else: st["cur"] = a
     st["done_days"].append(str(d))
+if STATIC and st["cur"]: st["cur"]["floor"] = START - DD
 json.dump(st, open(S, "w"), indent=1, default=str)
 lines = [f"# Plan forward test: {TITLE}, Top One 50K rules (paper, no money)", f"Updated {dt.datetime.now():%Y-%m-%d %H:%M} UTC. Started {FIRST}.", ""]
 n = len(st["attempts"]); p = sum(a["result"] == "PASS" for a in st["attempts"]); b = sum(a["result"] == "BREACH" for a in st["attempts"])
 lines.append(f"Finished attempts: {n} | passed {p} | breached {b} | timed out {n-p-b}")
 if st["cur"]:
-    c = st["cur"]; lines.append(f"Current attempt #{c['no']} (since {c['start']}): day {c['days']}/10, profit ${c['bal']-START:+,.0f}, max-loss line ${c['floor']:,.0f}")
+    c = st["cur"]; lines.append(f"Current attempt #{c['no']} (since {c['start']}): day {c['days']}/{W}, profit ${c['bal']-START:+,.0f}, max-loss line ${c['floor']:,.0f}")
 for a in st["attempts"][::-1][:5] + ([st["cur"]] if st["cur"] else []):
     lines.append(f"\n## Attempt #{a['no']} {a.get('result','running')}"); lines += [f"- {t}" for t in a["trades"]]
 os.makedirs("logs", exist_ok=True); open(L, "w").write("\n".join(lines) + "\n"); print("\n".join(lines))
