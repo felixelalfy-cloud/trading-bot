@@ -6,6 +6,15 @@
   Reason: free TradingView CME data is 10 min delayed, so ER can't be read live; crosses can be counted on his real-time Tradovate chart.
   Daily brief must give: stop pts AND ticks (pts x 4), 2R and 3R target ticks, MNQ count, both filters, yesterday's v3 result
   (python3 tools/day_check.py <date>) with v2 for comparison. First real trading day planned Tue 10 Nov (Day 1); CPI 10 Nov 14:30 Berlin, PPI 13 Nov.
+- AUDIT 10 Nov 2026 (chat, independent re-implementation, research/audit_2026-11-10/RESULTS.md) - use THESE numbers in briefs:
+  TREND-A +0.14R (t 3.2, 9/11 yrs; with <=2 crosses +0.18R, 10/11; walk-forward 2018-25 +0.22R t 3.3). TREND11 +0.02..+0.04R (t<=1.3) = no proven edge.
+  Static-floor pass: 26.4% in 10 trading days, 37.5% in 21 (coin-flip direction per day: 20.9% / 29.1%). Old 29.6/31.8/40.6% were 3-5 pts high.
+  Funded phase: trade 1 MNQ, not 2 (40% rule): >=1 payout 30% vs 18%. P(any payout per eval account) ~11%. EV ~ +$127 before the $39 (coin flip ~ +$30).
+  Firm facts verified on help.toponefutures.com 10 Nov: static floor is checked in REAL TIME on equity; funded = EOD trailing locking at $50,100,
+  DLL $1,000 soft, scaling 10 MNQ -> 20 at +$1,500 -> 30 at +$2,000 (EOD), news window +-2 min incl. stop/target fills (funded only),
+  commission $1.90/MNQ round turn, activation $189 (25% off advertised), pay within 14 days, max payout $1,500, min $500.
+  The eval was NOT bought on 9 Nov (plan_forward 'v2live' comment is wrong); buy planned 10 Nov -> real Day 1 = first trading day after purchase.
+  Random-direction baselines must use ONE coin per day for both setups (independent flips hedge and understate the null).
 - DONE 10 Nov: PAPER swing bot switched to 50/50 QQQ+SPY sleeves (commit d3384a4).
 - Score the CLAUDE NQ account (now trades, min 1 MNQ) and keep the 9 Nov open-path list (section at the end) updated.
 
