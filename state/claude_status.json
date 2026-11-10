@@ -1,25 +1,25 @@
 {
- "updated_ny": "2026-11-10 10:23",
+ "updated_ny": "2026-11-10 11:14",
  "market_open": true,
  "halted_today": false,
- "equity": 99207.8,
- "claude_pnl_today": -130.24,
- "claude_pnl_total": -540.61,
- "swing_pnl_total": -251.59,
+ "equity": 99174.57,
+ "claude_pnl_today": 243.57,
+ "claude_pnl_total": -166.8,
+ "swing_pnl_total": -658.63,
  "claude_positions": [
   {
    "symbol": "NVDA",
    "qty": -154.0,
    "avg": 171.804805,
-   "price": 172.22,
-   "pnl": -63.94003
+   "price": 169.435,
+   "pnl": 364.94997
   },
   {
    "symbol": "TGT",
    "qty": -102.0,
    "avg": 158.52,
-   "price": 159.17,
-   "pnl": -66.3
+   "price": 159.71,
+   "pnl": -121.38
   }
  ],
  "swing_positions": [
@@ -32,8 +32,8 @@
   {
    "symbol": "QQQ",
    "qty": 96.0,
-   "value": 65109.12,
-   "pnl": 432.149952
+   "value": 64702.08,
+   "pnl": 25.109952
   }
  ],
  "claude_open_orders": [
@@ -61,7 +61,7 @@
  "losers_today": 0,
  "goal_10d": {
   "block_days": 9,
-  "pnl": -540.61,
+  "pnl": -166.8,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
