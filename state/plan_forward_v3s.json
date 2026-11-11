@@ -1,20 +1,22 @@
 {
  "done_days": [
   "2026-11-09",
-  "2026-11-10"
+  "2026-11-10",
+  "2026-11-11"
  ],
  "attempts": [],
  "cur": {
   "no": 1,
   "start": "2026-11-09",
-  "days": 2,
+  "days": 3,
   "bal": 49391.075,
   "hic": 50052.95,
   "floor": 48000,
   "trades": [
    "2026-11-09 TREND11 LONG 2 MNQ 11:00-11:25 NY $-621",
    "2026-11-09 TREND-A LONG 2 MNQ 10:30-15:55 NY $+674",
-   "2026-11-10 TREND-A LONG 2 MNQ 10:30-10:50 NY $-662"
+   "2026-11-10 TREND-A LONG 2 MNQ 10:30-10:50 NY $-662",
+   "2026-11-11 TREND11 skipped (chop filter: >4 VWAP crosses)"
   ]
  }
 }
