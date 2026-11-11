@@ -1,50 +1,5 @@
 {
-  "written_at": "2026-11-10T14:58:00-05:00",
-  "ideas": [
-    {
-      "id": "nvda0952",
-      "symbol": "NVDA",
-      "side": "sell",
-      "entry_type": "market",
-      "stop": 174.79,
-      "target": 164.68,
-      "risk_usd": 600,
-      "valid_until": "11:30",
-      "reason": "[weak_S] -4.1%, RS -4.5 vs QQQ, below VWAP, 2nd day down on Huang probe (FBI looking) + hot CPI hurts high-multiple tech. Stop above VWAP +0.5 ATR, target 2R."
-    },
-    {
-      "id": "tgt0952",
-      "symbol": "TGT",
-      "side": "sell",
-      "entry_type": "market",
-      "stop": 160.96,
-      "target": 152.78,
-      "risk_usd": 300,
-      "valid_until": "11:30",
-      "reason": "[weak_S] -4.6%, RS -5.1 vs QQQ, below VWAP; hot CPI hits consumer/retail (LULU, NKE also weak). Data-collection size. Target 2R."
-    },
-    {
-      "id": "dell1152",
-      "symbol": "DELL",
-      "side": "sell",
-      "entry_type": "market",
-      "stop": 340.63,
-      "target": 301.78,
-      "risk_usd": 600,
-      "valid_until": "13:30",
-      "reason": "[weak_S] -5.6%, RS -5.1 vs QQQ, 2.3% below VWAP at day low; AI-server name weak with NVDA probe and CoreWeave (AI capex read) reporting tonight. Stop above VWAP +0.25 ATR, target 2R."
-    },
-    {
-      "id": "dell1200",
-      "symbol": "DELL",
-      "side": "sell",
-      "entry_type": "market",
-      "stop": 340.63,
-      "target": 301.78,
-      "risk_usd": 300,
-      "valid_until": "13:30",
-      "reason": "[weak_S] -5.6%, RS -5.1 vs QQQ, 2.3% below VWAP at day low; AI-server name weak with NVDA probe and CoreWeave (AI capex read) reporting tonight. Stop above VWAP +0.25 ATR, target 2R. Resized to base $300 after sleeve-cap rejection."
-    }
-  ],
+  "written_at": "2026-11-11T14:58:00-05:00",
+  "ideas": [],
   "cancel": []
 }
