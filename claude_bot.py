@@ -396,6 +396,14 @@ def main():
 
                     if sym in SWING_SYMBOLS:
                         reject("swing bot symbol"); continue
+                    # one Claude trade per symbol at a time (11 Nov fix: a rejected DELL idea retried later and
+                    # filled on top of its own resized copy -> 34 sh / ~$560 risk instead of ~$300)
+                    busy = {p.symbol for p in claude_positions()} | {
+                        o.symbol for o in open_orders() if parse_cid(o.client_order_id)} | {
+                        o.symbol for o in today_closed_orders()
+                        if parse_cid(o.client_order_id) and f(getattr(o, "filled_qty", 0)) > 0}
+                    if sym in busy:
+                        log(f"{tag} skipped: Claude already traded/holds {sym} today"); continue
                     if side not in ("buy", "sell") or etype not in ("market", "limit", "stop"):
                         reject("side must be buy/sell, entry_type market/limit/stop"); continue
                     if risk_usd <= 0:

@@ -113,6 +113,16 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
   => With a static floor, TIME is the lever, not size. Keep $750 (2 MNQ now) and keep trading the whole 30-calendar-day window (to ~8-9 Dec) if not passed by 20 Nov.
      Bigger size adds +2-3 pts at 10d but less edge over random and 3x breach. Recommendation for him, not a rule change by me.
 
+11 Nov 2026 (night run, cond.py / es_gap.py, ~40 cells):
+- CONDITIONAL sizing from -$662 (his Day-1 loss), static $48k floor, v3s, size guard n*risk <= room-$150:
+  20 trading days left: $750 26.3% pass / 0.3% breach (15-20 25.5, 21-25 27.3; coin-flip direction 18-20%) | $500 21.1 | $1000 24.4 | $1250 23.1 | 1 MNQ fixed ~0.
+  9 days left (to 20 Nov only): $750 16.3 | $1000 18.6 | $1250 19.3 (random 10-16%). From 0: $750 27.5 / $1000 30.6.
+  => keep $750 and use the whole 30-day window (~9 Dec). Bigger size only helps if he insists on finishing by 20 Nov, and less than random gains.
+  The guard matters: after one more loss (room ~$650) 2 MNQ ($676) no longer fits -> 1 MNQ.
+- GAP DIRECTION (NQ, v3s filters): trades WITH a >0.3% gap: TREND-A +0.34R n286 10/11 yrs, TREND11 +0.19R 9/11; flat gap TREND11 -0.10R 5/11;
+  neighbours 0.1-0.75% all same sign. ES 2020-24 (roll days removed): does NOT replicate (TREND-A with-gap +0.09..+0.16R but 2/4 yrs negative,
+  TREND11 flat-gap +0.09R). => DEAD as a rule (fails ES check). Do not tilt size by gap.
+
 ## 2. Open paths (ranked)
 1. Swing: forward-track the new MA200 version vs backtest weekly; real-money candidate = no-margin version (cap 1.0) on IBKR with fractional QQQ, after 2-3 months of paper matching the backtest.
 2. Eval: second setup that does not stack on TREND-A. PM13:30 failed fresh data; next try ES-confirmed afternoon variants or a 12:00 setup only on days WITHOUT a TREND-A signal.
@@ -125,9 +135,10 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
 ## 3. Forward / scoring
 Plan forward (no trading 7-8 Nov weekend; attempt #1 from 5 Nov): after 6 Nov  v1 -$1,128 (ORB skipped 5 Nov: 426-pt stop; TREND11 -517, -611) | v2 -$109 (TREND-A +1,019; TREND11 -517, -611).
 Claude bot: total -$428 (6 Nov -$85: ABNB gapfade_S -$78, ISRG weak_S ~-$7). Swing total -$2,316.
-event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. Running 1/1. X calls: 0.25 all day 6 Nov (no score yet; need rule for scoring X).
+event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. 9 Nov 0.25 (CPI) -> CPI hot but NQ range normal (574 pts) -> OK. 10 Nov 0.35 (CoreWeave AMC, NVDA probe) -> NQ +~1% overnight -> too cautious (swing at x0.65). Running 2/3 (judge after 10+ days). X calls: 0.25 all day 6 Nov (no score yet; need rule for scoring X).
 
 ## 4. Usefulness log
+- 2026-11-11 (Wed, real Day 2): systems OK (all 10 Nov runs green; swing sold 95 QQQ (below MA200) + bought 19 SPY, 1 QQQ left inside band; no Claude positions overnight). v3s/v2 10 Nov: TREND-A long stopped -$662; v1 ORB -$444. ACTIONABLE: (1) claude_bot fix - one Claude trade per symbol per day (DELL idea retried after a sleeve-cap rejection and filled twice: 34 sh instead of ~13-21). (2) From -$662, $750 + full 30-day window = 26% pass (random ~19%); $1000/$1250 worse (24/23%). After another loss -> 1 MNQ. (3) Gap-direction filter dead (fails ES).
 - 2026-11-10 (Tue, Day 1): ACTIONABLE. (1) BUG: swing_v3 did NOT trade 9 Nov (MA200 sell of ~21 QQQ missed): a leftover GTC stop from 6 Nov counted as a 'waiting order' -> every run exited. Fixed (stops ignored in that check, then cancelled) + 50/50 QQQ+SPY done. (2) BUG: eval_forward push failed 9 Nov (v3/v3s files not git-added -> 'unstaged changes'); fixed + push failure now fails the job; re-run pushed. (3) Static floor: using the full 30-day window (~20 trading days) instead of stopping at day 10 = pass 29.6% -> 40.6% (static.py). nq_log 9 Nov scheduled run failed with 0 jobs (GitHub startup glitch), manual re-run OK. diag confirmed the blocker: OPEN GTC SELL STOP 96 QQQ @636.32 from 6 Nov; next live run cancels it. 3 swing dry runs OK (tonight's target: QQQ -0.38x short leg, SPY +0.31x, rest BIL). Local container clone diverges each run -> work on a branch from origin/main.
 - 2026-11-09 (Mon): systems OK (all green Fri; weekend only 2 manual swing dry runs; swing will SELL ~21 QQQ Mon close: new MA200 filter, QQQ 657 < 680). Actionable: CPI/PPI days are NOT worse for v2 (CPI dates 2024-25 TREND-A +0.45R n=9) -> trade normally; added v2live shadow of the real eval. ATR10 616 -> stop 154 -> 2 MNQ.
 - 2026-11-08 (chat): ACTIONABLE: swing_v3 got a 200d trend filter and lost the 3% stop (both multi-year tested). No new NQ eval edge (PM13:30 failed fresh), size ladders dead.
