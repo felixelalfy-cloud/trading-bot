@@ -1,20 +1,20 @@
 {
- "date": "2026-11-11",
- "updated_utc": "2026-11-11 19:56",
- "X": 0.68,
- "X_data": 0.68,
- "S": 0.9,
- "news_mult": 1.0,
- "news_note": "AI/chip relief rally (MU, DELL, ARM +13%, QQQ +2.6%) after CoreWeave report; Dec hike 85.5% on Polymarket",
- "event_risk": 0.15,
+ "date": "2026-11-12",
+ "updated_utc": "2026-11-12 19:55",
+ "X": 0.76,
+ "X_data": 1.01,
+ "S": -0.03,
+ "news_mult": 0.75,
+ "news_note": "NVDA -5.5% on Huang probe/spy-report headlines while QQQ +1.1% from gap-down; chips weak (AMAT -3.6%); Dec +25bp 88.5%/+50bp 10% on Polymarket",
+ "event_risk": 0.3,
  "event_dir": "down",
- "event_note": "No specific policy hit expected in 1-2 days; Dec +25bp 85.5%/+50bp 11% priced; NVDA earnings 17 Nov next week",
- "swing_mult": 0.85,
+ "event_note": "NVDA probe headlines keep hitting the AI leader into NVDA earnings 17 Nov; no scheduled policy event in 1-2 days",
+ "swing_mult": 0.7,
  "swing_inverse": false,
  "components": {
-  "vxn_lvl": 1.18,
-  "semi_rel": -1.6,
-  "gap": 3.12
+  "vxn_lvl": 1.08,
+  "semi_rel": -0.51,
+  "gap": -0.67
  },
  "meaning": "size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction"
 }

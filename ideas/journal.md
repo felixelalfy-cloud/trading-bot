@@ -162,3 +162,11 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - Context: QQQ +2.6%, SPY +1.4%, IWM +0.9%, all above VWAP. NQ 28559 vs VWAP 28465. Data ~15 min delayed.
 - PROBLEM: the 09:52 and 11:52 runs did not reach GitHub today (no ideas commits) - Claude bot made no trades all day on a big trend day.
 - DAY SUMMARY 11 Nov: Claude bot 0 trades, $0 today. Total -$420 vs swing total -$313. goal_10d: day 10 of 10, -$420 vs +$2,500 -> FAILED BLOCK. Alerts: 3 late gap-and-go (MU, DELL, ARM), scored next run. Running 29/62; gap-and-go 10/18, breakdown-20d 8/13, news-momentum 6/10, hour-momentum 3/13, gap-fade 2/5, breakout-20d 0/3. NQ: no ideas today. CLAUDE eval as of Tue close: day 4, profit -$983, room to floor $1,017 (careful). event_risk tally: 10 Nov 0.35 down (CoreWeave) -> Nasdaq +2.6% = WRONG (3/4). Only 1 of 3 runs reached GitHub.
+
+### 2026-11-12 14:52 NY
+- X 0.76 (news 0.75: NVDA -5.3% on Huang probe / China spy-report headlines while QQQ recovered +1.1% from a -1.5% gap; chips weak, AMAT -3.6%; Polymarket Dec +25bp 88.5% / +50bp 10%). event_risk 0.30 down: NVDA probe headlines into NVDA earnings 17 Nov; no scheduled policy event in 1-2 days. Swing mult 0.70, no inverse.
+- No stock trade: ~20 min to last entry with 15-min delayed data. weak_S list BABA/MSTR/NVDA/RIVN/SOFI/AMAT all sitting at VWAP now, no level to lean on this late.
+- NQ: no idea (late, 31 pts under VWAP 28403, chop). ORB and TREND rules both said LONG today.
+- Context: QQQ -0.3% (gap -1.5%, +1.1% from open), SPY -0.2%, NQ 28372. Data ~15 min delayed.
+- PROBLEM: 09:52 and 11:52 runs again did not reach GitHub (no ideas commits today, 2nd day in a row).
+- DAY SUMMARY 12 Nov: Claude ideas 0. Rule TREND-A (Felix's new code) bought 175 QQQM ~282.16, target hit: +$562. Claude sleeve total +$142 vs swing total -$367. goal_10d: new block, +$142 vs +$2,500 -> BEHIND (no sizing up). Alerts: 11 Nov MU/DELL/ARM gap-and-go bullish all wrong (-1.3% to -2.9%). New: NVDA news-momentum bearish, BABA gap-and-go bearish. Running 29/65; gap-and-go 10/21, breakdown-20d 8/13, news-momentum 6/10, hour-momentum 3/13, gap-fade 2/5, breakout-20d 0/3. NQ: no ideas today. CLAUDE eval as of Wed close: day 5, profit -$983, room to floor $1,017. event_risk tally: 11 Nov 0.15 down -> QQQ -0.3%, no big hit = right (4/5). Only 1 of 3 runs reached GitHub.
