@@ -294,6 +294,13 @@ def main():
             time.sleep(secs + 5)
             now = datetime.now(NY); clock = tc.get_clock()
 
+    # 12 Nov 2026: GitHub drops most scheduled runs, so a run starting 10:10-10:30 NY waits for the TREND-A check.
+    if PLAN_ON and clock.is_open and dtime(10, 10) <= now.time() < PLAN_FROM:
+        secs = (datetime.combine(today, PLAN_FROM, NY) - now).total_seconds() + 20
+        log(f"[plana] waiting {secs/60:.1f} min for the 10:30 TREND-A check")
+        time.sleep(secs)
+        now = datetime.now(NY); clock = tc.get_clock()
+
     if not clock.is_open:
         log("Market closed. Nothing to manage." + (" WARNING: Claude positions still open (will be closed at the next open)." if claude_positions() else ""))
     else:
