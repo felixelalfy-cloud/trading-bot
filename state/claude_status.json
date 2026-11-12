@@ -1,30 +1,30 @@
 {
- "updated_ny": "2026-11-12 14:24",
+ "updated_ny": "2026-11-12 14:41",
  "market_open": true,
  "halted_today": false,
- "equity": 99797.61,
+ "equity": 99774.73,
  "claude_pnl_today": 562.5,
  "claude_pnl_total": 142.03,
- "swing_pnl_total": -344.42,
+ "swing_pnl_total": -367.3,
  "claude_positions": [],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 380.0,
-   "value": 34770.0,
-   "pnl": 0.06004
+   "value": 34770.038,
+   "pnl": 0.09804
   },
   {
    "symbol": "QQQ",
    "qty": 1.0,
-   "value": 688.93,
-   "pnl": 32.75
+   "value": 687.48,
+   "pnl": 31.3
   },
   {
    "symbol": "SPY",
    "qty": 19.0,
-   "value": 14419.29,
-   "pnl": 157.030003
+   "value": 14397.82,
+   "pnl": 135.560003
   }
  ],
  "claude_open_orders": [],
