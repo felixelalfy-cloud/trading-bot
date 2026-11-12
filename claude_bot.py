@@ -47,7 +47,8 @@ from alpaca.trading.requests import (MarketOrderRequest, LimitOrderRequest, Stop
                                      GetOrdersRequest, TakeProfitRequest, StopLossRequest)
 from alpaca.trading.enums import OrderSide, TimeInForce, OrderClass, QueryOrderStatus
 from alpaca.data.historical import StockHistoricalDataClient
-from alpaca.data.requests import StockLatestTradeRequest
+from alpaca.data.requests import StockLatestTradeRequest, StockBarsRequest
+from alpaca.data.timeframe import TimeFrame, TimeFrameUnit
 from alpaca.data.enums import DataFeed
 
 NY = ZoneInfo("America/New_York")
@@ -62,7 +63,43 @@ GOAL_10D = 0.05               # +5% of the sleeve per 10 trading days
 X_DEFAULT = 0.75
 LAST_ENTRY = dtime(15, 15)
 FLATTEN_AT = dtime(15, 35)
-WAIT_FLATTEN_MIN = 30   # a run starting up to 30 min before FLATTEN_AT waits and flattens on time
+WAIT_FLATTEN_MIN = 30
+
+# 12 Nov 2026: rule-based TREND-A (the 16:30-Berlin rule of Felix's eval plan), runs every day without
+# needing Claude's ideas.json. Backtest on NQ 2015-Jul 2025 at $750 risk: 786 trades, +0.175R/trade,
+# +$103k total, 10 of 11 years positive, max drawdown -$9.7k. Signal from QQQ bars (data only);
+# traded in QQQM because QQQ belongs to the swing bot. TREND11 (17:00) is NOT traded here: alone it is
+# ~0R (2015-20: +0.001R), it only adds variance, which helps an eval pass but not a bot.
+PLAN_ON = True
+PLAN_SIGNAL, PLAN_TRADE = "QQQ", "QQQM"
+PLAN_RISK = 750
+PLAN_FROM, PLAN_UNTIL = dtime(10, 30), dtime(10, 50)   # GitHub runs drift; no entry after 10:50 NY
+PLAN_MOVE, PLAN_MAX_CROSS, PLAN_STOP_ATR, PLAN_TGT_R = 0.004, 2, 0.25, 2.0
+
+
+def trend_a_signal(bars, daily):
+    """bars: 5-min bars 9:30-10:30 NY (open/high/low/close/volume), daily: >=10 prior daily bars.
+    Returns (side 'buy'/'sell'/None, stop_pct, info dict)."""
+    if len(bars) < 10 or len(daily) < 10:
+        return None, 0.0, {"why": f"not enough bars ({len(bars)} intraday, {len(daily)} daily)"}
+    o = float(bars.open.iloc[0]); c = float(bars.close.iloc[-1])
+    tp = (bars.high + bars.low + bars.close) / 3
+    v = bars.volume.clip(lower=1)
+    vw = (tp * v).cumsum() / v.cumsum()
+    sgn = [s for s in ((bars.close - vw).apply(lambda x: (x > 0) - (x < 0))) if s != 0]
+    crosses = sum(1 for a, b in zip(sgn, sgn[1:]) if a != b)
+    mv = c / o - 1
+    above = c > float(vw.iloc[-1])
+    rng = ((daily.high - daily.low) / daily.close).tail(10).mean()
+    stop_pct = PLAN_STOP_ATR * float(rng)
+    info = {"move": round(100 * mv, 2), "above_vwap": bool(above), "crosses": crosses, "stop_pct": round(100 * stop_pct, 3)}
+    if crosses > PLAN_MAX_CROSS:
+        return None, stop_pct, dict(info, why=f"{crosses} VWAP crosses > {PLAN_MAX_CROSS}")
+    if mv >= PLAN_MOVE and above:
+        return "buy", stop_pct, info
+    if mv <= -PLAN_MOVE and not above:
+        return "sell", stop_pct, info
+    return None, stop_pct, dict(info, why="move < 0.40% or wrong side of VWAP")   # a run starting up to 30 min before FLATTEN_AT waits and flattens on time
 
 KEY = os.environ.get("ALPACA_KEY", "").strip()
 SECRET = os.environ.get("ALPACA_SECRET", "").strip()
@@ -121,6 +158,32 @@ def main():
     def price_of(sym):
         return f(dc.get_stock_latest_trade(StockLatestTradeRequest(
             symbol_or_symbols=sym, feed=DataFeed.IEX))[sym].price)
+
+    def plan_idea():
+        """TREND-A as an idea dict for the normal pipeline, or None."""
+        if not PLAN_ON or not (PLAN_FROM <= now.time() < PLAN_UNTIL):
+            return None
+        try:
+            t0 = datetime.combine(today, dtime(9, 30), NY); t1 = datetime.combine(today, dtime(10, 30), NY)
+            b = dc.get_stock_bars(StockBarsRequest(symbol_or_symbols=PLAN_SIGNAL, start=t0, end=t1,
+                                  timeframe=TimeFrame(5, TimeFrameUnit.Minute), feed=DataFeed.IEX)).df
+            b = b.reset_index(level=0, drop=True) if hasattr(b.index, "levels") else b
+            b = b[b.index < t1]
+            d = dc.get_stock_bars(StockBarsRequest(symbol_or_symbols=PLAN_SIGNAL, timeframe=TimeFrame.Day,
+                                  start=t0 - timedelta(days=25), end=t0, feed=DataFeed.IEX)).df
+            d = d.reset_index(level=0, drop=True) if hasattr(d.index, "levels") else d
+            d = d[d.index < t0]
+        except Exception as e:
+            log(f"[plana] no data ({e})"); return None
+        side, stop_pct, info = trend_a_signal(b, d)
+        log(f"[plana] TREND-A check {PLAN_SIGNAL}: {info}")
+        if not side:
+            return None
+        px = price_of(PLAN_TRADE); s = 1 if side == "buy" else -1
+        return {"id": "plana", "symbol": PLAN_TRADE, "side": side, "entry_type": "market",
+                "stop": round(px * (1 - s * stop_pct), 2), "target": round(px * (1 + s * PLAN_TGT_R * stop_pct), 2),
+                "risk_usd": PLAN_RISK, "fixed_risk": True, "valid_until": f"{PLAN_UNTIL:%H:%M}",
+                "reason": f"rule TREND-A: move {info['move']}%, {'above' if side == 'buy' else 'below'} VWAP, {info['crosses']} crosses"}
 
     def claude_positions():
         return [p for p in tc.get_all_positions() if p.symbol not in SWING_SYMBOLS]
@@ -271,6 +334,9 @@ def main():
             if str(ideas.get("written_at", ""))[:10] != f"{today:%Y-%m-%d}":
                 if ideas.get("ideas"): log(f"ideas.json is from {str(ideas.get('written_at',''))[:10]}, not today -> ignored")
                 ideas = {"ideas": [], "cancel": []}
+            pi = plan_idea()
+            if pi:
+                ideas = dict(ideas, ideas=list(ideas.get("ideas", [])) + [pi])
             by_id = {re.sub(r"[^a-z0-9]", "", str(i.get("id", "")).lower())[:12]: i
                      for i in ideas.get("ideas", [])}
             cancel_ids = {re.sub(r"[^a-z0-9]", "", str(c).lower())[:12] for c in ideas.get("cancel", [])}
@@ -408,7 +474,7 @@ def main():
                         reject("side must be buy/sell, entry_type market/limit/stop"); continue
                     if risk_usd <= 0:
                         reject("risk must be > 0"); continue
-                    risk_usd = min(risk_usd * X, MAX_RISK_PER_TRADE)
+                    risk_usd = min(risk_usd if raw.get("fixed_risk") else risk_usd * X, MAX_RISK_PER_TRADE)
                     if losers_today() >= MAX_LOSERS_PER_DAY:
                         reject(f"{MAX_LOSERS_PER_DAY} losing trades today -> no new entries (no revenge trading)"); continue
                     try:
