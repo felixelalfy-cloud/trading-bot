@@ -1,8 +1,8 @@
 # Plan forward test: ORB30 + TREND11, Top One 50K rules (paper, no money)
-Updated 2026-11-11 22:34 UTC. Started 2026-11-05.
+Updated 2026-11-12 22:26 UTC. Started 2026-11-05.
 
 Finished attempts: 0 | passed 0 | breached 0 | timed out 0
-Current attempt #1 (since 2026-11-05): day 5/10, profit $-270, max-loss line $48,000
+Current attempt #1 (since 2026-11-05): day 6/10, profit $-1,102, max-loss line $48,000
 
 ## Attempt #1 running
 - 2026-11-05 ORB30 SHORT skipped (stop 426 pts too wide for size rule)
@@ -13,3 +13,5 @@ Current attempt #1 (since 2026-11-05): day 5/10, profit $-270, max-loss line $48
 - 2026-11-10 ORB30 LONG 1 MNQ 10:05-10:40 NY $-444
 - 2026-11-11 TREND11 LONG skipped (stop 169 pts too wide for size rule)
 - 2026-11-11 ORB30 LONG 2 MNQ 10:45-12:20 NY $+917
+- 2026-11-12 TREND11 LONG 2 MNQ 11:00-14:35 NY $-706
+- 2026-11-12 ORB30 LONG 1 MNQ 10:55-15:55 NY $-126
