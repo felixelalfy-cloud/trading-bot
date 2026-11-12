@@ -518,6 +518,12 @@ def main():
                     gross, open_risk = exposure_and_risk()
                     if open_risk + qty * dist > MAX_OPEN_RISK:
                         reject(f"total open risk would be ${open_risk + qty * dist:,.0f} > ${MAX_OPEN_RISK:,}"); continue
+                    if raw.get("fixed_risk") and gross + qty * entry > sleeve:
+                        # 12 Nov 2026: a 0.57% QQQ stop needs ~$130k of QQQM for $750 risk; shrink to what fits the sleeve
+                        qty = math.floor(max(0.0, sleeve - gross) / entry)
+                        log(f"{tag} size capped to the sleeve: {qty} sh, risk ${qty * dist:,.0f} instead of ${risk_usd:,.0f}")
+                        if qty < 1:
+                            reject("no room left in the sleeve"); continue
                     if gross + qty * entry > sleeve:
                         reject(f"Claude positions would be ${gross + qty * entry:,.0f} > sleeve ${sleeve:,.0f}"); continue
 
