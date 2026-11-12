@@ -96,6 +96,17 @@
     "trades": [],
     "day_R": 0
    }
+  },
+  "2026-11-12": {
+   "status": "ok",
+   "v0": {
+    "trades": [],
+    "day_R": 0
+   },
+   "v1": {
+    "trades": [],
+    "day_R": 0
+   }
   }
  },
  "summary": {
@@ -112,5 +123,5 @@
    "total_usd_1MNQ": 0
   }
  },
- "updated_ny": "2026-11-11 13:18"
+ "updated_ny": "2026-11-12 13:17"
 }
