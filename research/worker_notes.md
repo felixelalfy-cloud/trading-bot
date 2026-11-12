@@ -123,6 +123,16 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
   neighbours 0.1-0.75% all same sign. ES 2020-24 (roll days removed): does NOT replicate (TREND-A with-gap +0.09..+0.16R but 2/4 yrs negative,
   TREND11 flat-gap +0.09R). => DEAD as a rule (fails ES check). Do not tilt size by gap.
 
+12 Nov 2026 (night run, rules_cmp.py, ~10 cells + 3 coin-flip seeds each) - SAME v3s plan ($750, room-150 guard, whole MNQ) under prop-firm RULE TYPES:
+- 21 trading days (30-day window) pass/breach: STATIC $2k floor 40.7/0.3 (15-20 38.8, 21-25 43.3; coin flip 29-33) | EOD trailing $2k 31.8/0.2 (coin 22-27)
+  | EOD + 50% consistency (best day <= 50% of profit at pass) 17.8 | EOD + 40% consistency 11.8 | EOD + DLL $1,000 30.1/0.0
+  | INTRADAY trailing $2.5k (Apex-type, MFE approx) 29.4/2.4 | INTRADAY trailing $2k 23.8/9.0 | EOD no time limit (60 d) 31.9 (time beyond 30 d adds ~0).
+  10 days only: static 29.6, EOD 25.4.
+- => Rule type matters more than any setup tweak: static floor +9 pts vs EOD trailing; an EVAL consistency rule roughly HALVES the odds (avoid);
+  intraday trailing costs ~2-8 pts and adds breach risk. Top One Elite Access static-floor offer = purchases 2-16 Nov (checkout note seen 9 Nov) -> buy by Mon 16 Nov or lose it.
+  Brand rules (Topstep/Apex/Lucid/Tradeify) not verified tonight (search gave only 3rd-party pages); compare at checkout by rule TYPE.
+- CORRECTION: memory (11 Nov 10:06) says the eval was NOT bought yet -> 10-11 Nov "real Day 1/2" in these notes were shadow only (v3s/v2live).
+
 ## 2. Open paths (ranked)
 1. Swing: forward-track the new MA200 version vs backtest weekly; real-money candidate = no-margin version (cap 1.0) on IBKR with fractional QQQ, after 2-3 months of paper matching the backtest.
 2. Eval: second setup that does not stack on TREND-A. PM13:30 failed fresh data; next try ES-confirmed afternoon variants or a 12:00 setup only on days WITHOUT a TREND-A signal.
@@ -138,6 +148,7 @@ Claude bot: total -$428 (6 Nov -$85: ABNB gapfade_S -$78, ISRG weak_S ~-$7). Swi
 event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. 9 Nov 0.25 (CPI) -> CPI hot but NQ range normal (574 pts) -> OK. 10 Nov 0.35 (CoreWeave AMC, NVDA probe) -> NQ +~1% overnight -> too cautious (swing at x0.65). Running 2/3 (judge after 10+ days). X calls: 0.25 all day 6 Nov (no score yet; need rule for scoring X).
 
 ## 4. Usefulness log
+- 2026-11-12 (Thu): systems: swing bot did NOT trade 11 Nov (GitHub runner never picked up the 14:49 NY job, it sat queued ~2h; the later run started 16:21 NY = closed). QQQ closed 690.4 > MA200 681.7 -> core should have re-entered; next run (12 Nov) catches up by itself. Market watch 09:52/11:52 runs did not reach GitHub on 11 Nov (0 Claude trades); tried to make its git step robust (fetch + checkout -B main origin/main) but editing scheduled tasks is blocked -> told Felix. Shadow 11 Nov: v3s no trade (TREND11 >4 crosses), v2live TREND11 -$266, v1 ORB +$917. ACTIONABLE: rule-type study -> static floor 40.7% vs EOD trailing 31.8% vs eval-consistency 50% 17.8% (21 days) -> buy Top One static offer by Mon 16 Nov; avoid eval consistency rules.
 - 2026-11-11 (Wed, real Day 2): systems OK (all 10 Nov runs green; swing sold 95 QQQ (below MA200) + bought 19 SPY, 1 QQQ left inside band; no Claude positions overnight). v3s/v2 10 Nov: TREND-A long stopped -$662; v1 ORB -$444. ACTIONABLE: (1) claude_bot fix - one Claude trade per symbol per day (DELL idea retried after a sleeve-cap rejection and filled twice: 34 sh instead of ~13-21). (2) From -$662, $750 + full 30-day window = 26% pass (random ~19%); $1000/$1250 worse (24/23%). After another loss -> 1 MNQ. (3) Gap-direction filter dead (fails ES).
 - 2026-11-10 (Tue, Day 1): ACTIONABLE. (1) BUG: swing_v3 did NOT trade 9 Nov (MA200 sell of ~21 QQQ missed): a leftover GTC stop from 6 Nov counted as a 'waiting order' -> every run exited. Fixed (stops ignored in that check, then cancelled) + 50/50 QQQ+SPY done. (2) BUG: eval_forward push failed 9 Nov (v3/v3s files not git-added -> 'unstaged changes'); fixed + push failure now fails the job; re-run pushed. (3) Static floor: using the full 30-day window (~20 trading days) instead of stopping at day 10 = pass 29.6% -> 40.6% (static.py). nq_log 9 Nov scheduled run failed with 0 jobs (GitHub startup glitch), manual re-run OK. diag confirmed the blocker: OPEN GTC SELL STOP 96 QQQ @636.32 from 6 Nov; next live run cancels it. 3 swing dry runs OK (tonight's target: QQQ -0.38x short leg, SPY +0.31x, rest BIL). Local container clone diverges each run -> work on a branch from origin/main.
 - 2026-11-09 (Mon): systems OK (all green Fri; weekend only 2 manual swing dry runs; swing will SELL ~21 QQQ Mon close: new MA200 filter, QQQ 657 < 680). Actionable: CPI/PPI days are NOT worse for v2 (CPI dates 2024-25 TREND-A +0.45R n=9) -> trade normally; added v2live shadow of the real eval. ATR10 616 -> stop 154 -> 2 MNQ.
@@ -182,7 +193,8 @@ event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. 9 Nov 0.25 (CPI) -> C
 - PATH 1 (blind replay): web search cannot give point-in-time news (articles written after the close leak). Cleaner source: GDELT (timestamped
   headlines, free) for Jul-Oct 2026 + yfinance prices. Not started.
 
-## Open paths (ranked, 9 Nov)
+## Open paths (ranked, 12 Nov)
+0. Eval purchase: Top One static-floor offer ends 16 Nov; if he picks another firm, re-run rules_cmp.py with its exact rules (DD type, consistency, DLL, window).
 1. Implement swing 50/50 QQQ+SPY (paper) after 9 Nov close; real-money candidate = 50/50 cap 1.0 after 2-3 months paper matching backtest.
 2. Track eval v2 vs v3 nightly (logs/plan_forward_v2live.md vs _v3.md) and his real fills.
 3. CLAUDE NQ virtual eval now trades: score after 20 ideas (by setup tag) vs ORB/TREND rule accounts.
