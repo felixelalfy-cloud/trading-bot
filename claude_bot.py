@@ -71,7 +71,11 @@ WAIT_FLATTEN_MIN = 30
 # traded in QQQM because QQQ belongs to the swing bot. TREND11 (17:00) is NOT traded here: alone it is
 # ~0R (2015-20: +0.001R), it only adds variance, which helps an eval pass but not a bot.
 PLAN_ON = True
-PLAN_SIGNAL, PLAN_TRADE = "QQQ", "QQQM"
+# 12 Nov 2026 (evening): trade the 3x ETF. With 1x QQQM a $750-risk trade needs ~$130k and was cut to the
+# $50k sleeve (avg risk $208). Same rule, same 786 backtest trades, real size limits: $2,663/yr at 1x -> $7,651/yr
+# at 3x (2015-20: $4,291/yr, 2021-25: $12,033/yr, 10 of 11 years positive, max drawdown -$8,112).
+# 20 stop/target variants tested (stop 0.2-0.5 ATR, target 1.5R-none): none clearly better, rule unchanged.
+PLAN_SIGNAL, PLAN_TRADE, PLAN_LEV = "QQQ", "TQQQ", 3.0
 PLAN_RISK = 750
 PLAN_FROM, PLAN_UNTIL = dtime(10, 30), dtime(10, 50)   # GitHub runs drift; no entry after 10:50 NY
 PLAN_MOVE, PLAN_MAX_CROSS, PLAN_STOP_ATR, PLAN_TGT_R = 0.004, 2, 0.25, 2.0
@@ -181,7 +185,7 @@ def main():
             return None
         px = price_of(PLAN_TRADE); s = 1 if side == "buy" else -1
         return {"id": "plana", "symbol": PLAN_TRADE, "side": side, "entry_type": "market",
-                "stop": round(px * (1 - s * stop_pct), 2), "target": round(px * (1 + s * PLAN_TGT_R * stop_pct), 2),
+                "stop": round(px * (1 - s * PLAN_LEV * stop_pct), 2), "target": round(px * (1 + s * PLAN_TGT_R * PLAN_LEV * stop_pct), 2),
                 "risk_usd": PLAN_RISK, "fixed_risk": True, "valid_until": f"{PLAN_UNTIL:%H:%M}",
                 "reason": f"rule TREND-A: move {info['move']}%, {'above' if side == 'buy' else 'below'} VWAP, {info['crosses']} crosses"}
 
