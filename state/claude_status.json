@@ -1,11 +1,11 @@
 {
- "updated_ny": "2026-11-13 16:23",
+ "updated_ny": "2026-11-13 17:08",
  "market_open": false,
  "halted_today": false,
- "equity": 98802.75,
+ "equity": 98816.43,
  "claude_pnl_today": -760.5,
  "claude_pnl_total": -618.47,
- "swing_pnl_total": -578.78,
+ "swing_pnl_total": -565.1,
  "claude_positions": [],
  "swing_positions": [
   {
@@ -17,8 +17,8 @@
   {
    "symbol": "SPY",
    "qty": 19.0,
-   "value": 14272.04,
-   "pnl": 9.780003
+   "value": 14285.72,
+   "pnl": 23.460003
   }
  ],
  "claude_open_orders": [],
