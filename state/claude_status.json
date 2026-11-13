@@ -1,34 +1,56 @@
 {
- "updated_ny": "2026-11-13 10:06",
+ "updated_ny": "2026-11-13 10:30",
  "market_open": true,
  "halted_today": false,
- "equity": 99573.12,
+ "equity": 99466.01,
  "claude_pnl_today": 0.0,
  "claude_pnl_total": 142.03,
- "swing_pnl_total": -568.91,
+ "swing_pnl_total": -676.02,
  "claude_positions": [],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 266.0,
-   "value": 24346.98,
-   "pnl": 7.98
+   "value": 24346.9534,
+   "pnl": 7.9534
   },
   {
    "symbol": "QQQ",
    "qty": 14.0,
-   "value": 9508.31,
-   "pnl": -83.23
+   "value": 9454.34,
+   "pnl": -137.2
   },
   {
    "symbol": "SPY",
    "qty": 19.0,
-   "value": 14304.055,
-   "pnl": 41.795003
+   "value": 14250.95,
+   "pnl": -11.309997
   }
  ],
- "claude_open_orders": [],
- "this_run": [],
+ "claude_open_orders": [
+  {
+   "symbol": "TQQQ",
+   "side": "sell",
+   "type": "market",
+   "qty": 746.0,
+   "limit": 0.0,
+   "stop": 0.0,
+   "client_id": "claude-20261113-plana-s57.44-t54.42"
+  }
+ ],
+ "this_run": [
+  {
+   "id": "plana",
+   "symbol": "TQQQ",
+   "status": "placed",
+   "qty": 746,
+   "side": "sell",
+   "entry": 56.44,
+   "stop": 57.44,
+   "target": 54.42,
+   "risk": 750
+  }
+ ],
  "risk_x": 0.75,
  "losers_today": 0,
  "goal_10d": {
