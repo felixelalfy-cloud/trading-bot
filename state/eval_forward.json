@@ -9,7 +9,8 @@
    "2026-11-09",
    "2026-11-10",
    "2026-11-11",
-   "2026-11-12"
+   "2026-11-12",
+   "2026-11-13"
   ],
   "attempts": [
    {
@@ -99,8 +100,8 @@
   "cur": {
    "no": 2,
    "start": "2026-11-10",
-   "days": 3,
-   "bal": 52356.799999999996,
+   "days": 4,
+   "bal": 51862.399999999994,
    "peak": 52356.799999999996,
    "best": 1425.6,
    "trades": [
@@ -145,6 +146,20 @@
      "pnl": 1425.6,
      "why": "target",
      "reason": "ORB rule"
+    },
+    {
+     "date": "2026-11-13",
+     "id": "ORB",
+     "side": "SHORT",
+     "mnq": 6,
+     "t_in": "10:05",
+     "t_out": "10:05",
+     "entry": 27964.75,
+     "exit": 28005.25,
+     "pts": -40.5,
+     "pnl": -494.4,
+     "why": "stop",
+     "reason": "ORB rule"
     }
    ],
    "log": []
@@ -163,69 +178,75 @@
    "2026-11-09",
    "2026-11-10",
    "2026-11-11",
-   "2026-11-12"
+   "2026-11-12",
+   "2026-11-13"
   ],
-  "attempts": [],
-  "cur": {
-   "no": 1,
-   "start": "2026-11-02",
-   "days": 9,
-   "bal": 48134.99999999999,
-   "peak": 50000,
-   "best": 0.0,
-   "trades": [
-    {
-     "date": "2026-11-03",
-     "id": "TREND",
-     "side": "LONG",
-     "mnq": 3,
-     "t_in": "11:00",
-     "t_out": "11:30",
-     "entry": 28418.5,
-     "exit": 28288.49,
-     "pts": -130.01,
-     "pnl": -784.28,
-     "why": "stop",
-     "reason": "TREND rule"
-    },
-    {
-     "date": "2026-11-05",
-     "id": "TREND",
-     "side": "SHORT",
-     "mnq": 3,
-     "t_in": "11:00",
-     "t_out": "11:10",
-     "entry": 26974.0,
-     "exit": 27102.46,
-     "pts": -128.46,
-     "pnl": -774.98,
-     "why": "stop",
-     "reason": "TREND rule"
-    },
-    {
-     "date": "2026-11-06",
-     "id": "TREND",
-     "side": "LONG",
-     "mnq": 1,
-     "t_in": "11:00",
-     "t_out": "12:35",
-     "entry": 27231.5,
-     "exit": 27079.32,
-     "pts": -152.17,
-     "pnl": -305.75,
-     "why": "stop",
-     "reason": "TREND rule"
-    }
-   ],
-   "log": [
-    "2026-11-09 TREND: size 0 (1 MNQ = $310 risk, allowed $115, room $115)",
-    "2026-11-11 TREND: size 0 (1 MNQ = $340 risk, allowed $115, room $115)",
-    "2026-11-12 TREND: size 0 (1 MNQ = $353 risk, allowed $115, room $115)"
-   ]
-  },
+  "attempts": [
+   {
+    "no": 1,
+    "start": "2026-11-02",
+    "days": 10,
+    "bal": 48134.99999999999,
+    "peak": 50000,
+    "best": 0.0,
+    "trades": [
+     {
+      "date": "2026-11-03",
+      "id": "TREND",
+      "side": "LONG",
+      "mnq": 3,
+      "t_in": "11:00",
+      "t_out": "11:30",
+      "entry": 28418.5,
+      "exit": 28288.49,
+      "pts": -130.01,
+      "pnl": -784.28,
+      "why": "stop",
+      "reason": "TREND rule"
+     },
+     {
+      "date": "2026-11-05",
+      "id": "TREND",
+      "side": "SHORT",
+      "mnq": 3,
+      "t_in": "11:00",
+      "t_out": "11:10",
+      "entry": 26974.0,
+      "exit": 27102.46,
+      "pts": -128.46,
+      "pnl": -774.98,
+      "why": "stop",
+      "reason": "TREND rule"
+     },
+     {
+      "date": "2026-11-06",
+      "id": "TREND",
+      "side": "LONG",
+      "mnq": 1,
+      "t_in": "11:00",
+      "t_out": "12:35",
+      "entry": 27231.5,
+      "exit": 27079.32,
+      "pts": -152.17,
+      "pnl": -305.75,
+      "why": "stop",
+      "reason": "TREND rule"
+     }
+    ],
+    "log": [
+     "2026-11-09 TREND: size 0 (1 MNQ = $310 risk, allowed $115, room $115)",
+     "2026-11-11 TREND: size 0 (1 MNQ = $340 risk, allowed $115, room $115)",
+     "2026-11-12 TREND: size 0 (1 MNQ = $353 risk, allowed $115, room $115)",
+     "2026-11-13 TREND: size 0 (1 MNQ = $369 risk, allowed $115, room $115)"
+    ],
+    "result": "FAIL: 10 days over, profit $-1,865",
+    "end": "2026-11-13"
+   }
+  ],
+  "cur": null,
   "cost": 49,
   "passes": 0,
-  "fails": 0
+  "fails": 1
  },
  "CLAUDE": {
   "done_days": [
@@ -234,13 +255,14 @@
    "2026-11-09",
    "2026-11-10",
    "2026-11-11",
-   "2026-11-12"
+   "2026-11-12",
+   "2026-11-13"
   ],
   "attempts": [],
   "cur": {
    "no": 1,
    "start": "2026-11-05",
-   "days": 6,
+   "days": 7,
    "bal": 49017.49999999999,
    "peak": 50000,
    "best": 388.6,
@@ -335,5 +357,5 @@
   "passes": 0,
   "fails": 0
  },
- "updated": "2026-11-12T17:26-05:00"
+ "updated": "2026-11-13T17:24-05:00"
 }

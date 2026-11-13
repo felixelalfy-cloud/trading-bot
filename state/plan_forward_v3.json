@@ -3,14 +3,15 @@
   "2026-11-09",
   "2026-11-10",
   "2026-11-11",
-  "2026-11-12"
+  "2026-11-12",
+  "2026-11-13"
  ],
  "attempts": [],
  "cur": {
   "no": 1,
   "start": "2026-11-09",
-  "days": 4,
-  "bal": 49249.124999999985,
+  "days": 5,
+  "bal": 48509.32499999998,
   "hic": 50052.95,
   "floor": 48000,
   "trades": [
@@ -20,7 +21,9 @@
    "2026-11-10 TREND11 SHORT 2 MNQ 11:00-15:55 NY $-388",
    "2026-11-11 TREND11 skipped (chop filter: >4 VWAP crosses)",
    "2026-11-12 TREND11 LONG 2 MNQ 11:00-14:35 NY $-706",
-   "2026-11-12 TREND-A LONG 2 MNQ 10:30-15:55 NY $+290"
+   "2026-11-12 TREND-A LONG 2 MNQ 10:30-15:55 NY $+290",
+   "2026-11-13 TREND11 SHORT skipped (stop 184 pts too wide for size rule)",
+   "2026-11-13 TREND-A SHORT 2 MNQ 10:30-13:55 NY $-740"
   ]
  }
 }
