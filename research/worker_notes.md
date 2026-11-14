@@ -144,6 +144,21 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
 - Prior studies used only days with >=70 5-min bars -> half days were always excluded (no effect on old numbers).
 - Fresh 13 Nov: ATR10 735 pts (incl. 12 Nov) -> stop 184 pts = 735 ticks -> 2 MNQ ($735). Shadow 12 Nov: v3s TREND-A +$290 (2 MNQ), TREND11 (4 crosses = limit) -$353 (1 MNQ, room rule) -> day -$63; v3s since 9 Nov -$672. v2live +$290 (TREND11 skipped, stop too wide). v1 -$832.
 
+14 Nov 2026 (night run, oos1h.py, ~16 cells) - TRUE OUT-OF-SAMPLE check of TREND-A after the HF data ends (25 Jul 2025 -> 13 Nov 2026):
+- Method: 1h bars aligned at 9:30 (QQQ, SPY from yfinance, Dec 2023-Nov 2026). Calibration: 1h version on NQ 2015-25 = +0.140R vs exact 5-min +0.149R,
+  same signals 999/1000, trade R corr 1.00 -> the 1h approximation is fine. QQQ vs NQ exact on the same days (Dec23-Jul25): same side 153/153, corr 0.92,
+  but QQQ shows +0.07R where NQ shows +0.14R (QQQ proxy reads ~0.07R LOW).
+- QQQ OOS Jul25-Nov26: n143 -0.04R (opt. intrabar +0.04R), se 0.11. Jul-Dec 2025 +0.13R (n35); 2026 -0.10R (n108, se 0.12); quarters 26Q1 -0.18, Q2 +0.16, Q3 -0.23, Q4 -0.13.
+  Bias-adjusted 2026 ~ -0.03R. SPY OOS -0.19R (n68), SPY in-sample also ~0. Post-hoc: OOS longs +0.08R n76, shorts -0.18R n67 (not a rule, 1 split).
+- => No sign of the +0.14R edge in 2026 (about 1.5-2 se below it). Not proof it is dead, but plan odds should be quoted at COIN-FLIP level:
+  static floor ~21% in 10 days / ~29-33% in the 30-day window (not 26% / 40%). EV of the $39 eval at coin flip ~ -$10 -> a fair lottery ticket, no edge.
+  Rule stays the same (no better rule exists); size/window advice unchanged (static floor > everything else, $750, use the whole window).
+- Systems: market watch trigger 'v2' cron is '52 14 * * 1-5' = ONLY the 14:52 run exists since ~11 Nov. The '09:52/11:52 did not reach GitHub' PROBLEM lines
+  are not failures: those runs are not scheduled. Not changed by me (may be his usage choice) -> asked him. Stale pre-cloned folder: shallow clone (depth 50)
+  + ~50 bot commits/day -> no common commit -> 'divergent branches'. Fix for any run: git fetch origin main && git checkout -B main origin/main.
+- Shadow v3s after 13 Nov (TREND-A short -$740, TREND11 short -$370): -$1,782 after 5 days, room $218 -> the shadow account can no longer take 1 MNQ (dead).
+  v2live -$1,694, v3 -$1,491, v1 -$1,251 (day 7/10). Fresh record now 0 passes in 4 attempts (Sep-Nov sim 0/3 + this one heading to fail).
+
 ## 2. Open paths (ranked)
 1. Swing: forward-track the new MA200 version vs backtest weekly; real-money candidate = no-margin version (cap 1.0) on IBKR with fractional QQQ, after 2-3 months of paper matching the backtest.
 2. Eval: second setup that does not stack on TREND-A. PM13:30 failed fresh data; next try ES-confirmed afternoon variants or a 12:00 setup only on days WITHOUT a TREND-A signal.
@@ -159,6 +174,7 @@ Claude bot: total -$428 (6 Nov -$85: ABNB gapfade_S -$78, ISRG weak_S ~-$7). Swi
 event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. 9 Nov 0.25 (CPI) -> CPI hot but NQ range normal (574 pts) -> OK. 10 Nov 0.35 (CoreWeave AMC, NVDA probe) -> NQ +~1% overnight -> too cautious (swing at x0.65). Running 2/3 (judge after 10+ days). X calls: 0.25 all day 6 Nov (no score yet; need rule for scoring X).
 
 ## 4. Usefulness log
+- 2026-11-14 (Sat): systems OK (all 13 Nov runs green; no Claude positions; Claude -$760 on rule TREND-A short in TQQQ). ACTIONABLE: (1) TREND-A out-of-sample Aug 2025-Nov 2026 via QQQ 1h: ~0 (2026 -0.10R n108) -> quote coin-flip odds (~21%/10d, ~30%/30d), EV ~ -$10 per $39 eval; decision on buying by Mon 16 Nov is his. (2) Found why 09:52/11:52 market-watch runs are missing: trigger cron has only 14:52 -> asked him. event_risk tally 5/6 (13 Nov 0.40 down: scored Monday).
 - 2026-11-13 (Fri): systems OK (all 12 Nov runs green; swing caught up: bought 13 QQQ -> 14 QQQ / 19 SPY / 266 BIL; Claude bot +$562 on QQQM TREND-A 2R target, no overnight positions; Claude total +$142). ACTIONABLE (small): calendar test -> NO opex-week skip (fails 15-20 half), Black Friday 27 Nov half day 13:00 NY close -> be flat by 18:55 Berlin. Eval still not bought per memory -> remind: static-floor offer ends Mon 16 Nov. event_risk running 3/5 (12 Nov 0.3 too cautious: QQQ +1.1%, NQ range 608 normal).
 - 2026-11-12 (Thu): systems: swing bot did NOT trade 11 Nov (GitHub runner never picked up the 14:49 NY job, it sat queued ~2h; the later run started 16:21 NY = closed). QQQ closed 690.4 > MA200 681.7 -> core should have re-entered; next run (12 Nov) catches up by itself. Market watch 09:52/11:52 runs did not reach GitHub on 11 Nov (0 Claude trades); tried to make its git step robust (fetch + checkout -B main origin/main) but editing scheduled tasks is blocked -> told Felix. Shadow 11 Nov: v3s no trade (TREND11 >4 crosses), v2live TREND11 -$266, v1 ORB +$917. ACTIONABLE: rule-type study -> static floor 40.7% vs EOD trailing 31.8% vs eval-consistency 50% 17.8% (21 days) -> buy Top One static offer by Mon 16 Nov; avoid eval consistency rules.
 - 2026-11-11 (Wed, real Day 2): systems OK (all 10 Nov runs green; swing sold 95 QQQ (below MA200) + bought 19 SPY, 1 QQQ left inside band; no Claude positions overnight). v3s/v2 10 Nov: TREND-A long stopped -$662; v1 ORB -$444. ACTIONABLE: (1) claude_bot fix - one Claude trade per symbol per day (DELL idea retried after a sleeve-cap rejection and filled twice: 34 sh instead of ~13-21). (2) From -$662, $750 + full 30-day window = 26% pass (random ~19%); $1000/$1250 worse (24/23%). After another loss -> 1 MNQ. (3) Gap-direction filter dead (fails ES).
