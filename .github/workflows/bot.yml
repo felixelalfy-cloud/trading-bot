@@ -8,6 +8,10 @@ on:
     # and is safe to run many times: if it already holds the right ETF it just says HOLD.
     - cron: "*/5 20 * * 1-5"    # 15:00-15:55 New York in winter (EST)
     - cron: "*/5 19 * * 1-5"    # 15:00-15:55 New York in summer (EDT); in winter the bot just skips these
+    # 14 Nov 2026 BACKUP (own queue, see concurrency): on 11 Nov one job sat "queued" at GitHub for 2 hours and blocked
+    # every later run, so the bot missed the close. These runs trade 3 min later (EXEC_LEFT=3) and only if needed.
+    - cron: "5,20 20 * * 1-5"   # backup, winter
+    - cron: "5,20 19 * * 1-5"   # backup, summer
   workflow_dispatch:
     inputs:
       dry_run:
@@ -16,7 +20,8 @@ on:
         default: true
 
 concurrency:
-  group: swing-bot
+  # one queue per cron line: a stuck run in one queue can no longer block the others (11 Nov 2026 problem)
+  group: swing-bot-${{ github.event.schedule || 'manual' }}
   cancel-in-progress: false   # one run waits for ~15:54 NY; later runs queue behind it and then find nothing to do
 
 jobs:
@@ -33,5 +38,6 @@ jobs:
         env:
           ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+          EXEC_LEFT: ${{ startsWith(github.event.schedule, '5,20') && '3' || '6' }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
         run: python swing_v3.py
