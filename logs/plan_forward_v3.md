@@ -1,5 +1,5 @@
 # Plan forward test: v3 = v2 + chop filters (TREND-A only if ER>=0.36, TREND11 only if <=4 VWAP crosses), Top One 50K rules (paper, no money)
-Updated 2026-11-15 00:23 UTC. Started 2026-11-09.
+Updated 2026-11-15 00:24 UTC. Started 2026-11-09.
 
 Finished attempts: 0 | passed 0 | breached 0 | timed out 0
 Current attempt #1 (since 2026-11-09): day 5/21, profit $-1,491, max-loss line $48,000
