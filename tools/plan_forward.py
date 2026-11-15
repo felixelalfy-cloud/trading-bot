@@ -14,14 +14,16 @@ if VAR == "v2live":   # 9 Nov 2026: exact shadow of Felix's REAL eval (bought 9 
     VAR, FIRST = "v2", dt.date(2026, 11, 9)
 if VAR == "v3s":      # 9 Nov 2026: eye-countable version he trades: TREND-A only if <= 2 VWAP crosses by 10:30, TREND11 only if <= 4 by 11:00
     FIRST = dt.date(2026, 11, 9)
+if VAR == "v4b":      # 15 Nov 2026 (night worker, research/worker/bold*.py): BOLD play for a no-edge world. One trade/day at 10:30 NY,
+    FIRST = dt.date(2026, 11, 16)   # side = 9:30->10:30 move, stop 0.25 x range, risk min($1,500, room-150), target = whatever is left to +$3,000.
 if VAR == "v3":       # 9 Nov 2026: v2 + chop filters (TREND-A only if efficiency ratio >= 0.36; TREND11 only if <= 4 VWAP crosses)
     FIRST = dt.date(2026, 11, 9)
 # 10 Nov 2026 (audit): Elite ACCESS Static = max-loss line fixed at $48,000 for the whole eval (checked in real time), and the firm
 # gives 30 calendar days (~21 trading days). Applies to the variants that shadow the real eval; v1/v2 keep the old trailing rule for comparison.
-STATIC = SUF in ("_v2live", "_v3", "_v3s")
+STATIC = SUF in ("_v2live", "_v3", "_v3s", "_v4b")
 if STATIC: W = 21
 S = f"state/plan_forward{SUF}.json"; L = f"logs/plan_forward{SUF}.md"
-TITLE = "v3s = v2 + VWAP-cross filters (TREND-A <=2, TREND11 <=4) = the version Felix trades" if VAR == "v3s" else "v3 = v2 + chop filters (TREND-A only if ER>=0.36, TREND11 only if <=4 VWAP crosses)" if VAR == "v3" else "ORB30 + TREND11" if VAR == "v1" else ("TREND-A 10:30 + TREND11 (v2: ORB30 dropped, no edge over 10 years)" + (" | SHADOW of the real eval started 9 Nov" if SUF == "_v2live" else ""))
+TITLE = "v4b = BOLD: 1 trade/day 10:30 NY with the morning move, risk min($1,500, room-150), target = rest of the +$3,000" if VAR == "v4b" else "v3s = v2 + VWAP-cross filters (TREND-A <=2, TREND11 <=4) = the version Felix trades" if VAR == "v3s" else "v3 = v2 + chop filters (TREND-A only if ER>=0.36, TREND11 only if <=4 VWAP crosses)" if VAR == "v3" else "ORB30 + TREND11" if VAR == "v1" else ("TREND-A 10:30 + TREND11 (v2: ORB30 dropped, no edge over 10 years)" + (" | SHADOW of the real eval started 9 Nov" if SUF == "_v2live" else ""))
 x = yf.download("NQ=F", period="60d", interval="5m", progress=False, auto_adjust=False)
 x.columns = [c[0] for c in x.columns]; x.index = x.index.tz_convert("America/New_York")
 r = x.between_time("09:30", "15:55")
@@ -48,12 +50,19 @@ def day_sim(d, bal, floor):
         else: log.append(f"{d} {name} {'LONG' if side>0 else 'SHORT'} skipped (stop {abs(e-stp):.0f} pts too wide for size rule)")
     for i in range(len(g)):
         b = g.iloc[i]
-        if not lost and t[i] == "11:00":
+        if VAR != "v4b" and not lost and t[i] == "11:00":
             c_, v = g.Close.iloc[i - 1], vw.iloc[i - 1]; side = 1 if (c_ > o and c_ > v) else (-1 if (c_ < o and c_ < v) else 0)
             if side and VAR in ("v3", "v3s"):
                 cc, vv = g.Close.iloc[:i].values, vw.iloc[:i].values; sd = np.sign(cc - vv)
                 if int((np.diff(sd) != 0).sum()) > 4: log.append(f"{d} TREND11 skipped (chop filter: >4 VWAP crosses)"); side = 0
             if side: s_ = 0.25 * atr; enter("TREND11", side, b.Open, b.Open - side * s_, b.Open + side * 3 * s_, i)
+        if VAR == "v4b" and t[i] == "10:30":
+            side = 1 if g.Close.iloc[i - 1] >= o else -1; s_ = 0.25 * atr; per = s_ * PT + COST
+            c = min(int(min(1500, bal - floor - BUF) // per), MAXC)
+            if c >= 1 and bal - START < TARGET:
+                tgd = (TARGET - (bal - START) + c * COST + 10) / (c * PT)   # +$10 so rounding never leaves it $1 short
+                pos.append(dict(n="BOLD", s=side, e=b.Open, st=b.Open - side * s_, tg=b.Open + side * tgd, c=c, t=t[i]))
+            else: log.append(f"{d} BOLD skipped (room too small)")
         if VAR in ("v2", "v3", "v3s") and not lost and t[i] == "10:30":
             # TREND-A: at 10:30 NY, move from the open >= 0.4% and price on that side of VWAP; stop 0.25 x range, 2R
             c_, v = g.Close.iloc[i - 1], vw.iloc[i - 1]; mv = c_ / o - 1

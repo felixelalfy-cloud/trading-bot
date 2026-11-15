@@ -159,6 +159,21 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
 - Shadow v3s after 13 Nov (TREND-A short -$740, TREND11 short -$370): -$1,782 after 5 days, room $218 -> the shadow account can no longer take 1 MNQ (dead).
   v2live -$1,694, v3 -$1,491, v1 -$1,251 (day 7/10). Fresh record now 0 passes in 4 attempts (Sep-Nov sim 0/3 + this one heading to fail).
 
+15 Nov 2026 (night run, bold.py / bold2.py / bold_fresh.py / bold_eod.py, ~50 cells; NEW FAMILY: bet geometry, not edge):
+- Question: if TREND-A has no edge in 2026 (14 Nov OOS), what plan maximises PASS odds? Zero-edge math (gambler's ruin): P(+3000 before -2000) <= 40%,
+  reached with FEW LARGE bets. Test on NQ 5m 2015-Jul 2025, entry 10:30 NY, stop 0.25 x ATR10, costs $2.40/MNQ, guard n*risk <= room-150, static floor.
+  fixed $750 2R (= current plan geometry, coin-flip direction): 10d 21.7% | 21d 31.8%.   fixed $750 3R 25.8/32.4 | $1000 2R 27.4/32.3 | $1500 2R 27.8/31.0.
+  BOLD (risk min($1,000-1,850, room-150), target = rest of +$3,000 in ONE trade, else exit 15:55): 10d 36.3-37.2% | 21d 38.1-39.0%. Breach 0 (stop+guard).
+  Halves bold $1500 10d: 15-20 35.6 / 21-25 39.4 (fixed 25.1 / 31.4). 18 neighbours (entry 10:00/10:30/11:00 x stop .15/.25/.35 x coin/momentum):
+  bold 33.3-38.0% at 10d vs fixed 16.5-23.2% - ALL 18 better (+11..+19 pts); 21d bold 34.8-39.6 vs fixed 24.1-35.9 (all better).
+  Direction = 9:30->entry momentum ~= coin flip (+0..+2 pts). EOD trailing instead of static: bold 34-35% vs fixed 19-25%.
+  FRESH NQ=F 5m 21 Sep-13 Nov 2026 (30 overlapping 10-day starts): bold 33-34% vs fixed 7-12% (coin). Forward-style replay of v4b from 22 Sep: 1 pass / 1 dead / 1 running.
+  => Not an edge (no strategy has one now); it is the best way to spend $2,000 of room on a coin flip. Top One eval: min 1 trading day, no eval consistency
+  rule (tradetanto, 3rd party) -> a 1-day pass is allowed. Funded phase is a different game (40% consistency, DLL) -> bold play only for the EVAL.
+- AUTO-ADOPTED (paper): PLAN=v4b in tools/plan_forward.py + eval_forward.yml (logs/plan_forward_v4b.md, from 16 Nov, static floor, 21 days).
+  Real eval rule NOT changed -> recommendation sent to Felix.
+- Monday 16 Nov sizing: ATR10 672 -> stop 168 pts = 672 ticks. v3s: 2 MNQ ($672). Bold: 4 MNQ ($1,344+$10), target ~376 pts on day 1.
+
 ## 2. Open paths (ranked)
 1. Swing: forward-track the new MA200 version vs backtest weekly; real-money candidate = no-margin version (cap 1.0) on IBKR with fractional QQQ, after 2-3 months of paper matching the backtest.
 2. Eval: second setup that does not stack on TREND-A. PM13:30 failed fresh data; next try ES-confirmed afternoon variants or a 12:00 setup only on days WITHOUT a TREND-A signal.
@@ -174,6 +189,7 @@ Claude bot: total -$428 (6 Nov -$85: ABNB gapfade_S -$78, ISRG weak_S ~-$7). Swi
 event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. 9 Nov 0.25 (CPI) -> CPI hot but NQ range normal (574 pts) -> OK. 10 Nov 0.35 (CoreWeave AMC, NVDA probe) -> NQ +~1% overnight -> too cautious (swing at x0.65). Running 2/3 (judge after 10+ days). X calls: 0.25 all day 6 Nov (no score yet; need rule for scoring X).
 
 ## 4. Usefulness log
+- 2026-11-15 (Sun): systems OK (all 13 Nov runs green; 14 Nov only his manual swing dispatch, OK; no Claude positions; swing holds SPY 19 + BIL 392). Shadow 13 Nov v3s -$740 (TREND-A short stop) -> v3s -$1,779 day 5, dead. ACTIONABLE: changed approach (2 runs said the edge is ~0): BOLD play (one trade/day, target = rest of +$3,000) passes 37% in 10 days vs 22% for the $750/2R plan, 18/18 neighbours, both halves, fresh 2026 data, EOD trailing too. Added paper variant v4b. Recommendation to him (eval rule = his call).
 - 2026-11-14 (Sat): systems OK (all 13 Nov runs green; no Claude positions; Claude -$760 on rule TREND-A short in TQQQ). ACTIONABLE: (1) TREND-A out-of-sample Aug 2025-Nov 2026 via QQQ 1h: ~0 (2026 -0.10R n108) -> quote coin-flip odds (~21%/10d, ~30%/30d), EV ~ -$10 per $39 eval; decision on buying by Mon 16 Nov is his. (2) Found why 09:52/11:52 market-watch runs are missing: trigger cron has only 14:52 -> asked him. event_risk tally 5/6 (13 Nov 0.40 down: scored Monday).
 - 2026-11-13 (Fri): systems OK (all 12 Nov runs green; swing caught up: bought 13 QQQ -> 14 QQQ / 19 SPY / 266 BIL; Claude bot +$562 on QQQM TREND-A 2R target, no overnight positions; Claude total +$142). ACTIONABLE (small): calendar test -> NO opex-week skip (fails 15-20 half), Black Friday 27 Nov half day 13:00 NY close -> be flat by 18:55 Berlin. Eval still not bought per memory -> remind: static-floor offer ends Mon 16 Nov. event_risk running 3/5 (12 Nov 0.3 too cautious: QQQ +1.1%, NQ range 608 normal).
 - 2026-11-12 (Thu): systems: swing bot did NOT trade 11 Nov (GitHub runner never picked up the 14:49 NY job, it sat queued ~2h; the later run started 16:21 NY = closed). QQQ closed 690.4 > MA200 681.7 -> core should have re-entered; next run (12 Nov) catches up by itself. Market watch 09:52/11:52 runs did not reach GitHub on 11 Nov (0 Claude trades); tried to make its git step robust (fetch + checkout -B main origin/main) but editing scheduled tasks is blocked -> told Felix. Shadow 11 Nov: v3s no trade (TREND11 >4 crosses), v2live TREND11 -$266, v1 ORB +$917. ACTIONABLE: rule-type study -> static floor 40.7% vs EOD trailing 31.8% vs eval-consistency 50% 17.8% (21 days) -> buy Top One static offer by Mon 16 Nov; avoid eval consistency rules.
