@@ -1,11 +1,11 @@
 {
- "updated_ny": "2026-11-13 17:08",
+ "updated_ny": "2026-11-16 05:46",
  "market_open": false,
  "halted_today": false,
- "equity": 98816.43,
- "claude_pnl_today": -760.5,
+ "equity": 98807.18,
+ "claude_pnl_today": 0.0,
  "claude_pnl_total": -618.47,
- "swing_pnl_total": -565.1,
+ "swing_pnl_total": -574.35,
  "claude_positions": [],
  "swing_positions": [
   {
@@ -17,13 +17,21 @@
   {
    "symbol": "SPY",
    "qty": 19.0,
-   "value": 14285.72,
-   "pnl": 23.460003
+   "value": 14277.55,
+   "pnl": 15.290003
   }
  ],
  "claude_open_orders": [],
  "this_run": [],
- "risk_x": 0.52,
+ "risk_x": 0.75,
+ "regime": {
+  "mode": "normal",
+  "size_mult": 1.0,
+  "plan_ok": true,
+  "flatten": false,
+  "reason": "No scheduled US event today; AI names weak since Fri (X handles size). Heavy week ahead.",
+  "halted_by_regime": false
+ },
  "losers_today": null,
  "goal_10d": {
   "block_days": 10,
