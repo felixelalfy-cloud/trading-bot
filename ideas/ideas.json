@@ -1,5 +1,5 @@
 {
-  "written_at": "2026-11-16T09:55:00-05:00",
+  "written_at": "2026-11-16T11:58:00-05:00",
   "ideas": [
     {
       "id": "rblx0952",
@@ -11,6 +11,28 @@
       "risk_usd": 300,
       "valid_until": "11:30",
       "reason": "[weak_S] -6.7%, RS -6.4 vs QQQ, ~1% below VWAP while chips bounce off lows; no clear single news found. Data-collection size. Stop above VWAP+0.4 ATR, target 2R."
+    },
+    {
+      "id": "arm1152",
+      "symbol": "ARM",
+      "side": "sell",
+      "entry_type": "market",
+      "stop": 183.77,
+      "target": 165.52,
+      "risk_usd": 300,
+      "valid_until": "13:30",
+      "reason": "[weak_S] -6.7%, RS -6.2 vs QQQ, below VWAP midday; chip unwind into NVDA earnings 17 Nov. Small (losers_today 1, X 0.35). Stop VWAP+0.45 ATR, target 2R."
+    },
+    {
+      "id": "hood1152",
+      "symbol": "HOOD",
+      "side": "sell",
+      "entry_type": "market",
+      "stop": 75.22,
+      "target": 68.93,
+      "risk_usd": 300,
+      "valid_until": "13:30",
+      "reason": "[weak_S] -6.1%, RS -5.5 vs QQQ, 1.4% below VWAP; crypto names weak (MSTR/COIN -6 to -7%) in risk-off. Small. Stop above VWAP+0.25 ATR, target 2R."
     }
   ],
   "cancel": []

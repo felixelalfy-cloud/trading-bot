@@ -185,3 +185,12 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - No trade: MU/AMD/AMAT/LRCX/SMCI/MSTR/COIN gapfade_L (buying chip dips into NVDA earnings on a down-risk day - no thesis; evidence for gap-fade longs is weak).
 - NQ: sell stop 27480 below OR low (stop 27610, tgt 27220, $140) [orb]. No long idea (room to floor only ~$1,017).
 - Context: QQQ -1.5% (gap -1.3%, flat from open, at VWAP), SPY -0.9%, IWM -0.8%. Chips -4 to -6% but bouncing above VWAP. NQ ~27680 vs VWAP 27606. Data ~15 min delayed. Pre-cloned folder diverged again; used fresh clone.
+
+### 2026-11-16 11:52 NY
+- X ~0.35 (news 0.75: chip/AI selloff deepens into NVDA earnings 17 Nov, ARM/INTC -6.6%, DELL/ANET -5.5%; crypto names -6 to -7%; Dec +25bp ~87% on Polymarket). event_risk 0.35 down: NVDA earnings binary, no scheduled policy event in 1-2 days. No event mode.
+- ARM: sell market, stop 183.77, target 165.52, base $300. [weak_S] RS -6.2, below VWAP midday, chip unwind.
+- HOOD: sell market, stop 75.22, target 68.93, base $300. [weak_S] RS -5.5, 1.4% below VWAP, crypto risk-off.
+- Holding RBLX short (~flat, back at VWAP). Sleeve today ~-$810 (rule code trade loser), losers_today 1 -> kept size small; one more loser stops entries.
+- No trade: INTC (3rd chip short = too concentrated), MSTR/COIN (same crypto theme as HOOD), DELL/ANET/SMCI (at VWAP, no level).
+- NQ: 09:52 sell stop 27480 likely filled (low 27339). New: sell limit 27650 (stop 27760, tgt 27430, $140) [trend].
+- Context: QQQ -0.6% from open, NQ 27540 (-1.8% vs prior close) at VWAP 27528. Data ~15 min delayed. Pre-cloned folder diverged again; used fresh clone.

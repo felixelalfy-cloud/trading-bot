@@ -1,20 +1,20 @@
 {
  "date": "2026-11-16",
- "updated_utc": "2026-11-16 14:55",
- "X": 0.35,
- "X_data": 0.47,
- "S": 1.52,
+ "updated_utc": "2026-11-16 16:54",
+ "X": 0.27,
+ "X_data": 0.36,
+ "S": 1.82,
  "news_mult": 0.75,
- "news_note": "Chip/AI selloff into NVDA earnings (first post-Huang report) + Anthropic IPO week; Asia chips hit; Dec Fed hike ~87% on Polymarket",
+ "news_note": "Chip/AI selloff deepens into NVDA earnings 17 Nov (ARM/INTC -6.6%); crypto names -6%; Dec Fed hike priced ~87%",
  "event_risk": 0.35,
  "event_dir": "down",
- "event_note": "NVDA earnings 17 Nov after Huang exit (Polymarket Huang return by Nov 30 ~6%); chip unwind ongoing (MU/ARM/LRCX/TSM -5%); Dec +25bp ~87%, +50bp 9%. Earnings binary, so below event mode.",
+ "event_note": "NVDA earnings 17 Nov after close, first post-Huang report = binary; chip unwind ongoing; no scheduled policy event in 1-2 days. Below event mode.",
  "swing_mult": 0.65,
  "swing_inverse": false,
  "components": {
-  "vxn_lvl": 1.89,
-  "semi_rel": 1.9,
-  "gap": 0.78
+  "vxn_lvl": 1.97,
+  "semi_rel": 1.85,
+  "gap": 1.65
  },
  "meaning": "size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction"
 }
