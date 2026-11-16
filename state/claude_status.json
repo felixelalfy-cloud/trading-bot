@@ -1,25 +1,18 @@
 {
- "updated_ny": "2026-11-16 10:44",
+ "updated_ny": "2026-11-16 11:17",
  "market_open": true,
  "halted_today": false,
- "equity": 98456.87,
- "claude_pnl_today": -222.38,
- "claude_pnl_total": -840.85,
- "swing_pnl_total": -702.28,
+ "equity": 97891.93,
+ "claude_pnl_today": -810.11,
+ "claude_pnl_total": -1428.58,
+ "swing_pnl_total": -679.49,
  "claude_positions": [
   {
    "symbol": "RBLX",
    "qty": -67.0,
    "avg": 46.57,
-   "price": 46.63,
-   "pnl": -4.02
-  },
-  {
-   "symbol": "TQQQ",
-   "qty": -824.0,
-   "avg": 53.66,
-   "price": 53.925,
-   "pnl": -218.36
+   "price": 46.8,
+   "pnl": -15.41
   }
  ],
  "swing_positions": [
@@ -32,20 +25,11 @@
   {
    "symbol": "SPY",
    "qty": 19.0,
-   "value": 14145.6976,
-   "pnl": -116.562397
+   "value": 14168.49,
+   "pnl": -93.769997
   }
  ],
  "claude_open_orders": [
-  {
-   "symbol": "TQQQ",
-   "side": "buy",
-   "type": "limit",
-   "qty": 824.0,
-   "limit": 51.88,
-   "stop": 0.0,
-   "client_id": "54c40d85-6696-4171-a5a7-de0b7a82ba48"
-  },
   {
    "symbol": "RBLX",
    "side": "buy",
@@ -66,10 +50,10 @@
   "reason": "10:07 check: no event open in US hours and no shock headline; Nasdaq lower at the open on chip/AI weakness before Nvidia results = a gap/weak open only, not a reason (X 0.35 already cuts size).",
   "halted_by_regime": false
  },
- "losers_today": 0,
+ "losers_today": 1,
  "goal_10d": {
   "block_days": 10,
-  "pnl": -840.85,
+  "pnl": -1428.58,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
