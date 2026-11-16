@@ -1,11 +1,11 @@
 {
- "updated_ny": "2026-11-16 09:13",
- "market_open": false,
+ "updated_ny": "2026-11-16 09:56",
+ "market_open": true,
  "halted_today": false,
- "equity": 98774.24,
+ "equity": 98738.14,
  "claude_pnl_today": 0.0,
  "claude_pnl_total": -618.47,
- "swing_pnl_total": -607.29,
+ "swing_pnl_total": -643.39,
  "claude_positions": [],
  "swing_positions": [
   {
@@ -17,13 +17,35 @@
   {
    "symbol": "SPY",
    "qty": 19.0,
-   "value": 14240.69,
-   "pnl": -21.569997
+   "value": 14204.59,
+   "pnl": -57.669997
   }
  ],
- "claude_open_orders": [],
- "this_run": [],
- "risk_x": 0.75,
+ "claude_open_orders": [
+  {
+   "symbol": "RBLX",
+   "side": "sell",
+   "type": "market",
+   "qty": 67.0,
+   "limit": 0.0,
+   "stop": 0.0,
+   "client_id": "claude-20261116-rblx0952-s48.15-t43.45"
+  }
+ ],
+ "this_run": [
+  {
+   "id": "rblx0952",
+   "symbol": "RBLX",
+   "status": "placed",
+   "qty": 67,
+   "side": "sell",
+   "entry": 46.59,
+   "stop": 48.15,
+   "target": 43.45,
+   "risk": 105
+  }
+ ],
+ "risk_x": 0.35,
  "regime": {
   "mode": "normal",
   "size_mult": 1.0,
@@ -32,7 +54,7 @@
   "reason": "No event open in US hours today; Nasdaq futures about -1 to -1.5% premarket on AI/chip weakness before Nvidia results = a gap only, not a reason (X handles size).",
   "halted_by_regime": false
  },
- "losers_today": null,
+ "losers_today": 0,
  "goal_10d": {
   "block_days": 10,
   "pnl": -618.47,
