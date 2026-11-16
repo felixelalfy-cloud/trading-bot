@@ -1,5 +1,17 @@
 {
- "done_days": [],
+ "done_days": [
+  "2026-11-16"
+ ],
  "attempts": [],
- "cur": null
+ "cur": {
+  "no": 1,
+  "start": "2026-11-16",
+  "days": 1,
+  "bal": 48645.50000000001,
+  "hic": 50000,
+  "floor": 48000,
+  "trades": [
+   "2026-11-16 BOLD LONG 4 MNQ 09:45-09:55 NY $-1,354"
+  ]
+ }
 }
