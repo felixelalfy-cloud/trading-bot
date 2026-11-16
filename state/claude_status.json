@@ -1,32 +1,32 @@
 {
- "updated_ny": "2026-11-16 14:56",
+ "updated_ny": "2026-11-16 15:35",
  "market_open": true,
  "halted_today": false,
- "equity": 97890.6,
- "claude_pnl_today": -711.67,
- "claude_pnl_total": -1330.14,
- "swing_pnl_total": -779.26,
+ "equity": 97860.92,
+ "claude_pnl_today": -711.1,
+ "claude_pnl_total": -1329.57,
+ "swing_pnl_total": -809.51,
  "claude_positions": [
   {
    "symbol": "ARM",
    "qty": -13.0,
    "avg": 177.6,
-   "price": 177.04,
-   "pnl": 7.28
+   "price": 175.705,
+   "pnl": 24.635
   },
   {
    "symbol": "HOOD",
    "qty": -37.0,
    "avg": 73.034054,
-   "price": 72.2296,
-   "pnl": 29.764798
+   "price": 71.875,
+   "pnl": 42.884998
   },
   {
    "symbol": "RBLX",
    "qty": -67.0,
    "avg": 46.57,
-   "price": 45.9,
-   "pnl": 44.89
+   "price": 46.33,
+   "pnl": 16.08
   }
  ],
  "swing_positions": [
@@ -39,37 +39,37 @@
   {
    "symbol": "SPY",
    "qty": 19.0,
-   "value": 14070.64,
-   "pnl": -191.619997
+   "value": 14040.43,
+   "pnl": -221.829997
   }
  ],
  "claude_open_orders": [
   {
+   "symbol": "RBLX",
+   "side": "buy",
+   "type": "market",
+   "qty": 67.0,
+   "limit": 0.0,
+   "stop": 0.0,
+   "client_id": "c69e7d0a-a1a8-4701-ad22-3f6396bd0ea9"
+  },
+  {
    "symbol": "HOOD",
    "side": "buy",
-   "type": "limit",
+   "type": "market",
    "qty": 37.0,
-   "limit": 68.93,
+   "limit": 0.0,
    "stop": 0.0,
-   "client_id": "913452b4-5218-45b1-b6cf-a395d30ca744"
+   "client_id": "a0b1ac85-f0c6-4696-b728-d71d65563414"
   },
   {
    "symbol": "ARM",
    "side": "buy",
-   "type": "limit",
+   "type": "market",
    "qty": 13.0,
-   "limit": 165.52,
+   "limit": 0.0,
    "stop": 0.0,
-   "client_id": "3b1c329c-92c5-4264-9394-33bd8574ea15"
-  },
-  {
-   "symbol": "RBLX",
-   "side": "buy",
-   "type": "limit",
-   "qty": 67.0,
-   "limit": 43.45,
-   "stop": 0.0,
-   "client_id": "a46fe8bb-7787-471c-b4d3-cef94c5d6a35"
+   "client_id": "5105bc43-5ae9-4a7a-b431-4f95caf963bb"
   }
  ],
  "this_run": [],
@@ -85,7 +85,7 @@
  "losers_today": 1,
  "goal_10d": {
   "block_days": 10,
-  "pnl": -1330.14,
+  "pnl": -1329.57,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
