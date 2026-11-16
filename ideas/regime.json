@@ -1,15 +1,16 @@
 {
  "date": "2026-11-16",
- "written_ny": "2026-11-16 05:46",
+ "written_ny": "2026-11-16 09:13",
  "mode": "normal",
  "size_mult": 1.0,
  "plan_ok": true,
  "flatten": false,
- "reason": "No scheduled US event today; AI names weak since Fri (X handles size). Heavy week ahead.",
+ "reason": "No event open in US hours today; Nasdaq futures about -1 to -1.5% premarket on AI/chip weakness before Nvidia results = a gap only, not a reason (X handles size).",
  "events": [
-  "Nvidia earnings this week",
-  "FOMC minutes Wed",
-  "Anthropic IPO pricing Wed 18 Nov, first trade Thu 19 Nov (expected)"
+  "Fed Chair Warsh speech in San Francisco today (afternoon NY, time not confirmed)",
+  "Nvidia earnings Tue 17 Nov after the close",
+  "FOMC minutes Wed 18 Nov 14:00 NY",
+  "Anthropic IPO first trade expected Thu 19 Nov"
  ],
  "meaning": "agent's event check: can only shrink size / switch TREND-A off / flatten; hard limits stay in claude_bot.py"
 }
