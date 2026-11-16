@@ -194,3 +194,11 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - No trade: INTC (3rd chip short = too concentrated), MSTR/COIN (same crypto theme as HOOD), DELL/ANET/SMCI (at VWAP, no level).
 - NQ: 09:52 sell stop 27480 likely filled (low 27339). New: sell limit 27650 (stop 27760, tgt 27430, $140) [trend].
 - Context: QQQ -0.6% from open, NQ 27540 (-1.8% vs prior close) at VWAP 27528. Data ~15 min delayed. Pre-cloned folder diverged again; used fresh clone.
+
+### 2026-11-16 14:52 NY
+- X 0.25 (news 0.75: chip/AI selloff 3rd day into NVDA earnings 17 Nov; RBLX/ARM/HOOD -7%, DELL/MU/INTC -6.5%; Polymarket Dec +25bp 90.5% / +50bp 6%). event_risk 0.35 down: NVDA earnings binary (first post-Huang report), no scheduled policy event. No event mode. Swing mult 0.65, no inverse.
+- No new stock trade: ~20 min to last entry with 15-min delayed data; weak_S list = RBLX/ARM/HOOD (held), DELL/MU/INTC/SMCI/LRCX all at VWAP (no level this late); losers_today 1.
+- NQ: no new idea (late, NQ 27278 is 200 pts below VWAP after -2.7% vs prior close; no level to sell into).
+- Open: RBLX short 67 @46.57 (~+$61), HOOD short 37 @73.03 (~+$53), ARM short 13 @177.60 (~+$26). Flatten 15:35.
+- Context: QQQ -2.4% vs Fri close, SPY -1.8%, IWM -1.6%, all below VWAP. Data ~15 min delayed.
+- DAY SUMMARY 16 Nov: Claude bot 3 trades (RBLX, ARM, HOOD; all weak_S), ~+$140 open at 14:45; a rule-code trade lost ~-$795 -> sleeve day -$655. Claude total -$1,273 vs swing total -$821. goal_10d: day 3 of block, -$1,273 vs +$2,500 -> BEHIND (no sizing up). Alerts today 4/5 right (ARM, COIN, HOOD, RBLX; INTC wrong +0.4%); 13 Nov AMD/CSCO/DELL all right. Running 38/75; gap-and-go 12/23, breakdown-20d 9/14, news-momentum 10/15, hour-momentum 5/15, gap-fade 2/5, breakout-20d 0/3. NQ: 2 sell ideas (09:52 sell stop 27480 likely filled, low 27236 just missed target 27220; 11:52 sell limit 27650 maybe not reached); results after close. CLAUDE eval as of Fri close: day 7, profit -$983, room to floor $1,017. event_risk tally: 13 Nov 0.40 down (NVDA CEO exit + earnings) -> Mon QQQ -2.4%, chips -6 to -7% = right (6/7). All 3 runs reached GitHub. Pre-cloned folder diverged again; used fresh clone.

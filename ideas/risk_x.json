@@ -1,20 +1,20 @@
 {
  "date": "2026-11-16",
- "updated_utc": "2026-11-16 16:54",
- "X": 0.27,
- "X_data": 0.36,
- "S": 1.82,
+ "updated_utc": "2026-11-16 19:54",
+ "X": 0.25,
+ "X_data": 0.25,
+ "S": 2.46,
  "news_mult": 0.75,
- "news_note": "Chip/AI selloff deepens into NVDA earnings 17 Nov (ARM/INTC -6.6%); crypto names -6%; Dec Fed hike priced ~87%",
+ "news_note": "Chip/AI selloff into NVDA earnings 17 Nov (RBLX/ARM/HOOD -7%, DELL/MU/INTC -6.5%); QQQ -1.9%; Dec +25bp 90.5% on Polymarket",
  "event_risk": 0.35,
  "event_dir": "down",
- "event_note": "NVDA earnings 17 Nov after close, first post-Huang report = binary; chip unwind ongoing; no scheduled policy event in 1-2 days. Below event mode.",
+ "event_note": "NVDA earnings 17 Nov after close (first post-Huang report) = binary; chip unwind 3rd day; Polymarket Dec +25bp 90.5%, +50bp 6%. No scheduled policy event. Below event mode.",
  "swing_mult": 0.65,
  "swing_inverse": false,
  "components": {
-  "vxn_lvl": 1.97,
-  "semi_rel": 1.85,
-  "gap": 1.65
+  "vxn_lvl": 2.51,
+  "semi_rel": 1.82,
+  "gap": 3.06
  },
  "meaning": "size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction"
 }
