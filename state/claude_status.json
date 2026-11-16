@@ -1,77 +1,27 @@
 {
- "updated_ny": "2026-11-16 15:35",
- "market_open": true,
+ "updated_ny": "2026-11-16 16:25",
+ "market_open": false,
  "halted_today": false,
- "equity": 97860.92,
+ "equity": 97891.54,
  "claude_pnl_today": -711.1,
  "claude_pnl_total": -1329.57,
- "swing_pnl_total": -809.51,
- "claude_positions": [
-  {
-   "symbol": "ARM",
-   "qty": -13.0,
-   "avg": 177.6,
-   "price": 175.705,
-   "pnl": 24.635
-  },
-  {
-   "symbol": "HOOD",
-   "qty": -37.0,
-   "avg": 73.034054,
-   "price": 71.875,
-   "pnl": 42.884998
-  },
-  {
-   "symbol": "RBLX",
-   "qty": -67.0,
-   "avg": 46.57,
-   "price": 46.33,
-   "pnl": 16.08
-  }
- ],
+ "swing_pnl_total": -778.89,
+ "claude_positions": [],
  "swing_positions": [
   {
    "symbol": "BIL",
-   "qty": 392.0,
-   "value": 35881.72,
-   "pnl": 9.939944
+   "qty": 459.0,
+   "value": 42019.155,
+   "pnl": 11.562669
   },
   {
    "symbol": "SPY",
-   "qty": 19.0,
-   "value": 14040.43,
-   "pnl": -221.829997
+   "qty": 9.0,
+   "value": 6660.45,
+   "pnl": -4.215267
   }
  ],
- "claude_open_orders": [
-  {
-   "symbol": "RBLX",
-   "side": "buy",
-   "type": "market",
-   "qty": 67.0,
-   "limit": 0.0,
-   "stop": 0.0,
-   "client_id": "c69e7d0a-a1a8-4701-ad22-3f6396bd0ea9"
-  },
-  {
-   "symbol": "HOOD",
-   "side": "buy",
-   "type": "market",
-   "qty": 37.0,
-   "limit": 0.0,
-   "stop": 0.0,
-   "client_id": "a0b1ac85-f0c6-4696-b728-d71d65563414"
-  },
-  {
-   "symbol": "ARM",
-   "side": "buy",
-   "type": "market",
-   "qty": 13.0,
-   "limit": 0.0,
-   "stop": 0.0,
-   "client_id": "5105bc43-5ae9-4a7a-b431-4f95caf963bb"
-  }
- ],
+ "claude_open_orders": [],
  "this_run": [],
  "risk_x": 0.25,
  "regime": {
@@ -82,7 +32,7 @@
   "reason": "13:07 check: no event open in US hours and no shock headline; S&P about -1.1% at midday with Nasdaq leading lower on chip/AI selling before Nvidia results = an orderly down day, not a reason (X 0.27 a",
   "halted_by_regime": false
  },
- "losers_today": 1,
+ "losers_today": null,
  "goal_10d": {
   "block_days": 10,
   "pnl": -1329.57,
