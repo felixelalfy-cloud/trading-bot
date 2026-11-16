@@ -1,32 +1,32 @@
 {
- "updated_ny": "2026-11-16 13:08",
+ "updated_ny": "2026-11-16 13:39",
  "market_open": true,
  "halted_today": false,
- "equity": 97914.47,
- "claude_pnl_today": -727.35,
- "claude_pnl_total": -1345.82,
- "swing_pnl_total": -739.71,
+ "equity": 97884.3,
+ "claude_pnl_today": -703.37,
+ "claude_pnl_total": -1321.84,
+ "swing_pnl_total": -793.86,
  "claude_positions": [
   {
    "symbol": "ARM",
    "qty": -13.0,
    "avg": 177.6,
-   "price": 176.14,
-   "pnl": 18.98
+   "price": 176.13,
+   "pnl": 19.11
   },
   {
    "symbol": "HOOD",
    "qty": -37.0,
    "avg": 73.034054,
-   "price": 72.125,
-   "pnl": 33.634998
+   "price": 71.915,
+   "pnl": 41.404998
   },
   {
    "symbol": "RBLX",
    "qty": -67.0,
    "avg": 46.57,
-   "price": 46.35,
-   "pnl": 14.74
+   "price": 46.11,
+   "pnl": 30.82
   }
  ],
  "swing_positions": [
@@ -39,8 +39,8 @@
   {
    "symbol": "SPY",
    "qty": 19.0,
-   "value": 14108.26,
-   "pnl": -153.999997
+   "value": 14054.11,
+   "pnl": -208.149997
   }
  ],
  "claude_open_orders": [
@@ -85,7 +85,7 @@
  "losers_today": 1,
  "goal_10d": {
   "block_days": 10,
-  "pnl": -1345.82,
+  "pnl": -1321.84,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
