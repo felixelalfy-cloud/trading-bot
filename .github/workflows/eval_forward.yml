@@ -22,6 +22,7 @@ jobs:
       - run: PLAN=v3 python tools/plan_forward.py
       - run: PLAN=v3s python tools/plan_forward.py
       - run: PLAN=v4b python tools/plan_forward.py
+      - run: PLAN=v4p python tools/plan_forward.py
       - name: Save
         run: |
           git config user.name "trading-bot"; git config user.email "bot@users.noreply.github.com"

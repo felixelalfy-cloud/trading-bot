@@ -174,6 +174,22 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
   Real eval rule NOT changed -> recommendation sent to Felix.
 - Monday 16 Nov sizing: ATR10 672 -> stop 168 pts = 672 ticks. v3s: 2 MNQ ($672). Bold: 4 MNQ ($1,344+$10), target ~376 pts on day 1.
 
+16 Nov 2026 (night run, bold_preclass.py / bold_fresh_pc.py, ~30 cells; total own+inherited ~520):
+- Question: his classes are 16:00-18:00 Berlin Mon-Thu, the bold play enters 10:30 NY = 16:30 Berlin (in class). Does it work BEFORE class?
+- NQ 5m 2015-Jul 2025, same sim as bold2.py (static floor, guard, $2.40/MNQ), bold $1,500 vs fixed $750 2R, coin (3 seeds) / momentum:
+  entry 09:35: bold 10d 34.8-37.7% (fixed 18.0-21.1) | 09:45: 34.8-39.1 (fixed 18.1-22.3) | 09:55: 34.6-37.6 (fixed 17.8-21.5) | 10:30 ref 33.8-38.0 (fixed 18.6-23.2).
+  All 18 pre-class cells (3 times x stop .15/.25/.35 x coin/mom): bold > fixed by +13..+19 pts; halves 15-20 32-38%, 21-25 36-42%. 21d bold 35-40%.
+  FRESH NQ=F 22 Sep-13 Nov 2026 (29 starts): 09:45 bold coin 29% / mom 28% (fixed 11/7); 09:55 38/24 (fixed 23/10); 10:30 32/31 (fixed 9/7).
+- => Entry time does not matter for the bold play (it is geometry, not edge). He can place it at 15:45 Berlin with a bracket (stop + target) and go to class.
+  Close anything still open by 21:55 Berlin (firm auto-closes ~16:00 ET = 22:00 Berlin).
+- AUTO-ADOPTED (paper): PLAN=v4p (09:45 NY entry) in tools/plan_forward.py + eval_forward.yml (logs/plan_forward_v4p.md, from 16 Nov). Replay test from 1 Oct: 1 pass / 1 timeout / 1 running.
+- Systems: all Fri 13 Nov runs green, weekend only the 3 manual eval_forward dispatches (green). No Claude positions (claude_pnl_total -$618). Swing: SPY 19 + BIL 392.
+- Gmail: no Top One purchase/confirmation mail in the last 10 days -> eval most likely still NOT bought. Static-floor offer ends TODAY 16 Nov.
+- Week news (tradingkey): Mon Empire 14:30 Berlin; Tue retail sales 14:30, NVDA after close (22:20 Berlin); Wed housing 14:30, FOMC MINUTES 20:00 Berlin (not a decision -> no skip);
+  Thu Walmart pre-market; Fri UMich. NVDA next-day (Wed): earlier test TREND-A +0.24R n17 -> trade normally.
+- Monday sizing: ATR10 672 -> stop 168 pts = 672 ticks. v3s 2 MNQ ($672), 2R = 1,344 ticks, 3R = 2,016 ticks. Bold: 4 MNQ ($1,354 incl. costs), target 376 pts = 1,505 ticks.
+- event_risk 13 Nov 0.40 'down': NQ RTH -1.2% (open 28,391 -> close 28,038), range 704 (normal) -> direction right -> tally 6/7 (needs 10+ days; ~7 scored).
+
 ## 2. Open paths (ranked)
 1. Swing: forward-track the new MA200 version vs backtest weekly; real-money candidate = no-margin version (cap 1.0) on IBKR with fractional QQQ, after 2-3 months of paper matching the backtest.
 2. Eval: second setup that does not stack on TREND-A. PM13:30 failed fresh data; next try ES-confirmed afternoon variants or a 12:00 setup only on days WITHOUT a TREND-A signal.
@@ -189,6 +205,7 @@ Claude bot: total -$428 (6 Nov -$85: ABNB gapfade_S -$78, ISRG weak_S ~-$7). Swi
 event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. 9 Nov 0.25 (CPI) -> CPI hot but NQ range normal (574 pts) -> OK. 10 Nov 0.35 (CoreWeave AMC, NVDA probe) -> NQ +~1% overnight -> too cautious (swing at x0.65). Running 2/3 (judge after 10+ days). X calls: 0.25 all day 6 Nov (no score yet; need rule for scoring X).
 
 ## 4. Usefulness log
+- 2026-11-16 (Mon): systems OK (Fri runs + weekend dispatches green; no Claude positions). ACTIONABLE: bold play works the same BEFORE class (entry 15:45 Berlin: 35-39% pass in 10d vs 18-22% fixed, 18/18 cells, fresh 2026 data 28-38%) -> added paper variant v4p. No purchase mail found; static offer ends today -> told him.
 - 2026-11-15 (Sun): systems OK (all 13 Nov runs green; 14 Nov only his manual swing dispatch, OK; no Claude positions; swing holds SPY 19 + BIL 392). Shadow 13 Nov v3s -$740 (TREND-A short stop) -> v3s -$1,779 day 5, dead. ACTIONABLE: changed approach (2 runs said the edge is ~0): BOLD play (one trade/day, target = rest of +$3,000) passes 37% in 10 days vs 22% for the $750/2R plan, 18/18 neighbours, both halves, fresh 2026 data, EOD trailing too. Added paper variant v4b. Recommendation to him (eval rule = his call).
 - 2026-11-14 (Sat): systems OK (all 13 Nov runs green; no Claude positions; Claude -$760 on rule TREND-A short in TQQQ). ACTIONABLE: (1) TREND-A out-of-sample Aug 2025-Nov 2026 via QQQ 1h: ~0 (2026 -0.10R n108) -> quote coin-flip odds (~21%/10d, ~30%/30d), EV ~ -$10 per $39 eval; decision on buying by Mon 16 Nov is his. (2) Found why 09:52/11:52 market-watch runs are missing: trigger cron has only 14:52 -> asked him. event_risk tally 5/6 (13 Nov 0.40 down: scored Monday).
 - 2026-11-13 (Fri): systems OK (all 12 Nov runs green; swing caught up: bought 13 QQQ -> 14 QQQ / 19 SPY / 266 BIL; Claude bot +$562 on QQQM TREND-A 2R target, no overnight positions; Claude total +$142). ACTIONABLE (small): calendar test -> NO opex-week skip (fails 15-20 half), Black Friday 27 Nov half day 13:00 NY close -> be flat by 18:55 Berlin. Eval still not bought per memory -> remind: static-floor offer ends Mon 16 Nov. event_risk running 3/5 (12 Nov 0.3 too cautious: QQQ +1.1%, NQ range 608 normal).
