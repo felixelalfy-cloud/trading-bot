@@ -1,25 +1,32 @@
 {
- "updated_ny": "2026-11-16 11:55",
+ "updated_ny": "2026-11-16 11:57",
  "market_open": true,
  "halted_today": false,
- "equity": 97869.16,
- "claude_pnl_today": -813.98,
- "claude_pnl_total": -1432.45,
- "swing_pnl_total": -698.39,
+ "equity": 97868.59,
+ "claude_pnl_today": -827.38,
+ "claude_pnl_total": -1445.85,
+ "swing_pnl_total": -685.56,
  "claude_positions": [
   {
    "symbol": "ARM",
-   "qty": -3.0,
+   "qty": -13.0,
    "avg": 177.6,
-   "price": 177.66,
-   "pnl": -0.18
+   "price": 178.28,
+   "pnl": -8.84
+  },
+  {
+   "symbol": "HOOD",
+   "qty": -37.0,
+   "avg": 73.034054,
+   "price": 73.135,
+   "pnl": -3.735002
   },
   {
    "symbol": "RBLX",
    "qty": -67.0,
    "avg": 46.57,
-   "price": 46.855,
-   "pnl": -19.095
+   "price": 46.87,
+   "pnl": -20.1
   }
  ],
  "swing_positions": [
@@ -32,28 +39,28 @@
   {
    "symbol": "SPY",
    "qty": 19.0,
-   "value": 14149.49,
-   "pnl": -112.769997
+   "value": 14162.41,
+   "pnl": -99.849997
   }
  ],
  "claude_open_orders": [
   {
    "symbol": "HOOD",
-   "side": "sell",
-   "type": "market",
+   "side": "buy",
+   "type": "limit",
    "qty": 37.0,
-   "limit": 0.0,
+   "limit": 68.93,
    "stop": 0.0,
-   "client_id": "claude-20261116-hood1152-s75.22-t68.93"
+   "client_id": "913452b4-5218-45b1-b6cf-a395d30ca744"
   },
   {
    "symbol": "ARM",
-   "side": "sell",
-   "type": "market",
+   "side": "buy",
+   "type": "limit",
    "qty": 13.0,
-   "limit": 0.0,
+   "limit": 165.52,
    "stop": 0.0,
-   "client_id": "claude-20261116-arm1152-s183.77-t165.52"
+   "client_id": "3b1c329c-92c5-4264-9394-33bd8574ea15"
   },
   {
    "symbol": "RBLX",
@@ -65,30 +72,7 @@
    "client_id": "a46fe8bb-7787-471c-b4d3-cef94c5d6a35"
   }
  ],
- "this_run": [
-  {
-   "id": "arm1152",
-   "symbol": "ARM",
-   "status": "placed",
-   "qty": 13,
-   "side": "sell",
-   "entry": 177.6,
-   "stop": 183.77,
-   "target": 165.52,
-   "risk": 80
-  },
-  {
-   "id": "hood1152",
-   "symbol": "HOOD",
-   "status": "placed",
-   "qty": 37,
-   "side": "sell",
-   "entry": 73.05,
-   "stop": 75.22,
-   "target": 68.93,
-   "risk": 80
-  }
- ],
+ "this_run": [],
  "risk_x": 0.27,
  "regime": {
   "mode": "normal",
@@ -101,7 +85,7 @@
  "losers_today": 1,
  "goal_10d": {
   "block_days": 10,
-  "pnl": -1432.45,
+  "pnl": -1445.85,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
