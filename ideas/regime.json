@@ -1,11 +1,11 @@
 {
  "date": "2026-11-16",
- "written_ny": "2026-11-16 09:13",
+ "written_ny": "2026-11-16 10:11",
  "mode": "normal",
  "size_mult": 1.0,
  "plan_ok": true,
  "flatten": false,
- "reason": "No event open in US hours today; Nasdaq futures about -1 to -1.5% premarket on AI/chip weakness before Nvidia results = a gap only, not a reason (X handles size).",
+ "reason": "10:07 check: no event open in US hours and no shock headline; Nasdaq lower at the open on chip/AI weakness before Nvidia results = a gap/weak open only, not a reason (X 0.35 already cuts size).",
  "events": [
   "Fed Chair Warsh speech in San Francisco today (afternoon NY, time not confirmed)",
   "Nvidia earnings Tue 17 Nov after the close",
