@@ -275,3 +275,15 @@ event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. 9 Nov 0.25 (CPI) -> C
 - PLAYBOOK (playbook.py, v3s by opening gap): flat open +-0.3% (41% of days) ~ +$12/day (no edge); gap days +$170..+$220/day.
   TREND-A triggers on 30% of days, wins 45%, +0.17R. TREND11 WITHOUT a TREND-A day: +0.00R (n 1039) -> its value is only variance for the pass.
   No trade at all on 29% of days.
+
+16 Nov 2026 (chat with Felix, midday) - REGIME LAYER added (agent event check -> ideas/regime.json -> claude_bot.py obeys; scorecard logs/regime_score.md)
+- New: tools/regime.py (agent writes mode/size/plan/flatten), claude_bot.py reads it (can only shrink size, veto TREND-A, flatten),
+  tools/regime_score.py (evening: fixed rule alone vs with agent, counted from 16 Nov), tests/test_regime_paths.py (10 cases, fake Alpaca, CI workflow tests.yml).
+  Scheduled task "Regime check" runs 09:07, 10:07, 13:07 NY.
+- STRICTNESS test (research/regime/strictness.py, 12 triggers x 3 size cuts = 36 cells; NQ 2015-Jul 2025, 796 TREND-A trades, +0.158R, +125.5R, DD -13.2R):
+  cut on 8:30 data days: -29.9R (x0.5) .. -59.9R (off); data days avg +0.268R, negative in 1/11 yrs  => never cut for pre-open data.
+  gap>=1.0%: -9.2..-18.5R | gap>=1.5%: -3.9..-7.8R | gap>=2.0%: -3.8..-7.6R (2015-20 -0.36R, 2021-25 +0.72R: unstable, not a rule).
+  first 35 min range >=0.6x ATR: -16..-32R | >=0.8x: -9..-19R. prev |ret|>=2%: +1.1..+2.3R (noise). prev range>=2xATR: -3.9..-7.8R.
+  FOMC decision days: n=16, -0.314R (15-20 -0.63, 21-25 -0.12), off = +5.0R  => TREND-A off on FOMC decision days (small n, consistent with earlier -0.77R n=11).
+  => DEFAULTS: event = size 0.75 / plan on; stress = 0.25 / off, reserved for shocks without precedent. Mechanical caution does not pay; the agent
+     must earn its keep on things history cannot test (judged by the scorecard after 20+ days). DEAD: gap/volatility/data-day size cuts.

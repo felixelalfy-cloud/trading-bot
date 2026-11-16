@@ -2,9 +2,13 @@
 
 Claude (scheduled task, before the US open and again in the afternoon) reads news + the event calendar
 (Fed, CPI/jobs, big earnings, huge IPOs, political shocks) and classifies TODAY:
-  normal : nothing special                      -> size 1.0,  TREND-A on
-  event  : a known big event can move Nasdaq    -> size 0.5,  TREND-A on   (defaults, can be overridden)
-  stress : shock / disorderly market            -> size 0.25, TREND-A off
+  normal : nothing special                           -> size 1.0,  TREND-A on
+  event  : a big event is still OPEN during US hours -> size 0.75, TREND-A on   (defaults, can be overridden)
+  stress : a shock with no precedent, still unfolding -> size 0.25, TREND-A off
+STRICTNESS, tested 16 Nov 2026 on 10.5 years of NQ (research/regime/strictness.py, 796 TREND-A trades, +125R):
+  cutting size on mechanically "scary" days LOST money: 8:30 data days are the rule's BEST days (+0.27R, cut = -30..-60R),
+  gap >= 1% / 1.5% / 2% days (cut = -4..-18R), wide first 35 min (-9..-32R). Only FOMC DECISION days were bad
+  (-0.31R, n=16, negative in both halves) -> TREND-A off there. So: lenient by default, veto rarely.
 The bot (claude_bot.py) then: multiplies every trade's risk by size (0..1, never above 1),
 skips the fixed TREND-A rule when plan is off, and closes everything when --flatten is set.
 The agent can only make the bot SAFER. Hard limits in claude_bot.py are untouched.
@@ -21,7 +25,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "ideas", "regime.json"); LOG = os.path.join(ROOT, "logs", "regime_log.csv")
-DEFAULTS = {"normal": (1.0, True), "event": (0.5, True), "stress": (0.25, False)}
+DEFAULTS = {"normal": (1.0, True), "event": (0.75, True), "stress": (0.25, False)}
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--mode", required=True, choices=list(DEFAULTS))
