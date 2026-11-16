@@ -178,3 +178,10 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - Context: QQQ -1.4%, SPY -0.6%, VXN 29. NQ 28001. Data ~15 min delayed.
 - PROBLEM: 09:52 and 11:52 runs did not reach GitHub again (3rd day in a row; no ideas commits). Pre-cloned folder diverged again; used fresh clone.
 - DAY SUMMARY 13 Nov: Claude ideas 0. Claude sleeve today -$760 (rule code trade, 1 loser), total -$618 vs swing total -$555. goal_10d: day 2 of new block, -$618 vs +$2,500 -> BEHIND (no sizing up). Alerts 12 Nov: NVDA bearish right (-1.4%), BABA bearish right (-0.9%). New: AMD/DELL/CSCO news-momentum bearish. Running 31/67; gap-and-go 11/22, breakdown-20d 8/13, news-momentum 7/11, hour-momentum 3/13, gap-fade 2/5, breakout-20d 0/3. NQ: no ideas today. CLAUDE eval as of Thu close: day 6, profit -$983, room to floor $1,017. event_risk tally: 12 Nov 0.30 down (NVDA probe) -> QQQ -1.4%, chips -5 to -9% = right (5/6). Only 1 of 3 runs reached GitHub.
+
+### 2026-11-16 09:52 NY
+- X 0.35 (news 0.75: chip/AI selloff into NVDA earnings 17 Nov, first report after Huang exit; Anthropic IPO week; Asia chips hit; Polymarket Dec +25bp ~87%, +50bp 9%; X_data 0.47). event_risk 0.35 down: NVDA earnings binary + chip unwind; below event mode. Swing mult 0.65, no inverse.
+- RBLX: sell market, stop 48.15, target 43.45, base $300. [weak_S] RS -6.4, below VWAP; no single news found.
+- No trade: MU/AMD/AMAT/LRCX/SMCI/MSTR/COIN gapfade_L (buying chip dips into NVDA earnings on a down-risk day - no thesis; evidence for gap-fade longs is weak).
+- NQ: sell stop 27480 below OR low (stop 27610, tgt 27220, $140) [orb]. No long idea (room to floor only ~$1,017).
+- Context: QQQ -1.5% (gap -1.3%, flat from open, at VWAP), SPY -0.9%, IWM -0.8%. Chips -4 to -6% but bouncing above VWAP. NQ ~27680 vs VWAP 27606. Data ~15 min delayed. Pre-cloned folder diverged again; used fresh clone.

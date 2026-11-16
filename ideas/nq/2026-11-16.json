@@ -1,0 +1,16 @@
+{
+  "ideas": [
+    {
+      "id": "nq0952a",
+      "written_at": "2026-11-16T09:55:00-05:00",
+      "side": "sell",
+      "entry_type": "stop",
+      "entry_price": 27480.0,
+      "stop": 27610.0,
+      "target": 27220.0,
+      "risk_usd": 140,
+      "valid_until": "11:30",
+      "reason": "[orb] sell stop below opening-range low 27486 on chip/AI down day into NVDA earnings; stop back above VWAP 27606, target 2R. Small: X 0.35, room to floor ~$1,017."
+    }
+  ]
+}

@@ -1,5 +1,17 @@
 {
-  "written_at": "2026-11-13T14:56:00-05:00",
-  "ideas": [],
+  "written_at": "2026-11-16T09:55:00-05:00",
+  "ideas": [
+    {
+      "id": "rblx0952",
+      "symbol": "RBLX",
+      "side": "sell",
+      "entry_type": "market",
+      "stop": 48.15,
+      "target": 43.45,
+      "risk_usd": 300,
+      "valid_until": "11:30",
+      "reason": "[weak_S] -6.7%, RS -6.4 vs QQQ, ~1% below VWAP while chips bounce off lows; no clear single news found. Data-collection size. Stop above VWAP+0.4 ATR, target 2R."
+    }
+  ],
   "cancel": []
 }
