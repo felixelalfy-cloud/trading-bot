@@ -1,18 +1,25 @@
 {
- "updated_ny": "2026-11-16 11:17",
+ "updated_ny": "2026-11-16 11:55",
  "market_open": true,
  "halted_today": false,
- "equity": 97891.93,
- "claude_pnl_today": -810.11,
- "claude_pnl_total": -1428.58,
- "swing_pnl_total": -679.49,
+ "equity": 97869.16,
+ "claude_pnl_today": -813.98,
+ "claude_pnl_total": -1432.45,
+ "swing_pnl_total": -698.39,
  "claude_positions": [
+  {
+   "symbol": "ARM",
+   "qty": -3.0,
+   "avg": 177.6,
+   "price": 177.66,
+   "pnl": -0.18
+  },
   {
    "symbol": "RBLX",
    "qty": -67.0,
    "avg": 46.57,
-   "price": 46.8,
-   "pnl": -15.41
+   "price": 46.855,
+   "pnl": -19.095
   }
  ],
  "swing_positions": [
@@ -25,11 +32,29 @@
   {
    "symbol": "SPY",
    "qty": 19.0,
-   "value": 14168.49,
-   "pnl": -93.769997
+   "value": 14149.49,
+   "pnl": -112.769997
   }
  ],
  "claude_open_orders": [
+  {
+   "symbol": "HOOD",
+   "side": "sell",
+   "type": "market",
+   "qty": 37.0,
+   "limit": 0.0,
+   "stop": 0.0,
+   "client_id": "claude-20261116-hood1152-s75.22-t68.93"
+  },
+  {
+   "symbol": "ARM",
+   "side": "sell",
+   "type": "market",
+   "qty": 13.0,
+   "limit": 0.0,
+   "stop": 0.0,
+   "client_id": "claude-20261116-arm1152-s183.77-t165.52"
+  },
   {
    "symbol": "RBLX",
    "side": "buy",
@@ -40,8 +65,31 @@
    "client_id": "a46fe8bb-7787-471c-b4d3-cef94c5d6a35"
   }
  ],
- "this_run": [],
- "risk_x": 0.35,
+ "this_run": [
+  {
+   "id": "arm1152",
+   "symbol": "ARM",
+   "status": "placed",
+   "qty": 13,
+   "side": "sell",
+   "entry": 177.6,
+   "stop": 183.77,
+   "target": 165.52,
+   "risk": 80
+  },
+  {
+   "id": "hood1152",
+   "symbol": "HOOD",
+   "status": "placed",
+   "qty": 37,
+   "side": "sell",
+   "entry": 73.05,
+   "stop": 75.22,
+   "target": 68.93,
+   "risk": 80
+  }
+ ],
+ "risk_x": 0.27,
  "regime": {
   "mode": "normal",
   "size_mult": 1.0,
@@ -53,7 +101,7 @@
  "losers_today": 1,
  "goal_10d": {
   "block_days": 10,
-  "pnl": -1428.58,
+  "pnl": -1432.45,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
