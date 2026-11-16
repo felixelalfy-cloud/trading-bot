@@ -1,6 +1,6 @@
 # Agent regime scorecard (paper)
 
-_Updated 2026-11-16 10:46 UTC. Counting from 2026-11-16._
+_Updated 2026-11-16 10:47 UTC. Counting from 2026-11-16._
 
 Does the agent's event check beat the fixed rule alone?
 
@@ -12,7 +12,7 @@ Does the agent's event check beat the fixed rule alone?
 | **Agent effect** | **+$0** |
 | Verdict | too early (<20 days) |
 
-Context: TREND-A on QQQ, last 60 days: 22 trades, -4.35R in total.
+Context: TREND-A on QQQ, last 60 days: 21 trades, -3.43R in total.
 
 ## Claude bot real paper P&L by regime mode
 | Mode | Days | Total | Per day |

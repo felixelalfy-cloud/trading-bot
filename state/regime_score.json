@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-11-16 10:46",
+ "updated_utc": "2026-11-16 10:47",
  "first": "2026-11-16",
  "days": 0,
  "days_with_call": 0,
@@ -10,8 +10,8 @@
  "verdict": "too early (<20 days)",
  "claude_bot_by_mode": {},
  "trend_a_last_60d": {
-  "trades": 22,
-  "total_R": -4.35
+  "trades": 21,
+  "total_R": -3.43
  },
  "rows": []
 }
