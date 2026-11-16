@@ -41,7 +41,7 @@ size_d, plan_d = DEFAULTS[a.mode]
 size = min(1.0, max(0.0, a.size if a.size is not None else size_d))
 plan_ok = (a.plan == "on") if a.plan else plan_d
 out = dict(date=str(now.date()), written_ny=now.strftime("%Y-%m-%d %H:%M"), mode=a.mode, size_mult=round(size, 2),
-           plan_ok=plan_ok, flatten=bool(a.flatten), reason=a.reason.strip()[:200],
+           plan_ok=plan_ok, flatten=bool(a.flatten), reason=a.reason.strip()[:300],
            events=[e.strip() for e in a.events.split(";") if e.strip()],
            meaning="agent's event check: can only shrink size / switch TREND-A off / flatten; hard limits stay in claude_bot.py")
 os.makedirs(os.path.dirname(OUT), exist_ok=True); json.dump(out, open(OUT, "w"), indent=1)

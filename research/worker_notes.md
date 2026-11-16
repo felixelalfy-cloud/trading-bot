@@ -287,3 +287,15 @@ event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. 9 Nov 0.25 (CPI) -> C
   FOMC decision days: n=16, -0.314R (15-20 -0.63, 21-25 -0.12), off = +5.0R  => TREND-A off on FOMC decision days (small n, consistent with earlier -0.77R n=11).
   => DEFAULTS: event = size 0.75 / plan on; stress = 0.25 / off, reserved for shocks without precedent. Mechanical caution does not pay; the agent
      must earn its keep on things history cannot test (judged by the scorecard after 20+ days). DEAD: gap/volatility/data-day size cuts.
+
+16 Nov 2026 (midday check, 13:15 NY) - first live day of the REGIME layer
+- Ran: Regime check 09:07 / 10:07 / 13:07 NY all pushed (4 calls today, all NORMAL x1.00, TREND-A on). Market watch 09:52 + 11:52 pushed ideas (restored cron works).
+  GitHub: 9 "Claude paper bot" runs since 09:13 NY, all green; Regime line in every run. Scheduled runs are sparse (gaps 30-90 min); the 10:07 regime push
+  started the run that waited for 10:30 -> TREND-A check happened at 10:30 sharp. Keep the 10:07 check for that reason alone.
+- Traded: TREND-A SHORT 824 TQQQ @53.69 (QQQ -1.03% first hour, below VWAP, 2 crosses) -> stopped, -$750. Ideas: RBLX, ARM, HOOD shorts ([weak_S], $80-105 risk
+  after X 0.27-0.35), open, about +$67. Day -$727 at 13:08, total -$1,346. losers_today 1.
+- Agent verdict today: NORMAL was the right call BY ITS RULES (gap/weak open only, no open event); effect vs fixed rule = $0. No rule change from one day.
+- Defects fixed: (1) regime reason was cut at 200 chars (now 300); (2) agent wrote "X already cuts size" - wrong for TREND-A, which is fixed $750 and ignores X.
+  Prompt now says so: the agent's size_mult is the ONLY thing that shrinks TREND-A.
+- Observation, not acted on (needs his decision): the sleeve's P&L is dominated by fixed-size TREND-A (-760, +562, -750 = -$948 of -$1,346) while Claude's own ideas
+  are sized $80-105 on high-vol days. TREND-A out-of-sample since Aug 2025 is ~0R. Option: run TREND-A at $375 on paper until the 20-day scorecard is in.

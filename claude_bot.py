@@ -303,7 +303,7 @@ def main():
             REG = {"mode": str(rg.get("mode", "normal")),
                    "size_mult": min(1.0, max(0.0, float(rg.get("size_mult", 1.0)))),   # can only shrink
                    "plan_ok": bool(rg.get("plan_ok", True)), "flatten": bool(rg.get("flatten", False)),
-                   "reason": str(rg.get("reason", ""))[:200]}
+                   "reason": str(rg.get("reason", ""))[:300]}
     except FileNotFoundError:
         pass
     except Exception as e:
