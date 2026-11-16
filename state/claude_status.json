@@ -1,18 +1,25 @@
 {
- "updated_ny": "2026-11-16 10:30",
+ "updated_ny": "2026-11-16 10:44",
  "market_open": true,
  "halted_today": false,
- "equity": 98682.34,
- "claude_pnl_today": 8.04,
- "claude_pnl_total": -610.43,
- "swing_pnl_total": -707.23,
+ "equity": 98456.87,
+ "claude_pnl_today": -222.38,
+ "claude_pnl_total": -840.85,
+ "swing_pnl_total": -702.28,
  "claude_positions": [
   {
    "symbol": "RBLX",
    "qty": -67.0,
    "avg": 46.57,
-   "price": 46.45,
-   "pnl": 8.04
+   "price": 46.63,
+   "pnl": -4.02
+  },
+  {
+   "symbol": "TQQQ",
+   "qty": -824.0,
+   "avg": 53.66,
+   "price": 53.925,
+   "pnl": -218.36
   }
  ],
  "swing_positions": [
@@ -25,19 +32,19 @@
   {
    "symbol": "SPY",
    "qty": 19.0,
-   "value": 14140.75,
-   "pnl": -121.509997
+   "value": 14145.6976,
+   "pnl": -116.562397
   }
  ],
  "claude_open_orders": [
   {
    "symbol": "TQQQ",
-   "side": "sell",
-   "type": "market",
+   "side": "buy",
+   "type": "limit",
    "qty": 824.0,
-   "limit": 0.0,
+   "limit": 51.88,
    "stop": 0.0,
-   "client_id": "claude-20261116-plana-s54.60-t51.88"
+   "client_id": "54c40d85-6696-4171-a5a7-de0b7a82ba48"
   },
   {
    "symbol": "RBLX",
@@ -49,19 +56,7 @@
    "client_id": "a46fe8bb-7787-471c-b4d3-cef94c5d6a35"
   }
  ],
- "this_run": [
-  {
-   "id": "plana",
-   "symbol": "TQQQ",
-   "status": "placed",
-   "qty": 824,
-   "side": "sell",
-   "entry": 53.69,
-   "stop": 54.6,
-   "target": 51.88,
-   "risk": 750
-  }
- ],
+ "this_run": [],
  "risk_x": 0.35,
  "regime": {
   "mode": "normal",
@@ -74,7 +69,7 @@
  "losers_today": 0,
  "goal_10d": {
   "block_days": 10,
-  "pnl": -610.43,
+  "pnl": -840.85,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
