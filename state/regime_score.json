@@ -1,0 +1,17 @@
+{
+ "updated_utc": "2026-11-16 10:46",
+ "first": "2026-11-16",
+ "days": 0,
+ "days_with_call": 0,
+ "days_agent_changed_result": 0,
+ "baseline_usd": 0,
+ "agent_usd": 0,
+ "agent_effect_usd": 0,
+ "verdict": "too early (<20 days)",
+ "claude_bot_by_mode": {},
+ "trend_a_last_60d": {
+  "trades": 22,
+  "total_R": -4.35
+ },
+ "rows": []
+}

@@ -36,6 +36,11 @@ SEATBELT (hard limits, cannot be changed by ideas.json):
     Never size up to catch up: the risk rules above don't change when behind)
   - no new entries after 15:15 NY, everything closed from 15:35 NY (no overnight trades)
   - every position always has a stop
+  - REGIME (16 Nov 2026, ideas/regime.json, written by Claude's event check with tools/regime.py):
+    the agent reads news + calendar before the open and can make the bot SAFER only:
+    size_mult 0..1 on every trade (also TREND-A), plan_ok false = TREND-A not traded today,
+    flatten true = close everything now and stand aside. Missing/old file -> normal day.
+    It can never raise a limit above. Scored every evening: tools/regime_score.py -> logs/regime_score.md
 """
 
 import os, sys, json, math, re, time
@@ -289,6 +294,24 @@ def main():
         pass
     log(f"Risk multiplier X = {X:.2f} ({x_note})")
 
+    # regime of the day (agent's event check). Only today's file counts; anything broken -> normal day.
+    REG = {"mode": "normal", "size_mult": 1.0, "plan_ok": True, "flatten": False,
+           "reason": "no regime file for today -> normal day"}
+    try:
+        rg = json.load(open(os.path.join(ROOT, "ideas", "regime.json")))
+        if rg.get("date") == str(today):
+            REG = {"mode": str(rg.get("mode", "normal")),
+                   "size_mult": min(1.0, max(0.0, float(rg.get("size_mult", 1.0)))),   # can only shrink
+                   "plan_ok": bool(rg.get("plan_ok", True)), "flatten": bool(rg.get("flatten", False)),
+                   "reason": str(rg.get("reason", ""))[:200]}
+    except FileNotFoundError:
+        pass
+    except Exception as e:
+        log(f"regime.json unreadable ({e}) -> normal day")
+    log(f"Regime: {REG['mode'].upper()} | size x{REG['size_mult']:.2f} | TREND-A {'on' if REG['plan_ok'] else 'OFF (veto)'}"
+        f"{' | FLATTEN' if REG['flatten'] else ''} ({REG['reason']})")
+    regime_halt = False
+
     # 5 Nov 2026 fix: GitHub started runs at 15:31 and 16:23 NY, so no run hit 15:35-16:00 and
     # 4 positions stayed open overnight. A run that starts in the 30 min before FLATTEN_AT now waits for it.
     if clock.is_open and claude_positions():
@@ -330,6 +353,14 @@ def main():
             flatten(f"daily loss {pnl:,.0f} <= {DAILY_LOSS_STOP}")
             halted = True
 
+        # ---- 1b. Regime says: get out and stand aside ----
+        elif REG["flatten"] and now.time() < FLATTEN_AT:
+            if claude_positions() or any(o.symbol not in SWING_SYMBOLS for o in open_orders()):
+                flatten(f"regime {REG['mode']}: {REG['reason']}")
+            else:
+                log("Regime FLATTEN is on: no positions, no new entries.")
+            regime_halt = True
+
         # ---- 2. End of day ----
         elif now.time() >= FLATTEN_AT:
             if claude_positions() or any(o.symbol not in SWING_SYMBOLS for o in open_orders()):
@@ -346,6 +377,10 @@ def main():
                 if ideas.get("ideas"): log(f"ideas.json is from {str(ideas.get('written_at',''))[:10]}, not today -> ignored")
                 ideas = {"ideas": [], "cancel": []}
             pi = plan_idea()
+            if pi and not REG["plan_ok"]:
+                log(f"[plana] VETO by regime ({REG['mode']}): TREND-A {pi['side']} signal NOT traded today ({REG['reason']})")
+                results.append({"id": "plana", "symbol": pi["symbol"], "status": "vetoed", "why": f"regime {REG['mode']}"})
+                pi = None
             if pi:
                 ideas = dict(ideas, ideas=list(ideas.get("ideas", [])) + [pi])
             by_id = {re.sub(r"[^a-z0-9]", "", str(i.get("id", "")).lower())[:12]: i
@@ -486,6 +521,9 @@ def main():
                     if risk_usd <= 0:
                         reject("risk must be > 0"); continue
                     risk_usd = min(risk_usd if raw.get("fixed_risk") else risk_usd * X, MAX_RISK_PER_TRADE)
+                    if REG["size_mult"] <= 0:
+                        reject(f"regime {REG['mode']}: size 0 today"); continue
+                    risk_usd *= REG["size_mult"]   # agent's event check: can only shrink
                     if losers_today() >= MAX_LOSERS_PER_DAY:
                         reject(f"{MAX_LOSERS_PER_DAY} losing trades today -> no new entries (no revenge trading)"); continue
                     try:
@@ -600,6 +638,7 @@ def main():
                                for o in oo if o.symbol not in SWING_SYMBOLS],
         "this_run": results,
         "risk_x": X,
+        "regime": dict(REG, halted_by_regime=regime_halt),
         "losers_today": losers_today() if clock.is_open else None,
         "goal_10d": goal10(),
         "limits": {"max_risk_per_trade": MAX_RISK_PER_TRADE, "max_open_risk": MAX_OPEN_RISK,
@@ -630,6 +669,7 @@ _Last update: {status['updated_ny']} New York · market {'OPEN' if clock.is_open
 | 🤖 Swing bot (50%) | {money(status['swing_pnl_total'])} |
 | 🧠 Claude bot (50%) | {money(claude_total)} |
 | Claude today | {money(status['claude_pnl_today'])}{'  ⛔ daily stop hit' if halted else ''} |
+| Regime today (agent) | {REG['mode']} · size x{REG['size_mult']:.2f} · TREND-A {'on' if REG['plan_ok'] else 'OFF'}{' · FLAT' if REG['flatten'] else ''} |
 
 ## 🧠 Claude bot: open trades
 | Stock | Shares (− = short) | Entry | Now | P&L |

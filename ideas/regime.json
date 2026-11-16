@@ -1,0 +1,15 @@
+{
+ "date": "2026-11-16",
+ "written_ny": "2026-11-16 05:46",
+ "mode": "normal",
+ "size_mult": 1.0,
+ "plan_ok": true,
+ "flatten": false,
+ "reason": "No scheduled US event today; AI names weak since Fri (X handles size). Heavy week ahead.",
+ "events": [
+  "Nvidia earnings this week",
+  "FOMC minutes Wed",
+  "Anthropic IPO pricing Wed 18 Nov, first trade Thu 19 Nov (expected)"
+ ],
+ "meaning": "agent's event check: can only shrink size / switch TREND-A off / flatten; hard limits stay in claude_bot.py"
+}
