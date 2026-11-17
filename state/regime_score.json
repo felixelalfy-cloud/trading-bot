@@ -1,8 +1,8 @@
 {
- "updated_utc": "2026-11-16 22:28",
+ "updated_utc": "2026-11-17 22:32",
  "first": "2026-11-16",
- "days": 1,
- "days_with_call": 1,
+ "days": 2,
+ "days_with_call": 2,
  "days_agent_changed_result": 0,
  "baseline_usd": -750,
  "agent_usd": -750,
@@ -10,14 +10,14 @@
  "verdict": "too early (<20 days)",
  "claude_bot_by_mode": {
   "normal": {
-   "days": 1,
-   "usd": -711,
-   "avg": -711
+   "days": 2,
+   "usd": -337,
+   "avg": -168
   }
  },
  "trend_a_last_60d": {
-  "trades": 22,
-  "total_R": -4.35
+  "trades": 21,
+  "total_R": -3.35
  },
  "rows": [
   {
@@ -33,6 +33,20 @@
    "effect_usd": 0,
    "day_mode": "normal",
    "claude_bot_usd": -711.1
+  },
+  {
+   "day": "2026-11-17",
+   "mode": "normal",
+   "size": 1.0,
+   "plan_on": true,
+   "reason": "10:07 check: no event open in US hours, no unprecedented shock; software selloff on AI-disruption fears (CRM -6%, NOW -4%) = sector move, not a reason. Nvidia reports after close.",
+   "signal": "none",
+   "note": "4 VWAP crosses",
+   "base_usd": 0,
+   "agent_usd": 0,
+   "effect_usd": 0,
+   "day_mode": "normal",
+   "claude_bot_usd": 374.39
   }
  ]
 }

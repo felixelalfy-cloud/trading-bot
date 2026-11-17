@@ -11,7 +11,8 @@
    "2026-11-11",
    "2026-11-12",
    "2026-11-13",
-   "2026-11-16"
+   "2026-11-16",
+   "2026-11-17"
   ],
   "attempts": [
    {
@@ -101,8 +102,8 @@
   "cur": {
    "no": 2,
    "start": "2026-11-10",
-   "days": 5,
-   "bal": 51367.99999999999,
+   "days": 6,
+   "bal": 50873.59999999999,
    "peak": 52356.799999999996,
    "best": 1425.6,
    "trades": [
@@ -175,6 +176,20 @@
      "pnl": -494.4,
      "why": "stop",
      "reason": "ORB rule"
+    },
+    {
+     "date": "2026-11-17",
+     "id": "ORB",
+     "side": "SHORT",
+     "mnq": 6,
+     "t_in": "10:10",
+     "t_out": "10:10",
+     "entry": 27172.25,
+     "exit": 27212.75,
+     "pts": -40.5,
+     "pnl": -494.4,
+     "why": "stop",
+     "reason": "ORB rule"
     }
    ],
    "log": []
@@ -195,7 +210,8 @@
    "2026-11-11",
    "2026-11-12",
    "2026-11-13",
-   "2026-11-16"
+   "2026-11-16",
+   "2026-11-17"
   ],
   "attempts": [
    {
@@ -262,11 +278,26 @@
   "cur": {
    "no": 2,
    "start": "2026-11-16",
-   "days": 1,
-   "bal": 50000.0,
+   "days": 2,
+   "bal": 49353.55,
    "peak": 50000,
    "best": 0.0,
-   "trades": [],
+   "trades": [
+    {
+     "date": "2026-11-17",
+     "id": "TREND",
+     "side": "SHORT",
+     "mnq": 2,
+     "t_in": "11:00",
+     "t_out": "12:15",
+     "entry": 26925.75,
+     "exit": 27086.66,
+     "pts": -160.91,
+     "pnl": -646.45,
+     "why": "stop",
+     "reason": "TREND rule"
+    }
+   ],
    "log": []
   },
   "cost": 98,
@@ -282,16 +313,17 @@
    "2026-11-11",
    "2026-11-12",
    "2026-11-13",
-   "2026-11-16"
+   "2026-11-16",
+   "2026-11-17"
   ],
   "attempts": [],
   "cur": {
    "no": 1,
    "start": "2026-11-05",
-   "days": 8,
-   "bal": 48755.09999999999,
+   "days": 9,
+   "bal": 49252.79999999999,
    "peak": 50000,
-   "best": 388.6,
+   "best": 497.70000000000005,
    "trades": [
     {
      "date": "2026-11-06",
@@ -376,6 +408,34 @@
      "pnl": -262.4,
      "why": "stop",
      "reason": "[orb] sell stop below opening-range low 27486 on chip/AI down day into NVDA earnings; stop back above VWAP 27606, target 2R. Small: X 0.35, room to floor ~$1,01"
+    },
+    {
+     "date": "2026-11-17",
+     "id": "nq0952a",
+     "side": "SHORT",
+     "mnq": 1,
+     "t_in": "10:05",
+     "t_out": "10:35",
+     "entry": 27189.75,
+     "exit": 26990.25,
+     "pts": 199.5,
+     "pnl": 397.6,
+     "why": "target",
+     "reason": "[orb] Sell break of opening-range low 27201; NQ below VWAP 27267, software weak, NVDA earnings tonight. Small: room to floor only $755."
+    },
+    {
+     "date": "2026-11-17",
+     "id": "nq1152a",
+     "side": "SHORT",
+     "mnq": 1,
+     "t_in": "12:05",
+     "t_out": "15:55",
+     "entry": 26999.75,
+     "exit": 26949.0,
+     "pts": 50.75,
+     "pnl": 100.1,
+     "why": "15:55 close",
+     "reason": "[trend] Trend-day short: NQ -1.65% from open, 180 pts below VWAP 27068; sell a bounce toward VWAP. Small: X 0.25, room to floor ~$755 (as of yesterday)."
     }
    ],
    "log": [
@@ -392,12 +452,13 @@
     "2026-11-10 nq0952b: risk $250 < 1 MNQ ($495) -> rounded up to 1 MNQ",
     "2026-11-10 nq1152a: not filled",
     "2026-11-16 nq0952a: risk $140 < 1 MNQ ($262) -> rounded up to 1 MNQ",
-    "2026-11-16 nq1152a: not filled"
+    "2026-11-16 nq1152a: not filled",
+    "2026-11-17 nq1152a: risk $150 < 1 MNQ ($242) -> rounded up to 1 MNQ"
    ]
   },
   "cost": 49,
   "passes": 0,
   "fails": 0
  },
- "updated": "2026-11-16T17:28-05:00"
+ "updated": "2026-11-17T17:32-05:00"
 }
