@@ -19,3 +19,8 @@ for p in tc.get_all_positions():
 # 10 Nov 2026: also list ALL still-open orders, whatever their age (an old GTC stop blocked the swing bot on 9 Nov)
 for o in tc.get_orders(GetOrdersRequest(status=QueryOrderStatus.OPEN, limit=100)):
     print("OPEN", o.submitted_at, o.symbol, o.side, o.type, o.time_in_force, "qty", o.qty, "stop", o.stop_price, "limit", o.limit_price)
+# 17 Nov 2026: open orders WITH nested legs (to check the stop leg the winner management moves)
+for o in tc.get_orders(GetOrdersRequest(status=QueryOrderStatus.OPEN, limit=100, nested=True)):
+    print("NESTED", o.symbol, o.side, o.order_type, o.status, "stop", o.stop_price, "limit", o.limit_price, "cid", o.client_order_id)
+    for l in (o.legs or []):
+        print("   LEG", l.symbol, l.side, l.order_type, l.status, "stop", l.stop_price, "limit", l.limit_price, "id", l.id)
