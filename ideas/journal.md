@@ -210,3 +210,11 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - No trade: INTU/ADBE (3rd/4th software short = too concentrated), UNH (not tech, near VWAP), NKE/MRVL gapfade_S and HD gapfade_L (no news thesis). Chips bouncing (ARM +3%) -> no chip shorts before NVDA.
 - NQ: sell stop 27190 below OR low (stop 27290, tgt 26990, $250) [orb]. Small: room to floor $755.
 - Context: QQQ -0.2%, SPY -0.1%, IWM -0.1%; software weak, chips firm. NQ 27239 vs VWAP 27267. Data ~15 min delayed. Pre-cloned folder diverged again; used fresh clone.
+
+### 2026-11-17 11:52 NY
+- X 0.25 (X_data 0.28, news 0.75: Nasdaq -1.9% from open into NVDA earnings tonight; software selloff deepens on AI-agent disruption fears, CRM -10%, NOW/INTU -7%, MSFT -3.9%; Polymarket Dec +25bp 92.5%). event_risk 0.35 down: NVDA earnings binary after close (first post-Huang report), no scheduled policy event. No event mode. Swing mult 0.65, no inverse.
+- HOOD: sell market, stop 69.6, target 63.0, base $600 (x0.25). [weak_S] RS -4.5, 2.8% below VWAP, new 20d low, crypto risk-off.
+- Holding CRM short (~+$330) and NOW short (~+$176); day +$506 at 11:38, losers 0.
+- No trade: INTU/SNOW/MSFT/ADBE (3rd+ software short = too concentrated), MSTR (same crypto theme as HOOD), MU/NVDA (no chip shorts right before NVDA print).
+- NQ: 09:52 sell stop 27190 likely filled and hit target 26990 (low 26658). New: sell limit 27000 (stop 27120, tgt 26760, $150) [trend].
+- Context: QQQ -1.7%, SPY -1.5%, IWM -1.5%, all below VWAP. NQ 26886 vs VWAP 27068. Data ~15 min delayed. Pre-cloned folder diverged again; used fresh clone.
