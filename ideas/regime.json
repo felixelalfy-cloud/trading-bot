@@ -1,11 +1,11 @@
 {
  "date": "2026-11-17",
- "written_ny": "2026-11-17 09:10",
+ "written_ny": "2026-11-17 10:09",
  "mode": "normal",
  "size_mult": 1.0,
  "plan_ok": true,
  "flatten": false,
- "reason": "09:07 check: no Fed decision or intraday event; Nasdaq futures near flat (mixed reports) after 3-day chip selloff, Europe ~-1%. Nvidia reports after the close = not today's session.",
+ "reason": "10:07 check: no event open in US hours, no unprecedented shock; software selloff on AI-disruption fears (CRM -6%, NOW -4%) = sector move, not a reason. Nvidia reports after close.",
  "events": [
   "Nvidia earnings Tue 17 Nov after the close",
   "FOMC minutes Wed 18 Nov 14:00 NY",
