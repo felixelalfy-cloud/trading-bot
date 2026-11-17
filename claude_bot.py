@@ -62,7 +62,8 @@ SWING_SYMBOLS = {"SPY", "QQQ", "SSO", "QLD", "BIL"}
 SLEEVE_SHARE = 0.50
 MAX_RISK_PER_TRADE = 2000     # 6 Nov 2026: doubled (Felix), scaled by X
 MAX_OPEN_RISK = 10000
-DAILY_LOSS_STOP = -1500       # 6 Nov 2026: stricter
+DAILY_LOSS_STOP = -500        # 17 Nov 2026: was -1500, never triggered before a single trade lost $750
+BRAKE_DAYS, BRAKE_LOSS, BRAKE_MULT = 5, -500, 0.5   # 17 Nov 2026: last 5 days <= -$500 -> every trade x0.5
 MAX_LOSERS_PER_DAY = 2        # no revenge trading
 GOAL_10D = 0.05               # +5% of the sleeve per 10 trading days
 X_DEFAULT = 0.75
@@ -81,7 +82,7 @@ PLAN_ON = True
 # at 3x (2015-20: $4,291/yr, 2021-25: $12,033/yr, 10 of 11 years positive, max drawdown -$8,112).
 # 20 stop/target variants tested (stop 0.2-0.5 ATR, target 1.5R-none): none clearly better, rule unchanged.
 PLAN_SIGNAL, PLAN_TRADE, PLAN_LEV = "QQQ", "TQQQ", 3.0
-PLAN_RISK = 750
+PLAN_RISK = 150   # 17 Nov 2026: was 750 = 5x a normal trade; two TREND-A stops (13.+16.11.) = -$1,471, more than the whole loss. QQQ last 60d: 22 trades -4.35R
 PLAN_FROM, PLAN_UNTIL = dtime(10, 30), dtime(10, 50)   # GitHub runs drift; no entry after 10:50 NY
 PLAN_MOVE, PLAN_MAX_CROSS, PLAN_STOP_ATR, PLAN_TGT_R = 0.004, 2, 0.25, 2.0
 
@@ -263,6 +264,11 @@ def main():
 
     halted = False
     results = []
+    # 17 Nov 2026: losing-streak brake from the last BRAKE_DAYS finished days
+    _past = [v for k, v in sorted(daily.items()) if k < f"{today:%Y-%m-%d}"][-BRAKE_DAYS:]
+    BRAKE_ON = sum(_past) <= BRAKE_LOSS
+    if BRAKE_ON:
+        log(f"BRAKE: last {len(_past)} days {sum(_past):,.0f} <= {BRAKE_LOSS} -> all risk x{BRAKE_MULT}")
 
     # start-of-day value of positions carried in from an earlier day (marks = last status of that day)
     sv_path = os.path.join(STATE_DIR, "claude_daystart.json")
@@ -520,7 +526,11 @@ def main():
                         reject("side must be buy/sell, entry_type market/limit/stop"); continue
                     if risk_usd <= 0:
                         reject("risk must be > 0"); continue
-                    risk_usd = min(risk_usd if raw.get("fixed_risk") else risk_usd * X, MAX_RISK_PER_TRADE)
+                    # 17 Nov 2026: X (live market read) now also shrinks TREND-A. Before, fixed_risk ignored X, so on 16.11.
+                    # X was 0.35 but TREND-A still risked the full $750.
+                    risk_usd = min(risk_usd * X, MAX_RISK_PER_TRADE)
+                    if BRAKE_ON:
+                        risk_usd *= BRAKE_MULT
                     if REG["size_mult"] <= 0:
                         reject(f"regime {REG['mode']}: size 0 today"); continue
                     risk_usd *= REG["size_mult"]   # agent's event check: can only shrink
