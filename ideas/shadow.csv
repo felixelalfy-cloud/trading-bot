@@ -1,0 +1,6 @@
+date,time_ny,symbol,side,entry,stop,target,tag,why_skipped
+2026-11-17,14:52,INTU,sell,324.21,328.0,316.6,weak_S,too late (last entry 15:15 with 15-min delayed data); 3rd software short = concentrated
+2026-11-17,14:52,UNH,sell,388.97,394.39,378.13,weak_S,too late; not tech, no fresh thesis
+2026-11-17,14:52,NKE,sell,35.97,38.3,31.3,weak_S,too late; no news thesis
+2026-11-17,14:52,MSTR,sell,96.94,99.5,91.8,weak_S,too late; same crypto theme as HOOD (held)
+2026-11-17,14:52,SMCI,sell,23.8,24.86,21.67,weak_S,too late; no chip shorts right before NVDA print

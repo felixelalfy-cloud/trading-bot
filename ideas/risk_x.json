@@ -1,20 +1,20 @@
 {
  "date": "2026-11-17",
- "updated_utc": "2026-11-17 16:54",
+ "updated_utc": "2026-11-17 19:54",
  "X": 0.25,
- "X_data": 0.28,
- "S": 2.05,
+ "X_data": 0.32,
+ "S": 1.95,
  "news_mult": 0.75,
- "news_note": "Nasdaq -1.9% from open into NVDA earnings tonight; software selloff deepens on AI-agent disruption fears (CRM -10%, NOW/INTU -7%); Dec +25bp 92.5% on Polymarket",
+ "news_note": "Nasdaq -1.5% into NVDA earnings tonight; software selloff on AI-agent fears (CRM -8.5%); Anthropic IPO prices 18 Nov, trades 19 Nov; Dec +25bp 93.5%",
  "event_risk": 0.35,
  "event_dir": "down",
- "event_note": "NVDA earnings after close (first post-Huang report) after multi-day chip/AI selloff; binary, no scheduled policy event; Dec hike 92.5%",
+ "event_note": "NVDA earnings binary after close (first post-Huang report); Anthropic IPO supply/AI rotation",
  "swing_mult": 0.65,
  "swing_inverse": false,
  "components": {
-  "vxn_lvl": 3.03,
-  "semi_rel": 1.92,
-  "gap": 1.18
+  "vxn_lvl": 3.15,
+  "semi_rel": 1.95,
+  "gap": 0.75
  },
  "meaning": "size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction"
 }

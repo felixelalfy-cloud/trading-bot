@@ -218,3 +218,11 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - No trade: INTU/SNOW/MSFT/ADBE (3rd+ software short = too concentrated), MSTR (same crypto theme as HOOD), MU/NVDA (no chip shorts right before NVDA print).
 - NQ: 09:52 sell stop 27190 likely filled and hit target 26990 (low 26658). New: sell limit 27000 (stop 27120, tgt 26760, $150) [trend].
 - Context: QQQ -1.7%, SPY -1.5%, IWM -1.5%, all below VWAP. NQ 26886 vs VWAP 27068. Data ~15 min delayed. Pre-cloned folder diverged again; used fresh clone.
+
+### 2026-11-17 14:52 NY
+- X 0.25 (X_data 0.32, news 0.75: Nasdaq -1.5% from open into NVDA earnings tonight; software selloff on AI-agent fears, CRM -8.5%, NOW/INTU -6.5%; Anthropic IPO prices 18 Nov, first trade 19 Nov; Polymarket Dec +25bp 93.5%). event_risk 0.35 down: NVDA earnings binary after close. No event mode. Swing mult 0.65, no inverse.
+- No new stock trade: ~20 min to last entry with 15-min delayed data; weak_S list = CRM/NOW/HOOD (held), INTU/UNH/NKE/MSTR/SMCI logged to shadow.csv.
+- NQ: no new idea (late; NQ 26961, 70 pts below VWAP 27031, no level).
+- Open: CRM short 52 @201.16 (~+$251), NOW short 70 @95.06 (~+$152), HOOD short 68 @67.45 (~-$76). Flatten 15:35. losers_today 0.
+- Context: QQQ -1.5% from open, all below VWAP. NVDA 152.8 into print. Data ~15 min delayed.
+- DAY SUMMARY 17 Nov: Claude bot 3 trades (CRM, NOW [news]; HOOD [weak_S]), ~+$327 open at 14:52, no TREND-A loss. Claude total -$1,002 vs swing total -$869. goal_10d: day 10 of block, -$1,002 vs +$2,500 -> block failed; new block starts tomorrow, no sizing up. Alerts today 2/5 right (CRM, NOW; HOOD, INTU, MSFT bounced; DIS unclear). Running 40/80; breakdown-20d 11/18, news-momentum 10/16, gap-and-go 12/23, hour-momentum 5/15, gap-fade 2/5, breakout-20d 0/3. NQ: 09:52 ORB sell stop 27190 likely filled and hit target 26990; 11:52 sell limit 27000 maybe filled (NQ back near 27000), results after close. CLAUDE eval as of Mon close: day 8, profit -$1,245, room to floor $755. event_risk tally: 16 Nov 0.35 down (NVDA into print) -> today QQQ -1.5% = right (7/8). Tomorrow: [newsreact] on the NVDA reaction at 09:52; Anthropic IPO first trade 19 Nov. All 3 runs reached GitHub. Pre-cloned folder diverged again; used fresh clone.
