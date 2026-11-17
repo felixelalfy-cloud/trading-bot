@@ -1,12 +1,27 @@
 {
- "updated_ny": "2026-11-17 09:56",
+ "updated_ny": "2026-11-17 10:30",
  "market_open": true,
  "halted_today": false,
- "equity": 97879.23,
- "claude_pnl_today": 0.0,
- "claude_pnl_total": -1329.57,
- "swing_pnl_total": -791.2,
- "claude_positions": [],
+ "equity": 98158.57,
+ "claude_pnl_today": 298.06,
+ "claude_pnl_total": -1031.51,
+ "swing_pnl_total": -809.92,
+ "claude_positions": [
+  {
+   "symbol": "CRM",
+   "qty": -52.0,
+   "avg": 201.16,
+   "price": 197.165,
+   "pnl": 207.74
+  },
+  {
+   "symbol": "NOW",
+   "qty": -70.0,
+   "avg": 95.055285,
+   "price": 93.765,
+   "pnl": 90.31995
+  }
+ ],
  "swing_positions": [
   {
    "symbol": "BIL",
@@ -17,67 +32,44 @@
   {
    "symbol": "SPY",
    "qty": 9.0,
-   "value": 6647.67,
-   "pnl": -17.01
+   "value": 6628.95,
+   "pnl": -35.73
   }
  ],
  "claude_open_orders": [
   {
    "symbol": "NOW",
-   "side": "sell",
-   "type": "market",
+   "side": "buy",
+   "type": "limit",
    "qty": 70.0,
-   "limit": 0.0,
+   "limit": 89.6,
    "stop": 0.0,
-   "client_id": "claude-20261117-now0952-s98.00-t89.60"
+   "client_id": "e42f5c56-7642-45c4-8dfe-5bbbecdcfa3f"
   },
   {
    "symbol": "CRM",
-   "side": "sell",
-   "type": "market",
+   "side": "buy",
+   "type": "limit",
    "qty": 52.0,
-   "limit": 0.0,
+   "limit": 190.5,
    "stop": 0.0,
-   "client_id": "claude-20261117-crm0952-s207.00-t190.50"
+   "client_id": "1f806d4f-1587-433b-9419-c2b0c8f60d19"
   }
  ],
- "this_run": [
-  {
-   "id": "crm0952",
-   "symbol": "CRM",
-   "status": "placed",
-   "qty": 52,
-   "side": "sell",
-   "entry": 201.27,
-   "stop": 207.0,
-   "target": 190.5,
-   "risk": 298
-  },
-  {
-   "id": "now0952",
-   "symbol": "NOW",
-   "status": "placed",
-   "qty": 70,
-   "side": "sell",
-   "entry": 95.15,
-   "stop": 98.0,
-   "target": 89.6,
-   "risk": 199
-  }
- ],
+ "this_run": [],
  "risk_x": 0.5,
  "regime": {
   "mode": "normal",
   "size_mult": 1.0,
   "plan_ok": true,
   "flatten": false,
-  "reason": "09:07 check: no Fed decision or intraday event; Nasdaq futures near flat (mixed reports) after 3-day chip selloff, Europe ~-1%. Nvidia reports after the close = not today's session.",
+  "reason": "10:07 check: no event open in US hours, no unprecedented shock; software selloff on AI-disruption fears (CRM -6%, NOW -4%) = sector move, not a reason. Nvidia reports after close.",
   "halted_by_regime": false
  },
  "losers_today": 0,
  "goal_10d": {
   "block_days": 10,
-  "pnl": -1329.57,
+  "pnl": -1031.51,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
