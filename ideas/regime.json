@@ -1,13 +1,12 @@
 {
- "date": "2026-11-16",
- "written_ny": "2026-11-16 13:07",
+ "date": "2026-11-17",
+ "written_ny": "2026-11-17 09:10",
  "mode": "normal",
  "size_mult": 1.0,
  "plan_ok": true,
  "flatten": false,
- "reason": "13:07 check: no event open in US hours and no shock headline; S&P about -1.1% at midday with Nasdaq leading lower on chip/AI selling before Nvidia results = an orderly down day, not a reason (X 0.27 a",
+ "reason": "09:07 check: no Fed decision or intraday event; Nasdaq futures near flat (mixed reports) after 3-day chip selloff, Europe ~-1%. Nvidia reports after the close = not today's session.",
  "events": [
-  "Fed Chair Warsh speech in San Francisco today (afternoon NY, time not confirmed)",
   "Nvidia earnings Tue 17 Nov after the close",
   "FOMC minutes Wed 18 Nov 14:00 NY",
   "Anthropic IPO first trade expected Thu 19 Nov"
