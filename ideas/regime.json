@@ -1,11 +1,11 @@
 {
  "date": "2026-11-17",
- "written_ny": "2026-11-17 10:09",
+ "written_ny": "2026-11-17 13:08",
  "mode": "normal",
  "size_mult": 1.0,
  "plan_ok": true,
  "flatten": false,
- "reason": "10:07 check: no event open in US hours, no unprecedented shock; software selloff on AI-disruption fears (CRM -6%, NOW -4%) = sector move, not a reason. Nvidia reports after close.",
+ "reason": "13:07 check: S&P ~-1.3% midday, Nasdaq leading lower on chip/software selling (CRM ~-10%) into Nvidia results = orderly down day, no open event or unprecedented shock.",
  "events": [
   "Nvidia earnings Tue 17 Nov after the close",
   "FOMC minutes Wed 18 Nov 14:00 NY",
