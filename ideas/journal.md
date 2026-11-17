@@ -202,3 +202,11 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - Open: RBLX short 67 @46.57 (~+$61), HOOD short 37 @73.03 (~+$53), ARM short 13 @177.60 (~+$26). Flatten 15:35.
 - Context: QQQ -2.4% vs Fri close, SPY -1.8%, IWM -1.6%, all below VWAP. Data ~15 min delayed.
 - DAY SUMMARY 16 Nov: Claude bot 3 trades (RBLX, ARM, HOOD; all weak_S), ~+$140 open at 14:45; a rule-code trade lost ~-$795 -> sleeve day -$655. Claude total -$1,273 vs swing total -$821. goal_10d: day 3 of block, -$1,273 vs +$2,500 -> BEHIND (no sizing up). Alerts today 4/5 right (ARM, COIN, HOOD, RBLX; INTC wrong +0.4%); 13 Nov AMD/CSCO/DELL all right. Running 38/75; gap-and-go 12/23, breakdown-20d 9/14, news-momentum 10/15, hour-momentum 5/15, gap-fade 2/5, breakout-20d 0/3. NQ: 2 sell ideas (09:52 sell stop 27480 likely filled, low 27236 just missed target 27220; 11:52 sell limit 27650 maybe not reached); results after close. CLAUDE eval as of Fri close: day 7, profit -$983, room to floor $1,017. event_risk tally: 13 Nov 0.40 down (NVDA CEO exit + earnings) -> Mon QQQ -2.4%, chips -6 to -7% = right (6/7). All 3 runs reached GitHub. Pre-cloned folder diverged again; used fresh clone.
+
+### 2026-11-17 09:52 NY
+- X 0.50 (news 0.75: software selloff on AI-agent disruption fears, CRM -6%, NOW/INTU -4%, ADBE -3.5%; NVDA earnings after close, first post-Huang report; Polymarket Dec +25bp 91.5%, +50bp 6%; X_data 0.66). event_risk 0.30 down: NVDA earnings binary after 3-day chip selloff, no scheduled policy event. No event mode. Swing mult 0.70, no inverse.
+- CRM: sell market, stop 207.0, target 190.5, base $600. [news] RS -5.7, 2% below VWAP, new 20d low.
+- NOW: sell market, stop 98.0, target 89.6, base $400. [news] same software theme, below VWAP, new 20d low.
+- No trade: INTU/ADBE (3rd/4th software short = too concentrated), UNH (not tech, near VWAP), NKE/MRVL gapfade_S and HD gapfade_L (no news thesis). Chips bouncing (ARM +3%) -> no chip shorts before NVDA.
+- NQ: sell stop 27190 below OR low (stop 27290, tgt 26990, $250) [orb]. Small: room to floor $755.
+- Context: QQQ -0.2%, SPY -0.1%, IWM -0.1%; software weak, chips firm. NQ 27239 vs VWAP 27267. Data ~15 min delayed. Pre-cloned folder diverged again; used fresh clone.

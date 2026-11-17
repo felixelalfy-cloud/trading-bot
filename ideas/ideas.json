@@ -1,38 +1,29 @@
 {
-  "written_at": "2026-11-16T14:56:00-05:00",
+  "written_at": "2026-11-17T09:58:00-05:00",
   "ideas": [
     {
-      "id": "rblx0952",
-      "symbol": "RBLX",
+      "id": "crm0952",
+      "symbol": "CRM",
       "side": "sell",
       "entry_type": "market",
-      "stop": 48.15,
-      "target": 43.45,
-      "risk_usd": 300,
+      "entry_price": 201.5,
+      "stop": 207.0,
+      "target": 190.5,
+      "risk_usd": 600,
       "valid_until": "11:30",
-      "reason": "[weak_S] -6.7%, RS -6.4 vs QQQ, ~1% below VWAP while chips bounce off lows; no clear single news found. Data-collection size. Stop above VWAP+0.4 ATR, target 2R."
+      "reason": "[news] Software selloff on AI-agent disruption fears; CRM -6.2%, RS -5.7 vs QQQ, ~2% below VWAP 205.5, new 20d low, rvol 2. Stop above VWAP, target 2R."
     },
     {
-      "id": "arm1152",
-      "symbol": "ARM",
+      "id": "now0952",
+      "symbol": "NOW",
       "side": "sell",
       "entry_type": "market",
-      "stop": 183.77,
-      "target": 165.52,
-      "risk_usd": 300,
-      "valid_until": "13:30",
-      "reason": "[weak_S] -6.7%, RS -6.2 vs QQQ, below VWAP midday; chip unwind into NVDA earnings 17 Nov. Small (losers_today 1, X 0.35). Stop VWAP+0.45 ATR, target 2R."
-    },
-    {
-      "id": "hood1152",
-      "symbol": "HOOD",
-      "side": "sell",
-      "entry_type": "market",
-      "stop": 75.22,
-      "target": 68.93,
-      "risk_usd": 300,
-      "valid_until": "13:30",
-      "reason": "[weak_S] -6.1%, RS -5.5 vs QQQ, 1.4% below VWAP; crypto names weak (MSTR/COIN -6 to -7%) in risk-off. Small. Stop above VWAP+0.25 ATR, target 2R."
+      "entry_price": 95.2,
+      "stop": 98.0,
+      "target": 89.6,
+      "risk_usd": 400,
+      "valid_until": "11:30",
+      "reason": "[news] Same software/AI-disruption theme; NOW -4.2%, RS -3.9, 1.7% below VWAP 96.8, new 20d low. Stop above VWAP+0.2 ATR, target 2R."
     }
   ],
   "cancel": []
