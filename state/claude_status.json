@@ -1,11 +1,11 @@
 {
- "updated_ny": "2026-11-17 09:11",
- "market_open": false,
+ "updated_ny": "2026-11-17 09:50",
+ "market_open": true,
  "halted_today": false,
- "equity": 97882.11,
+ "equity": 97875.63,
  "claude_pnl_today": 0.0,
  "claude_pnl_total": -1329.57,
- "swing_pnl_total": -788.32,
+ "swing_pnl_total": -794.8,
  "claude_positions": [],
  "swing_positions": [
   {
@@ -17,8 +17,8 @@
   {
    "symbol": "SPY",
    "qty": 9.0,
-   "value": 6650.55,
-   "pnl": -14.13
+   "value": 6644.07,
+   "pnl": -20.61
   }
  ],
  "claude_open_orders": [],
@@ -32,7 +32,7 @@
   "reason": "09:07 check: no Fed decision or intraday event; Nasdaq futures near flat (mixed reports) after 3-day chip selloff, Europe ~-1%. Nvidia reports after the close = not today's session.",
   "halted_by_regime": false
  },
- "losers_today": null,
+ "losers_today": 0,
  "goal_10d": {
   "block_days": 10,
   "pnl": -1329.57,
