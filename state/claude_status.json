@@ -1,35 +1,35 @@
 {
- "updated_ny": "2026-11-16 17:11",
+ "updated_ny": "2026-11-17 09:00",
  "market_open": false,
  "halted_today": false,
- "equity": 97885.75,
- "claude_pnl_today": -711.1,
+ "equity": 97884.63,
+ "claude_pnl_today": 0.0,
  "claude_pnl_total": -1329.57,
- "swing_pnl_total": -784.68,
+ "swing_pnl_total": -785.8,
  "claude_positions": [],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 459.0,
-   "value": 42017.8698,
-   "pnl": 10.277469
+   "value": 42021.45,
+   "pnl": 12.570174
   },
   {
    "symbol": "SPY",
    "qty": 9.0,
-   "value": 6655.95,
-   "pnl": -8.715267
+   "value": 6653.07,
+   "pnl": -11.61
   }
  ],
  "claude_open_orders": [],
  "this_run": [],
- "risk_x": 0.25,
+ "risk_x": 0.75,
  "regime": {
   "mode": "normal",
   "size_mult": 1.0,
   "plan_ok": true,
   "flatten": false,
-  "reason": "13:07 check: no event open in US hours and no shock headline; S&P about -1.1% at midday with Nasdaq leading lower on chip/AI selling before Nvidia results = an orderly down day, not a reason (X 0.27 a",
+  "reason": "no regime file for today -> normal day",
   "halted_by_regime": false
  },
  "losers_today": null,
