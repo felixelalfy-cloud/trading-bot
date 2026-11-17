@@ -1,32 +1,32 @@
 {
- "updated_ny": "2026-11-17 13:09",
+ "updated_ny": "2026-11-17 13:28",
  "market_open": true,
  "halted_today": false,
- "equity": 98206.41,
- "claude_pnl_today": 387.48,
- "claude_pnl_total": -942.09,
- "swing_pnl_total": -851.5,
+ "equity": 98066.73,
+ "claude_pnl_today": 238.52,
+ "claude_pnl_total": -1091.05,
+ "swing_pnl_total": -842.22,
  "claude_positions": [
   {
    "symbol": "CRM",
    "qty": -52.0,
    "avg": 201.16,
-   "price": 195.45,
-   "pnl": 296.92
+   "price": 197.815,
+   "pnl": 173.94
   },
   {
    "symbol": "HOOD",
    "qty": -68.0,
    "avg": 67.447353,
-   "price": 68.2004,
-   "pnl": -51.207196
+   "price": 68.52,
+   "pnl": -72.939996
   },
   {
    "symbol": "NOW",
    "qty": -70.0,
    "avg": 95.055285,
-   "price": 93.03,
-   "pnl": 141.76995
+   "price": 93.0907,
+   "pnl": 137.52095
   }
  ],
  "swing_positions": [
@@ -39,8 +39,8 @@
   {
    "symbol": "SPY",
    "qty": 9.0,
-   "value": 6587.37,
-   "pnl": -77.31
+   "value": 6596.6535,
+   "pnl": -68.0265
   }
  ],
  "claude_open_orders": [
@@ -85,7 +85,7 @@
  "losers_today": 0,
  "goal_10d": {
   "block_days": 10,
-  "pnl": -942.09,
+  "pnl": -1091.05,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
