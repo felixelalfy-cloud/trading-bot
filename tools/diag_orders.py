@@ -24,3 +24,8 @@ for o in tc.get_orders(GetOrdersRequest(status=QueryOrderStatus.OPEN, limit=100,
     print("NESTED", o.symbol, o.side, o.order_type, o.status, "stop", o.stop_price, "limit", o.limit_price, "cid", o.client_order_id)
     for l in (o.legs or []):
         print("   LEG", l.symbol, l.side, l.order_type, l.status, "stop", l.stop_price, "limit", l.limit_price, "id", l.id)
+since_day = datetime.now(ZoneInfo("America/New_York")).replace(hour=0, minute=0)
+for o in tc.get_orders(GetOrdersRequest(status=QueryOrderStatus.ALL, after=since_day, limit=200, nested=True)):
+    for l in (o.legs or []):
+        if str(getattr(l.status, "value", l.status)) in ("new", "held", "accepted", "replaced", "pending_replace"):
+            print("TODAYLEG", o.symbol, "parent", o.client_order_id, "->", l.order_type, l.status, "stop", l.stop_price, "limit", l.limit_price)

@@ -515,9 +515,13 @@ def main():
                     peaks[key] = pk
                     exit_side = OrderSide.SELL if long else OrderSide.BUY
                     stop_leg, tgt_leg = None, None
-                    for o in oo2:
+                    # 17 Nov fix: a bracket's stop leg is "held" and does NOT show up in the OPEN order list;
+                    # it only shows as a leg of today's (filled) parent order -> search all of today's orders.
+                    for o in list(all_today) + list(oo2):
                         for leg in [o] + list(o.legs or []):
                             if leg.symbol != p.symbol or leg.side != exit_side:
+                                continue
+                            if str(getattr(leg.status, "value", leg.status)) not in live:
                                 continue
                             if getattr(leg, "stop_price", None):
                                 stop_leg = leg
