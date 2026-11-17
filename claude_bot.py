@@ -48,7 +48,7 @@ from datetime import datetime, timedelta, time as dtime
 from zoneinfo import ZoneInfo
 
 from alpaca.trading.client import TradingClient
-from alpaca.trading.requests import (MarketOrderRequest, LimitOrderRequest, StopOrderRequest,
+from alpaca.trading.requests import (ReplaceOrderRequest, MarketOrderRequest, LimitOrderRequest, StopOrderRequest,
                                      GetOrdersRequest, TakeProfitRequest, StopLossRequest)
 from alpaca.trading.enums import OrderSide, TimeInForce, OrderClass, QueryOrderStatus
 from alpaca.data.historical import StockHistoricalDataClient
@@ -144,6 +144,31 @@ def parse_cid(c):
     return {"day": m.group(1), "id": m.group(2), "stop": float(m.group(3)), "target": float(m.group(4)) or None}
 
 
+# 17 Nov 2026: let winners run, cut losers at 1R.
+# +1R reached -> stop to entry (breakeven). +1.5R -> trail the stop 1R behind the best price seen
+# and lift the take-profit to 4R, so a big trend day is not cut off at 2R. A fall back from the peak
+# hits the trailing stop = the "early call" when the raised target is no longer likely.
+BE_AT_R, TRAIL_AT_R, TRAIL_GAP_R, RAISED_TGT_R = 1.0, 1.5, 1.0, 4.0
+
+
+def manage_levels(long, entry, stop0, peak, cur_stop):
+    """Returns (new_stop or None, new_target or None). peak = best price since entry."""
+    r = abs(entry - stop0)
+    if r <= 0:
+        return None, None
+    best_r = ((peak - entry) if long else (entry - peak)) / r
+    want, tgt = None, None
+    if best_r >= TRAIL_AT_R:
+        want = peak - TRAIL_GAP_R * r if long else peak + TRAIL_GAP_R * r
+        tgt = entry + RAISED_TGT_R * r if long else entry - RAISED_TGT_R * r
+    elif best_r >= BE_AT_R:
+        want = entry
+    if want is None:
+        return None, None
+    better = (want > cur_stop + 0.005) if long else (want < cur_stop - 0.005)
+    return (round(want, 2) if better else None), (round(tgt, 2) if tgt else None)
+
+
 def side_enum(s):
     return OrderSide.BUY if s == "buy" else OrderSide.SELL
 
@@ -169,6 +194,17 @@ def main():
         return f(dc.get_stock_latest_trade(StockLatestTradeRequest(
             symbol_or_symbols=sym, feed=DataFeed.IEX))[sym].price)
 
+    def recent_mult():
+        """17 Nov 2026: recent-window check. TREND-A's last 60 days (nightly scorecard) < 0R -> half size."""
+        try:
+            t = json.load(open(os.path.join(STATE_DIR, "regime_score.json")))["trend_a_last_60d"]
+            if float(t["total_R"]) < 0:
+                log(f"[plana] recent window: last 60d {t['trades']} trades {t['total_R']}R < 0 -> size x0.5")
+                return 0.5
+        except Exception:
+            pass
+        return 1.0
+
     def plan_idea():
         """TREND-A as an idea dict for the normal pipeline, or None."""
         if not PLAN_ON or not (PLAN_FROM <= now.time() < PLAN_UNTIL):
@@ -192,7 +228,7 @@ def main():
         px = price_of(PLAN_TRADE); s = 1 if side == "buy" else -1
         return {"id": "plana", "symbol": PLAN_TRADE, "side": side, "entry_type": "market",
                 "stop": round(px * (1 - s * PLAN_LEV * stop_pct), 2), "target": round(px * (1 + s * PLAN_TGT_R * PLAN_LEV * stop_pct), 2),
-                "risk_usd": PLAN_RISK, "fixed_risk": True, "valid_until": f"{PLAN_UNTIL:%H:%M}",
+                "risk_usd": PLAN_RISK * recent_mult(), "fixed_risk": True, "valid_until": f"{PLAN_UNTIL:%H:%M}",
                 "reason": f"rule TREND-A: move {info['move']}%, {'above' if side == 'buy' else 'below'} VWAP, {info['crosses']} crosses"}
 
     def claude_positions():
@@ -454,6 +490,54 @@ def main():
                 except Exception as e:
                     log(f"{p.symbol}: could not attach stop ({e}) -> closing for safety")
                     tc.close_position(p.symbol)
+
+            # ---- 4b. Manage winners (17 Nov 2026): breakeven, trailing stop, raised target ----
+            peaks_path = os.path.join(STATE_DIR, "claude_peaks.json")
+            try:
+                peaks = json.load(open(peaks_path))
+            except Exception:
+                peaks = {}
+            peaks = {k: v for k, v in peaks.items() if k.startswith(f"{today:%Y%m%d}")}
+            try:
+                oo2 = open_orders()
+                for p in claude_positions():
+                    long = f(p.qty) > 0
+                    entry, px = f(p.avg_entry_price), f(p.current_price)
+                    info = None
+                    for o in today_closed_orders() + list(oo2):
+                        if o.symbol == p.symbol and parse_cid(o.client_order_id):
+                            info = parse_cid(o.client_order_id); break
+                    if not info or not px:
+                        continue
+                    key = f"{today:%Y%m%d}-{p.symbol}"
+                    pk = peaks.get(key, entry)
+                    pk = max(pk, px) if long else min(pk, px)
+                    peaks[key] = pk
+                    exit_side = OrderSide.SELL if long else OrderSide.BUY
+                    stop_leg, tgt_leg = None, None
+                    for o in oo2:
+                        for leg in [o] + list(o.legs or []):
+                            if leg.symbol != p.symbol or leg.side != exit_side:
+                                continue
+                            if getattr(leg, "stop_price", None):
+                                stop_leg = leg
+                            elif getattr(leg, "limit_price", None):
+                                tgt_leg = leg
+                    if not stop_leg:
+                        continue
+                    new_stop, new_tgt = manage_levels(long, entry, info["stop"], pk, f(stop_leg.stop_price))
+                    if new_stop:
+                        tc.replace_order_by_id(stop_leg.id, ReplaceOrderRequest(stop_price=new_stop))
+                        log(f"{p.symbol}: stop moved {f(stop_leg.stop_price):.2f} -> {new_stop} (best {pk:.2f}, entry {entry:.2f})")
+                    if new_tgt and tgt_leg and ((long and new_tgt > f(tgt_leg.limit_price)) or (not long and new_tgt < f(tgt_leg.limit_price))):
+                        tc.replace_order_by_id(tgt_leg.id, ReplaceOrderRequest(limit_price=new_tgt))
+                        log(f"{p.symbol}: target raised {f(tgt_leg.limit_price):.2f} -> {new_tgt} (4R, trend running)")
+            except Exception as e:
+                log(f"manage winners failed ({e}) -> stops unchanged")
+            try:
+                json.dump(peaks, open(peaks_path, "w"))
+            except Exception:
+                pass
 
             # ---- 5. New entries ----
             if now.time() >= LAST_ENTRY:

@@ -14,3 +14,4 @@ jobs:
           python-version: "3.12"
       - run: pip install alpaca-py pandas
       - run: python tests/test_regime_paths.py
+      - run: python tests/test_manage_levels.py
