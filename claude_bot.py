@@ -529,6 +529,8 @@ def main():
                                 tgt_leg = leg
                     if not stop_leg:
                         continue
+                    r0 = abs(entry - info["stop"]) or 1
+                    log(f"{p.symbol}: now {((px - entry) if long else (entry - px)) / r0:+.2f}R, best {((pk - entry) if long else (entry - pk)) / r0:+.2f}R, stop {f(stop_leg.stop_price):.2f}")
                     new_stop, new_tgt = manage_levels(long, entry, info["stop"], pk, f(stop_leg.stop_price))
                     if new_stop:
                         tc.replace_order_by_id(stop_leg.id, ReplaceOrderRequest(stop_price=new_stop))
