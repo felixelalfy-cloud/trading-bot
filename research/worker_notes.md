@@ -190,6 +190,21 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
 - Monday sizing: ATR10 672 -> stop 168 pts = 672 ticks. v3s 2 MNQ ($672), 2R = 1,344 ticks, 3R = 2,016 ticks. Bold: 4 MNQ ($1,354 incl. costs), target 376 pts = 1,505 ticks.
 - event_risk 13 Nov 0.40 'down': NQ RTH -1.2% (open 28,391 -> close 28,038), range 704 (normal) -> direction right -> tally 6/7 (needs 10+ days; ~7 scored).
 
+17 Nov 2026 (night run, afterloss.py, ~40 cells; total own+inherited ~560):
+- Question: both bold paper variants lost day 1 (-$1,354, room $646). What now: keep going, go small, or reset?
+- State table (NQ 5m 2015-Jul 2025, entry 09:45, stop .25 ATR, coin x3 seeds, static floor, guard): P(pass) by start balance, 9 / 20 days left:
+  B=0: bold 34.8/35.9 | fixed $750 2R 20.2/30.3.  B=-350: 27.4/28.2 (fixed 16.8/24.8).  B=-700: 20.7/21.5 (12.2/18.3).
+  B=-1000: 15.1/15.7 (9.0/13.6).  B=-1354: bold 8.2/8.6, all-in 8.4/8.8, fixed 4.1/7.1, 1 MNQ only 0.2/0.5. Halves (-1354, 20d all-in): 8.5 / 9.1.
+- Top One help (intercom 'challenge account reset fee'): reset $39 (50K), for BREACHED Elite accounts, within 14 days of the breach, recreated with the
+  SAME target and drawdown parameters (=> keeps the static floor even though the promo ended 16 Nov). Voluntary reset of a live account not confirmed.
+- => After a bold loss: keep the bold play (all of room-150; ~8-9% pass), never shrink to 1 MNQ (~0.5%). If it breaches: reset for $39 (fresh ~36%) instead of
+  buying a new account (new ones likely have EOD trailing: bold 34-35% vs static 36%, small difference). Paper v4b/v4p already restart after a breach (no code change).
+- Systems 16 Nov: all runs green (Claude bot, swing x5, NQ log, tests, eval forward). No Claude positions overnight. Swing: SPY 9 + BIL 459.
+- Score 16 Nov: v3s TREND-A short stop -$677 (fresh-account basis), TREND11 none (3 crosses, above VWAP). v2live skipped (room), v3 -$339, v1 ORB -$330, v4b/v4p -$1,354 each.
+  Claude bot -$711 (TREND-A rule -$750; weak_S RBLX/ARM/HOOD ~+$39). TREND-A rule on paper since 12 Nov: +562, -760, -750 = -$948.
+- event_risk 16 Nov 0.35 (chip selloff into NVDA): NQ down day, range 482 (small) -> direction right -> tally 7/8 (~8 scored; judge at 10+).
+- No gmail purchase confirmation found (3 days). 17 Nov news: retail sales 14:30 Berlin, NVDA after close ~22:20. Wed FOMC minutes 20:00 (no skip). ATR10 642 -> stop 160 pts.
+
 ## 2. Open paths (ranked)
 1. Swing: forward-track the new MA200 version vs backtest weekly; real-money candidate = no-margin version (cap 1.0) on IBKR with fractional QQQ, after 2-3 months of paper matching the backtest.
 2. Eval: second setup that does not stack on TREND-A. PM13:30 failed fresh data; next try ES-confirmed afternoon variants or a 12:00 setup only on days WITHOUT a TREND-A signal.
@@ -205,6 +220,7 @@ Claude bot: total -$428 (6 Nov -$85: ABNB gapfade_S -$78, ISRG weak_S ~-$7). Swi
 event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. 9 Nov 0.25 (CPI) -> CPI hot but NQ range normal (574 pts) -> OK. 10 Nov 0.35 (CoreWeave AMC, NVDA probe) -> NQ +~1% overnight -> too cautious (swing at x0.65). Running 2/3 (judge after 10+ days). X calls: 0.25 all day 6 Nov (no score yet; need rule for scoring X).
 
 ## 4. Usefulness log
+- 2026-11-17 (Tue): systems OK (all 16 Nov runs green, no Claude positions). ACTIONABLE: after a bold loss (-$1,354) keep the bold play (~8-9% pass; 1 MNQ grinding ~0.5%); if breached, reset $39 within 14 days (same static floor) instead of a new account (fresh ~36%). No code change (paper variants already restart).
 - 2026-11-16 (Mon): systems OK (Fri runs + weekend dispatches green; no Claude positions). ACTIONABLE: bold play works the same BEFORE class (entry 15:45 Berlin: 35-39% pass in 10d vs 18-22% fixed, 18/18 cells, fresh 2026 data 28-38%) -> added paper variant v4p. No purchase mail found; static offer ends today -> told him.
 - 2026-11-15 (Sun): systems OK (all 13 Nov runs green; 14 Nov only his manual swing dispatch, OK; no Claude positions; swing holds SPY 19 + BIL 392). Shadow 13 Nov v3s -$740 (TREND-A short stop) -> v3s -$1,779 day 5, dead. ACTIONABLE: changed approach (2 runs said the edge is ~0): BOLD play (one trade/day, target = rest of +$3,000) passes 37% in 10 days vs 22% for the $750/2R plan, 18/18 neighbours, both halves, fresh 2026 data, EOD trailing too. Added paper variant v4b. Recommendation to him (eval rule = his call).
 - 2026-11-14 (Sat): systems OK (all 13 Nov runs green; no Claude positions; Claude -$760 on rule TREND-A short in TQQQ). ACTIONABLE: (1) TREND-A out-of-sample Aug 2025-Nov 2026 via QQQ 1h: ~0 (2026 -0.10R n108) -> quote coin-flip odds (~21%/10d, ~30%/30d), EV ~ -$10 per $39 eval; decision on buying by Mon 16 Nov is his. (2) Found why 09:52/11:52 market-watch runs are missing: trigger cron has only 14:52 -> asked him. event_risk tally 5/6 (13 Nov 0.40 down: scored Monday).
