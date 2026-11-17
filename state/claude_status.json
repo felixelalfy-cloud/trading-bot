@@ -1,11 +1,11 @@
 {
- "updated_ny": "2026-11-17 09:50",
+ "updated_ny": "2026-11-17 09:56",
  "market_open": true,
  "halted_today": false,
- "equity": 97875.63,
+ "equity": 97879.23,
  "claude_pnl_today": 0.0,
  "claude_pnl_total": -1329.57,
- "swing_pnl_total": -794.8,
+ "swing_pnl_total": -791.2,
  "claude_positions": [],
  "swing_positions": [
   {
@@ -17,13 +17,55 @@
   {
    "symbol": "SPY",
    "qty": 9.0,
-   "value": 6644.07,
-   "pnl": -20.61
+   "value": 6647.67,
+   "pnl": -17.01
   }
  ],
- "claude_open_orders": [],
- "this_run": [],
- "risk_x": 0.75,
+ "claude_open_orders": [
+  {
+   "symbol": "NOW",
+   "side": "sell",
+   "type": "market",
+   "qty": 70.0,
+   "limit": 0.0,
+   "stop": 0.0,
+   "client_id": "claude-20261117-now0952-s98.00-t89.60"
+  },
+  {
+   "symbol": "CRM",
+   "side": "sell",
+   "type": "market",
+   "qty": 52.0,
+   "limit": 0.0,
+   "stop": 0.0,
+   "client_id": "claude-20261117-crm0952-s207.00-t190.50"
+  }
+ ],
+ "this_run": [
+  {
+   "id": "crm0952",
+   "symbol": "CRM",
+   "status": "placed",
+   "qty": 52,
+   "side": "sell",
+   "entry": 201.27,
+   "stop": 207.0,
+   "target": 190.5,
+   "risk": 298
+  },
+  {
+   "id": "now0952",
+   "symbol": "NOW",
+   "status": "placed",
+   "qty": 70,
+   "side": "sell",
+   "entry": 95.15,
+   "stop": 98.0,
+   "target": 89.6,
+   "risk": 199
+  }
+ ],
+ "risk_x": 0.5,
  "regime": {
   "mode": "normal",
   "size_mult": 1.0,
