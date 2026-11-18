@@ -10,3 +10,7 @@ date,time_ny,symbol,side,entry,stop,target,tag,why_skipped
 2026-11-18,09:52,MRVL,sell,145.97,152.62,132.67,gapfade_S,near VWAP; same chip theme as NVDA
 2026-11-18,09:52,LOW,buy,217.34,214.36,223.29,gapfade_L,no news thesis
 2026-11-18,09:52,HD,buy,335.47,331.23,343.96,gapfade_L,at VWAP no thesis
+2026-11-18,11:52,MSTR,sell,90.76,94.46,83.03,weak_S,same crypto theme as COIN; one crypto short only
+2026-11-18,11:52,CVX,sell,206.93,209.11,202.03,weak_S,oil-driven; no news checked; limit concentration
+2026-11-18,11:52,OXY,sell,54.22,54.97,52.47,weak_S,same oil theme as CVX
+2026-11-18,11:52,MU,sell,688.54,705.0,655.0,rs,chip short with NVDA short already open

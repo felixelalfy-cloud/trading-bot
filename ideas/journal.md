@@ -234,3 +234,12 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - No trade: UNH, MSTR, TSM, MRVL, LOW, HD (shadow.csv). No Felix ideas in HQ.
 - NQ: sell stop 26960 below OR low (stop 27140, tgt 26600, $250) [newsreact]. CLAUDE eval day 9, -$747, room $1,253.
 - Context: QQQ +0.1% vs prior close but -0.6% from open, SPY -0.2%, IWM +0.4%. Data ~15 min delayed.
+
+### 2026-11-18 11:52 NY
+- X 0.47 (X_data 0.63, news 0.75: NVDA beat bounce fizzled, Nasdaq -1% from open; software selloff day 2; Anthropic IPO prices tonight, trades 19 Nov; FOMC minutes 14:00; Trump-Xi meeting). event_risk 0.35 down. No event mode.
+- UNH: sell market, stop 365.2, target 348.0, base $300. [news] CMS audit plan selloff day 2, RS -6.8, new 20d low.
+- COIN: sell market, stop 114.5, target 101.5, base $150. [rs] crypto risk-off, RS -3.1, below VWAP, new 20d low.
+- No trade: MSTR (same theme as COIN), CVX/OXY (oil, no thesis), MU (2nd chip short). No Felix ideas in HQ.
+- NQ: 09:52 sell stop 26960 likely filled (low 26922). New: sell limit 27060 (stop 27180, tgt 26820, $150) [trend].
+- Open: CRM short 19 @187.07 (~-$17), NVDA short 7 @153.76 (~+$14). Day -$3.
+- Context: QQQ -1.15% from open (-0.5% vs prior close), below VWAP; IWM flat. Data ~15 min delayed.

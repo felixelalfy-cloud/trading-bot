@@ -1,5 +1,5 @@
 {
-  "written_at": "2026-11-18T09:58:00-05:00",
+  "written_at": "2026-11-18T11:58:00-05:00",
   "ideas": [
     {
       "id": "nvda0952",
@@ -24,6 +24,30 @@
       "risk_usd": 300,
       "valid_until": "11:30",
       "reason": "[rs] Software AI-disruption selloff day 2: CRM -3.6%, RS -3.1 vs QQQ, 1% below VWAP 189.4, new 20d low. Stop above VWAP, target 2R."
+    },
+    {
+      "id": "unh1152",
+      "symbol": "UNH",
+      "side": "sell",
+      "entry_type": "market",
+      "entry_price": 359.7,
+      "stop": 365.2,
+      "target": 348.0,
+      "risk_usd": 300,
+      "valid_until": "13:30",
+      "reason": "[news] CMS 'CRUSH' Medicare Advantage audit plan, selloff day 2: -7.7%, RS -6.8 vs QQQ, 2.6% below VWAP, new 20d low. Stop 0.5 ATR above, target ~2.1R."
+    },
+    {
+      "id": "coin1152",
+      "symbol": "COIN",
+      "side": "sell",
+      "entry_type": "market",
+      "entry_price": 110.2,
+      "stop": 114.5,
+      "target": 101.5,
+      "risk_usd": 150,
+      "valid_until": "13:30",
+      "reason": "[rs] Crypto risk-off: COIN -4.2%, RS -3.1 vs QQQ, 1.9% below VWAP 112.3, new 20d low. Stop above VWAP, target 2R."
     }
   ],
   "cancel": []

@@ -1,20 +1,20 @@
 {
  "date": "2026-11-18",
- "updated_utc": "2026-11-18 14:56",
- "X": 0.51,
- "X_data": 0.68,
- "S": 0.92,
+ "updated_utc": "2026-11-18 16:55",
+ "X": 0.47,
+ "X_data": 0.63,
+ "S": 1.07,
  "news_mult": 0.75,
- "news_note": "NVDA beat+guide but gap faded below VWAP (sell-the-news); software selloff continues; Anthropic IPO prices today, trades 19 Nov",
- "event_risk": 0.3,
+ "news_note": "Nvidia beat bounce fizzled, Nasdaq -1% from open; software selloff day 2; Anthropic IPO prices tonight, trades tomorrow; FOMC minutes 14:00",
+ "event_risk": 0.35,
  "event_dir": "down",
- "event_note": "AI trade fading after NVDA beat; Anthropic IPO first trade tomorrow may pull money from AI/software names",
- "swing_mult": 0.7,
+ "event_note": "Anthropic IPO first trade 19 Nov may test AI sentiment; NVDA sell-the-news",
+ "swing_mult": 0.65,
  "swing_inverse": false,
  "components": {
-  "vxn_lvl": 2.54,
-  "semi_rel": 0.97,
-  "gap": -0.75
+  "vxn_lvl": 2.57,
+  "semi_rel": 1.28,
+  "gap": -0.65
  },
  "meaning": "size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction"
 }
