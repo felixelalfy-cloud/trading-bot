@@ -1,0 +1,65 @@
+# 18 Nov 2026 - market data for Felix's Trading HQ (runs on GitHub Actions, which has internet).
+# Writes hq/market.csv, hq/news.csv and hq/replay.csv (1-minute bars of the last 5 sessions for the replay trainer).
+import os, sys, urllib.request, xml.etree.ElementTree as ET
+import pandas as pd
+import yfinance as yf
+
+OUT = sys.argv[1] if len(sys.argv) > 1 else "hq"
+os.makedirs(OUT, exist_ok=True)
+UA = {"User-Agent": "Mozilla/5.0"}
+
+# market overview
+MK = [("NQ=F", "Nasdaq 100 futures"), ("ES=F", "S&P 500 futures"), ("QQQ", "Nasdaq 100 ETF"), ("SPY", "S&P 500 ETF"),
+      ("SMH", "Chip stocks ETF"), ("^VIX", "VIX (fear index)"), ("^TNX", "US 10-year yield"), ("GC=F", "Gold"),
+      ("CL=F", "Oil (WTI)"), ("BTC-USD", "Bitcoin"), ("EURUSD=X", "EUR/USD")]
+m = yf.download([a for a, _ in MK], period="3mo", interval="1d", progress=False, auto_adjust=True, group_by="ticker")
+rows = []
+for a, n in MK:
+    try:
+        c = m[a].Close.dropna()
+        rows.append({"market": n, "ticker": a, "last": round(float(c.iloc[-1]), 2),
+                     "day_pct": round(float(c.iloc[-1] / c.iloc[-2] - 1) * 100, 2),
+                     "week_pct": round(float(c.iloc[-1] / c.iloc[-6] - 1) * 100, 2),
+                     "month_pct": round(float(c.iloc[-1] / c.iloc[-21] - 1) * 100, 2)})
+    except Exception:
+        pass
+pd.DataFrame(rows).to_csv(os.path.join(OUT, "market.csv"), index=False)
+
+# news headlines (Yahoo Finance RSS) for the index ETFs and the big movers of the AI trade
+news, seen = [], set()
+for s in ["^IXIC", "QQQ", "SPY", "NVDA", "MSFT", "AAPL", "TSLA", "AMZN", "META", "GOOGL", "AMD", "CRM"]:
+    try:
+        t = urllib.request.urlopen(urllib.request.Request(
+            f"https://feeds.finance.yahoo.com/rss/2.0/headline?s={s}&region=US&lang=en-US", headers=UA), timeout=20).read()
+        for it in list(ET.fromstring(t).iter("item"))[:4]:
+            ti = (it.findtext("title") or "").strip()
+            li = (it.findtext("link") or "").strip()
+            ts = pd.to_datetime(it.findtext("pubDate") or "", utc=True, errors="coerce")
+            if ti and ti not in seen and li.startswith("https://"):
+                seen.add(ti)
+                news.append({"time_utc": "" if ts is pd.NaT else ts.strftime("%Y-%m-%d %H:%M"), "ticker": s.replace("^IXIC", "Nasdaq"),
+                             "headline": ti[:160], "link": li})
+    except Exception:
+        pass
+news.sort(key=lambda r: r["time_utc"], reverse=True)
+pd.DataFrame(news[:40], columns=["time_utc", "ticker", "headline", "link"]).to_csv(os.path.join(OUT, "news.csv"), index=False)
+
+# replay data: 1-minute bars, regular session only, New York time
+rep = []
+for s in ["QQQ", "SPY", "NVDA", "TSLA"]:
+    try:
+        d = yf.download(s, period="7d", interval="1m", progress=False, auto_adjust=False, prepost=False)
+        if isinstance(d.columns, pd.MultiIndex):
+            d.columns = d.columns.get_level_values(0)
+        d = d.dropna()
+        d.index = d.index.tz_convert("America/New_York")
+        d = d.between_time("09:30", "15:59")
+        days = sorted(set(d.index.date))[-5:]
+        for ts, r in d[[x in days for x in d.index.date]].iterrows():
+            rep.append({"symbol": s, "date": ts.strftime("%Y-%m-%d"), "time_ny": ts.strftime("%H:%M"),
+                        "open": round(float(r.Open), 2), "high": round(float(r.High), 2), "low": round(float(r.Low), 2),
+                        "close": round(float(r.Close), 2), "volume": int(r.Volume)})
+    except Exception as e:
+        print("replay", s, "failed:", e)
+pd.DataFrame(rep, columns=["symbol", "date", "time_ny", "open", "high", "low", "close", "volume"]).to_csv(os.path.join(OUT, "replay.csv"), index=False)
+print(f"OK hq_fetch market {len(rows)} news {len(news[:40])} replay {len(rep)} bars")
