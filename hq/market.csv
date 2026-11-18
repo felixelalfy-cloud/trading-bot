@@ -1,0 +1,11 @@
+market,ticker,last,day_pct,week_pct,month_pct
+Nasdaq 100 futures,NQ=F,27384.75,1.14,-3.82,-8.74
+S&P 500 futures,ES=F,7404.0,0.61,-3.1,-5.08
+Nasdaq 100 ETF,QQQ,656.95,-0.73,-2.64,-8.46
+Chip stocks ETF,SMH,460.1,-0.39,-4.87,-15.79
+VIX (fear index),^VIX,23.47,-7.82,34.19,40.71
+US 10-year yield,^TNX,5.1,-0.35,2.41,-0.27
+Gold,GC=F,3782.4,-2.12,-5.45,-8.86
+Oil (WTI),CL=F,83.19,-3.28,-3.86,-14.37
+Bitcoin,BTC-USD,64499.8,-0.61,-5.49,-17.07
+EUR/USD,EURUSD=X,1.1,-0.2,-1.73,-2.24
