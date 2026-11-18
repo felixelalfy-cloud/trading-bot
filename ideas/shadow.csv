@@ -14,3 +14,8 @@ date,time_ny,symbol,side,entry,stop,target,tag,why_skipped
 2026-11-18,11:52,CVX,sell,206.93,209.11,202.03,weak_S,oil-driven; no news checked; limit concentration
 2026-11-18,11:52,OXY,sell,54.22,54.97,52.47,weak_S,same oil theme as CVX
 2026-11-18,11:52,MU,sell,688.54,705.0,655.0,rs,chip short with NVDA short already open
+2026-11-18,14:52,UNH,sell,345.08,350.56,334.12,news,late (14:52 with 15-min delayed data); already traded UNH today; extended -11%
+2026-11-18,14:52,QCOM,sell,158.7,163.24,149.61,rs,late in day; 2nd chip short next to NVDA
+2026-11-18,14:52,MSTR,sell,91.39,95.2,83.77,rs,same crypto theme as open COIN short; late
+2026-11-18,14:52,ADBE,sell,226.57,230.27,219.18,rs,3rd software short next to CRM; late
+2026-11-18,14:52,CVX,sell,206.2,208.56,201.47,weak_S,oil theme, late; no fresh news checked

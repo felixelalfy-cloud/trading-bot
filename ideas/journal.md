@@ -243,3 +243,11 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - NQ: 09:52 sell stop 26960 likely filled (low 26922). New: sell limit 27060 (stop 27180, tgt 26820, $150) [trend].
 - Open: CRM short 19 @187.07 (~-$17), NVDA short 7 @153.76 (~+$14). Day -$3.
 - Context: QQQ -1.15% from open (-0.5% vs prior close), below VWAP; IWM flat. Data ~15 min delayed.
+
+### 2026-11-18 14:52 NY
+- X 0.47 (news 0.75: NVDA sell-the-news, Nasdaq chopped back near VWAP; software + UNH + oil selloff; FOMC minutes 14:00; Anthropic first trade tomorrow). event_risk 0.30 down (IPO supply pulling money from AI names). No event mode. Swing mult 0.70, no inverse.
+- No new stock trade: ~20 min to last entry with 15-min delayed data. UNH/QCOM/MSTR/ADBE/CVX logged to shadow.csv. No Felix ideas in HQ.
+- NQ: no new idea (late, NQ ~27158 right at VWAP 27140, no edge).
+- Open: NVDA short 7 (~+$22), CRM short 19 (~-$23), COIN short 8 (~-$11). UNH short closed earlier (gain). Day +$109. losers_today 0.
+- Context: QQQ +0.2% vs prior close, -0.4% from open; IWM +0.45%. Data ~15 min delayed.
+- DAY SUMMARY 18 Nov: Claude bot 4 trades (NVDA [newsreact], CRM [rs], UNH [news], COIN [rs]), ~+$109 at 14:46; total -$846 vs swing -$942. goal_10d: new block, behind, no sizing up. Alerts 2/5 right (NVDA, UNH; CRM, COIN slightly against, TGT flat). Running 42/85: breakdown-20d 11/20, news-momentum 11/17, gap-and-go 12/24, gap-fade 3/6, hour-momentum 5/15, breakout-20d 0/3. event_risk tally: 17 Nov 0.35 down -> QQQ +0.2% vs close (-0.4% from open) = mostly wrong (7/9). NQ: 09:52 sell stop 26960 likely filled then stopped at 27140 (~-$250); 11:52 sell limit 27060 maybe filled, stop 27180 at risk; CLAUDE eval may drop to ~-$1,000 to -$1,150, room to floor ~$850-1,000. Results after close.
