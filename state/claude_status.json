@@ -1,59 +1,59 @@
 {
- "updated_ny": "2026-11-18 12:44",
+ "updated_ny": "2026-11-18 13:30",
  "market_open": true,
  "halted_today": false,
- "equity": 98058.65,
- "claude_pnl_today": -41.18,
- "claude_pnl_total": -996.36,
- "swing_pnl_total": -944.99,
+ "equity": 98098.09,
+ "claude_pnl_today": -1.2,
+ "claude_pnl_total": -956.38,
+ "swing_pnl_total": -945.53,
  "claude_positions": [
   {
    "symbol": "COIN",
    "qty": -8.0,
    "avg": 110.14625,
-   "price": 113.25,
-   "pnl": -24.83
+   "price": 112.39,
+   "pnl": -17.95
   },
   {
    "symbol": "CRM",
    "qty": -19.0,
    "avg": 187.07,
-   "price": 189.43,
-   "pnl": -44.84
+   "price": 188.6575,
+   "pnl": -30.1625
   },
   {
    "symbol": "NVDA",
    "qty": -7.0,
    "avg": 153.76,
-   "price": 152.0255,
-   "pnl": 12.1415
+   "price": 152.16,
+   "pnl": 11.2
   },
   {
    "symbol": "UNH",
    "qty": -11.0,
    "avg": 358.836363,
-   "price": 357.35,
-   "pnl": 16.349993
+   "price": 355.59,
+   "pnl": 35.709993
   }
  ],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 472.0,
-   "value": 43213.96,
-   "pnl": 11.730144
+   "value": 43216.32,
+   "pnl": 14.090144
   },
   {
    "symbol": "QQQ",
    "qty": -12.0,
-   "value": -7908.96,
-   "pnl": -68.28
+   "value": -7916.82,
+   "pnl": -76.14
   },
   {
    "symbol": "SPY",
    "qty": 8.0,
-   "value": 5852.0,
-   "pnl": 6.52
+   "value": 5856.96,
+   "pnl": 11.48
   }
  ],
  "claude_open_orders": [
@@ -107,7 +107,7 @@
  "losers_today": 0,
  "goal_10d": {
   "block_days": 10,
-  "pnl": -1213.98,
+  "pnl": -1174.0,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
