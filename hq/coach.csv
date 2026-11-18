@@ -1,0 +1,9 @@
+date,about,point,evidence,try_this
+2026-11-18,You,One trade carries your whole result,"21 paper trades = +$4,576. Without the single overnight NQ long on 14-15 Sep (+$11,370) you are at -$6,794.","Judge yourself on the median trade, not the best one. Log every trade with a planned stop before entry."
+2026-11-18,You,Size too big for an eval,"You traded 3 NQ (= 30 MNQ, $60 per point). One loss of -$3,015 (17 Sep, short held 3h) is bigger than a 50K eval's whole $2,000 drawdown.","In replay and in the eval use 2-5 MNQ ($4-10 per point) so one stop costs $100-300."
+2026-11-18,You,Night trades lose,"9 trades entered before 09:00 or after 22:00 Berlin = -$11,803 (incl. options). Day-session NQ trades = +$15,242.","Trade only 15:30-18:00 Berlin (US open) until you have 50 logged trades."
+2026-11-18,You,Options lost a third each time,"3 NQ option trades on 23-24 Aug: -33% to -37% each, -$10,675 total.","No options until futures results are positive over 30+ trades."
+2026-11-18,You,Wins bigger than losses (good),"Average win $2,020 vs average loss -$1,562; profit factor 1.29.","Keep letting winners run, but cap the loss: a stop at 1R before every entry."
+2026-11-18,Bot,TREND-A was sized 5x too big,"Two fixed $750 TREND-A stops (13+16 Nov) = -$1,471, more than the bot's total loss.","Fixed 17 Nov: $150 base, follows X, half size while its last 60 days are negative."
+2026-11-18,Bot,weak_S shorts are flat so far,"13 live trades, -0.40R total, 46% winners.","Decide at 20 trades (night worker). Morning (09:55) vs midday (11:55) is being compared."
+2026-11-18,Bot,News trades are the best setup so far,"4 trades, +2.04R, +$513 (2 never filled).","Too few to trust. The new [newsreact] tag tests this on purpose with small size."

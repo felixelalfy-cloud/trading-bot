@@ -46,7 +46,7 @@ pd.DataFrame(news[:40], columns=["time_utc", "ticker", "headline", "link"]).to_c
 
 # replay data: 1-minute bars, regular session only, New York time
 rep = []
-for s in ["QQQ", "SPY", "NVDA", "TSLA"]:
+for s in ["NQ=F", "QQQ", "SPY", "NVDA", "TSLA"]:
     try:
         d = yf.download(s, period="7d", interval="1m", progress=False, auto_adjust=False, prepost=False)
         if isinstance(d.columns, pd.MultiIndex):
@@ -56,7 +56,7 @@ for s in ["QQQ", "SPY", "NVDA", "TSLA"]:
         d = d.between_time("09:30", "15:59")
         days = sorted(set(d.index.date))[-5:]
         for ts, r in d[[x in days for x in d.index.date]].iterrows():
-            rep.append({"symbol": s, "date": ts.strftime("%Y-%m-%d"), "time_ny": ts.strftime("%H:%M"),
+            rep.append({"symbol": s.replace("NQ=F", "NQ"), "date": ts.strftime("%Y-%m-%d"), "time_ny": ts.strftime("%H:%M"),
                         "open": round(float(r.Open), 2), "high": round(float(r.High), 2), "low": round(float(r.Low), 2),
                         "close": round(float(r.Close), 2), "volume": int(r.Volume)})
     except Exception as e:
