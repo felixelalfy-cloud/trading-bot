@@ -111,3 +111,29 @@ write("shadow.csv", [{"day": r.get("Day"), "time_ny": r.get("Time"), "symbol": r
                       "r": num(r.get("R")), "why_skipped": r.get("Why skipped")} for r in sh],
       ["day", "time_ny", "symbol", "tag", "r", "why_skipped"])
 print("OK hq", OUT, sorted(os.listdir(OUT)))
+
+# 8) market, news and replay bars (made by the "HQ data" GitHub workflow, tools/hq_fetch.py)
+import shutil
+for f in ("market.csv", "news.csv", "replay.csv"):
+    src = os.path.join(REPO, "hq", f)
+    if os.path.exists(src):
+        shutil.copy(src, os.path.join(OUT, f))
+
+# 9) real-money readiness: plain checks on the live paper record (Felix decides; nothing here trades real money)
+vals = [float(v) for k, v in sorted(daily.items())]
+traded_days = [v for v in vals if v != 0]
+cum = peak = dd = 0.0
+for v in vals:
+    cum += v; peak = max(peak, cum); dd = min(dd, cum - peak)
+best_tag = max(((r.get("Tag"), num(r.get("Trades")) or 0, num(r.get("Avg R")) or 0) for r in tags if r.get("Tag") != "all"),
+               key=lambda t: (t[1] >= 20, t[2]), default=("-", 0, 0))
+checks = [
+    ("Paper trading days with trades", ">= 60", len(traded_days), len(traded_days) >= 60),
+    ("Claude bot P&L, last 40 trading days", "> $0", round(sum(vals[-40:]), 0), sum(vals[-40:]) > 0),
+    ("Worst drop from a high (max drawdown)", "smaller than -$2,500", round(dd, 0), dd > -2500),
+    ("A setup with 20+ live trades and avg > +0.10R", "yes", f"{best_tag[0]}: {int(best_tag[1])} trades, {best_tag[2]:+.2f}R", best_tag[1] >= 20 and best_tag[2] > 0.10),
+    ("Beats the swing bot (buy-and-hold style) over the same time", "yes", round((s.get('claude_pnl_total') or 0) - (s.get('swing_pnl_total') or 0), 0), (s.get('claude_pnl_total') or 0) > (s.get('swing_pnl_total') or 0)),
+]
+write("readiness.csv", [{"check": c, "target": t, "now": n, "met": "yes" if ok else "no"} for c, t, n, ok in checks],
+      ["check", "target", "now", "met"])
+print("OK hq extra", sorted(os.listdir(OUT)))
