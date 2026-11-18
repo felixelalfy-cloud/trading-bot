@@ -15,4 +15,5 @@ jobs:
       - run: pip install alpaca-py pandas
       - run: python tests/test_regime_paths.py
       - run: python tests/test_manage_levels.py
+      - run: python tests/test_streak.py
       - run: python tests/test_new_listing.py
