@@ -1,12 +1,12 @@
 market,ticker,last,day_pct,week_pct,month_pct
-Nasdaq 100 futures,NQ=F,27241.5,0.61,-4.33,-9.22
-S&P 500 futures,ES=F,7378.75,0.27,-3.43,-5.4
-Nasdaq 100 ETF,QQQ,656.95,-0.73,-2.64,-8.46
-S&P 500 ETF,SPY,732.44,-1.01,-2.33,-4.76
-Chip stocks ETF,SMH,460.1,-0.39,-4.87,-15.79
-VIX (fear index),^VIX,23.92,-6.05,36.76,43.41
-US 10-year yield,^TNX,5.1,-0.12,1.98,-0.95
-Gold,GC=F,3781.6,-2.14,-5.47,-8.88
-Oil (WTI),CL=F,84.07,-2.26,-2.84,-13.46
-Bitcoin,BTC-USD,63911.24,-1.51,-6.36,-17.83
-EUR/USD,EURUSD=X,1.1,-0.24,-1.76,-2.27
+Nasdaq 100 futures,NQ=F,27168.75,0.34,-4.58,-9.46
+S&P 500 futures,ES=F,7337.25,-0.3,-3.97,-5.94
+Nasdaq 100 ETF,QQQ,659.51,0.39,-4.47,-9.06
+S&P 500 ETF,SPY,730.2,-0.31,-3.9,-5.55
+Chip stocks ETF,SMH,459.54,-0.12,-9.35,-17.45
+VIX (fear index),^VIX,24.56,-3.53,40.42,47.24
+US 10-year yield,^TNX,5.07,-0.73,1.36,-1.55
+Gold,GC=F,3726.3,-3.57,-6.85,-10.21
+Oil (WTI),CL=F,81.98,-4.69,-5.26,-15.62
+Bitcoin,BTC-USD,62279.29,-4.03,-8.75,-19.92
+EUR/USD,EURUSD=X,1.1,-0.22,-1.74,-2.25
