@@ -1,83 +1,27 @@
 {
- "updated_ny": "2026-11-18 15:37",
- "market_open": true,
+ "updated_ny": "2026-11-18 16:28",
+ "market_open": false,
  "halted_today": false,
- "equity": 98194.81,
+ "equity": 98185.21,
  "claude_pnl_today": 100.86,
  "claude_pnl_total": -854.32,
- "swing_pnl_total": -950.87,
- "claude_positions": [
-  {
-   "symbol": "COIN",
-   "qty": -8.0,
-   "avg": 110.14625,
-   "price": 110.9,
-   "pnl": -6.03
-  },
-  {
-   "symbol": "CRM",
-   "qty": -19.0,
-   "avg": 187.07,
-   "price": 188.79,
-   "pnl": -32.68
-  },
-  {
-   "symbol": "NVDA",
-   "qty": -7.0,
-   "avg": 153.76,
-   "price": 151.09,
-   "pnl": 18.69
-  }
- ],
+ "swing_pnl_total": -960.47,
+ "claude_positions": [],
  "swing_positions": [
   {
    "symbol": "BIL",
-   "qty": 472.0,
-   "value": 43213.96,
-   "pnl": 11.730144
-  },
-  {
-   "symbol": "QQQ",
-   "qty": -12.0,
-   "value": -7905.24,
-   "pnl": -64.56
+   "qty": 371.0,
+   "value": 33968.76,
+   "pnl": 11.075092
   },
   {
    "symbol": "SPY",
-   "qty": 8.0,
-   "value": 5842.4,
-   "pnl": -3.08
+   "qty": 20.0,
+   "value": 14616.0,
+   "pnl": -0.45
   }
  ],
- "claude_open_orders": [
-  {
-   "symbol": "NVDA",
-   "side": "buy",
-   "type": "market",
-   "qty": 7.0,
-   "limit": 0.0,
-   "stop": 0.0,
-   "client_id": "e8ccbfca-9c5f-4aa1-8af3-de9f7761a126"
-  },
-  {
-   "symbol": "CRM",
-   "side": "buy",
-   "type": "market",
-   "qty": 19.0,
-   "limit": 0.0,
-   "stop": 0.0,
-   "client_id": "36a7dded-927f-46c4-93f8-33d8b083bf75"
-  },
-  {
-   "symbol": "COIN",
-   "side": "buy",
-   "type": "market",
-   "qty": 8.0,
-   "limit": 0.0,
-   "stop": 0.0,
-   "client_id": "0c55c2e1-dea7-401d-8e61-8c3303b65b6a"
-  }
- ],
+ "claude_open_orders": [],
  "this_run": [],
  "risk_x": 0.5,
  "regime": {
@@ -88,7 +32,7 @@
   "reason": "10:07 check: no Fed decision or intraday event; S&P/Nasdaq open modestly higher, chips up after Nvidia beat. FOMC minutes 14:00 = not a decision. IPO trades tomorrow.",
   "halted_by_regime": false
  },
- "losers_today": 0,
+ "losers_today": null,
  "goal_10d": {
   "block_days": 10,
   "pnl": -1071.94,
