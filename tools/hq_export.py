@@ -117,7 +117,7 @@ import shutil
 for f in ("market.csv", "news.csv", "replay.csv", "mytrades_tv.csv", "coach.csv"):
     src = os.path.join(REPO, "hq", f)
     if os.path.exists(src):
-        shutil.copy(src, os.path.join(OUT, f))
+        shutil.copy(src, os.path.join(OUT, "mytrades.csv" if f == "mytrades_tv.csv" else f))
 
 # 9) real-money readiness: plain checks on the live paper record (Felix decides; nothing here trades real money)
 vals = [float(v) for k, v in sorted(daily.items())]
