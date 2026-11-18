@@ -1,65 +1,79 @@
 {
- "updated_ny": "2026-11-18 11:57",
+ "updated_ny": "2026-11-18 12:44",
  "market_open": true,
  "halted_today": false,
- "equity": 98142.82,
- "claude_pnl_today": 9.02,
- "claude_pnl_total": -946.16,
- "swing_pnl_total": -911.02,
+ "equity": 98058.65,
+ "claude_pnl_today": -41.18,
+ "claude_pnl_total": -996.36,
+ "swing_pnl_total": -944.99,
  "claude_positions": [
+  {
+   "symbol": "COIN",
+   "qty": -8.0,
+   "avg": 110.14625,
+   "price": 113.25,
+   "pnl": -24.83
+  },
   {
    "symbol": "CRM",
    "qty": -19.0,
    "avg": 187.07,
-   "price": 187.61,
-   "pnl": -10.26
+   "price": 189.43,
+   "pnl": -44.84
   },
   {
    "symbol": "NVDA",
    "qty": -7.0,
    "avg": 153.76,
-   "price": 151.005,
-   "pnl": 19.285
+   "price": 152.0255,
+   "pnl": 12.1415
+  },
+  {
+   "symbol": "UNH",
+   "qty": -11.0,
+   "avg": 358.836363,
+   "price": 357.35,
+   "pnl": 16.349993
   }
  ],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 472.0,
-   "value": 43216.32,
-   "pnl": 14.090144
+   "value": 43213.96,
+   "pnl": 11.730144
   },
   {
    "symbol": "QQQ",
    "qty": -12.0,
-   "value": -7847.52,
-   "pnl": -6.84
+   "value": -7908.96,
+   "pnl": -68.28
   },
   {
    "symbol": "SPY",
    "qty": 8.0,
-   "value": 5822.16,
-   "pnl": -23.32
+   "value": 5852.0,
+   "pnl": 6.52
   }
  ],
  "claude_open_orders": [
   {
    "symbol": "COIN",
-   "side": "sell",
-   "type": "market",
+   "side": "buy",
+   "type": "limit",
    "qty": 8.0,
-   "limit": 0.0,
+   "limit": 101.5,
    "stop": 0.0,
-   "client_id": "claude-20261118-coin1152-s114.50-t101.50"
+   "client_id": "9c7dd3b4-1113-4516-a56e-76a9df774ded"
   },
   {
    "symbol": "UNH",
-   "side": "sell",
-   "type": "market",
+   "side": "buy",
+   "type": "limit",
    "qty": 11.0,
-   "limit": 0.0,
+   "limit": 348.0,
    "stop": 0.0,
-   "client_id": "claude-20261118-unh1152-s365.20-t348.00"
+   "client_id": "eecfc4bb-698f-48ea-96e0-7dfd05d8fde5"
   },
   {
    "symbol": "CRM",
@@ -80,30 +94,7 @@
    "client_id": "f914476b-fa54-4001-961b-4220042b3625"
   }
  ],
- "this_run": [
-  {
-   "id": "unh1152",
-   "symbol": "UNH",
-   "status": "placed",
-   "qty": 11,
-   "side": "sell",
-   "entry": 359.19,
-   "stop": 365.2,
-   "target": 348.0,
-   "risk": 66
-  },
-  {
-   "id": "coin1152",
-   "symbol": "COIN",
-   "status": "placed",
-   "qty": 8,
-   "side": "sell",
-   "entry": 110.19,
-   "stop": 114.5,
-   "target": 101.5,
-   "risk": 34
-  }
- ],
+ "this_run": [],
  "risk_x": 0.47,
  "regime": {
   "mode": "normal",
@@ -116,7 +107,7 @@
  "losers_today": 0,
  "goal_10d": {
   "block_days": 10,
-  "pnl": -1163.78,
+  "pnl": -1213.98,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
