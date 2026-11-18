@@ -5,6 +5,7 @@ import pandas as pd
 import yfinance as yf
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "hq"
+MODE = sys.argv[2] if len(sys.argv) > 2 else "all"  # "news" = market + news only (fast, for the news desk)
 os.makedirs(OUT, exist_ok=True)
 UA = {"User-Agent": "Mozilla/5.0"}
 
@@ -27,7 +28,7 @@ pd.DataFrame(rows).to_csv(os.path.join(OUT, "market.csv"), index=False)
 
 # news headlines (Yahoo Finance RSS) for the index ETFs and the big movers of the AI trade
 news, seen = [], set()
-for s in ["^IXIC", "QQQ", "SPY", "NVDA", "MSFT", "AAPL", "TSLA", "AMZN", "META", "GOOGL", "AMD", "CRM"]:
+for s in ["^IXIC", "^GSPC", "QQQ", "SPY", "NVDA", "MSFT", "AAPL", "TSLA", "AMZN", "META", "GOOGL", "AMD", "AVGO", "TSM", "PLTR", "CRM"]:
     try:
         t = urllib.request.urlopen(urllib.request.Request(
             f"https://feeds.finance.yahoo.com/rss/2.0/headline?s={s}&region=US&lang=en-US", headers=UA), timeout=20).read()
@@ -42,7 +43,11 @@ for s in ["^IXIC", "QQQ", "SPY", "NVDA", "MSFT", "AAPL", "TSLA", "AMZN", "META",
     except Exception:
         pass
 news.sort(key=lambda r: r["time_utc"], reverse=True)
-pd.DataFrame(news[:40], columns=["time_utc", "ticker", "headline", "link"]).to_csv(os.path.join(OUT, "news.csv"), index=False)
+pd.DataFrame(news[:60], columns=["time_utc", "ticker", "headline", "link"]).to_csv(os.path.join(OUT, "news.csv"), index=False)
+
+if MODE == "news":
+    print(f"OK hq_fetch news-mode market {len(rows)} news {len(news[:60])}")
+    sys.exit(0)
 
 # replay data: 1-minute bars, regular session only, New York time
 rep = []
@@ -62,4 +67,4 @@ for s in ["NQ=F", "QQQ", "SPY", "NVDA", "TSLA"]:
     except Exception as e:
         print("replay", s, "failed:", e)
 pd.DataFrame(rep, columns=["symbol", "date", "time_ny", "open", "high", "low", "close", "volume"]).to_csv(os.path.join(OUT, "replay.csv"), index=False)
-print(f"OK hq_fetch market {len(rows)} news {len(news[:40])} replay {len(rep)} bars")
+print(f"OK hq_fetch market {len(rows)} news {len(news[:60])} replay {len(rep)} bars")

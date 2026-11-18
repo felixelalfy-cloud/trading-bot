@@ -114,7 +114,7 @@ print("OK hq", OUT, sorted(os.listdir(OUT)))
 
 # 8) market, news and replay bars (made by the "HQ data" GitHub workflow, tools/hq_fetch.py)
 import shutil
-for f in ("market.csv", "news.csv", "replay.csv", "mytrades_tv.csv", "coach.csv"):
+for f in ("market.csv", "news.csv", "replay.csv", "mytrades_tv.csv", "coach.csv", "news_brief.csv"):
     src = os.path.join(REPO, "hq", f)
     if os.path.exists(src):
         shutil.copy(src, os.path.join(OUT, "mytrades.csv" if f == "mytrades_tv.csv" else f))
