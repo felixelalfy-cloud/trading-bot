@@ -169,6 +169,21 @@ def manage_levels(long, entry, stop0, peak, cur_stop):
     return (round(want, 2) if better else None), (round(tgt, 2) if tgt else None)
 
 
+# 18 Nov 2026 (night worker): no trades in a stock's first 2 trading days. 51 big US IPOs 2017-2025 (yfinance):
+# day-1 first-trade open -> close median -3.0%, up only 35%, std 12.7%; day 2 open -> close median -1.4%, up 45%.
+# Longs lose on average, shorts are rarely borrowable, stops gap through halts. Anthropic IPO trades 19 Nov.
+MIN_LISTED_DAYS = 3
+
+
+def new_listing_reason(n_daily_bars):
+    """None if OK, else the reject reason. n_daily_bars = daily bars in the last ~10 calendar days incl. today."""
+    if n_daily_bars is None:
+        return None          # data error -> do not block
+    if n_daily_bars < MIN_LISTED_DAYS:
+        return f"new listing ({n_daily_bars} trading days): IPO days 1-2 skipped (day-1 open->close median -3%, n51)"
+    return None
+
+
 def side_enum(s):
     return OrderSide.BUY if s == "buy" else OrderSide.SELL
 
@@ -634,6 +649,15 @@ def main():
                         reject("not tradable"); continue
                     if side == "sell" and not (asset.shortable and asset.easy_to_borrow):
                         reject("not shortable"); continue
+
+                    try:
+                        nd = len(dc.get_stock_bars(StockBarsRequest(symbol_or_symbols=sym, timeframe=TimeFrame.Day,
+                                 start=now - timedelta(days=10), feed=DataFeed.IEX)).df)
+                    except Exception:
+                        nd = None
+                    why_new = new_listing_reason(nd)
+                    if why_new:
+                        reject(why_new); continue
 
                     last = price_of(sym)
                     entry = last if etype == "market" else float(raw.get("entry_price") or 0)

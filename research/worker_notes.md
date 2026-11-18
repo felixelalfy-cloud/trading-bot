@@ -205,21 +205,39 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
 - event_risk 16 Nov 0.35 (chip selloff into NVDA): NQ down day, range 482 (small) -> direction right -> tally 7/8 (~8 scored; judge at 10+).
 - No gmail purchase confirmation found (3 days). 17 Nov news: retail sales 14:30 Berlin, NVDA after close ~22:20. Wed FOMC minutes 20:00 (no skip). ATR10 642 -> stop 160 pts.
 
-## 2. Open paths (ranked)
-1. Swing: forward-track the new MA200 version vs backtest weekly; real-money candidate = no-margin version (cap 1.0) on IBKR with fractional QQQ, after 2-3 months of paper matching the backtest.
-2. Eval: second setup that does not stack on TREND-A. PM13:30 failed fresh data; next try ES-confirmed afternoon variants or a 12:00 setup only on days WITHOUT a TREND-A signal.
-3. Claude bot: judge only forward (needs 60+ trades); compare per setup tag vs swing; if it stays <= 0 after 60 trades, shrink its sleeve.
-4. Swing: test IBS boost on SPY as a 2nd sleeve (SPY v3+MA200 Sharpe 0.92) for diversification.
-5. Intraday breach risk with 4 MNQ open (forward tester covers it; sim does not).
-6. Re-test PM13:30 in May 2027 with 6 more months of fresh data.
-7. Forward-log PM13:30 (no-TREND-A days only) daily in plan_forward (zero cost).
-8. Compare his REAL eval fills each day vs logs/plan_forward_v2live.md (slippage, missed entries due to classes 16-18 Berlin).
+18 Nov 2026 (night run, tools/live_scorecard.py + research/worker/exits_recent.py + ipo study, ~30 cells; total own+inherited ~590):
+- LIVE SCORECARD (new tool, logs/live_scorecard.md; trades re-scored on yfinance 5m, planned risk; real 17 Nov +$374 vs re-score +$435 = close):
+  23 Claude trades since 3 Nov (all inside last 20 trading days): weak_S 13 / -0.40R / -$493 | news 4 (2 never filled) / +2.04R / +$513 |
+  TREND-A 3 / +0.26R / -$731 (big $750 risk on the losers) | gapfade_L 2 / +0.03R | gapfade_S 1 / -0.75R. Real Claude P&L last 20d -$955, swing -$926.
+  No tag has 20+ trades -> NO size decision (rule needs 20+). TREND-A x0.5 already automatic (QQQ last 60d 21 trades -3.35R, state up to date 17 Nov 22:32 UTC).
+  Regime agent: 2 days, effect $0 (too early). event_risk 16 Nov 0.35 down -> 17 Nov QQQ -1.5% = right (tally 7/8, see journal).
+  SHADOW (logs/shadow_score.md): 5 skipped 17 Nov 14:52 'too late' shorts -> +0.51R if taken (INTU +0.55, UNH +0.14, NKE +0.12, MSTR -0.22, SMCI -0.08) = noise, keep the late cut-off.
+  Winner management: deployed 15:04 NY 17 Nov, 1 run with R lines (CRM +0.99R best, NOW +0.86R, HOOD -0.45R) -> no stop moved (none reached 1R), no error, no loosening. OK.
+- EXITS on RECENT data (exits_recent.py, 128 liquid stocks, yfinance 5m 25 Aug-17 Nov 2026, replica of weak_S at 09:55/11:55 with 15-min delayed signal,
+  stop VWAP+0.25 ATR, 3 bp/side, management only every 30 min like the sparse bot runs): weak_S n167: fixed 2R +0.043R | NEW rule (BE 1R, trail 1R from 1.5R, 4R) +0.061R
+  | no target (15:35) +0.074R | 3R +0.060R. Paired new-minus-2R +0.018R (se 0.029); top-5 days 23.6R vs 19.6R, worst-5 days identical -13.7R
+  => the 17 Nov winner rule is confirmed (same losses, bigger best days). Keep. strong_L mirror n170 ~-0.02R (no long RS setup to add).
+  weak_S by time: 09:55 +0.22R n61 (last20 +0.42, prev40 +0.08) vs 11:55 -0.03R n106 (last20 +0.08, prev40 -0.09); months 09:55: Sep -0.27, Oct +0.69, Nov +0.13.
+  Live bot says the opposite (09:5x weak_S -0.65R n4, 11:5x +0.27R n8) -> NOT acted on; re-check when live weak_S has 20+ trades.
+- IPO FIRST DAYS (51 big US IPOs 2017-2025, daily yfinance): day-1 first-trade open -> close median -3.0%, mean -1.3%, up 35%, std 12.7%; day 2 open->close median -1.4%, up 45%;
+  day-1 close -> day-5 close median +4.2% (std 23). Since 2023 (n24): d1 median -2.6%, up 33%.
+  ADOPTED (paper): claude_bot.py rejects any idea in a stock with < 3 daily bars (IPO days 1-2), tests/test_new_listing.py (in CI). Anthropic IPO first trade 19 Nov.
+
+## 2. Open paths (ranked, 18 Nov)
+1. Live scorecard nightly (python3 tools/live_scorecard.py): first size decision when weak_S reaches 20 live trades (~2 weeks at current pace).
+2. weak_S time split: replica 09:55 +0.22R vs 11:55 -0.03R (60 days), live says opposite -> decide at 20+ live trades per time slot.
+3. Winner rule: re-measure on real fills after 10+ trades that reached +1R (real stop-move lines in logs).
+4. IPO days 3-5 (Anthropic from 21 Nov): day-1 close -> day-5 close median +4% but std 23% -> no setup, just watch; test a day-3 opening-range rule if n grows.
+5. Swing: forward-track MA200 version vs backtest weekly; check the 9 Nov jump in swing_pnl_total (-2,316 -> -95, looks like an accounting change, not a trade).
+6. Eval: bold paper variants v4b/v4p (day 2: -$1,234 / -$1,072) -> score at end of attempt; coin-flip odds unchanged.
+7. Re-test PM13:30 in May 2027.
 ## 3. Forward / scoring
 Plan forward (no trading 7-8 Nov weekend; attempt #1 from 5 Nov): after 6 Nov  v1 -$1,128 (ORB skipped 5 Nov: 426-pt stop; TREND11 -517, -611) | v2 -$109 (TREND-A +1,019; TREND11 -517, -611).
 Claude bot: total -$428 (6 Nov -$85: ABNB gapfade_S -$78, ISRG weak_S ~-$7). Swing total -$2,316.
 event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. 9 Nov 0.25 (CPI) -> CPI hot but NQ range normal (574 pts) -> OK. 10 Nov 0.35 (CoreWeave AMC, NVDA probe) -> NQ +~1% overnight -> too cautious (swing at x0.65). Running 2/3 (judge after 10+ days). X calls: 0.25 all day 6 Nov (no score yet; need rule for scoring X).
 
 ## 4. Usefulness log
+- 2026-11-18 (Wed): systems OK (all 17 Nov runs green incl. 4 bot-test runs; no Claude positions overnight; winner management ran once, no errors). ACTIONABLE: (1) new live scorecard + shadow scoring tools (no tag at 20 trades yet -> no size change); (2) 17 Nov winner rule confirmed on 60 days of recent data (+0.02R, best days +20%, same losses); (3) IPO guard added (no trades on IPO days 1-2; day-1 median -3%, n51) before Anthropic lists 19 Nov.
 - 2026-11-17 (Tue): systems OK (all 16 Nov runs green, no Claude positions). ACTIONABLE: after a bold loss (-$1,354) keep the bold play (~8-9% pass; 1 MNQ grinding ~0.5%); if breached, reset $39 within 14 days (same static floor) instead of a new account (fresh ~36%). No code change (paper variants already restart).
 - 2026-11-16 (Mon): systems OK (Fri runs + weekend dispatches green; no Claude positions). ACTIONABLE: bold play works the same BEFORE class (entry 15:45 Berlin: 35-39% pass in 10d vs 18-22% fixed, 18/18 cells, fresh 2026 data 28-38%) -> added paper variant v4p. No purchase mail found; static offer ends today -> told him.
 - 2026-11-15 (Sun): systems OK (all 13 Nov runs green; 14 Nov only his manual swing dispatch, OK; no Claude positions; swing holds SPY 19 + BIL 392). Shadow 13 Nov v3s -$740 (TREND-A short stop) -> v3s -$1,779 day 5, dead. ACTIONABLE: changed approach (2 runs said the edge is ~0): BOLD play (one trade/day, target = rest of +$3,000) passes 37% in 10 days vs 22% for the $750/2R plan, 18/18 neighbours, both halves, fresh 2026 data, EOD trailing too. Added paper variant v4b. Recommendation to him (eval rule = his call).
