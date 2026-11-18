@@ -226,3 +226,11 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - Open: CRM short 52 @201.16 (~+$251), NOW short 70 @95.06 (~+$152), HOOD short 68 @67.45 (~-$76). Flatten 15:35. losers_today 0.
 - Context: QQQ -1.5% from open, all below VWAP. NVDA 152.8 into print. Data ~15 min delayed.
 - DAY SUMMARY 17 Nov: Claude bot 3 trades (CRM, NOW [news]; HOOD [weak_S]), ~+$327 open at 14:52, no TREND-A loss. Claude total -$1,002 vs swing total -$869. goal_10d: day 10 of block, -$1,002 vs +$2,500 -> block failed; new block starts tomorrow, no sizing up. Alerts today 2/5 right (CRM, NOW; HOOD, INTU, MSFT bounced; DIS unclear). Running 40/80; breakdown-20d 11/18, news-momentum 10/16, gap-and-go 12/23, hour-momentum 5/15, gap-fade 2/5, breakout-20d 0/3. NQ: 09:52 ORB sell stop 27190 likely filled and hit target 26990; 11:52 sell limit 27000 maybe filled (NQ back near 27000), results after close. CLAUDE eval as of Mon close: day 8, profit -$1,245, room to floor $755. event_risk tally: 16 Nov 0.35 down (NVDA into print) -> today QQQ -1.5% = right (7/8). Tomorrow: [newsreact] on the NVDA reaction at 09:52; Anthropic IPO first trade 19 Nov. All 3 runs reached GitHub. Pre-cloned folder diverged again; used fresh clone.
+
+### 2026-11-18 09:52 NY
+- X 0.51 (X_data 0.68, news 0.75: NVDA beat + strong guide, gapped up but faded below VWAP = sell-the-news; software selloff day 2; Anthropic IPO prices today, first trade 19 Nov). event_risk 0.30 down. No event mode. Swing mult 0.70, no inverse.
+- NVDA: sell market, stop 158.8, target 145.3, base $150. [newsreact] gap +2.4% faded below VWAP.
+- CRM: sell market, stop 191.2, target 179.7, base $300. [rs] RS -3.1, below VWAP, new 20d low.
+- No trade: UNH, MSTR, TSM, MRVL, LOW, HD (shadow.csv). No Felix ideas in HQ.
+- NQ: sell stop 26960 below OR low (stop 27140, tgt 26600, $250) [newsreact]. CLAUDE eval day 9, -$747, room $1,253.
+- Context: QQQ +0.1% vs prior close but -0.6% from open, SPY -0.2%, IWM +0.4%. Data ~15 min delayed.

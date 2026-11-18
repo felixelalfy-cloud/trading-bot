@@ -1,41 +1,29 @@
 {
-  "written_at": "2026-11-17T14:58:00-05:00",
+  "written_at": "2026-11-18T09:58:00-05:00",
   "ideas": [
+    {
+      "id": "nvda0952",
+      "symbol": "NVDA",
+      "side": "sell",
+      "entry_type": "market",
+      "entry_price": 154.3,
+      "stop": 158.8,
+      "target": 145.3,
+      "risk_usd": 150,
+      "valid_until": "11:30",
+      "reason": "[newsreact] NVDA beat+guide, gapped +2.4% but faded below VWAP 157.0 in first 25 min; NQ -0.95% from open (sell-the-news). Stop above VWAP/0.2 ATR, target 2R."
+    },
     {
       "id": "crm0952",
       "symbol": "CRM",
       "side": "sell",
       "entry_type": "market",
-      "entry_price": 201.5,
-      "stop": 207.0,
-      "target": 190.5,
-      "risk_usd": 600,
+      "entry_price": 187.4,
+      "stop": 191.2,
+      "target": 179.7,
+      "risk_usd": 300,
       "valid_until": "11:30",
-      "reason": "[news] Software selloff on AI-agent disruption fears; CRM -6.2%, RS -5.7 vs QQQ, ~2% below VWAP 205.5, new 20d low, rvol 2. Stop above VWAP, target 2R."
-    },
-    {
-      "id": "now0952",
-      "symbol": "NOW",
-      "side": "sell",
-      "entry_type": "market",
-      "entry_price": 95.2,
-      "stop": 98.0,
-      "target": 89.6,
-      "risk_usd": 400,
-      "valid_until": "11:30",
-      "reason": "[news] Same software/AI-disruption theme; NOW -4.2%, RS -3.9, 1.7% below VWAP 96.8, new 20d low. Stop above VWAP+0.2 ATR, target 2R."
-    },
-    {
-      "id": "hood1152",
-      "symbol": "HOOD",
-      "side": "sell",
-      "entry_type": "market",
-      "entry_price": 67.4,
-      "stop": 69.6,
-      "target": 63.0,
-      "risk_usd": 600,
-      "valid_until": "13:30",
-      "reason": "[weak_S] HOOD -6.5%, RS -4.5 vs QQQ, 2.8% below VWAP 69.36, new 20d low; crypto risk-off (MSTR -5.5%) + Nasdaq selling into NVDA. Stop above VWAP, target 2R. X 0.25 cuts real risk to ~$150."
+      "reason": "[rs] Software AI-disruption selloff day 2: CRM -3.6%, RS -3.1 vs QQQ, 1% below VWAP 189.4, new 20d low. Stop above VWAP, target 2R."
     }
   ],
   "cancel": []
