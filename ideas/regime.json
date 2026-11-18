@@ -1,15 +1,14 @@
 {
- "date": "2026-11-17",
- "written_ny": "2026-11-17 13:08",
+ "date": "2026-11-18",
+ "written_ny": "2026-11-18 10:09",
  "mode": "normal",
  "size_mult": 1.0,
  "plan_ok": true,
  "flatten": false,
- "reason": "13:07 check: S&P ~-1.3% midday, Nasdaq leading lower on chip/software selling (CRM ~-10%) into Nvidia results = orderly down day, no open event or unprecedented shock.",
+ "reason": "10:07 check: no Fed decision or intraday event; S&P/Nasdaq open modestly higher, chips up after Nvidia beat. FOMC minutes 14:00 = not a decision. IPO trades tomorrow.",
  "events": [
-  "Nvidia earnings Tue 17 Nov after the close",
   "FOMC minutes Wed 18 Nov 14:00 NY",
-  "Anthropic IPO first trade expected Thu 19 Nov"
+  "Anthropic IPO pricing tonight, first trade Thu 19 Nov (expected)"
  ],
  "meaning": "agent's event check: can only shrink size / switch TREND-A off / flatten; hard limits stay in claude_bot.py"
 }
