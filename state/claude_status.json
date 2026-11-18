@@ -1,35 +1,85 @@
 {
- "updated_ny": "2026-11-18 09:01",
- "market_open": false,
+ "updated_ny": "2026-11-18 09:57",
+ "market_open": true,
  "halted_today": false,
- "equity": 98094.0,
- "claude_pnl_today": 0.0,
- "claude_pnl_total": -955.18,
- "swing_pnl_total": -950.82,
- "claude_positions": [],
+ "equity": 98113.38,
+ "claude_pnl_today": 0.07,
+ "claude_pnl_total": -955.11,
+ "swing_pnl_total": -931.51,
+ "claude_positions": [
+  {
+   "symbol": "NVDA",
+   "qty": -7.0,
+   "avg": 153.76,
+   "price": 153.6652,
+   "pnl": 0.6636
+  }
+ ],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 472.0,
-   "value": 43216.32,
-   "pnl": 14.090144
+   "value": 43213.96,
+   "pnl": 11.730144
   },
   {
    "symbol": "QQQ",
    "qty": -12.0,
-   "value": -7945.8,
-   "pnl": -105.12
+   "value": -7897.32,
+   "pnl": -56.64
   },
   {
    "symbol": "SPY",
    "qty": 8.0,
-   "value": 5880.6488,
-   "pnl": 35.1688
+   "value": 5853.84,
+   "pnl": 8.36
   }
  ],
- "claude_open_orders": [],
- "this_run": [],
- "risk_x": 0.75,
+ "claude_open_orders": [
+  {
+   "symbol": "CRM",
+   "side": "sell",
+   "type": "market",
+   "qty": 19.0,
+   "limit": 0.0,
+   "stop": 0.0,
+   "client_id": "claude-20261118-crm0952-s191.20-t179.70"
+  },
+  {
+   "symbol": "NVDA",
+   "side": "buy",
+   "type": "limit",
+   "qty": 7.0,
+   "limit": 145.3,
+   "stop": 0.0,
+   "client_id": "f914476b-fa54-4001-961b-4220042b3625"
+  }
+ ],
+ "this_run": [
+  {
+   "id": "nvda0952",
+   "symbol": "NVDA",
+   "status": "placed",
+   "qty": 7,
+   "side": "sell",
+   "entry": 153.76,
+   "stop": 158.8,
+   "target": 145.3,
+   "risk": 35
+  },
+  {
+   "id": "crm0952",
+   "symbol": "CRM",
+   "status": "placed",
+   "qty": 19,
+   "side": "sell",
+   "entry": 187.19,
+   "stop": 191.2,
+   "target": 179.7,
+   "risk": 76
+  }
+ ],
+ "risk_x": 0.51,
  "regime": {
   "mode": "normal",
   "size_mult": 1.0,
@@ -38,10 +88,10 @@
   "reason": "no regime file for today -> normal day",
   "halted_by_regime": false
  },
- "losers_today": null,
+ "losers_today": 0,
  "goal_10d": {
   "block_days": 10,
-  "pnl": -955.18,
+  "pnl": -1172.73,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
