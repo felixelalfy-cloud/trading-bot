@@ -1,8 +1,8 @@
 {
- "updated_utc": "2026-11-17 22:32",
+ "updated_utc": "2026-11-18 22:31",
  "first": "2026-11-16",
- "days": 2,
- "days_with_call": 2,
+ "days": 3,
+ "days_with_call": 3,
  "days_agent_changed_result": 0,
  "baseline_usd": -750,
  "agent_usd": -750,
@@ -10,14 +10,14 @@
  "verdict": "too early (<20 days)",
  "claude_bot_by_mode": {
   "normal": {
-   "days": 2,
-   "usd": -337,
-   "avg": -168
+   "days": 3,
+   "usd": -236,
+   "avg": -79
   }
  },
  "trend_a_last_60d": {
-  "trades": 21,
-  "total_R": -3.35
+  "trades": 20,
+  "total_R": -2.43
  },
  "rows": [
   {
@@ -47,6 +47,20 @@
    "effect_usd": 0,
    "day_mode": "normal",
    "claude_bot_usd": 374.39
+  },
+  {
+   "day": "2026-11-18",
+   "mode": "normal",
+   "size": 1.0,
+   "plan_on": true,
+   "reason": "10:07 check: no Fed decision or intraday event; S&P/Nasdaq open modestly higher, chips up after Nvidia beat. FOMC minutes 14:00 = not a decision. IPO trades tomorrow.",
+   "signal": "none",
+   "note": "3 VWAP crosses",
+   "base_usd": 0,
+   "agent_usd": 0,
+   "effect_usd": 0,
+   "day_mode": "normal",
+   "claude_bot_usd": 100.86
   }
  ]
 }
