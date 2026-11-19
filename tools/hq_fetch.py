@@ -108,5 +108,7 @@ for s in ["NQ=F", "QQQ", "SPY", "NVDA", "TSLA"]:
                         "close": round(float(r.Close), 2), "volume": int(r.Volume), "tf": 5})
     except Exception as e:
         print("replay5", s, "failed:", e)
+nq5 = {r["date"] for r in rep if r["tf"] == 5 and r["symbol"] == "NQ"}
+rep = [r for r in rep if r["tf"] == 1 or r["date"] in nq5]  # same day list for every symbol (NQ=F 5-min history is shorter)
 pd.DataFrame(rep, columns=["symbol", "date", "time_ny", "open", "high", "low", "close", "volume", "tf"]).to_csv(os.path.join(OUT, "replay.csv"), index=False)
 print(f"OK hq_fetch market {len(rows)} news {len(news[:60])} replay {len(rep)} bars")
