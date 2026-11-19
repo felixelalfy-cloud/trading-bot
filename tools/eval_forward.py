@@ -80,6 +80,7 @@ def claude_ideas(d):
 def run_day(name, d, a):
     """Simulate one day for account a (dict). Returns (day_pnl, failed_reason or None)."""
     floor = min(a["peak"] - MLL, START); day = 0.0; free_from = None; g = BY[d]
+    stopped = set()  # 19 Nov 2026: after a stop-out, no new idea in the same direction that day (no revenge re-entry)
     if name in P:
         cands = fixed_signal(name, d)
     else:
@@ -93,6 +94,8 @@ def run_day(name, d, a):
             start = max(c["written"] + pd.Timedelta(minutes=1), free_from or c["written"])
             bars = g[(g.index >= start) & (g.index <= c["valid"]) & (g.index.strftime("%H:%M") <= "15:15")]
             t_fill = None; side = c["side"]
+            if side in stopped:
+                a["log"].append(f"{d} {c['id']}: same direction as an earlier stop-out today -> skipped"); continue
             for ts, b in bars.iterrows():
                 if c["etype"] == "market": t_fill, e0 = ts, b.Open; break
                 if c["etype"] == "limit" and ((side > 0 and b.Low <= c["price"]) or (side < 0 and b.High >= c["price"])):
@@ -120,6 +123,7 @@ def run_day(name, d, a):
         if a["bal"] + day - n * mae * PT - n * FEE <= floor:
             day += pnl; return day, f"FAIL: Max Loss Limit hit intraday {d}"
         day += pnl; free_from = t_out + pd.Timedelta(minutes=5)
+        if why == "stop": stopped.add(side)
     return day, None
 
 def new_attempt(n, d): return dict(no=n, start=str(d), days=0, bal=START, peak=START, best=0.0, trades=[], log=[])
