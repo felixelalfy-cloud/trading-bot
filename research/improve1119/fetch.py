@@ -1,0 +1,5 @@
+import re, yfinance as yf, pandas as pd, warnings; warnings.filterwarnings("ignore")
+src=open("../../tools/screener.py").read(); U=re.search(r'U="([^"]+)"',src).group(1).split()
+d=yf.download(U+["QQQ"],period="60d",interval="5m",group_by="ticker",progress=False,threads=True)
+dd=yf.download(U,period="8mo",interval="1d",group_by="ticker",progress=False,threads=True)
+d.to_pickle("m5.pkl"); dd.to_pickle("d1.pkl"); print(d.shape, dd.shape, d.index.min(), d.index.max())

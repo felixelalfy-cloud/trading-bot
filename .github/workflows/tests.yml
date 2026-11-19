@@ -18,3 +18,4 @@ jobs:
       - run: python tests/test_streak.py
       - run: python tests/test_new_listing.py
       - run: python tests/test_swing_twin.py
+      - run: python tests/test_tag_policy.py

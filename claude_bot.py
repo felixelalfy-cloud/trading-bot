@@ -79,6 +79,25 @@ def size_mult_from_history(past):
             if last20 >= lvl:
                 return m, f"BOOST: last 20 days +{last20:,.0f} >= {lvl} and last 5 days +{last5:,.0f} -> all risk x{m}"
     return 1.0, ""
+# 19 Nov 2026: per-setup sizing from data (research/improve1119). Relative-weakness shorts ([weak_S]/[rs], the most traded
+# setup) have no edge: 2y hourly -0.04..-0.06R in both halves at every time of day; last 60d 5-min +0.02R overall and
+# -0.07R after 14:30 in all three thirds; live 15 trades -0.39R. -> half size, and no new entries after 13:00 NY.
+# News-thesis trades ([news], [newsreact], [felix]) keep full size (live: 5 filled, +4.6R). Everything else unchanged.
+TAG_RULES = {"weak_s": (0.5, dtime(13, 0)), "rs": (0.5, dtime(13, 0))}
+
+
+def tag_policy(reason, now_t):
+    """reason = idea reason text ('[rs] ...'); now_t = datetime.time in NY. Returns (size_mult, reject_reason or None)."""
+    m = re.match(r"\s*\[([A-Za-z_]+)\]", str(reason or ""))
+    tag = m.group(1).lower() if m else ""
+    if tag in TAG_RULES:
+        mult, last = TAG_RULES[tag]
+        if now_t >= last:
+            return 0.0, f"[{tag}] setup: no new entries after {last.strftime('%H:%M')} NY (late relative-weakness shorts lose: -0.07R)"
+        return mult, None
+    return 1.0, None
+
+
 MAX_LOSERS_PER_DAY = 2        # no revenge trading
 GOAL_10D = 0.05               # +5% of the sleeve per 10 trading days
 X_DEFAULT = 0.75
@@ -649,7 +668,12 @@ def main():
                         reject("risk must be > 0"); continue
                     # 17 Nov 2026: X (live market read) now also shrinks TREND-A. Before, fixed_risk ignored X, so on 16.11.
                     # X was 0.35 but TREND-A still risked the full $750.
-                    risk_usd = min(risk_usd * X, MAX_RISK_PER_TRADE)
+                    tmult, twhy = tag_policy(raw.get("reason", ""), datetime.now(NY).time())
+                    if twhy:
+                        reject(twhy); continue
+                    risk_usd = min(risk_usd * X, MAX_RISK_PER_TRADE) * tmult
+                    if tmult != 1.0:
+                        log(f"{tag} setup size x{tmult} (per-setup rule 19 Nov)")
                     if BRAKE_ON:
                         risk_usd *= STREAK_MULT
                     if REG["size_mult"] <= 0:

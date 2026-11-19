@@ -354,3 +354,14 @@ event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. 9 Nov 0.25 (CPI) -> C
   Prompt now says so: the agent's size_mult is the ONLY thing that shrinks TREND-A.
 - Observation, not acted on (needs his decision): the sleeve's P&L is dominated by fixed-size TREND-A (-760, +562, -750 = -$948 of -$1,346) while Claude's own ideas
   are sized $80-105 on high-vol days. TREND-A out-of-sample since Aug 2025 is ~0R. Option: run TREND-A at $375 on paper until the 20-day scorecard is in.
+
+19 Nov 2026 (chat, 02:00 Berlin) - PER-SETUP SIZING (research/improve1119/)
+- Data: 60d 5-min (96 stocks, decisions 09:52/11:52/14:52 with 15-min delay, cost 0.05%/side) + 2y hourly (cost 0.03%/side).
+- weak_S/rs (relative-weakness short, the most-traded setup): 60d all +0.024R (n 986; 1st half -0.075, 2nd +0.078); 14:52 entries -0.070R
+  and negative in all 3 thirds; 2y hourly -0.062/-0.044/-0.052R early/mid/late, negative in both halves. Live: 15 trades -0.63R, -$512.
+- Long relative strength (strong_L), fade of strength, buying weakness: all negative (-0.03..-0.22R). Market-trend filter (QQQ vs 20/50d):
+  60d says helps, 2y says the opposite -> regime noise, NOT adopted. Exit variants (fixed 2R/3R, current BE+trail+4R, BE at 1.5R,
+  trail only, hold): within +-0.02R of each other in every third -> current exit kept.
+- ADOPTED in claude_bot.py: tag_policy(): [weak_S]/[rs] x0.5 size and no new entries after 13:00 NY; [news]/[newsreact]/[felix]
+  unchanged (live 5 filled, +4.6R). Test tests/test_tag_policy.py (9 cases) in CI. Live counterfactual on the 27 logged trades:
+  -$624 -> -$365 (+$259). Judge again after 20 more rs-family trades.
