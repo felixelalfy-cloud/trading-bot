@@ -109,7 +109,7 @@ write("events.csv", ev_rows, ["event"])
 # 6) virtual evaluations (forward test on real NQ candles)
 ev = load("state/eval_forward.json", {})
 rows = []
-for name in ("ORB", "TREND", "CLAUDE"):
+for name in ("ORB", "ORBG", "TREND", "CLAUDE"):
     acc = ev.get(name) or {}
     a = list(acc.get("attempts") or [])
     if acc.get("cur"):

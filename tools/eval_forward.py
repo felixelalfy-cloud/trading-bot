@@ -9,9 +9,12 @@ trading days (Felix's rule). Flat by 15:55 ET. After pass/fail a new attempt sta
 MNQ = $2/point, $1.40 fees per contract round turn, 1 tick (0.25 pt) slippage per side.
 """
 import json, os, glob, datetime as dt, numpy as np, pandas as pd, yfinance as yf, warnings; warnings.filterwarnings("ignore")
-START_DAY = {"ORB": dt.date(2026, 11, 2), "TREND": dt.date(2026, 11, 2), "CLAUDE": dt.date(2026, 11, 5)}
+START_DAY = {"ORB": dt.date(2026, 11, 2), "TREND": dt.date(2026, 11, 2), "CLAUDE": dt.date(2026, 11, 5), "ORBG": dt.date(2026, 11, 19)}
 PT, FEE, SLIP = 2.0, 1.40, 0.25
+# ORBG (19 Nov 2026, forward test only): ORB, but only breaks in the same direction as the overnight gap
+# (research/orb1119: last 49 days +0.99R vs +0.09R against the gap, better in both halves; small sample).
 P = {"ORB": dict(or_end="10:00", cap=40, tgt=3, last="11:30", risk=500),
+     "ORBG": dict(or_end="10:00", cap=40, tgt=3, last="11:30", risk=500, gap=True),
      "TREND": dict(at="11:00", th=0.2, stopA=0.25, tgt=3, risk=800)}
 TGT, MLL, START, DAYS_MAX, PRICE, ACT, DLL = 3000, 2000, 50000, 10, 49, 149, 1000
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -42,12 +45,17 @@ def manage(d, t_fill, side, e, stop, tgt):
 
 def fixed_signal(name, d):
     g = BY[d]; p = P[name]
-    if name == "ORB":
+    if name in ("ORB", "ORBG"):
         orb = g[g.index.strftime("%H:%M") < p["or_end"]]; hi, lo = orb.High.max(), orb.Low.min()
         aft = g[g.index.strftime("%H:%M") >= p["or_end"]]
         for i in range(len(aft) - 1):
             if hm(aft.index[i]) >= p["last"]: return []
             b = aft.iloc[i]; side = 1 if b.Close > hi else (-1 if b.Close < lo else 0)
+            if side and p.get("gap"):
+                j = DAYS.index(d)
+                if j == 0: return []
+                gap = g.Open.iloc[0] - BY[DAYS[j - 1]].Close.iloc[-1]
+                if np.sign(gap) != side: return []
             if side:
                 e = aft.Open.iloc[i + 1]; st = max(min(abs(e - (lo if side > 0 else hi)), p["cap"]), 10)
                 return [dict(t=aft.index[i + 1], side=side, entry=e, stop_pts=st, tgt_pts=p["tgt"] * st, risk=p["risk"], reason="ORB rule")]
@@ -130,7 +138,7 @@ def new_attempt(n, d): return dict(no=n, start=str(d), days=0, bal=START, peak=S
 try: S = json.load(open(SP))
 except Exception: S = {}
 now = pd.Timestamp.now(tz=NY)
-for name in ["ORB", "TREND", "CLAUDE"]:
+for name in ["ORB", "ORBG", "TREND", "CLAUDE"]:
     st = S.get(name) or dict(done_days=[], attempts=[], cur=None, cost=0, passes=0, fails=0)
     for d in [d for d in DAYS if d >= START_DAY[name] and str(d) not in st["done_days"]]:
         if d == now.date() and now.time() < dt.time(16, 5): continue
@@ -150,7 +158,7 @@ for name in ["ORB", "TREND", "CLAUDE"]:
 S["updated"] = now.isoformat(timespec="minutes")
 os.makedirs(os.path.dirname(SP), exist_ok=True); json.dump(S, open(SP, "w"), indent=1, default=str)
 L = ["# Virtual Topstep 50K evaluations on NQ (paper, no money)", f"Updated {S['updated']} NY.", ""]
-for name in ["ORB", "TREND", "CLAUDE"]:
+for name in ["ORB", "ORBG", "TREND", "CLAUDE"]:
     st = S[name]; cur = st["cur"]
     L.append(f"## {name}: {st['passes']} passed, {st['fails']} failed, virtual cost ${st['cost']}")
     if cur: L.append(f"- Current attempt #{cur['no']} (since {cur['start']}): day {cur['days']}/10, profit ${cur['bal']-START:,.0f}, best day ${cur['best']:,.0f}, floor ${min(cur['peak']-MLL, START):,.0f}")
