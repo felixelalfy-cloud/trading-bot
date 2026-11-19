@@ -1,12 +1,20 @@
 {
- "updated_ny": "2026-11-19 09:05",
- "market_open": false,
+ "updated_ny": "2026-11-19 09:56",
+ "market_open": true,
  "halted_today": false,
- "equity": 98330.92,
- "claude_pnl_today": 0.0,
- "claude_pnl_total": -854.32,
- "swing_pnl_total": -814.76,
- "claude_positions": [],
+ "equity": 98296.42,
+ "claude_pnl_today": 5626.4,
+ "claude_pnl_total": 4772.08,
+ "swing_pnl_total": -6475.66,
+ "claude_positions": [
+  {
+   "symbol": "PDD",
+   "qty": 65.0,
+   "avg": 86.58,
+   "price": 86.56,
+   "pnl": -1.3
+  }
+ ],
  "swing_positions": [
   {
    "symbol": "BIL",
@@ -17,13 +25,55 @@
   {
    "symbol": "SPY",
    "qty": 20.0,
-   "value": 14758.4,
-   "pnl": 141.95
+   "value": 14725.2,
+   "pnl": 108.75
   }
  ],
- "claude_open_orders": [],
- "this_run": [],
- "risk_x": 0.75,
+ "claude_open_orders": [
+  {
+   "symbol": "PANW",
+   "side": "buy",
+   "type": "market",
+   "qty": 20.0,
+   "limit": 0.0,
+   "stop": 0.0,
+   "client_id": "claude-20261119-panw0952-s355.74-t383.29"
+  },
+  {
+   "symbol": "PDD",
+   "side": "buy",
+   "type": "market",
+   "qty": 68.0,
+   "limit": 0.0,
+   "stop": 0.0,
+   "client_id": "claude-20261119-pdd0952-s84.53-t92.21"
+  }
+ ],
+ "this_run": [
+  {
+   "id": "pdd0952",
+   "symbol": "PDD",
+   "status": "placed",
+   "qty": 68,
+   "side": "buy",
+   "entry": 86.7,
+   "stop": 84.53,
+   "target": 92.21,
+   "risk": 148
+  },
+  {
+   "id": "panw0952",
+   "symbol": "PANW",
+   "status": "placed",
+   "qty": 20,
+   "side": "buy",
+   "entry": 361.72,
+   "stop": 355.74,
+   "target": 383.29,
+   "risk": 120
+  }
+ ],
+ "risk_x": 0.6,
  "regime": {
   "mode": "normal",
   "size_mult": 1.0,
@@ -32,12 +82,12 @@
   "reason": "no regime file for today -> normal day",
   "halted_by_regime": false
  },
- "losers_today": null,
+ "losers_today": 0,
  "goal_10d": {
   "block_days": 10,
-  "pnl": -1071.94,
+  "pnl": 5115.12,
   "target": 2500.0,
-  "status": "BEHIND (do not size up to catch up)"
+  "status": "on track"
  },
  "limits": {
   "max_risk_per_trade": 2000,
