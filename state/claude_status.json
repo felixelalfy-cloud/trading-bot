@@ -1,35 +1,35 @@
 {
- "updated_ny": "2026-11-18 17:18",
+ "updated_ny": "2026-11-19 09:05",
  "market_open": false,
  "halted_today": false,
- "equity": 98173.41,
- "claude_pnl_today": 100.86,
+ "equity": 98330.92,
+ "claude_pnl_today": 0.0,
  "claude_pnl_total": -854.32,
- "swing_pnl_total": -972.27,
+ "swing_pnl_total": -814.76,
  "claude_positions": [],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 371.0,
-   "value": 33968.76,
-   "pnl": 11.075092
+   "value": 33972.47,
+   "pnl": 11.739924
   },
   {
    "symbol": "SPY",
    "qty": 20.0,
-   "value": 14604.2,
-   "pnl": -12.25
+   "value": 14758.4,
+   "pnl": 141.95
   }
  ],
  "claude_open_orders": [],
  "this_run": [],
- "risk_x": 0.5,
+ "risk_x": 0.75,
  "regime": {
   "mode": "normal",
   "size_mult": 1.0,
   "plan_ok": true,
   "flatten": false,
-  "reason": "10:07 check: no Fed decision or intraday event; S&P/Nasdaq open modestly higher, chips up after Nvidia beat. FOMC minutes 14:00 = not a decision. IPO trades tomorrow.",
+  "reason": "no regime file for today -> normal day",
   "halted_by_regime": false
  },
  "losers_today": null,
