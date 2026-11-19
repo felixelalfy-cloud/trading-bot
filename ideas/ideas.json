@@ -1,5 +1,5 @@
 {
-  "written_at": "2026-11-19T09:55:36-05:00",
+  "written_at": "2026-11-19T11:58:00-05:00",
   "ideas": [
     {
       "id": "pdd0952",
@@ -24,6 +24,18 @@
       "risk_usd": 200,
       "valid_until": "11:30",
       "reason": "[newsreact] earnings beat, raised guide, $4.5B AI deal"
+    },
+    {
+      "id": "amd1152",
+      "symbol": "AMD",
+      "side": "sell",
+      "entry_type": "market",
+      "entry_price": 490.0,
+      "stop": 506.3,
+      "target": 457.0,
+      "risk_usd": 150,
+      "valid_until": "12:55",
+      "reason": "[rs] AMD reversed +2% open to -8%, RS -5.8 vs QQQ, below VWAP 504; chips sold on ANT debut"
     }
   ],
   "cancel": []

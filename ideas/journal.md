@@ -259,3 +259,11 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - No trade: INTC, CRWD, MU (sympathy, no own news), AMAT gap-fade (against strong chips) -> shadow.csv. No Felix ideas in HQ.
 - NQ (new CLAUDE attempt #2): buy stop 27850 (OR-high break WITH the +1.75% gap), stop 27690, tgt 28170, $400 [orb].
 - Context: QQQ +0.3% from open (+1.7% vs close), NQ 27790 above VWAP 27745. Data ~15 min delayed.
+
+### 2026-11-19 11:52 NY
+- X 0.58 (X_data 0.77, news 0.75: IPO-day reversal, Nasdaq -2.3% from open, chips sold; ANT ~$112 vs $83 IPO; Fed hike talk, 10y ~5.1%). event_risk 0.35 down (money rotating from chips into ANT). No event mode. Swing mult 0.65.
+- AMD: sell market, stop 506.3, target 457, base $150. [rs] reversed from +2% to -8%, RS -5.8, below VWAP (news-mover cap used, so [rs], valid to 12:55).
+- No trade: UNH, NKE, RBLX (shadow.csv). No Felix ideas in HQ.
+- NQ: 09:52 buy stop 27850 never filled (high 27838). New: sell limit 27400 (stop 27540, tgt 27120, $400) [trend] - OR broke down, below VWAP.
+- Open: PDD long 68 (~+$26). PANW gone (likely stopped, losers_today 1). Day ~-$102.
+- Context: QQQ -2.3% from open (-0.3% vs close), NQ 27335 below VWAP 27434. Data ~15 min delayed.

@@ -11,6 +11,18 @@
       "risk_usd": 400,
       "valid_until": "11:30",
       "reason": "[orb] gap up +1.75%, above VWAP 27745; buy break of OR high ~27833 WITH the gap, stop under VWAP, 2R"
+    },
+    {
+      "id": "nq1152a",
+      "written_at": "2026-11-19T11:58:00-05:00",
+      "side": "sell",
+      "entry_type": "limit",
+      "entry_price": 27400,
+      "stop": 27540,
+      "target": 27120,
+      "risk_usd": 400,
+      "valid_until": "14:30",
+      "reason": "[trend] gap +1.75% failed: OR broke DOWN 10:10, -1.2% from open, below VWAP 27434; sell retest under VWAP, 2R (09:52 buy stop never filled)"
     }
   ]
 }
