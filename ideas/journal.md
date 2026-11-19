@@ -267,3 +267,11 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - NQ: 09:52 buy stop 27850 never filled (high 27838). New: sell limit 27400 (stop 27540, tgt 27120, $400) [trend] - OR broke down, below VWAP.
 - Open: PDD long 68 (~+$26). PANW gone (likely stopped, losers_today 1). Day ~-$102.
 - Context: QQQ -2.3% from open (-0.3% vs close), NQ 27335 below VWAP 27434. Data ~15 min delayed.
+
+### 2026-11-19 14:52 NY
+- X 0.58 (news 0.75: IPO-day reversal, Nasdaq -3% from open, chips sold as money rotates into ANT ($111.50 open vs $83 IPO); Fed hike talk, Polymarket Dec no-change ~3%; 10y 5.06%, VIX 27). event_risk 0.35 down (chip selling + IPO supply; Fri opex; no scheduled policy event). No event mode. Swing mult 0.65, no inverse.
+- No new stock trade: ~20 min to last entry with 15-min delayed data; only news mover = AMD (already short). No Felix ideas in HQ.
+- NQ: no new idea (late; NQ 26808 is ~390 pts under VWAP 27201, no level). 11:52 sell limit 27400 never filled (high after 11:55 = 27148). 09:52 buy stop never filled. CLAUDE attempt #2 day 1 = flat.
+- Open: AMD short 1 (~+$6), PDD long 68 (~-$63). PANW stopped (~-$120). Day -$184, losers 1. Flatten 15:35.
+- Context: QQQ -1.7% vs close (-2.6% from open), all below VWAP. Data ~15 min delayed.
+- DAY SUMMARY 19 Nov: Claude bot 3 trades (PDD, PANW [newsreact]; AMD [rs], sized only 1 share = ~$12 risk after x0.5 tag, x0.5 regime, X 0.58), day ~-$184. Claude total -$1,038 vs swing -$1,202. goal_10d: -$695 vs +$2,500 -> BEHIND, no sizing up. Lesson: both morning [newsreact] longs were bought on a +1.75% gap day that fully reversed; good own news did not protect them from the IPO-day rotation. Alerts 1/4 right (AMD; INTC, PANW, PDD gave back). Running 43/89: news-momentum 12/20, gap-and-go 12/25, breakdown-20d 11/20, gap-fade 3/6, hour-momentum 5/15, breakout-20d 0/3. event_risk tally: 18 Nov 0.30 down (IPO supply) -> QQQ -1.7% = right (8/10). NQ eval attempt #2: day 1, no fills, flat. Pre-cloned folder diverged again; used fresh clone.

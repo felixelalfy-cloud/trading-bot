@@ -27,3 +27,4 @@ date,time_ny,symbol,side,entry,stop,target,tag,why_skipped
 2026-11-19,11:52,NKE,sell,34.33,35.24,32.5,newsreact,no own news (opinion pieces only)
 2026-11-19,11:52,RBLX,buy,49.88,48.3,53.04,newsreact,"sympathy with Take-Two, no own news; against falling market"
 2026-11-19,11:52,AMD,sell,487.1,511.6,438.1,newsreact,sent as [rs] instead: news-mover cap 2/day used by PDD+PANW
+2026-11-19,14:52,AMD,sell,488.48,507.67,450.09,newsreact,"already short AMD (amd1152); news-mover cap 2/day used; 20 min to last entry"
