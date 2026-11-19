@@ -1,20 +1,20 @@
 {
- "date": "2026-11-18",
- "updated_utc": "2026-11-18 19:54",
- "X": 0.5,
- "X_data": 0.67,
- "S": 0.95,
- "news_mult": 0.75,
- "news_note": "Nasdaq choppy after NVDA sell-the-news; software+healthcare selloff; FOMC minutes; Anthropic IPO trades tomorrow",
- "event_risk": 0.3,
- "event_dir": "down",
- "event_note": "Anthropic IPO first trade 19 Nov may pull money from AI names; hawkish Fed risk",
- "swing_mult": 0.7,
+ "date": "2026-11-19",
+ "updated_utc": "2026-11-19 14:54",
+ "X": 0.6,
+ "X_data": 0.6,
+ "S": 1.15,
+ "news_mult": 1.0,
+ "news_note": "Anthropic IPO first trade today; chips + cyber rally (PANW beat), NQ gap +1.75%",
+ "event_risk": 0.2,
+ "event_dir": "up",
+ "event_note": "IPO day reviving AI trade, no specific shock",
+ "swing_mult": 0.8,
  "swing_inverse": false,
  "components": {
-  "vxn_lvl": 2.43,
-  "semi_rel": 1.29,
-  "gap": -0.88
+  "vxn_lvl": 1.65,
+  "semi_rel": -0.5,
+  "gap": 2.3
  },
  "meaning": "size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction"
 }

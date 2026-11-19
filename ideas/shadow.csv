@@ -19,3 +19,7 @@ date,time_ny,symbol,side,entry,stop,target,tag,why_skipped
 2026-11-18,14:52,MSTR,sell,91.39,95.2,83.77,rs,same crypto theme as open COIN short; late
 2026-11-18,14:52,ADBE,sell,226.57,230.27,219.18,rs,3rd software short next to CRM; late
 2026-11-18,14:52,CVX,sell,206.2,208.56,201.47,weak_S,oil theme, late; no fresh news checked
+2026-11-19,09:52,INTC,buy,58.99,57.12,62.74,newsreact,mostly chip sympathy (Anthropic IPO), max 2 news movers/day
+2026-11-19,09:52,CRWD,buy,254.16,247.08,268.32,newsreact,sympathy with PANW beat, no own news
+2026-11-19,09:52,MU,buy,751.73,725.62,803.95,newsreact,chip sympathy, no own news
+2026-11-19,09:52,AMAT,sell,364.62,375.36,343.14,gapfade_S,fading a gap on a strong chip day = against the move

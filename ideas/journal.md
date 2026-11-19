@@ -251,3 +251,11 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - Open: NVDA short 7 (~+$22), CRM short 19 (~-$23), COIN short 8 (~-$11). UNH short closed earlier (gain). Day +$109. losers_today 0.
 - Context: QQQ +0.2% vs prior close, -0.4% from open; IWM +0.45%. Data ~15 min delayed.
 - DAY SUMMARY 18 Nov: Claude bot 4 trades (NVDA [newsreact], CRM [rs], UNH [news], COIN [rs]), ~+$109 at 14:46; total -$846 vs swing -$942. goal_10d: new block, behind, no sizing up. Alerts 2/5 right (NVDA, UNH; CRM, COIN slightly against, TGT flat). Running 42/85: breakdown-20d 11/20, news-momentum 11/17, gap-and-go 12/24, gap-fade 3/6, hour-momentum 5/15, breakout-20d 0/3. event_risk tally: 17 Nov 0.35 down -> QQQ +0.2% vs close (-0.4% from open) = mostly wrong (7/9). NQ: 09:52 sell stop 26960 likely filled then stopped at 27140 (~-$250); 11:52 sell limit 27060 maybe filled, stop 27180 at risk; CLAUDE eval may drop to ~-$1,000 to -$1,150, room to floor ~$850-1,000. Results after close.
+
+### 2026-11-19 09:52 NY
+- X 0.60 (X_data 0.60, news 1.0: Anthropic IPO first trade today, chips +3.6%, PANW beat; Fed hike talk + 10y 5.1% still there). event_risk 0.20 up. No event mode. Swing mult 0.80, no inverse.
+- PDD: buy market, stop 84.53, target 92.21, base $250. [newsreact] earnings beat +12%, above VWAP.
+- PANW: buy market, stop 355.74, target 383.29, base $200. [newsreact] beat + raised guide + AI deal.
+- No trade: INTC, CRWD, MU (sympathy, no own news), AMAT gap-fade (against strong chips) -> shadow.csv. No Felix ideas in HQ.
+- NQ (new CLAUDE attempt #2): buy stop 27850 (OR-high break WITH the +1.75% gap), stop 27690, tgt 28170, $400 [orb].
+- Context: QQQ +0.3% from open (+1.7% vs close), NQ 27790 above VWAP 27745. Data ~15 min delayed.
