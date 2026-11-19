@@ -1,12 +1,12 @@
 # Agent regime scorecard (paper)
 
-_Updated 2026-11-18 22:31 UTC. Counting from 2026-11-16._
+_Updated 2026-11-19 22:29 UTC. Counting from 2026-11-16._
 
 Does the agent's event check beat the fixed rule alone?
 
 | | Result |
 |---|---|
-| Days scored | 3 (3 with an agent call) |
+| Days scored | 4 (4 with an agent call) |
 | Fixed TREND-A rule alone | -$750 |
 | Same rule with the agent's size / veto | -$750 |
 | **Agent effect** | **+$0** |
@@ -18,10 +18,12 @@ Context: TREND-A on QQQ, last 60 days: 20 trades, -2.43R in total.
 | Mode | Days | Total | Per day |
 |---|---|---|---|
 | normal | 3 | -$236 | -$79 |
+| event | 1 | -$157 | -$157 |
 
 ## Day by day
 | Day | Regime | Size | TREND-A | Signal | Rule alone | With agent | Effect | Why |
 |---|---|---|---|---|---|---|---|---|
+| 2026-11-19 | event | x0.50 | on | none (5 VWAP crosses) | +$0 | +$0 | +$0 | 10:07 check: largest IPO ever (Anthropic, ~$81B raised) first trade set ~10:00 N |
 | 2026-11-18 | normal | x1.00 | on | none (3 VWAP crosses) | +$0 | +$0 | +$0 | 10:07 check: no Fed decision or intraday event; S&P/Nasdaq open modestly higher, |
 | 2026-11-17 | normal | x1.00 | on | none (4 VWAP crosses) | +$0 | +$0 | +$0 | 10:07 check: no event open in US hours, no unprecedented shock; software selloff |
 | 2026-11-16 | normal | x1.00 | on | SHORT (stop) | -$750 | -$750 | +$0 | 10:07 check: no event open in US hours and no shock headline; Nasdaq lower at th |

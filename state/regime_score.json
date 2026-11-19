@@ -1,8 +1,8 @@
 {
- "updated_utc": "2026-11-18 22:31",
+ "updated_utc": "2026-11-19 22:29",
  "first": "2026-11-16",
- "days": 3,
- "days_with_call": 3,
+ "days": 4,
+ "days_with_call": 4,
  "days_agent_changed_result": 0,
  "baseline_usd": -750,
  "agent_usd": -750,
@@ -13,6 +13,11 @@
    "days": 3,
    "usd": -236,
    "avg": -79
+  },
+  "event": {
+   "days": 1,
+   "usd": -157,
+   "avg": -157
   }
  },
  "trend_a_last_60d": {
@@ -61,6 +66,20 @@
    "effect_usd": 0,
    "day_mode": "normal",
    "claude_bot_usd": 100.86
+  },
+  {
+   "day": "2026-11-19",
+   "mode": "event",
+   "size": 0.5,
+   "plan_on": true,
+   "reason": "10:07 check: largest IPO ever (Anthropic, ~$81B raised) first trade set ~10:00 NY, unfolding into 10:30 entry; Nasdaq open ~+1.6%, chips/AI up. Rule: giant IPO 10-12 NY -> x0.5, TREND-A on.",
+   "signal": "none",
+   "note": "5 VWAP crosses",
+   "base_usd": 0,
+   "agent_usd": 0,
+   "effect_usd": 0,
+   "day_mode": "event",
+   "claude_bot_usd": -157.17
   }
  ]
 }
