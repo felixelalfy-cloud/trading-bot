@@ -1,7 +1,7 @@
 name: Bot tests (fake broker)
 on:
   push:
-    paths: ["claude_bot.py", "tests/**", "tools/regime.py"]
+    paths: ["claude_bot.py", "swing_v3.py", "tests/**", "tools/regime.py"]
   workflow_dispatch:
 jobs:
   test:
@@ -12,8 +12,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install alpaca-py pandas
+      - run: pip install alpaca-py pandas yfinance
       - run: python tests/test_regime_paths.py
       - run: python tests/test_manage_levels.py
       - run: python tests/test_streak.py
       - run: python tests/test_new_listing.py
+      - run: python tests/test_swing_twin.py

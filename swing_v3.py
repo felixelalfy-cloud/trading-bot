@@ -57,6 +57,32 @@ KEY = os.environ.get("ALPACA_KEY", "").strip(); SECRET = os.environ.get("ALPACA_
 def log(m=""): print(m, flush=True)
 
 
+# 19 Nov 2026: two scheduled runs from different cron queues traded at the same second (18 Nov 15:54 NY). Both passed the
+# "orders still waiting" check; one closed the QQQ short, the other crashed on close_position (qty held by the first).
+# A buy could have been doubled the same way. Fix: every order gets a fixed client_order_id per day + symbol + step.
+# Alpaca rejects a second order with the same id, so a twin run stops cleanly instead of trading twice.
+def order_id(day, sym, tag):
+    return f"swing-{day:%Y%m%d}-{sym}-{tag}"
+
+
+def is_twin_error(e):
+    """True if the broker refused because another run already sent this order / holds these shares."""
+    t = str(e).lower()
+    return ("client_order_id" in t) or ("duplicate" in t) or ("insufficient qty" in t) or ("held_for_orders" in t)
+
+
+def send(tc, day, sym, qty, side, tag, tif):
+    """Submit one market order with a fixed id. Returns the order, or None if a twin run already sent it."""
+    try:
+        return tc.submit_order(MarketOrderRequest(symbol=sym, qty=qty, side=side, time_in_force=tif,
+                                                  client_order_id=order_id(day, sym, tag)))
+    except Exception as e:
+        if is_twin_error(e):
+            log(f"{sym} {tag}: broker refused ({str(e)[:120]}) -> another run already traded today. Stop.")
+            return None
+        raise
+
+
 def ibs_state(df):
     """Walk the last ~40 days: is an IBS trade on after the last row? df has high/low/close (last row = today)."""
     on = False; start = None
@@ -239,7 +265,10 @@ def main():
         if (goal < 0 < have) or (have < 0 <= goal):   # long <-> short: close first, then open the rest
             log(f"Flip {sym} {'long -> short' if goal < 0 else 'short -> long'}: closing ${have:,.0f} first")
             if not DRY_RUN:
-                tc.close_position(sym); time.sleep(5)
+                cq = abs(int(float(pos[sym].qty)))
+                if send(tc, today, sym, cq, OrderSide.BUY if have < 0 else OrderSide.SELL, "flip", TimeInForce.DAY) is None:
+                    return
+                time.sleep(5)
             have = 0.0
         diff = goal - have
         side = OrderSide.BUY if diff > 0 else OrderSide.SELL
@@ -253,7 +282,9 @@ def main():
         if qty >= 1:
             log(f"{side.value.upper()} {qty} {sym} (~${qty*price:,.0f}) -> target ${goal:,.0f}")
             if not DRY_RUN:
-                o = tc.submit_order(MarketOrderRequest(symbol=sym, qty=qty, side=side, time_in_force=TimeInForce.CLS if use_moc else TimeInForce.DAY))
+                o = send(tc, today, sym, qty, side, side.value, TimeInForce.CLS if use_moc else TimeInForce.DAY)
+                if o is None:
+                    return
                 for _ in range(12):   # check the fill (paper market orders normally fill in seconds)
                     time.sleep(5); o = tc.get_order_by_id(o.id)
                     if str(o.status).lower().endswith(("filled", "canceled", "expired", "rejected")) and "partially" not in str(o.status).lower(): break
@@ -267,7 +298,8 @@ def main():
             log(f"{sd.value.upper()} {q} BIL -> idle-cash target ${bil_goal:,.0f}")
             if not DRY_RUN:
                 time.sleep(3)
-                tc.submit_order(MarketOrderRequest(symbol="BIL", qty=q, side=sd, time_in_force=TimeInForce.CLS if use_moc else TimeInForce.DAY))
+                if send(tc, today, "BIL", q, sd, sd.value, TimeInForce.CLS if use_moc else TimeInForce.DAY) is None:
+                    return
     log("Done." + ("  (DRY RUN: no orders sent)" if DRY_RUN else ""))
 
 
