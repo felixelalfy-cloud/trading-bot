@@ -223,8 +223,28 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
   day-1 close -> day-5 close median +4.2% (std 23). Since 2023 (n24): d1 median -2.6%, up 33%.
   ADOPTED (paper): claude_bot.py rejects any idea in a stock with < 3 daily bars (IPO days 1-2), tests/test_new_listing.py (in CI). Anthropic IPO first trade 19 Nov.
 
-## 2. Open paths (ranked, 18 Nov)
+19 Nov 2026 (night run; no new research cells - systems fix + scorecard day; total own+inherited ~590):
+- SYSTEMS: all 18 Nov runs green EXCEPT swing run 44393368706: two scheduled swing runs from different cron queues (delayed "*/5 19" + "*/5 20")
+  both traded at 15:54:00 NY. Run A closed the QQQ short (-0.32x -> 0, MA200 filter) + bought 12 SPY + sold 101 BIL; run B crashed on close_position
+  ("insufficient qty, held_for_orders 12"). No double trade this time, but a twin BUY would have doubled size.
+  FIX (commit e3c6c47): every swing order has client_order_id swing-YYYYMMDD-SYM-step; broker refuses the twin -> run stops cleanly; flip uses a plain
+  order instead of close_position. tests/test_swing_twin.py (8 checks, in CI, tests.yml now also triggers on swing_v3.py). Checked: local tests 5/5,
+  CI green, dry run on GitHub OK (QQQ 0x HOLD, SPY 0.60x->0.62x HOLD). Swing now: SPY 20 + BIL 371, no QQQ.
+- Claude bot 18 Nov: +$101 (COIN/CRM/NVDA shorts flattened 15:37; best NVDA +0.63R -> no stop moved, no errors, no loosening). No overnight positions.
+  TREND-A skipped (5 VWAP crosses). TREND-A last 60d (state) 20 trades -2.43R -> x0.5 stays.
+- SCORECARD (27 trades): news 5 / +3.86R / +$633 | weak_S 13 / -0.40R | TREND-A 3 / +0.26R / -$731 | rs 2 -0.25R | gapfade 3 ~-0.7R | newsreact 1 +0.79R.
+  No tag at 20 trades -> no size change. Real Claude last 20d -$854; swing total -$972.
+- SHADOW: 20 skipped ideas = +3.53R if taken (skipping cost money). 09:52 "no thesis / at VWAP" skips +4.8R (UNH +1.86 target, LOW +1.44, HD +0.81);
+  late 14:52 skips ~-0.5R. n=20 -> noise; candidate rule at 40: take skipped 09:52 ideas at half size if avg > +0.3R.
+- event_risk 18 Nov 0.30 down (IPO, hawkish Fed): QQQ +0.4% close but Nasdaq faded from the open, Dow -1.1% -> half right (tally ~7.5/9).
+- Regime agent: 3 days, effect $0.
+- HQ: hq_export now reads hq/events_upcoming.csv (past days dropped, next 8 days, Berlin date) + today's regime events.
+- Coach: his trainer/journal/critique stores are EMPTY (nothing to answer). Felix data unchanged since 18 Nov.
+- News 19 Nov: ANT priced $83 (above 70-78), 980M sh, ~$81B; Fed minutes hawkish (Waller 50 bp Dec); NVDA -2.9% 5th day (Huang stepped down, board won't reinstate).
+
+## 2. Open paths (ranked, 19 Nov)
 1. Live scorecard nightly (python3 tools/live_scorecard.py): first size decision when weak_S reaches 20 live trades (~2 weeks at current pace).
+1b. Shadow: skipped 09:52 ideas +4.8R in 1 day; at 40 scored skips decide 'take at half size' (rule above).
 2. weak_S time split: replica 09:55 +0.22R vs 11:55 -0.03R (60 days), live says opposite -> decide at 20+ live trades per time slot.
 3. Winner rule: re-measure on real fills after 10+ trades that reached +1R (real stop-move lines in logs).
 4. IPO days 3-5 (Anthropic from 21 Nov): day-1 close -> day-5 close median +4% but std 23% -> no setup, just watch; test a day-3 opening-range rule if n grows.
@@ -237,6 +257,7 @@ Claude bot: total -$428 (6 Nov -$85: ABNB gapfade_S -$78, ISRG weak_S ~-$7). Swi
 event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. 9 Nov 0.25 (CPI) -> CPI hot but NQ range normal (574 pts) -> OK. 10 Nov 0.35 (CoreWeave AMC, NVDA probe) -> NQ +~1% overnight -> too cautious (swing at x0.65). Running 2/3 (judge after 10+ days). X calls: 0.25 all day 6 Nov (no score yet; need rule for scoring X).
 
 ## 4. Usefulness log
+- 2026-11-19 (Thu): systems: 1 swing run crashed (twin runs traded the same second) -> FIXED with fixed daily order ids + test + CI + dry run. ACTIONABLE: fix; HQ events list now from a calendar file. No size change (no tag at 20). Research light this run (scorecard+news). Next run must do a research cell (shadow 09:52 skips or weak_S time split).
 - 2026-11-18 (Wed): systems OK (all 17 Nov runs green incl. 4 bot-test runs; no Claude positions overnight; winner management ran once, no errors). ACTIONABLE: (1) new live scorecard + shadow scoring tools (no tag at 20 trades yet -> no size change); (2) 17 Nov winner rule confirmed on 60 days of recent data (+0.02R, best days +20%, same losses); (3) IPO guard added (no trades on IPO days 1-2; day-1 median -3%, n51) before Anthropic lists 19 Nov.
 - 2026-11-17 (Tue): systems OK (all 16 Nov runs green, no Claude positions). ACTIONABLE: after a bold loss (-$1,354) keep the bold play (~8-9% pass; 1 MNQ grinding ~0.5%); if breached, reset $39 within 14 days (same static floor) instead of a new account (fresh ~36%). No code change (paper variants already restart).
 - 2026-11-16 (Mon): systems OK (Fri runs + weekend dispatches green; no Claude positions). ACTIONABLE: bold play works the same BEFORE class (entry 15:45 Berlin: 35-39% pass in 10d vs 18-22% fixed, 18/18 cells, fresh 2026 data 28-38%) -> added paper variant v4p. No purchase mail found; static offer ends today -> told him.

@@ -90,7 +90,21 @@ write("positions.csv", [{"symbol": p["symbol"], "qty": p["qty"], "avg": round(p[
       ["symbol", "qty", "avg", "price", "pnl"])
 
 # 5) events (from the regime agent)
-write("events.csv", [{"event": e} for e in reg.get("events", [])], ["event"])
+# 19 Nov 2026: plus the night worker's calendar (hq/events_upcoming.csv); past days are dropped, next 5 days kept.
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+_today = datetime.now(ZoneInfo("Europe/Berlin")).date()   # night run: Berlin date = the coming trading day
+ev_rows = []
+try:
+    for r in csv.DictReader(open(os.path.join(REPO, "hq", "events_upcoming.csv"))):
+        d = datetime.strptime(r["date_ny"], "%Y-%m-%d").date()
+        if _today <= d <= _today + timedelta(days=8):
+            ev_rows.append({"event": f"{d:%a %d %b} {r['time_ny']} NY - {r['event']}"})
+except Exception as e:
+    print("events_upcoming.csv not read:", e)
+if reg.get("date") == str(_today):
+    ev_rows += [{"event": "Regime agent: " + e} for e in reg.get("events", [])]
+write("events.csv", ev_rows, ["event"])
 
 # 6) virtual evaluations (forward test on real NQ candles)
 ev = load("state/eval_forward.json", {})
