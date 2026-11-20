@@ -1,8 +1,8 @@
 # Plan forward test: v3s = v2 + VWAP-cross filters (TREND-A <=2, TREND11 <=4) = the version Felix trades, Top One 50K rules (paper, no money)
-Updated 2026-11-19 22:29 UTC. Started 2026-11-09.
+Updated 2026-11-20 22:26 UTC. Started 2026-11-09.
 
 Finished attempts: 0 | passed 0 | breached 0 | timed out 0
-Current attempt #1 (since 2026-11-09): day 9/21, profit $-1,782, max-loss line $48,000
+Current attempt #1 (since 2026-11-09): day 10/21, profit $-1,782, max-loss line $48,000
 
 ## Attempt #1 running
 - 2026-11-09 TREND11 LONG 2 MNQ 11:00-11:25 NY $-621
@@ -19,3 +19,5 @@ Current attempt #1 (since 2026-11-09): day 9/21, profit $-1,782, max-loss line $
 - 2026-11-18 TREND11 SHORT skipped (stop 172 pts too wide for size rule)
 - 2026-11-19 TREND-A skipped (chop filter: >2 VWAP crosses)
 - 2026-11-19 TREND11 skipped (chop filter: >4 VWAP crosses)
+- 2026-11-20 TREND-A SHORT skipped (stop 162 pts too wide for size rule)
+- 2026-11-20 TREND11 SHORT skipped (stop 162 pts too wide for size rule)

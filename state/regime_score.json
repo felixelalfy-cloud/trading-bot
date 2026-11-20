@@ -1,18 +1,18 @@
 {
- "updated_utc": "2026-11-19 22:29",
+ "updated_utc": "2026-11-20 22:26",
  "first": "2026-11-16",
- "days": 4,
- "days_with_call": 4,
+ "days": 5,
+ "days_with_call": 5,
  "days_agent_changed_result": 0,
- "baseline_usd": -750,
- "agent_usd": -750,
+ "baseline_usd": 750,
+ "agent_usd": 750,
  "agent_effect_usd": 0,
  "verdict": "too early (<20 days)",
  "claude_bot_by_mode": {
   "normal": {
-   "days": 3,
-   "usd": -236,
-   "avg": -79
+   "days": 4,
+   "usd": -160,
+   "avg": -40
   },
   "event": {
    "days": 1,
@@ -21,8 +21,8 @@
   }
  },
  "trend_a_last_60d": {
-  "trades": 20,
-  "total_R": -2.43
+  "trades": 22,
+  "total_R": -1.35
  },
  "rows": [
   {
@@ -80,6 +80,20 @@
    "effect_usd": 0,
    "day_mode": "event",
    "claude_bot_usd": -157.17
+  },
+  {
+   "day": "2026-11-20",
+   "mode": "normal",
+   "size": 1.0,
+   "plan_on": true,
+   "reason": "10:07 check: no Fed decision or intraday event; Nasdaq opened ~-0.7 to -1.4% as chip/AI selloff spreads (Asia+Europe), ANT day 2 lower. Weak open only, X 0.25 already cuts size.",
+   "signal": "SHORT",
+   "note": "target",
+   "base_usd": 1500,
+   "agent_usd": 1500,
+   "effect_usd": 0,
+   "day_mode": "normal",
+   "claude_bot_usd": 75.77
   }
  ]
 }
