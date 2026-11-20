@@ -1,25 +1,25 @@
 {
- "updated_ny": "2026-11-20 14:48",
+ "updated_ny": "2026-11-20 15:35",
  "market_open": true,
  "halted_today": false,
- "equity": 96554.87,
- "claude_pnl_today": 62.03,
- "claude_pnl_total": -949.46,
- "swing_pnl_total": -2495.67,
+ "equity": 96328.6,
+ "claude_pnl_today": 75.77,
+ "claude_pnl_total": -935.72,
+ "swing_pnl_total": -2735.68,
  "claude_positions": [
   {
    "symbol": "AMD",
    "qty": -1.0,
    "avg": 436.38,
-   "price": 428.92,
-   "pnl": 7.46
+   "price": 422.0282,
+   "pnl": 14.3518
   },
   {
    "symbol": "MU",
    "qty": -1.0,
    "avg": 652.68,
-   "price": 598.1077,
-   "pnl": 54.5723
+   "price": 591.26,
+   "pnl": 61.42
   }
  ],
  "swing_positions": [
@@ -32,34 +32,34 @@
   {
    "symbol": "QQQ",
    "qty": 24.0,
-   "value": 14760.216,
-   "pnl": -776.304
+   "value": 14628.0,
+   "pnl": -908.52
   },
   {
    "symbol": "SPY",
    "qty": 22.0,
-   "value": 15288.9,
-   "pnl": -763.219996
+   "value": 15181.1,
+   "pnl": -871.019996
   }
  ],
  "claude_open_orders": [
   {
-   "symbol": "AMD",
-   "side": "buy",
-   "type": "limit",
-   "qty": 1.0,
-   "limit": 393.5,
-   "stop": 0.0,
-   "client_id": "96eb2fb8-00a4-47bd-830f-8f3c21535c36"
-  },
-  {
    "symbol": "MU",
    "side": "buy",
-   "type": "limit",
+   "type": "market",
    "qty": 1.0,
-   "limit": 565.0,
+   "limit": 0.0,
    "stop": 0.0,
-   "client_id": "a93b4e32-0962-4efa-9be1-29d79ec051b4"
+   "client_id": "06ec288a-a0e0-4c98-970b-2d96379c12a4"
+  },
+  {
+   "symbol": "AMD",
+   "side": "buy",
+   "type": "market",
+   "qty": 1.0,
+   "limit": 0.0,
+   "stop": 0.0,
+   "client_id": "16198f41-e626-4da6-a834-436015293173"
   }
  ],
  "this_run": [],
@@ -75,7 +75,7 @@
  "losers_today": 0,
  "goal_10d": {
   "block_days": 10,
-  "pnl": -521.28,
+  "pnl": -507.54,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
