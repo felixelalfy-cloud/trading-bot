@@ -242,14 +242,35 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
 - Coach: his trainer/journal/critique stores are EMPTY (nothing to answer). Felix data unchanged since 18 Nov.
 - News 19 Nov: ANT priced $83 (above 70-78), 980M sh, ~$81B; Fed minutes hawkish (Waller 50 bp Dec); NVDA -2.9% 5th day (Huang stepped down, board won't reinstate).
 
-## 2. Open paths (ranked, 19 Nov)
+20 Nov 2026 (night run, orb_long.py / orb_eval_size.py, ~45 cells; total own+inherited ~635):
+- EVAL BOUGHT: Gmail 19 Nov 16:34 Berlin, order #772722/3 = 2 x Elite Access 50K (Black Friday, BOGO) for $39. No eval day logged in HQ yet -> Day 1 = Fri 20 Nov.
+- ORB 30 (his real setup) 10-YEAR SANITY CHECK of the recent filter test (research/orb1119, 49 days: base +0.65R n41, with-gap +0.99R, against +0.25R, VWAP = no change).
+  NQ 2015-Jul 2025, cap scaled to vol (40 pts @ ATR 650 = 0.0615 ATR), 3R, cost 1.2 pts: all -0.26R n2299 (1/11 yrs; low-vol years crushed by cost/tiny stops);
+  ATR% top quintile (2.0-7.4%, now ~2.4%) -0.00R n460. VWAP side: 100% of breaks already agree -> VWAP filter is a no-op (dead).
+  Gap filter with his cap: with -0.25 / against -0.27R; high-vol with +0.02 / against -0.02 -> NOT confirmed. Wider stops (2x cap / no cap): against-gap clearly worse
+  (cap2x 0/11 yrs -0.22R; high-vol nocap with +0.14R t2.0 vs against -0.15R t-2.2, both halves) -> only matters if he widens the stop. 8:30 data days nocap +0.07R 7/11 (weak).
+  => Recent +0.65R is the regime, long-run analog ~0R. No filter for the real rule. ORBG paper account keeps running as the forward test.
+- SIZE for his ORB plan (static floor, +$3,000, 21 days, guard n*80+fees <= room-150): last 49 days pass 2 MNQ 3% | 3 MNQ 41% | 4 77% | 6 92% | 8 82%;
+  10-yr high-vol starts 0.7 | 6.1 | 13.9 | 23.5 | 28.0%. Fails 0-0.4% (guard), 'dead' rises with size. => his 2-3 MNQ plan is too small; 5-6 MNQ recommended (his call).
+- Systems 19 Nov: all runs green (16 bot, 7 swing, 2 tests, 3 HQ, NQ log, eval forward). No Claude positions overnight. PANW newsreact long stopped in 15 min,
+  PDD flat-ish, AMD [rs] short only $12 risk (x0.5 tag x0.5 regime x X 0.58) best +0.94R (no stop move, <1R). Day -$157. 09:07 regime check missing 18+19 Nov (only 10:07 ran).
+- SCORECARD 30 trades +1.91R / -$875 planned: news 5 +3.86R | newsreact 3 -1.28R | weak_S 13 -0.40R | rs 3 +0.19R | TREND-A 3 +0.26R (-$731) | gapfade 3 -0.72R.
+  No tag at 20 -> no size change. Real Claude last 20d -$1,011; swing since start ~-$1,357 (equity-based). trend_a_last_60d 20 trades -2.43R (current) -> x0.5 stays.
+- SHADOW 29 skips +1.94R; 09:52 skips 10 ideas +4.2R (18 Nov +4.9, 19 Nov -0.65). Decide at 40.
+- event_risk 19 Nov 0.20 'no specific shock' -> QQQ -3.9% open-to-close, NQ range 1,279 (2x ATR) = WRONG (tally ~7.5/10). Regime x0.5 'event' (IPO) was the right call
+  for TREND-A (no signal anyway, 5 crosses). NQ close 26,590 at the low; ATR10 649.
+- Coach stores (trainer/journal/eval days/critiques) still EMPTY.
+
+## 2. Open paths (ranked, 20 Nov)
 1. Live scorecard nightly (python3 tools/live_scorecard.py): first size decision when weak_S reaches 20 live trades (~2 weeks at current pace).
 1b. Shadow: skipped 09:52 ideas +4.8R in 1 day; at 40 scored skips decide 'take at half size' (rule above).
 2. weak_S time split: replica 09:55 +0.22R vs 11:55 -0.03R (60 days), live says opposite -> decide at 20+ live trades per time slot.
 3. Winner rule: re-measure on real fills after 10+ trades that reached +1R (real stop-move lines in logs).
 4. IPO days 3-5 (Anthropic from 21 Nov): day-1 close -> day-5 close median +4% but std 23% -> no setup, just watch; test a day-3 opening-range rule if n grows.
 5. Swing: forward-track MA200 version vs backtest weekly; check the 9 Nov jump in swing_pnl_total (-2,316 -> -95, looks like an accounting change, not a trade).
-6. Eval: bold paper variants v4b/v4p (day 2: -$1,234 / -$1,072) -> score at end of attempt; coin-flip odds unchanged.
+6. HIS REAL EVAL (Day 1 = 20 Nov): score each logged day vs the ORB paper account; re-run orb_eval_size.py with his actual MNQ count.
+6b. ORBG (gap-only ORB) forward account vs ORB: judge at 20 trades each; 10-yr check says no difference with the 40-pt cap.
+6c. Eval: bold paper variants v4b/v4p -> score at end of attempt.
 7. Re-test PM13:30 in May 2027.
 ## 3. Forward / scoring
 Plan forward (no trading 7-8 Nov weekend; attempt #1 from 5 Nov): after 6 Nov  v1 -$1,128 (ORB skipped 5 Nov: 426-pt stop; TREND11 -517, -611) | v2 -$109 (TREND-A +1,019; TREND11 -517, -611).
@@ -257,6 +278,7 @@ Claude bot: total -$428 (6 Nov -$85: ABNB gapfade_S -$78, ISRG weak_S ~-$7). Swi
 event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. 9 Nov 0.25 (CPI) -> CPI hot but NQ range normal (574 pts) -> OK. 10 Nov 0.35 (CoreWeave AMC, NVDA probe) -> NQ +~1% overnight -> too cautious (swing at x0.65). Running 2/3 (judge after 10+ days). X calls: 0.25 all day 6 Nov (no score yet; need rule for scoring X).
 
 ## 4. Usefulness log
+- 2026-11-20 (Fri): systems OK (all 19 Nov runs green; no Claude positions). Eval BOUGHT 19 Nov (2 accounts) -> Day 1 today. ACTIONABLE: (1) 10-yr check of his ORB rule: VWAP filter is a no-op, gap filter not confirmed with the 40-pt cap, recent +0.65R = regime (high-vol analog ~0R) -> no filter; (2) size: 2-3 MNQ too small (3 MNQ pass 41%/6% vs 6 MNQ 92%/24%, recent/10-yr) -> told him 5-6 MNQ. No bot code change (no tag at 20). Changed approach vs 19 Nov (did a research cell).
 - 2026-11-19 (Thu): systems: 1 swing run crashed (twin runs traded the same second) -> FIXED with fixed daily order ids + test + CI + dry run. ACTIONABLE: fix; HQ events list now from a calendar file. No size change (no tag at 20). Research light this run (scorecard+news). Next run must do a research cell (shadow 09:52 skips or weak_S time split).
 - 2026-11-18 (Wed): systems OK (all 17 Nov runs green incl. 4 bot-test runs; no Claude positions overnight; winner management ran once, no errors). ACTIONABLE: (1) new live scorecard + shadow scoring tools (no tag at 20 trades yet -> no size change); (2) 17 Nov winner rule confirmed on 60 days of recent data (+0.02R, best days +20%, same losses); (3) IPO guard added (no trades on IPO days 1-2; day-1 median -3%, n51) before Anthropic lists 19 Nov.
 - 2026-11-17 (Tue): systems OK (all 16 Nov runs green, no Claude positions). ACTIONABLE: after a bold loss (-$1,354) keep the bold play (~8-9% pass; 1 MNQ grinding ~0.5%); if breached, reset $39 within 14 days (same static floor) instead of a new account (fresh ~36%). No code change (paper variants already restart).

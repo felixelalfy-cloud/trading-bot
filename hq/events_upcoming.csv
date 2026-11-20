@@ -1,8 +1,4 @@
 date_ny,time_ny,event
-2026-11-19,07:00,Walmart earnings (pre-market)
-2026-11-19,08:30,US jobless claims + Philly Fed index (Nov)
-2026-11-19,10:00,Existing home sales + leading index
-2026-11-19,11:00,"Anthropic (ANT) first trade on Nasdaq, time not fixed (bot: no ANT trades days 1-2)"
 2026-11-20,09:30,Monthly options expiration (opex Friday)
 2026-11-20,09:45,S&P Global flash PMIs (Nov)
 2026-11-20,10:00,UMich consumer sentiment (final Nov)
