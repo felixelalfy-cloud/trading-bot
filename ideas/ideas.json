@@ -1,5 +1,5 @@
 {
-  "written_at": "2026-11-20T11:58:00-05:00",
+  "written_at": "2026-11-20T12:06:00-05:00",
   "ideas": [
     {
       "id": "mu0952",
@@ -14,16 +14,16 @@
       "reason": "[newsreact] global chip selloff day 4, MU -6%, below VWAP"
     },
     {
-      "id": "amd1152",
+      "id": "amd1206",
       "symbol": "AMD",
       "side": "sell",
       "entry_type": "market",
       "entry_price": 435.89,
-      "stop": 461.95,
-      "target": 383.78,
-      "risk_usd": 200,
+      "stop": 457.1,
+      "target": 393.5,
+      "risk_usd": 300,
       "valid_until": "13:30",
-      "reason": "[newsreact] short-seller report + chip rout, below VWAP"
+      "reason": "[newsreact] short-seller report + chip rout, below VWAP (resend: 1-share min)"
     }
   ],
   "cancel": []

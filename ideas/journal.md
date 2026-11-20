@@ -290,3 +290,4 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - NQ: 09:52 sell stop 26100 should have triggered (low 25646, target 25940 likely hit). New: sell limit 25900 (stop 26060, tgt 25580, $150) [trend], valid 14:00.
 - Open: MU short 1 (+$48). Day +$48.
 - Context: QQQ -2.6% from open, NQ 25667 vs VWAP 26072 (-404). Risk: "chip reversal like March 2020" headlines = sharp short-covering bounce possible. Data ~15 min delayed. Pre-cloned folder diverged again; used fresh clone.
+- 12:06 fix: amd1152 rejected (risk too small for 1 share). Resent as amd1206: stop 457.1 (above VWAP), tgt 393.5, base $300.

@@ -37,3 +37,4 @@ date,time_ny,symbol,side,entry,stop,target,tag,why_skipped
 2026-11-20,11:52,ARM,sell,157.2,165.33,140.93,newsreact,news-mover cap; sympathy
 2026-11-20,11:52,DELL,sell,279.26,295.03,247.71,newsreact,news-mover cap; AI-trade sympathy
 2026-11-20,11:52,AVGO,sell,310.52,318.69,294.19,rs,too many chip shorts; correlated with MU/AMD
+2026-11-20,11:52,AMD,sell,435.89,461.95,383.78,newsreact,bot rejected: risk too small for 1 share (resent as amd1206)
