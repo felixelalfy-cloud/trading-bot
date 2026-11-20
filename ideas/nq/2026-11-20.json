@@ -11,6 +11,18 @@
       "risk_usd": 200,
       "valid_until": "11:30",
       "reason": "[orb] break of OR low 26117 WITH the -1% gap, below VWAP 26202; AI selloff spreading"
+    },
+    {
+      "id": "nq1152a",
+      "written_at": "2026-11-20T11:58:00-05:00",
+      "side": "sell",
+      "entry_type": "limit",
+      "entry_price": 25900,
+      "stop": 26060,
+      "target": 25580,
+      "risk_usd": 150,
+      "valid_until": "14:00",
+      "reason": "[trend] sell a pullback toward VWAP/OR-low area; NQ -2.5% from open, 400 pts under VWAP, chip rout"
     }
   ]
 }

@@ -1,20 +1,20 @@
 {
  "date": "2026-11-20",
- "updated_utc": "2026-11-20 14:54",
+ "updated_utc": "2026-11-20 16:54",
  "X": 0.25,
- "X_data": 0.29,
- "S": 2.02,
- "news_mult": 0.75,
- "news_note": "AI/chip selloff spreads to Asia+Europe; ANT -10% day 2, INTU -10% on earnings; opex Fri",
- "event_risk": 0.4,
+ "X_data": 0.25,
+ "S": 3.3,
+ "news_mult": 0.5,
+ "news_note": "AI/chip rout day 6 after Huang exit from Nvidia; Fed hike odds high; Nasdaq -2.5% from open",
+ "event_risk": 0.55,
  "event_dir": "down",
- "event_note": "AI selloff momentum, ANT retreat, no scheduled event",
- "swing_mult": 0.6,
+ "event_note": "chip rout deepening into Fri opex + weekend; no scheduled event",
+ "swing_mult": 0.45,
  "swing_inverse": false,
  "components": {
-  "vxn_lvl": 3.31,
-  "semi_rel": 1.23,
-  "gap": 1.53
+  "vxn_lvl": 3.77,
+  "semi_rel": 2.13,
+  "gap": 4.0
  },
  "meaning": "size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction"
 }

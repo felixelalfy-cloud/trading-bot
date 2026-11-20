@@ -282,3 +282,11 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - No trade: AMAT (2nd chip short), CRWD (no own bad news), INTU (post-earnings crash, no longs), PYPL/GS -> shadow.csv. No Felix ideas in HQ.
 - NQ: sell stop 26100 (OR-low break WITH the -1% gap), stop 26180, tgt 25940, $200 [orb].
 - Context: QQQ ~flat from open (-0.9% vs close), NQ 26167 below VWAP 26202. Data ~15 min delayed. Pre-cloned folder diverged again; used fresh clone.
+
+### 2026-11-20 11:52 NY
+- X 0.25 (X_data 0.25, news 0.5: chip rout day 6 after Huang's exit from Nvidia, MU/AMD/ARM/ANET/DELL -10-12%, Fed hike odds ~94% on Polymarket). event_risk 0.55 down (rout deepening into opex + weekend). EVENT MODE: only shorts with the move. Swing mult 0.45, no inverse.
+- AMD: sell market, stop 461.95, target 383.78, base $200. [newsreact] short-seller report + chip rout, below VWAP (2nd news mover today).
+- No trade: ANET, ARM, DELL, AVGO (cap / sympathy / correlation) -> shadow.csv. No Felix ideas in HQ.
+- NQ: 09:52 sell stop 26100 should have triggered (low 25646, target 25940 likely hit). New: sell limit 25900 (stop 26060, tgt 25580, $150) [trend], valid 14:00.
+- Open: MU short 1 (+$48). Day +$48.
+- Context: QQQ -2.6% from open, NQ 25667 vs VWAP 26072 (-404). Risk: "chip reversal like March 2020" headlines = sharp short-covering bounce possible. Data ~15 min delayed. Pre-cloned folder diverged again; used fresh clone.
