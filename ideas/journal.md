@@ -291,3 +291,11 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - Open: MU short 1 (+$48). Day +$48.
 - Context: QQQ -2.6% from open, NQ 25667 vs VWAP 26072 (-404). Risk: "chip reversal like March 2020" headlines = sharp short-covering bounce possible. Data ~15 min delayed. Pre-cloned folder diverged again; used fresh clone.
 - 12:06 fix: amd1152 rejected (risk too small for 1 share). Resent as amd1206: stop 457.1 (above VWAP), tgt 393.5, base $300.
+
+### 2026-11-20 14:52 NY
+- X 0.25 (news 0.5: Nasdaq-100 -4.5%, worst day since 2020; chip rout day 6 - NVDA/AVGO/MU/AMD/ARM -12%, reported SEC probe on Nvidia, AMD short report; VIX 34; opex). event_risk 0.45 down (momentum into weekend, but no scheduled event and big short-covering bounce risk). No event mode. Swing mult 0.55, no inverse.
+- No new stock trade: news-mover cap (2) used, ~20 min to last entry on 15-min delayed data. NVDA/ARM/AVGO -> shadow.csv. No Felix ideas in HQ.
+- NQ: no new idea (NQ 25,410 is ~420 pts under VWAP 25,850, no level to lean on, late). 09:52 sell stop 26100 likely filled and hit target; 11:52 sell limit 25900 maybe not filled (fill script decides tonight).
+- Open: MU short 1 (+$55), AMD short 1 (+$7). Day +$62. Flatten 15:35.
+- Context: QQQ -4.5% vs close, SMH -9.5%, all below VWAP. Data ~15 min delayed.
+- DAY SUMMARY 20 Nov: Claude bot 2 trades, both [newsreact] shorts with the chip rout, but only 1 share each (X 0.25 x regime) -> day ~+$62. Claude total ~-$949 vs swing ~-$2,496. goal_10d: -$521 vs +$2,500 -> BEHIND, no sizing up. Lesson: direction was right all day, but size was so small that it barely mattered - X correctly cut size in high stress, the cost is tiny wins too. Alerts 5/6 right (MU, AMAT clear; AMD, DELL, ANET barely; INTU gap-fade long wrong). Running 48/95: news-momentum 16/24, gap-and-go 12/25, breakdown-20d 12/21, gap-fade 3/7, hour-momentum 5/15, breakout-20d 0/3. event_risk tally: 19 Nov 0.35 down -> QQQ -4.5% today = right (9/11). NQ eval attempt #2 day 2: 09:52 short likely a winner; final after the close. Pre-cloned folder diverged again; used fresh clone.
