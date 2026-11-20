@@ -98,6 +98,25 @@ def tag_policy(reason, now_t):
     return 1.0, None
 
 
+# 21 Nov 2026: WITH-THE-MOVE rule. Problem: X, the losing-streak brake and the regime all shrink size on stress days, and
+# they shrink BOTH directions. On 20 Nov (Nasdaq-100 -4.5%) the bot was short MU/AMD with the rout, right all day, but
+# $200 x X 0.25 x brake 0.5 = $25 risk = 1 share -> +$76. Losers on normal days ran at full size -> big red days, tiny green days.
+# X predicts move SIZE, not direction, and a wide stop already cuts the share count (qty = risk / stop distance),
+# so for news-thesis trades WITH the agent's event direction we floor X at 0.75 and skip the brake.
+# Live evidence: [news]/[newsreact] filled trades +4.6R (to 19 Nov) + MU +2.5R / AMD +0.4R on 20 Nov; event_dir right 9/11.
+# Hard limits unchanged ($2,000/trade, -$500 day stop, 2 losers/day, regime can still veto).
+WITH_MOVE_TAGS = {"news", "newsreact", "felix"}
+WITH_MOVE_MIN_EVENT, WITH_MOVE_X_FLOOR = 0.40, 0.75
+
+
+def with_move(reason, side, event_risk, event_dir):
+    """True if a news-thesis trade goes the same way as the agent's event call (e.g. short on a 'down' day)."""
+    m = re.match(r"\s*\[([A-Za-z_]+)\]", str(reason or ""))
+    tag = m.group(1).lower() if m else ""
+    want = {"down": "sell", "up": "buy"}.get(str(event_dir or "").lower())
+    return tag in WITH_MOVE_TAGS and want == side and float(event_risk or 0) >= WITH_MOVE_MIN_EVENT
+
+
 MAX_LOSERS_PER_DAY = 2        # no revenge trading
 GOAL_10D = 0.05               # +5% of the sleeve per 10 trading days
 X_DEFAULT = 0.75
@@ -378,10 +397,12 @@ def main():
 
     # risk multiplier X
     X, x_note = X_DEFAULT, "stale/missing -> default"
+    EV_RISK, EV_DIR = 0.0, ""
     try:
         rx = json.load(open(os.path.join(ROOT, "ideas", "risk_x.json")))
         if rx.get("date") == str(today):
             X, x_note = min(1.5, max(0.25, float(rx["X"]))), rx.get("news_note", "")
+            EV_RISK, EV_DIR = float(rx.get("event_risk", 0) or 0), str(rx.get("event_dir", "") or "")
     except Exception:
         pass
     log(f"Risk multiplier X = {X:.2f} ({x_note})")
@@ -671,10 +692,14 @@ def main():
                     tmult, twhy = tag_policy(raw.get("reason", ""), datetime.now(NY).time())
                     if twhy:
                         reject(twhy); continue
-                    risk_usd = min(risk_usd * X, MAX_RISK_PER_TRADE) * tmult
+                    wm = with_move(raw.get("reason", ""), side, EV_RISK, EV_DIR)
+                    x_use = max(X, WITH_MOVE_X_FLOOR) if wm else X
+                    risk_usd = min(risk_usd * x_use, MAX_RISK_PER_TRADE) * tmult
+                    if wm:
+                        log(f"{tag} WITH THE MOVE ({side} on a '{EV_DIR}' day, event_risk {EV_RISK:.2f}): X {X:.2f} -> {x_use:.2f}, no brake")
                     if tmult != 1.0:
                         log(f"{tag} setup size x{tmult} (per-setup rule 19 Nov)")
-                    if BRAKE_ON:
+                    if BRAKE_ON and not wm:
                         risk_usd *= STREAK_MULT
                     if REG["size_mult"] <= 0:
                         reject(f"regime {REG['mode']}: size 0 today"); continue
