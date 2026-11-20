@@ -1,8 +1,8 @@
 # Shadow score (skipped ideas, paper)
 
-_Updated 2026-11-19 00:19 UTC by tools/live_scorecard.py. Positive R = skipping COST money; negative = skipping SAVED money._
+_Updated 2026-11-20 00:19 UTC by tools/live_scorecard.py. Positive R = skipping COST money; negative = skipping SAVED money._
 
-Ideas: 20, scored 20, total +3.53R -> skipping cost 3.53R.
+Ideas: 29, scored 29, total +1.94R -> skipping cost 1.94R.
 
 | Day | Time | Symbol | Side | Tag | R | Exit | Why skipped |
 |---|---|---|---|---|---|---|---|
@@ -26,3 +26,12 @@ Ideas: 20, scored 20, total +3.53R -> skipping cost 3.53R.
 | 2026-11-18 | 14:52 | MSTR | sell | rs | +0.09 | 15:35 | same crypto theme as open COIN short; late |
 | 2026-11-18 | 14:52 | ADBE | sell | rs | -0.09 | 15:35 | 3rd software short next to CRM; late |
 | 2026-11-18 | 14:52 | CVX | sell | weak_S | -0.03 | 15:35 | oil theme |
+| 2026-11-19 | 09:52 | INTC | buy | newsreact | -0.89 | stop | mostly chip sympathy (Anthropic IPO) |
+| 2026-11-19 | 09:52 | CRWD | buy | newsreact | -0.74 | stop | sympathy with PANW beat |
+| 2026-11-19 | 09:52 | MU | buy | newsreact | -0.84 | stop | chip sympathy |
+| 2026-11-19 | 09:52 | AMAT | sell | gapfade_S | +1.82 | target | fading a gap on a strong chip day = against the move |
+| 2026-11-19 | 11:52 | UNH | sell | newsreact | -0.53 | 15:35 | 3rd down day, no clear new headline; news-mover cap (2) used |
+| 2026-11-19 | 11:52 | NKE | sell | newsreact | +0.24 | 15:35 | no own news (opinion pieces only) |
+| 2026-11-19 | 11:52 | RBLX | buy | newsreact | -1.08 | stop | sympathy with Take-Two, no own news; against falling market |
+| 2026-11-19 | 11:52 | AMD | sell | newsreact | +0.32 | 15:35 | sent as [rs] instead: news-mover cap 2/day used by PDD+PANW |
+| 2026-11-19 | 14:52 | AMD | sell | newsreact | +0.12 | 15:35 | already short AMD (amd1152); news-mover cap 2/day used; 20 min to last entry |
