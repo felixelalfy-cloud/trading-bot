@@ -1,67 +1,21 @@
 {
- "updated_ny": "2026-11-20 15:35",
- "market_open": true,
+ "updated_ny": "2026-11-20 16:23",
+ "market_open": false,
  "halted_today": false,
- "equity": 96328.6,
+ "equity": 96339.13,
  "claude_pnl_today": 75.77,
  "claude_pnl_total": -935.72,
- "swing_pnl_total": -2735.68,
- "claude_positions": [
-  {
-   "symbol": "AMD",
-   "qty": -1.0,
-   "avg": 436.38,
-   "price": 422.0282,
-   "pnl": 14.3518
-  },
-  {
-   "symbol": "MU",
-   "qty": -1.0,
-   "avg": 652.68,
-   "price": 591.26,
-   "pnl": 61.42
-  }
- ],
+ "swing_pnl_total": -2725.15,
+ "claude_positions": [],
  "swing_positions": [
   {
    "symbol": "BIL",
-   "qty": 187.0,
-   "value": 17128.265,
-   "pnl": 8.415
-  },
-  {
-   "symbol": "QQQ",
-   "qty": 24.0,
-   "value": 14628.0,
-   "pnl": -908.52
-  },
-  {
-   "symbol": "SPY",
-   "qty": 22.0,
-   "value": 15181.1,
-   "pnl": -871.019996
+   "qty": 525.0,
+   "value": 48087.375,
+   "pnl": 6.72525
   }
  ],
- "claude_open_orders": [
-  {
-   "symbol": "MU",
-   "side": "buy",
-   "type": "market",
-   "qty": 1.0,
-   "limit": 0.0,
-   "stop": 0.0,
-   "client_id": "06ec288a-a0e0-4c98-970b-2d96379c12a4"
-  },
-  {
-   "symbol": "AMD",
-   "side": "buy",
-   "type": "market",
-   "qty": 1.0,
-   "limit": 0.0,
-   "stop": 0.0,
-   "client_id": "16198f41-e626-4da6-a834-436015293173"
-  }
- ],
+ "claude_open_orders": [],
  "this_run": [],
  "risk_x": 0.25,
  "regime": {
@@ -72,7 +26,7 @@
   "reason": "10:07 check: no Fed decision or intraday event; Nasdaq opened ~-0.7 to -1.4% as chip/AI selloff spreads (Asia+Europe), ANT day 2 lower. Weak open only, X 0.25 already cuts size.",
   "halted_by_regime": false
  },
- "losers_today": 0,
+ "losers_today": null,
  "goal_10d": {
   "block_days": 10,
   "pnl": -507.54,
