@@ -1,13 +1,14 @@
 {
- "date": "2026-11-19",
- "written_ny": "2026-11-19 10:10",
- "mode": "event",
- "size_mult": 0.5,
+ "date": "2026-11-20",
+ "written_ny": "2026-11-20 10:10",
+ "mode": "normal",
+ "size_mult": 1.0,
  "plan_ok": true,
  "flatten": false,
- "reason": "10:07 check: largest IPO ever (Anthropic, ~$81B raised) first trade set ~10:00 NY, unfolding into 10:30 entry; Nasdaq open ~+1.6%, chips/AI up. Rule: giant IPO 10-12 NY -> x0.5, TREND-A on.",
+ "reason": "10:07 check: no Fed decision or intraday event; Nasdaq opened ~-0.7 to -1.4% as chip/AI selloff spreads (Asia+Europe), ANT day 2 lower. Weak open only, X 0.25 already cuts size.",
  "events": [
-  "Anthropic (ANT) first trade on Nasdaq ~10:00 NY (quote 9:50), may slip later"
+  "Monthly options expiry Fri 20 Nov (all day)",
+  "no FOMC decision, no scheduled intraday event"
  ],
  "meaning": "agent's event check: can only shrink size / switch TREND-A off / flatten; hard limits stay in claude_bot.py"
 }
