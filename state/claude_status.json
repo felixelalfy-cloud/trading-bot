@@ -1,45 +1,45 @@
 {
- "updated_ny": "2026-11-20 12:38",
+ "updated_ny": "2026-11-20 13:34",
  "market_open": true,
  "halted_today": false,
- "equity": 96778.02,
- "claude_pnl_today": 53.14,
- "claude_pnl_total": -958.35,
- "swing_pnl_total": -2263.63,
+ "equity": 96856.11,
+ "claude_pnl_today": 48.88,
+ "claude_pnl_total": -962.61,
+ "swing_pnl_total": -2181.28,
  "claude_positions": [
   {
    "symbol": "AMD",
    "qty": -1.0,
    "avg": 436.38,
-   "price": 431.9975,
-   "pnl": 4.3825
+   "price": 435.6601,
+   "pnl": 0.7199
   },
   {
    "symbol": "MU",
    "qty": -1.0,
    "avg": 652.68,
-   "price": 603.925,
-   "pnl": 48.755
+   "price": 604.519,
+   "pnl": 48.161
   }
  ],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 187.0,
-   "value": 17128.265,
-   "pnl": 8.415
+   "value": 17127.33,
+   "pnl": 7.48
   },
   {
    "symbol": "QQQ",
    "qty": 24.0,
-   "value": 14880.72,
-   "pnl": -655.8
+   "value": 14927.04,
+   "pnl": -609.48
   },
   {
    "symbol": "SPY",
    "qty": 22.0,
-   "value": 15400.44,
-   "pnl": -651.679996
+   "value": 15437.4,
+   "pnl": -614.719996
   }
  ],
  "claude_open_orders": [
@@ -75,7 +75,7 @@
  "losers_today": 0,
  "goal_10d": {
   "block_days": 10,
-  "pnl": -530.17,
+  "pnl": -534.43,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
