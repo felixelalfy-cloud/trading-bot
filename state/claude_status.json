@@ -1,56 +1,52 @@
 {
- "updated_ny": "2026-11-20 09:55",
+ "updated_ny": "2026-11-20 09:58",
  "market_open": true,
  "halted_today": false,
- "equity": 97568.81,
- "claude_pnl_today": 0.0,
- "claude_pnl_total": -1011.49,
- "swing_pnl_total": -1419.7,
- "claude_positions": [],
+ "equity": 97586.14,
+ "claude_pnl_today": -4.04,
+ "claude_pnl_total": -1015.53,
+ "swing_pnl_total": -1398.33,
+ "claude_positions": [
+  {
+   "symbol": "MU",
+   "qty": -1.0,
+   "avg": 652.68,
+   "price": 656.715,
+   "pnl": -4.035
+  }
+ ],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 187.0,
-   "value": 17128.265,
-   "pnl": 8.415
+   "value": 17127.7788,
+   "pnl": 7.9288
   },
   {
    "symbol": "QQQ",
    "qty": 24.0,
-   "value": 15374.4,
-   "pnl": -162.12
+   "value": 15383.4984,
+   "pnl": -153.0216
   },
   {
    "symbol": "SPY",
    "qty": 22.0,
-   "value": 15750.68,
-   "pnl": -301.439996
+   "value": 15763.44,
+   "pnl": -288.679996
   }
  ],
  "claude_open_orders": [
   {
    "symbol": "MU",
-   "side": "sell",
-   "type": "market",
+   "side": "buy",
+   "type": "limit",
    "qty": 1.0,
-   "limit": 0.0,
+   "limit": 593.5,
    "stop": 0.0,
-   "client_id": "claude-20261120-mu0952-s674.60-t593.50"
+   "client_id": "8096447c-1b18-484f-b468-331d782f9aaf"
   }
  ],
- "this_run": [
-  {
-   "id": "mu0952",
-   "symbol": "MU",
-   "status": "placed",
-   "qty": 1,
-   "side": "sell",
-   "entry": 653.12,
-   "stop": 674.6,
-   "target": 593.5,
-   "risk": 21
-  }
- ],
+ "this_run": [],
  "risk_x": 0.25,
  "regime": {
   "mode": "normal",
@@ -63,7 +59,7 @@
  "losers_today": 0,
  "goal_10d": {
   "block_days": 10,
-  "pnl": -583.31,
+  "pnl": -587.35,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
