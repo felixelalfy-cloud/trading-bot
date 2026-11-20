@@ -1,41 +1,17 @@
 {
-  "written_at": "2026-11-19T11:58:00-05:00",
+  "written_at": "2026-11-20T09:58:00-05:00",
   "ideas": [
     {
-      "id": "pdd0952",
-      "symbol": "PDD",
-      "side": "buy",
-      "entry_type": "market",
-      "entry_price": 87.09,
-      "stop": 84.53,
-      "target": 92.21,
-      "risk_usd": 250,
-      "valid_until": "11:30",
-      "reason": "[newsreact] Q3 earnings beat, +12%, above VWAP, new 20d high"
-    },
-    {
-      "id": "panw0952",
-      "symbol": "PANW",
-      "side": "buy",
-      "entry_type": "market",
-      "entry_price": 364.92,
-      "stop": 355.74,
-      "target": 383.29,
-      "risk_usd": 200,
-      "valid_until": "11:30",
-      "reason": "[newsreact] earnings beat, raised guide, $4.5B AI deal"
-    },
-    {
-      "id": "amd1152",
-      "symbol": "AMD",
+      "id": "mu0952",
+      "symbol": "MU",
       "side": "sell",
       "entry_type": "market",
-      "entry_price": 490.0,
-      "stop": 506.3,
-      "target": 457.0,
-      "risk_usd": 150,
-      "valid_until": "12:55",
-      "reason": "[rs] AMD reversed +2% open to -8%, RS -5.8 vs QQQ, below VWAP 504; chips sold on ANT debut"
+      "entry_price": 647.5,
+      "stop": 674.6,
+      "target": 593.5,
+      "risk_usd": 200,
+      "valid_until": "11:30",
+      "reason": "[newsreact] global chip selloff day 4, MU -6%, below VWAP"
     }
   ],
   "cancel": []

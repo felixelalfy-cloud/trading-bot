@@ -1,0 +1,16 @@
+{
+  "ideas": [
+    {
+      "id": "nq0952a",
+      "written_at": "2026-11-20T09:58:00-05:00",
+      "side": "sell",
+      "entry_type": "stop",
+      "entry_price": 26100,
+      "stop": 26180,
+      "target": 25940,
+      "risk_usd": 200,
+      "valid_until": "11:30",
+      "reason": "[orb] break of OR low 26117 WITH the -1% gap, below VWAP 26202; AI selloff spreading"
+    }
+  ]
+}
