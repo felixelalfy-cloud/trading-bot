@@ -20,3 +20,4 @@ jobs:
       - run: python tests/test_swing_twin.py
       - run: python tests/test_tag_policy.py
       - run: python tests/test_with_move.py
+      - run: python tests/test_plan_bars.py

@@ -1,8 +1,8 @@
 # Shadow score (skipped ideas, paper)
 
-_Updated 2026-11-20 00:19 UTC by tools/live_scorecard.py. Positive R = skipping COST money; negative = skipping SAVED money._
+_Updated 2026-11-21 00:18 UTC by tools/live_scorecard.py. Positive R = skipping COST money; negative = skipping SAVED money._
 
-Ideas: 29, scored 29, total +1.94R -> skipping cost 1.94R.
+Ideas: 42, scored 42, total +7.88R -> skipping cost 7.88R.
 
 | Day | Time | Symbol | Side | Tag | R | Exit | Why skipped |
 |---|---|---|---|---|---|---|---|
@@ -35,3 +35,16 @@ Ideas: 29, scored 29, total +1.94R -> skipping cost 1.94R.
 | 2026-11-19 | 11:52 | RBLX | buy | newsreact | -1.08 | stop | sympathy with Take-Two, no own news; against falling market |
 | 2026-11-19 | 11:52 | AMD | sell | newsreact | +0.32 | 15:35 | sent as [rs] instead: news-mover cap 2/day used by PDD+PANW |
 | 2026-11-19 | 14:52 | AMD | sell | newsreact | +0.12 | 15:35 | already short AMD (amd1152); news-mover cap 2/day used; 20 min to last entry |
+| 2026-11-20 | 09:52 | AMAT | sell | newsreact | +1.99 | 15:35 | 2nd chip short = too concentrated; headlines bullish |
+| 2026-11-20 | 09:52 | CRWD | sell | newsreact | +0.76 | 15:35 | no own bad news (headline says money flows in) |
+| 2026-11-20 | 09:52 | INTU | buy | gapfade_L | -0.93 | stop | earnings crash -10% premarket: no longs |
+| 2026-11-20 | 09:52 | PYPL | buy | gapfade_L | -1.11 | stop | against the selloff, no thesis |
+| 2026-11-20 | 09:52 | GS | sell | rs | +1.91 | 15:35 | near VWAP, not tech theme |
+| 2026-11-20 | 11:52 | ANET | sell | newsreact | +0.28 | 15:35 | news-mover cap (2/day used: MU, AMD); sympathy, no own news |
+| 2026-11-20 | 11:52 | ARM | sell | newsreact | +0.44 | 15:35 | news-mover cap; sympathy |
+| 2026-11-20 | 11:52 | DELL | sell | newsreact | +0.25 | 15:35 | news-mover cap; AI-trade sympathy |
+| 2026-11-20 | 11:52 | AVGO | sell | rs | +1.11 | 15:35 | too many chip shorts; correlated with MU/AMD |
+| 2026-11-20 | 11:52 | AMD | sell | newsreact | +0.52 | 15:35 | bot rejected: risk too small for 1 share (resent as amd1206) |
+| 2026-11-20 | 14:52 | NVDA | sell | newsreact | +0.19 | 15:35 | news-mover cap (2/day) used; 20 min to last entry with delayed data |
+| 2026-11-20 | 14:52 | ARM | sell | newsreact | +0.20 | 15:35 | news-mover cap used; late; sympathy not own news |
+| 2026-11-20 | 14:52 | AVGO | sell | newsreact | +0.32 | 15:35 | news-mover cap used; late |

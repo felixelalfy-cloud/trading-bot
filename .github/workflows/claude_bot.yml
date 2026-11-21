@@ -27,7 +27,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install alpaca-py
+      - run: pip install alpaca-py yfinance pandas
       - name: Run Claude bot
         env:
           ALPACA_KEY: ${{ secrets.ALPACA_KEY }}

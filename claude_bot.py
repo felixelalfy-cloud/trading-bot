@@ -140,6 +140,34 @@ PLAN_FROM, PLAN_UNTIL = dtime(10, 30), dtime(10, 50)   # GitHub runs drift; no e
 PLAN_MOVE, PLAN_MAX_CROSS, PLAN_STOP_ATR, PLAN_TGT_R = 0.004, 2, 0.25, 2.0
 
 
+# 21 Nov 2026: the VWAP-cross count was taken from IEX bars. IEX is ~2-3% of US volume, so its VWAP is noisy and the
+# cross count drifts. 20 Nov: IEX 4 crosses -> skipped; full-volume (yfinance) 2 crosses -> SHORT that hit the 2R target.
+# 12-20 Nov: same decision on 6 of 7 days, the 1 flip cost +2R. Use full-volume bars when complete, IEX only as fallback.
+def pick_plan_bars(full, iex, last_bar=dtime(10, 25), min_bars=12):
+    """Return (bars, source). full = yfinance 5-min QQQ bars for today (lowercase cols, NY index) or None."""
+    try:
+        if full is not None and len(full) >= min_bars and full.index[-1].time() == last_bar:
+            return full, "full volume (yfinance)"
+    except Exception:
+        pass
+    return iex, "IEX (fallback)"
+
+
+def full_volume_bars(sym, day):
+    """Today's 9:30-10:25 5-min bars with consolidated volume from yfinance, or None."""
+    try:
+        import yfinance as yf
+        x = yf.download(sym, period="5d", interval="5m", progress=False, auto_adjust=False, prepost=False)
+        if hasattr(x.columns, "levels"):
+            x.columns = [c[0] for c in x.columns]
+        x.index = x.index.tz_convert(NY)
+        x = x[[i.date() == day for i in x.index]].between_time("09:30", "10:25")
+        x.columns = [c.lower() for c in x.columns]
+        return x[["open", "high", "low", "close", "volume"]]
+    except Exception:
+        return None
+
+
 def trend_a_signal(bars, daily):
     """bars: 5-min bars 9:30-10:30 NY (open/high/low/close/volume), daily: >=10 prior daily bars.
     Returns (side 'buy'/'sell'/None, stop_pct, info dict)."""
@@ -289,8 +317,9 @@ def main():
             d = d[d.index < t0]
         except Exception as e:
             log(f"[plana] no data ({e})"); return None
+        b, src = pick_plan_bars(full_volume_bars(PLAN_SIGNAL, today), b)
         side, stop_pct, info = trend_a_signal(b, d)
-        log(f"[plana] TREND-A check {PLAN_SIGNAL}: {info}")
+        log(f"[plana] TREND-A check {PLAN_SIGNAL} [{src}]: {info}")
         if not side:
             return None
         px = price_of(PLAN_TRADE); s = 1 if side == "buy" else -1
