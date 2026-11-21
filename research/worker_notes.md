@@ -261,9 +261,20 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
   for TREND-A (no signal anyway, 5 crosses). NQ close 26,590 at the low; ATR10 649.
 - Coach stores (trainer/journal/eval days/critiques) still EMPTY.
 
-## 2. Open paths (ranked, 20 Nov)
+- 2026-11-21 (Sat, night): systems OK (all 20 Nov runs green: 17 bot, 6 swing, 2 HQ, tests, NQ log, eval forward; no Claude positions; MU winner mgmt worked: BE at 1R, trail, target raised to 4R).
+  BUG FOUND+FIXED: TREND-A counted VWAP crosses on IEX bars (2-3% of volume). 12-20 Nov IEX vs full-volume (yfinance): same decision 6/7 days; 20 Nov IEX 4 crosses -> skip,
+  full 2 -> SHORT that hit 2R (+$1,500 at $750 in regime_score). Now pick_plan_bars(): yfinance bars if 12 bars ending 10:25, else IEX. tests/test_plan_bars.py (5) in CI green; real-data run 16-20 Nov = scorer.
+  ORB 2nd try after a stop (research/worker/orb_second_try.py, NQ=F 5m 50 days): any side +0.05R n19 (total +25.5R -> +26.4R, worst day -1R -> -2R), opposite n3, same -0.07R n17 -> DEAD (one ORB trade/day).
+- SCORECARD 32 trades +5.53R / -$799 planned: news 5 +3.86R | newsreact 5 +2.34R | weak_S 13 -0.40R | rs 3 +0.19R | TREND-A 3 +0.26R | gapfade_S 1 -0.75R | gapfade_L 2 +0.03R.
+  No tag at 20 -> no size change. Real Claude last 20d -$936; swing total -$2,727 (lost ~$1.5k 20 Nov on IBS dip-buy). trend_a_last_60d 22 trades -1.35R -> x0.5 stays.
+- SHADOW 42 skips +7.88R. 09:52 skips 15 at +0.46R (passes the +0.3R bar) BUT only 4 days, falling week: skipped shorts +0.33R (n34), longs -0.42R (n8) = market beta.
+  NOT adopted; new bar: 09:52 skips over >= 10 different days.
+- regime agent: 5 days, effect $0. event_risk 19 Nov 0.35 down -> right. His eval Day 1 (20 Nov): ORB paper short stopped same bar (-$81/MNQ); no eval day logged in HQ.
+
+## 2. Open paths (ranked, 21 Nov)
 1. Live scorecard nightly (python3 tools/live_scorecard.py): first size decision when weak_S reaches 20 live trades (~2 weeks at current pace).
-1b. Shadow: skipped 09:52 ideas +4.8R in 1 day; at 40 scored skips decide 'take at half size' (rule above).
+1b. Shadow: 09:52 skips +0.46R n15 but 4 days only (beta) -> decide when they cover >= 10 days.
+1c. TREND-A data fix: check each day's log line shows [full volume (yfinance)]; if Yahoo is late at 10:30 and it falls back to IEX often, fetch at 10:31.
 2. weak_S time split: replica 09:55 +0.22R vs 11:55 -0.03R (60 days), live says opposite -> decide at 20+ live trades per time slot.
 3. Winner rule: re-measure on real fills after 10+ trades that reached +1R (real stop-move lines in logs).
 4. IPO days 3-5 (Anthropic from 21 Nov): day-1 close -> day-5 close median +4% but std 23% -> no setup, just watch; test a day-3 opening-range rule if n grows.
@@ -278,6 +289,7 @@ Claude bot: total -$428 (6 Nov -$85: ABNB gapfade_S -$78, ISRG weak_S ~-$7). Swi
 event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. 9 Nov 0.25 (CPI) -> CPI hot but NQ range normal (574 pts) -> OK. 10 Nov 0.35 (CoreWeave AMC, NVDA probe) -> NQ +~1% overnight -> too cautious (swing at x0.65). Running 2/3 (judge after 10+ days). X calls: 0.25 all day 6 Nov (no score yet; need rule for scoring X).
 
 ## 4. Usefulness log
+- 2026-11-21 (Sat): systems OK. ACTIONABLE: (1) BUG FIX - TREND-A skipped the 20 Nov +2R short because crosses were counted on IEX bars; now full-volume bars (test + real-data check). (2) ORB 2nd try after a stop = dead (+0.05R, doubles worst day) -> coach row. (3) Shadow bar passed formally but rejected as beta, new bar set. Changed approach vs 20 Nov: compared bot decisions vs scorer (found the bug).
 - 2026-11-20 (Fri): systems OK (all 19 Nov runs green; no Claude positions). Eval BOUGHT 19 Nov (2 accounts) -> Day 1 today. ACTIONABLE: (1) 10-yr check of his ORB rule: VWAP filter is a no-op, gap filter not confirmed with the 40-pt cap, recent +0.65R = regime (high-vol analog ~0R) -> no filter; (2) size: 2-3 MNQ too small (3 MNQ pass 41%/6% vs 6 MNQ 92%/24%, recent/10-yr) -> told him 5-6 MNQ. No bot code change (no tag at 20). Changed approach vs 19 Nov (did a research cell).
 - 2026-11-19 (Thu): systems: 1 swing run crashed (twin runs traded the same second) -> FIXED with fixed daily order ids + test + CI + dry run. ACTIONABLE: fix; HQ events list now from a calendar file. No size change (no tag at 20). Research light this run (scorecard+news). Next run must do a research cell (shadow 09:52 skips or weak_S time split).
 - 2026-11-18 (Wed): systems OK (all 17 Nov runs green incl. 4 bot-test runs; no Claude positions overnight; winner management ran once, no errors). ACTIONABLE: (1) new live scorecard + shadow scoring tools (no tag at 20 trades yet -> no size change); (2) 17 Nov winner rule confirmed on 60 days of recent data (+0.02R, best days +20%, same losses); (3) IPO guard added (no trades on IPO days 1-2; day-1 median -3%, n51) before Anthropic lists 19 Nov.
