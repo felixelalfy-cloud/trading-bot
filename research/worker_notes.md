@@ -271,6 +271,13 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
   NOT adopted; new bar: 09:52 skips over >= 10 different days.
 - regime agent: 5 days, effect $0. event_risk 19 Nov 0.35 down -> right. His eval Day 1 (20 Nov): ORB paper short stopped same bar (-$81/MNQ); no eval day logged in HQ.
 
+22 Nov 2026 night (Sun) - ORB 30 by situation (research/worker/orb_cond.py 10-yr, orb_cond_recent.py last 60d; ~16 cells):
+- 10-yr all -0.26R (n2372); high vol q5 +0.00R (n475). Thanksgiving week +0.05R (n35; 15-20 +0.38, 21-25 -0.35) = noise. Half days ~0R (n73).
+- After 5-day NQ <= -6%: -0.41R (n58, both halves). After prev day <= -3%: -0.42R (n65, both halves); in high vol -0.33R (n48).
+  BUT prev <= -2% in high vol +0.06R (n88), <= -1.5% -0.05R -> not monotonic = threshold noise. Recent 60d: after prev <= -1% -0.14R (n9) vs +0.77R (n31).
+  => DEAD as a filter (no skip/half-size rule). Coaching only: no size-up after crash days. No change to his eval rule.
+- Weekend: no bot runs, no positions, scorecard unchanged (32 trades, weak_S 13, no tag at 20).
+
 ## 2. Open paths (ranked, 21 Nov)
 1. Live scorecard nightly (python3 tools/live_scorecard.py): first size decision when weak_S reaches 20 live trades (~2 weeks at current pace).
 1b. Shadow: 09:52 skips +0.46R n15 but 4 days only (beta) -> decide when they cover >= 10 days.
@@ -289,6 +296,7 @@ Claude bot: total -$428 (6 Nov -$85: ABNB gapfade_S -$78, ISRG weak_S ~-$7). Swi
 event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. 9 Nov 0.25 (CPI) -> CPI hot but NQ range normal (574 pts) -> OK. 10 Nov 0.35 (CoreWeave AMC, NVDA probe) -> NQ +~1% overnight -> too cautious (swing at x0.65). Running 2/3 (judge after 10+ days). X calls: 0.25 all day 6 Nov (no score yet; need rule for scoring X).
 
 ## 4. Usefulness log
+- 2026-11-22 (Sun): systems OK (no runs since Fri 22:26 UTC except tests push, all green; 8/8 tests pass locally). No coach notes, no eval days logged (Day 1 still missing). ACTIONABLE (small): ORB after-crash / Thanksgiving-week split = no filter (non-monotonic) -> stop that path; Monday plan: normal size, avoid the 15:45 Berlin PMI spike inside the range. News brief + events refreshed (Nvidia CEO no-return, ~99% Dec hike odds, Wed 14:30 data cluster).
 - 2026-11-21 (Sat): systems OK. ACTIONABLE: (1) BUG FIX - TREND-A skipped the 20 Nov +2R short because crosses were counted on IEX bars; now full-volume bars (test + real-data check). (2) ORB 2nd try after a stop = dead (+0.05R, doubles worst day) -> coach row. (3) Shadow bar passed formally but rejected as beta, new bar set. Changed approach vs 20 Nov: compared bot decisions vs scorer (found the bug).
 - 2026-11-20 (Fri): systems OK (all 19 Nov runs green; no Claude positions). Eval BOUGHT 19 Nov (2 accounts) -> Day 1 today. ACTIONABLE: (1) 10-yr check of his ORB rule: VWAP filter is a no-op, gap filter not confirmed with the 40-pt cap, recent +0.65R = regime (high-vol analog ~0R) -> no filter; (2) size: 2-3 MNQ too small (3 MNQ pass 41%/6% vs 6 MNQ 92%/24%, recent/10-yr) -> told him 5-6 MNQ. No bot code change (no tag at 20). Changed approach vs 19 Nov (did a research cell).
 - 2026-11-19 (Thu): systems: 1 swing run crashed (twin runs traded the same second) -> FIXED with fixed daily order ids + test + CI + dry run. ACTIONABLE: fix; HQ events list now from a calendar file. No size change (no tag at 20). Research light this run (scorecard+news). Next run must do a research cell (shadow 09:52 skips or weak_S time split).
