@@ -215,8 +215,11 @@ def live():
                 json.dump(st, open(STATE, "w"), indent=1)
         except Exception as e:
             print("loop error:", e, flush=True)
-        if {"ORB30", "TREND11"} <= set(st["sent"]):
-            break
+        try:   # free extra: 1-min market alerts while this job runs anyway (the 30-min cron covers the rest of the day)
+            import market_alert
+            market_alert.main()
+        except Exception as e:
+            print("alert error:", e, flush=True)
         time.sleep(60)
     print("done", st, flush=True)
 
