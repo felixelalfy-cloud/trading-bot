@@ -312,3 +312,11 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - Eval signal: $600 risk (29/38 21-day passes vs 24/34 at $500); ORB with the overnight gap +0.38R (23 trades) vs against -0.12R (20) -> shown on the card, not used to skip (skipping lowered passes to 17/28).
 - 23 Nov: Polymarket test (37 Fed-decision events, 569 trading days Aug 2024-Nov 2026, net "hike minus cut" odds of the next meeting): same-day move vs QQQ corr -0.15 (hawkish = Nasdaq down), but NEXT-day corr +0.01 and after big hawkish jumps (>8 pts, n=42) QQQ rose +0.34% next day. => odds are priced in the same day, no edge for direction; use them only to know when a Fed/political event is close and how surprising an outcome would be.
 - 23 Nov: allocation changed to swing 70% / Claude 30% (Felix gave free choice): swing = 23 years of evidence, Claude bot = 4 weeks, unproven.
+
+### 2026-11-23 09:52 NY
+- X 0.33 (X_data 0.33, news 1.0: Huang reinstated as Nvidia CEO -> NVDA +30%, NQ gap +6.9% vs Fri, then -1.2% from open, below VWAP). event_risk 0.25 up: relief rally after chip crash, gap fading; no scheduled event. No event mode.
+- NVDA: buy market, stop 158.77, target 174.51, base $300. [newsreact] own news, above VWAP while market fades.
+- CRWD: sell market, stop 216.93, target 185.47, base $200. [newsreact] $43.9B Zscaler deal, -10%, below VWAP, new 20d low.
+- No trade: DELL/SMCI/TSM/ARM gap fades (sympathy, no own news), TSLA (at VWAP), TXN (no own news). In shadow.csv.
+- NQ: buy stop 26780 (stop 26600, tgt 27140, $360, 1 MNQ) [orb] only if it reclaims VWAP = with the gap.
+- Context: QQQ -1.9% from open after big gap up; data ~15 min delayed. Pre-cloned folder diverged again; used fresh clone.

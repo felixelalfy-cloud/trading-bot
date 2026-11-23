@@ -1,20 +1,20 @@
 {
- "date": "2026-11-20",
- "updated_utc": "2026-11-20 19:54",
- "X": 0.25,
- "X_data": 0.25,
- "S": 3.86,
- "news_mult": 0.5,
- "news_note": "Nasdaq-100 -4%, worst day since 2020: chip rout day 6 (NVDA/AVGO/MU/AMD -12%), Fed hike odds high, opex",
- "event_risk": 0.45,
- "event_dir": "down",
- "event_note": "rout momentum into weekend; no scheduled event, short-covering bounce risk",
- "swing_mult": 0.55,
+ "date": "2026-11-23",
+ "updated_utc": "2026-11-23 14:54",
+ "X": 0.33,
+ "X_data": 0.33,
+ "S": 1.91,
+ "news_mult": 1.0,
+ "news_note": "Huang reinstated as NVDA CEO: NVDA +30%, NQ gap +6.9% then fading",
+ "event_risk": 0.25,
+ "event_dir": "up",
+ "event_note": "relief rally after chip crash, but gap fading; no scheduled event",
+ "swing_mult": 0.75,
  "swing_inverse": false,
  "components": {
-  "vxn_lvl": 4.48,
-  "semi_rel": 2.31,
-  "gap": 4.78
+  "vxn_lvl": 1.04,
+  "semi_rel": -0.69,
+  "gap": 5.38
  },
  "meaning": "size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction"
 }

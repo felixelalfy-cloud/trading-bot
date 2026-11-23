@@ -1,0 +1,16 @@
+{
+  "ideas": [
+    {
+      "id": "nq0952a",
+      "written_at": "2026-11-23T09:58:00-05:00",
+      "side": "buy",
+      "entry_type": "stop",
+      "entry_price": 26780,
+      "stop": 26600,
+      "target": 27140,
+      "risk_usd": 360,
+      "valid_until": "11:30",
+      "reason": "[orb] gap +6.9% fading; buy only if NQ reclaims VWAP ~26700 (with the gap); 1 MNQ"
+    }
+  ]
+}
