@@ -334,3 +334,11 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - Fix 1: no inverse leg while the IBS boost is on. Backtest 2003-2026 QQQ: CAGR 26.3->26.8%, Sharpe 1.15->1.16, maxDD -29->-27%, better in both halves.
 - Fix 2: event veto now halves the boost instead of removing it (veto record 1-1; QQQ IBS<0.1 & day<-3% since 2010: next day +0.93%, n=31).
 - Eval signals: last 60 days ORB +0.09R (43% win), TREND -0.16R (32%) -> marked PAPER until a setup passes a multi-year test.
+
+### 2026-11-23 14:52 NY
+- X 0.25 (news 1.0: Huang back at Nvidia; QQQ +6.7%, SMH +14%, NQ +6.3% vs Fri but -0.6% from open, below VWAP 26,812, inside 26,450-27,137). event_risk 0.25 up (relief rally; PCE/GDP Wed, thin holiday week). No event mode. No Felix ideas.
+- No new stock trade: news cap used; INTC/GOOGL/META are sympathy moves; 14:52 too late with delayed data -> shadow.csv.
+- NQ: no idea (inside range, below VWAP, no clean side before 15:15).
+- Open: NVDA long 15 ~-$14, CRWD short 6 ~+$17; closes 15:35. Alert INTC news-momentum.
+- Context: Fri event_risk 0.45 down was WRONG (Mon +6.7% on surprise Huang return) - a single-person news shock nobody could time.
+- DAY SUMMARY: Claude bot ~+$3 (2 newsreact, flat-ish), total ~-$933 vs swing ~-$2,721. Alerts 2/5 right (NVDA, CRWD; DELL fade, MU/AMAT late longs wrong); running 50/100. goal_10d -$523 vs +$2,500 (BEHIND, no size-up). NQ CLAUDE eval day 2, -$162, room ~$1,838; 09:52 buy-stop 26,780 result tonight.
