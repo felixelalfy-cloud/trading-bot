@@ -112,12 +112,24 @@ def text(s, o, nq, now):
     return title, body
 
 
+def push(title, body, prio="high"):
+    """Phone push via ntfy (free app, no Claude tokens). Topic in env NTFY_TOPIC."""
+    topic = os.environ.get("NTFY_TOPIC")
+    if not topic:
+        return
+    short = body.replace("**", "").split("\n\nSkip it")[0][:900]
+    subprocess.run(["curl", "-s", "-m", "15", "-H", f"Title: {title[:200]}", "-H", f"Priority: {prio}",
+                    "-H", "Tags: chart_with_upwards_trend", "-d", short, f"https://ntfy.sh/{topic}"],
+                   check=False, capture_output=True)
+
+
 def notify(title, body):
     tok = os.environ.get("GH_TOKEN")
     repo = os.environ.get("GITHUB_REPOSITORY")
     print(title, "\n", body, flush=True)
     if tok and repo and os.environ.get("DRY_RUN", "").lower() != "true":
         subprocess.run(["gh", "api", "--silent", f"repos/{repo}/issues", "-f", f"title={title}", "-f", f"body={body}"], check=False)
+        push(title, body)
     os.makedirs(os.path.dirname(LOG), exist_ok=True)
     with open(LOG, "a") as fh:
         fh.write(f"\n### {title}\n{body}\n")
