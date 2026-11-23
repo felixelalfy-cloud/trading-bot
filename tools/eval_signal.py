@@ -107,7 +107,7 @@ def notify(title, body):
     repo = os.environ.get("GITHUB_REPOSITORY")
     print(title, "\n", body, flush=True)
     if tok and repo and os.environ.get("DRY_RUN", "").lower() != "true":
-        subprocess.run(["gh", "api", f"repos/{repo}/issues", "-f", f"title={title}", "-f", f"body={body}"], check=False)
+        subprocess.run(["gh", "api", "--silent", f"repos/{repo}/issues", "-f", f"title={title}", "-f", f"body={body}"], check=False)
     os.makedirs(os.path.dirname(LOG), exist_ok=True)
     with open(LOG, "a") as fh:
         fh.write(f"\n### {title}\n{body}\n")
