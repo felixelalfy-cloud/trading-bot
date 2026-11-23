@@ -38,7 +38,7 @@ from alpaca.data.enums import DataFeed, Adjustment
 
 NY = ZoneInfo("America/New_York")
 BOOST_VETO = 0.35   # 23 Nov 2026, see the event block
-SLEEVE = 0.50
+SLEEVE = 0.70   # 23 Nov 2026 (Felix: free choice): swing 70% / Claude 30%. Swing has 23y backtest (Sharpe 1.1); Claude bot unproven live (-$936 in 4 weeks).
 VOL_TARGET = 0.20
 IBS_ENTRY = 0.10
 MAX_TOTAL = 2.0

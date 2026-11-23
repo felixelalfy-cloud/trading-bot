@@ -59,7 +59,7 @@ from alpaca.data.enums import DataFeed
 NY = ZoneInfo("America/New_York")
 SWING_SYMBOLS = {"SPY", "QQQ", "SSO", "QLD", "BIL"}
 
-SLEEVE_SHARE = 0.50
+SLEEVE_SHARE = 0.30   # 23 Nov 2026: see swing_v3.py SLEEVE (70/30). Claude trades are sized by $ risk, so this only caps exposure.
 MAX_RISK_PER_TRADE = 2000     # 6 Nov 2026: doubled (Felix), scaled by X
 MAX_OPEN_RISK = 10000
 DAILY_LOSS_STOP = -500        # 17 Nov 2026: was -1500, never triggered before a single trade lost $750
