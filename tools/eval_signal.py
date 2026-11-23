@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 import numpy as np, pandas as pd
 
 NY = ZoneInfo("America/New_York")
-RISK_USD, PT_USD, FEE, MAX_C = 500, 2.0, 2.4, 10       # MNQ: $2/pt, ~$2.40 fees+slippage per contract round trip
+RISK_USD, PT_USD, FEE, MAX_C = 600, 2.0, 2.4, 10   # 23 Nov: $600 passed 29/38 21-day windows vs 24/34 at $500 (sim5, 49 days)       # MNQ: $2/pt, ~$2.40 fees+slippage per contract round trip
 MIN_PTS = 5
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG = os.path.join(ROOT, "logs", "eval_signal.md")
@@ -47,7 +47,7 @@ def contracts(pts):
     return max(0, min(MAX_C, n))
 
 
-def day_signals(g, rng_pct, now_t=None):
+def day_signals(g, rng_pct, now_t=None, prev_close=None):
     """g = one day's 5-min QQQ bars from 9:30 (only COMPLETED bars), rng_pct = 10-day average daily range in %.
     Returns signals that are already decided by now_t (None = whole day)."""
     out = []
@@ -65,7 +65,7 @@ def day_signals(g, rng_pct, now_t=None):
             e = float(g.open.iloc[i + 1]) if i + 1 < len(g) else c
             stop_pct = abs(e - mid) / e
             out.append(dict(setup="ORB30", bar=t[i], side=side, stop_pct=stop_pct, tgt_r=2.0,
-                            why=f"5-min close {c:.2f} {'above high' if side == 'BUY' else 'below low'} {hi if side == 'BUY' else lo:.2f} of 9:30-10:00"))
+                            why=f"5-min close {c:.2f} {'above high' if side == 'BUY' else 'below low'} {hi if side == 'BUY' else lo:.2f} of 9:30-10:00" + gap_note(side, g, prev_close)))
             break
     if "10:55" in t:
         k = t.index("10:55")
@@ -78,6 +78,16 @@ def day_signals(g, rng_pct, now_t=None):
         else:
             out.append(dict(setup="TREND11", bar="11:00", side=None, why=f"mixed: QQQ {c:.2f}, open {o:.2f}, VWAP {v:.2f} -> no trade"))
     return out
+
+
+def gap_note(side, g, prev_close):
+    # 23 Nov: last 49 days ORB WITH the overnight gap +0.38R/trade (23), AGAINST it -0.12R (20). Filtering lowered the
+    # 21-day pass rate (fewer trades), so it is shown as information, not used to skip.
+    if not prev_close:
+        return ""
+    gp = float(g.open.iloc[0]) / prev_close - 1
+    w = (gp > 0) == (side == "BUY")
+    return f" | gap {gp:+.2%}: {'WITH the gap (stronger, +0.38R avg)' if w else 'AGAINST the gap (weaker, -0.12R avg)'}"
 
 
 def to_order(s, nq):
@@ -130,6 +140,10 @@ def live():
     if st.get("date") != str(now.date()):
         st = {"date": str(now.date()), "sent": []}
     rng = ten_day_range()
+    try:
+        dd = yf_bars("QQQ", "10d", "1d"); prev_close = float(dd[dd.index.date < now.date()].close.iloc[-1])
+    except Exception:
+        prev_close = None
     start = dt.datetime.combine(now.date(), dt.time(10, 0, 30), NY)
     if now < start:
         print(f"waiting {(start - now).seconds / 60:.1f} min for 10:00 NY", flush=True)
@@ -141,7 +155,7 @@ def live():
             g = x[[i.date() == now.date() for i in x.index]].between_time("09:30", "15:55")
             g = g[g.index + pd.Timedelta(minutes=5) <= now]          # only completed 5-min bars
             nq = float(yf_bars("NQ=F", "1d", "1m").close.iloc[-1])
-            for s in day_signals(g, rng):
+            for s in day_signals(g, rng, prev_close=prev_close):
                 if s["setup"] in st["sent"]:
                     continue
                 o = to_order(s, nq) if s.get("side") else None
@@ -169,7 +183,8 @@ def replay(n):
         prior = d[d.index.date < day]
         rng = float(((prior.high - prior.low) / prior.close).tail(10).mean())
         p = float(nq[nq.index.date < day].close.iloc[-1])
-        for s in day_signals(g, rng):
+        pc = float(prior.close.iloc[-1])
+        for s in day_signals(g, rng, prev_close=pc):
             o = to_order(s, p) if s.get("side") else None
             print(day, s["setup"], s.get("side"), (f"{o['n']} MNQ stop {o['pts']} tgt {o['tgt']}" if o else "-"), "|", s["why"])
 
