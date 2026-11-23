@@ -278,6 +278,13 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
   => DEAD as a filter (no skip/half-size rule). Coaching only: no size-up after crash days. No change to his eval rule.
 - Weekend: no bot runs, no positions, scorecard unchanged (32 trades, weak_S 13, no tag at 20).
 
+23 Nov 2026 night (Mon 01:17) - ORB 30 EXITS (research/worker/orb_exits_recent.py 50 days, orb_exits_10y.py 10-yr; ~22 cells; total own+inherited ~675):
+- Recent NQ=F 5m 14 Sep-20 Nov (42 trades, stop first on same bar): 3R bracket held to 15:55 +24.5R (+0.58R/trade, halves +10.2/+14.4) | 3R closed at 11:30 NY (17:30 Berlin) +20.2R
+  | 2R +16.7R | 4R +32.1R (paired +0.18R se 0.13) | no target hold +58.6R (+0.81R se 0.61, best-5 days = +61R) | BE at +1R +20.5R hold / +13.3R with 11:30 exit | bot trail 4R +13.4R.
+- 10-yr check (n2372; high-vol q5 n475): all variants negative overall (-0.14..-0.28R). High vol: 3R hold +0.00R (best/tied) | 4R -0.00 | 2R -0.06 | BE -0.09 (t-1.8) | trail -0.07 | no target -0.12 | 11:30 exit -0.01.
+  => KEEP his 3R bracket, held. DEAD: breakeven move, trailing, no-target, 2R for the ORB. 4R and no-target win recently but fail the 10-yr high-vol check. Coach row added.
+- Weekend/Mon pre-open: no bot runs since Fri, all green. Coach stores still EMPTY (no eval days logged). Scorecard unchanged (32 trades; weak_S 13). NQ futures +~2% overnight.
+
 ## 2. Open paths (ranked, 21 Nov)
 1. Live scorecard nightly (python3 tools/live_scorecard.py): first size decision when weak_S reaches 20 live trades (~2 weeks at current pace).
 1b. Shadow: 09:52 skips +0.46R n15 but 4 days only (beta) -> decide when they cover >= 10 days.
@@ -286,7 +293,7 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
 3. Winner rule: re-measure on real fills after 10+ trades that reached +1R (real stop-move lines in logs).
 4. IPO days 3-5 (Anthropic from 21 Nov): day-1 close -> day-5 close median +4% but std 23% -> no setup, just watch; test a day-3 opening-range rule if n grows.
 5. Swing: forward-track MA200 version vs backtest weekly; check the 9 Nov jump in swing_pnl_total (-2,316 -> -95, looks like an accounting change, not a trade).
-6. HIS REAL EVAL (Day 1 = 20 Nov): score each logged day vs the ORB paper account; re-run orb_eval_size.py with his actual MNQ count.
+6. HIS REAL EVAL (Day 1 = 20 Nov; exits tested 23 Nov = keep 3R bracket): score each logged day vs the ORB paper account; re-run orb_eval_size.py with his actual MNQ count.
 6b. ORBG (gap-only ORB) forward account vs ORB: judge at 20 trades each; 10-yr check says no difference with the 40-pt cap.
 6c. Eval: bold paper variants v4b/v4p -> score at end of attempt.
 7. Re-test PM13:30 in May 2027.
@@ -296,6 +303,7 @@ Claude bot: total -$428 (6 Nov -$85: ABNB gapfade_S -$78, ISRG weak_S ~-$7). Swi
 event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. 9 Nov 0.25 (CPI) -> CPI hot but NQ range normal (574 pts) -> OK. 10 Nov 0.35 (CoreWeave AMC, NVDA probe) -> NQ +~1% overnight -> too cautious (swing at x0.65). Running 2/3 (judge after 10+ days). X calls: 0.25 all day 6 Nov (no score yet; need rule for scoring X).
 
 ## 4. Usefulness log
+- 2026-11-23 (Mon): systems OK (no runs since Fri, all green). ACTIONABLE: ORB exit grid on his real rule -> keep 3R OCO bracket untouched (BE move -0.27R/trade recent with 17:30 exit, -0.09R 10-yr high vol; early close at 17:30 -0.10R) -> coach row + news plan. No bot change (no tag at 20). Changed approach: exits instead of entry filters (entry filters were dead 3 runs in a row).
 - 2026-11-22 (Sun): systems OK (no runs since Fri 22:26 UTC except tests push, all green; 8/8 tests pass locally). No coach notes, no eval days logged (Day 1 still missing). ACTIONABLE (small): ORB after-crash / Thanksgiving-week split = no filter (non-monotonic) -> stop that path; Monday plan: normal size, avoid the 15:45 Berlin PMI spike inside the range. News brief + events refreshed (Nvidia CEO no-return, ~99% Dec hike odds, Wed 14:30 data cluster).
 - 2026-11-21 (Sat): systems OK. ACTIONABLE: (1) BUG FIX - TREND-A skipped the 20 Nov +2R short because crosses were counted on IEX bars; now full-volume bars (test + real-data check). (2) ORB 2nd try after a stop = dead (+0.05R, doubles worst day) -> coach row. (3) Shadow bar passed formally but rejected as beta, new bar set. Changed approach vs 20 Nov: compared bot decisions vs scorer (found the bug).
 - 2026-11-20 (Fri): systems OK (all 19 Nov runs green; no Claude positions). Eval BOUGHT 19 Nov (2 accounts) -> Day 1 today. ACTIONABLE: (1) 10-yr check of his ORB rule: VWAP filter is a no-op, gap filter not confirmed with the 40-pt cap, recent +0.65R = regime (high-vol analog ~0R) -> no filter; (2) size: 2-3 MNQ too small (3 MNQ pass 41%/6% vs 6 MNQ 92%/24%, recent/10-yr) -> told him 5-6 MNQ. No bot code change (no tag at 20). Changed approach vs 19 Nov (did a research cell).
