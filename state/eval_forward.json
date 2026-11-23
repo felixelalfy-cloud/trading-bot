@@ -15,7 +15,8 @@
    "2026-11-17",
    "2026-11-18",
    "2026-11-19",
-   "2026-11-20"
+   "2026-11-20",
+   "2026-11-23"
   ],
   "attempts": [
    {
@@ -100,134 +101,137 @@
     "log": [],
     "result": "PASS in 6 days",
     "end": "2026-11-09"
+   },
+   {
+    "no": 2,
+    "start": "2026-11-10",
+    "days": 10,
+    "bal": 51804.79999999999,
+    "peak": 52356.799999999996,
+    "best": 1425.6,
+    "trades": [
+     {
+      "date": "2026-11-10",
+      "id": "ORB",
+      "side": "LONG",
+      "mnq": 6,
+      "t_in": "10:05",
+      "t_out": "10:05",
+      "entry": 28048.0,
+      "exit": 28007.5,
+      "pts": -40.5,
+      "pnl": -494.4,
+      "why": "stop",
+      "reason": "ORB rule"
+     },
+     {
+      "date": "2026-11-11",
+      "id": "ORB",
+      "side": "LONG",
+      "mnq": 6,
+      "t_in": "10:45",
+      "t_out": "10:55",
+      "entry": 28428.0,
+      "exit": 28547.5,
+      "pts": 119.5,
+      "pnl": 1425.6,
+      "why": "target",
+      "reason": "ORB rule"
+     },
+     {
+      "date": "2026-11-12",
+      "id": "ORB",
+      "side": "LONG",
+      "mnq": 6,
+      "t_in": "10:55",
+      "t_out": "11:05",
+      "entry": 28450.5,
+      "exit": 28570.0,
+      "pts": 119.5,
+      "pnl": 1425.6,
+      "why": "target",
+      "reason": "ORB rule"
+     },
+     {
+      "date": "2026-11-13",
+      "id": "ORB",
+      "side": "SHORT",
+      "mnq": 6,
+      "t_in": "10:05",
+      "t_out": "10:05",
+      "entry": 27964.75,
+      "exit": 28005.25,
+      "pts": -40.5,
+      "pnl": -494.4,
+      "why": "stop",
+      "reason": "ORB rule"
+     },
+     {
+      "date": "2026-11-16",
+      "id": "ORB",
+      "side": "SHORT",
+      "mnq": 6,
+      "t_in": "10:05",
+      "t_out": "10:45",
+      "entry": 27437.0,
+      "exit": 27477.5,
+      "pts": -40.5,
+      "pnl": -494.4,
+      "why": "stop",
+      "reason": "ORB rule"
+     },
+     {
+      "date": "2026-11-17",
+      "id": "ORB",
+      "side": "SHORT",
+      "mnq": 6,
+      "t_in": "10:10",
+      "t_out": "10:10",
+      "entry": 27172.25,
+      "exit": 27212.75,
+      "pts": -40.5,
+      "pnl": -494.4,
+      "why": "stop",
+      "reason": "ORB rule"
+     },
+     {
+      "date": "2026-11-19",
+      "id": "ORB",
+      "side": "SHORT",
+      "mnq": 6,
+      "t_in": "10:15",
+      "t_out": "10:20",
+      "entry": 27564.25,
+      "exit": 27444.75,
+      "pts": 119.5,
+      "pnl": 1425.6,
+      "why": "target",
+      "reason": "ORB rule"
+     },
+     {
+      "date": "2026-11-20",
+      "id": "ORB",
+      "side": "SHORT",
+      "mnq": 6,
+      "t_in": "10:20",
+      "t_out": "10:20",
+      "entry": 26061.75,
+      "exit": 26102.25,
+      "pts": -40.5,
+      "pnl": -494.4,
+      "why": "stop",
+      "reason": "ORB rule"
+     }
+    ],
+    "log": [],
+    "result": "FAIL: 10 days over, profit $1,805",
+    "end": "2026-11-23"
    }
   ],
-  "cur": {
-   "no": 2,
-   "start": "2026-11-10",
-   "days": 9,
-   "bal": 51804.79999999999,
-   "peak": 52356.799999999996,
-   "best": 1425.6,
-   "trades": [
-    {
-     "date": "2026-11-10",
-     "id": "ORB",
-     "side": "LONG",
-     "mnq": 6,
-     "t_in": "10:05",
-     "t_out": "10:05",
-     "entry": 28048.0,
-     "exit": 28007.5,
-     "pts": -40.5,
-     "pnl": -494.4,
-     "why": "stop",
-     "reason": "ORB rule"
-    },
-    {
-     "date": "2026-11-11",
-     "id": "ORB",
-     "side": "LONG",
-     "mnq": 6,
-     "t_in": "10:45",
-     "t_out": "10:55",
-     "entry": 28428.0,
-     "exit": 28547.5,
-     "pts": 119.5,
-     "pnl": 1425.6,
-     "why": "target",
-     "reason": "ORB rule"
-    },
-    {
-     "date": "2026-11-12",
-     "id": "ORB",
-     "side": "LONG",
-     "mnq": 6,
-     "t_in": "10:55",
-     "t_out": "11:05",
-     "entry": 28450.5,
-     "exit": 28570.0,
-     "pts": 119.5,
-     "pnl": 1425.6,
-     "why": "target",
-     "reason": "ORB rule"
-    },
-    {
-     "date": "2026-11-13",
-     "id": "ORB",
-     "side": "SHORT",
-     "mnq": 6,
-     "t_in": "10:05",
-     "t_out": "10:05",
-     "entry": 27964.75,
-     "exit": 28005.25,
-     "pts": -40.5,
-     "pnl": -494.4,
-     "why": "stop",
-     "reason": "ORB rule"
-    },
-    {
-     "date": "2026-11-16",
-     "id": "ORB",
-     "side": "SHORT",
-     "mnq": 6,
-     "t_in": "10:05",
-     "t_out": "10:45",
-     "entry": 27437.0,
-     "exit": 27477.5,
-     "pts": -40.5,
-     "pnl": -494.4,
-     "why": "stop",
-     "reason": "ORB rule"
-    },
-    {
-     "date": "2026-11-17",
-     "id": "ORB",
-     "side": "SHORT",
-     "mnq": 6,
-     "t_in": "10:10",
-     "t_out": "10:10",
-     "entry": 27172.25,
-     "exit": 27212.75,
-     "pts": -40.5,
-     "pnl": -494.4,
-     "why": "stop",
-     "reason": "ORB rule"
-    },
-    {
-     "date": "2026-11-19",
-     "id": "ORB",
-     "side": "SHORT",
-     "mnq": 6,
-     "t_in": "10:15",
-     "t_out": "10:20",
-     "entry": 27564.25,
-     "exit": 27444.75,
-     "pts": 119.5,
-     "pnl": 1425.6,
-     "why": "target",
-     "reason": "ORB rule"
-    },
-    {
-     "date": "2026-11-20",
-     "id": "ORB",
-     "side": "SHORT",
-     "mnq": 6,
-     "t_in": "10:20",
-     "t_out": "10:20",
-     "entry": 26061.75,
-     "exit": 26102.25,
-     "pts": -40.5,
-     "pnl": -494.4,
-     "why": "stop",
-     "reason": "ORB rule"
-    }
-   ],
-   "log": []
-  },
+  "cur": null,
   "cost": 247,
   "passes": 1,
-  "fails": 0
+  "fails": 1
  },
  "TREND": {
   "done_days": [
@@ -245,7 +249,8 @@
    "2026-11-17",
    "2026-11-18",
    "2026-11-19",
-   "2026-11-20"
+   "2026-11-20",
+   "2026-11-23"
   ],
   "attempts": [
    {
@@ -312,7 +317,7 @@
   "cur": {
    "no": 2,
    "start": "2026-11-16",
-   "days": 5,
+   "days": 6,
    "bal": 51608.425,
    "peak": 51608.425,
    "best": 1942.0500000000059,
@@ -393,7 +398,8 @@
    "2026-11-17",
    "2026-11-18",
    "2026-11-19",
-   "2026-11-20"
+   "2026-11-20",
+   "2026-11-23"
   ],
   "attempts": [
    {
@@ -571,8 +577,8 @@
   "cur": {
    "no": 2,
    "start": "2026-11-19",
-   "days": 2,
-   "bal": 49837.6,
+   "days": 3,
+   "bal": 49832.7,
    "peak": 50000,
    "best": 0.0,
    "trades": [
@@ -589,29 +595,45 @@
      "pnl": -162.4,
      "why": "stop",
      "reason": "[orb] break of OR low 26117 WITH the -1% gap, below VWAP 26202; AI selloff spreading"
+    },
+    {
+     "date": "2026-11-23",
+     "id": "nq0952a",
+     "side": "LONG",
+     "mnq": 1,
+     "t_in": "10:00",
+     "t_out": "15:55",
+     "entry": 26780.25,
+     "exit": 26778.5,
+     "pts": -1.75,
+     "pnl": -4.9,
+     "why": "15:55 close",
+     "reason": "[orb] gap +6.9% fading; buy only if NQ reclaims VWAP ~26700 (with the gap); 1 MNQ"
     }
    ],
    "log": [
     "2026-11-19 nq0952a: not filled",
     "2026-11-19 nq1152a: not filled",
-    "2026-11-20 nq1152a: same direction as an earlier stop-out today -> skipped"
+    "2026-11-20 nq1152a: same direction as an earlier stop-out today -> skipped",
+    "2026-11-23 nq0952a: risk $360 < 1 MNQ ($362) -> rounded up to 1 MNQ"
    ]
   },
   "cost": 98,
   "passes": 0,
   "fails": 1
  },
- "updated": "2026-11-20T17:26-05:00",
+ "updated": "2026-11-23T17:30-05:00",
  "ORBG": {
   "done_days": [
    "2026-11-19",
-   "2026-11-20"
+   "2026-11-20",
+   "2026-11-23"
   ],
   "attempts": [],
   "cur": {
    "no": 1,
    "start": "2026-11-19",
-   "days": 2,
+   "days": 3,
    "bal": 49505.6,
    "peak": 50000,
    "best": 0.0,

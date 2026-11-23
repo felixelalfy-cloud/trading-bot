@@ -1,8 +1,8 @@
 {
- "updated_utc": "2026-11-20 22:26",
+ "updated_utc": "2026-11-23 22:30",
  "first": "2026-11-16",
- "days": 5,
- "days_with_call": 5,
+ "days": 6,
+ "days_with_call": 6,
  "days_agent_changed_result": 0,
  "baseline_usd": 750,
  "agent_usd": 750,
@@ -10,9 +10,9 @@
  "verdict": "too early (<20 days)",
  "claude_bot_by_mode": {
   "normal": {
-   "days": 4,
-   "usd": -160,
-   "avg": -40
+   "days": 5,
+   "usd": -157,
+   "avg": -31
   },
   "event": {
    "days": 1,
@@ -94,6 +94,20 @@
    "effect_usd": 0,
    "day_mode": "normal",
    "claude_bot_usd": 75.77
+  },
+  {
+   "day": "2026-11-23",
+   "mode": "normal",
+   "size": 1.0,
+   "plan_on": true,
+   "reason": "10:07 check: no Fed decision or intraday event. NVDA +30% after board reinstated Huang (news settled pre-open); NQ gap ~+6.8% fading. Big gap only, PPI pre-open; X 0.33 already cuts size.",
+   "signal": "none",
+   "note": "3 VWAP crosses",
+   "base_usd": 0,
+   "agent_usd": 0,
+   "effect_usd": 0,
+   "day_mode": "normal",
+   "claude_bot_usd": 2.91
   }
  ]
 }
