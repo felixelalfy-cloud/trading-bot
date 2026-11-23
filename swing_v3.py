@@ -37,6 +37,7 @@ from alpaca.data.timeframe import TimeFrame, TimeFrameUnit
 from alpaca.data.enums import DataFeed, Adjustment
 
 NY = ZoneInfo("America/New_York")
+BOOST_VETO = 0.35   # 23 Nov 2026, see the event block
 SLEEVE = 0.50
 VOL_TARGET = 0.20
 IBS_ENTRY = 0.10
@@ -166,7 +167,7 @@ def main():
         below20 = price < float(d["close"].tail(20).mean())
         log(f"{sym} {price:.2f} | day H/L {hi:.2f}/{lo:.2f} | IBS today {ibs_today:.2f} | 20d vol {vol*100:.1f}% -> core {core:.2f}"
             f" | IBS boost {'ON since ' + str(since) if on else 'off'} -> {total:.2f}x")
-        sig[sym] = dict(price=price, total=total, switched=(on != on_yday), below20=below20)
+        sig[sym] = dict(price=price, total=total, switched=(on != on_yday), below20=below20, boost=on, core=core)
 
     # ---- 6 Nov 2026: swing-only risk variable X_swing + inverse (short) leg -------------------------------
     # S = stress at the close = mean of z-scores (last 252 days) of: VXN level, chips weaker than QQQ over
@@ -201,12 +202,12 @@ def main():
     # ---- 6 Nov 2026 (Felix): EVENT RISK from Claude's news judgment (ideas/risk_x.json, set by the market watch,
     # incl. Polymarket/Kalshi odds). exposure x (1 - event_risk); swing_inverse -> SHORT 0.5 sleeve.
     # Judgment-based: can't be backtested, it is logged in logs/risk_x_log.csv and judged forward.
-    ev, ev_inv, ev_note = 0.0, False, ""
+    ev, ev_inv, ev_note, ev_dir = 0.0, False, "", "down"
     try:
         import json as _j
         rx = _j.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ideas", "risk_x.json")))
         if rx.get("date") == str(today):
-            ev = min(1.0, max(0.0, float(rx.get("event_risk", 0.0)))); ev_inv = bool(rx.get("swing_inverse")); ev_note = rx.get("event_note", "")
+            ev = min(1.0, max(0.0, float(rx.get("event_risk", 0.0)))); ev_inv = bool(rx.get("swing_inverse")); ev_note = rx.get("event_note", ""); ev_dir = str(rx.get("event_dir", "down"))
     except Exception:
         pass
     if S_sw is not None:
@@ -217,6 +218,15 @@ def main():
             inv = -0.5 if (S_sw > 1.5 and sig[sym]["below20"] and t < 1.0) else 0.0
             if inv: log(f"{sym}: INVERSE LEG -0.5 (stressed + below 20-day avg)")
             sig[sym]["total"] = max(-1.0, min(MAX_TOTAL, t + inv))
+    # 23 Nov 2026: NO DIP-BUY INTO A CALLED SELL-OFF. The IBS boost buys +1x after a close at the day's low. On 19 Nov it bought
+    # ~$30k QQQ/SPY while Claude's event call was 'down 0.35'; QQQ fell -5.7% next day (~-$1.5k). Rule: event_risk >= 0.35 with
+    # direction down -> no NEW boost and an open boost is dropped (core stays). Not backtestable (judgment input); the event
+    # call was right 9 of 11 days (logs/regime_score, journal). Forward-tracked in the swing log.
+    if ev >= BOOST_VETO and ev_dir == "down":
+        for sym in SYMS:
+            if sig[sym]["boost"]:
+                sig[sym]["total"] = max(-1.0, sig[sym]["total"] - 1.0 * (0.5 if (S_sw is not None and S_sw > 2.0) else 1.0))
+                log(f"{sym}: IBS boost VETOED (event_risk {ev:.2f} down) -> {sig[sym]['total']:.2f}x")
     if ev > 0:
         for sym in SYMS:
             sig[sym]["total"] = -0.5 if ev_inv else sig[sym]["total"] * (1 - ev)
