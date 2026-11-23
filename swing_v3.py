@@ -215,7 +215,10 @@ def main():
         log(f"X_swing: S={S_sw:.2f} ({', '.join(f'{k} {v:+.2f}' for k, v in s_parts.items())}) -> gate x{x_gate}")
         for sym in SYMS:
             t = sig[sym]["total"] * x_gate
-            inv = -0.5 if (S_sw > 1.5 and sig[sym]["below20"] and t < 1.0) else 0.0
+            # 23 Nov 2026: no inverse leg while the IBS boost is on (20 Nov: boost 1x x gate 0.5 - inverse 0.5 = 0 -> sold
+            # everything at the Friday low, missed +6.7% on Monday). Backtest 2003-2026 (/tmp/swbt.py, journal): CAGR 26.3->26.8%,
+            # Sharpe 1.15->1.16, maxDD -29->-27%; better in 2003-13 and 2014-26.
+            inv = -0.5 if (S_sw > 1.5 and sig[sym]["below20"] and t < 1.0 and not sig[sym]["boost"]) else 0.0
             if inv: log(f"{sym}: INVERSE LEG -0.5 (stressed + below 20-day avg)")
             sig[sym]["total"] = max(-1.0, min(MAX_TOTAL, t + inv))
     # 23 Nov 2026: NO DIP-BUY INTO A CALLED SELL-OFF. The IBS boost buys +1x after a close at the day's low. On 19 Nov it bought
@@ -225,7 +228,9 @@ def main():
     if ev >= BOOST_VETO and ev_dir == "down":
         for sym in SYMS:
             if sig[sym]["boost"]:
-                sig[sym]["total"] = max(-1.0, sig[sym]["total"] - 1.0 * (0.5 if (S_sw is not None and S_sw > 2.0) else 1.0))
+                # 23 Nov evening: veto record is 1-1 (right 19 Nov, wrong 20 Nov: +6.7% rebound) and capitulation closes are the
+                # best IBS trades in history (QQQ IBS<0.1 & day<-3% since 2010: next day +0.93%, n=31) -> only HALVE the boost.
+                sig[sym]["total"] = max(-1.0, sig[sym]["total"] - 0.5 * (0.5 if (S_sw is not None and S_sw > 2.0) else 1.0))
                 log(f"{sym}: IBS boost VETOED (event_risk {ev:.2f} down) -> {sig[sym]['total']:.2f}x")
     if ev > 0:
         for sym in SYMS:

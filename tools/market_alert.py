@@ -13,7 +13,7 @@ def push(title, msg):
     t = os.environ.get("NTFY_TOPIC")
     print(title, "|", msg)
     if t:
-        subprocess.run(["curl", "-s", "-m", "15", "-H", f"Title: {title}", "-H", "Priority: default", "-d", msg,
+        subprocess.run(["curl", "-s", "-m", "15", "-H", f"Title: {title}", "-H", "Priority: default", "-H", "Click: https://claude.ai/artifact/4YfrTBxwsAJfVjS9tQo8xu#inbox", "-d", msg,
                         f"https://ntfy.sh/{t}"], check=False, capture_output=True)
 
 

@@ -327,3 +327,10 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - NQ: no new idea. Price inside the opening range, below VWAP; a short below 26,450 would be against the gap. 09:52 buy stop 26780 may have filled and been stopped (fill script decides tonight).
 - Open: NVDA long 15 (~flat, just under VWAP 166), CRWD short 6 (in profit, below VWAP 208.6). Day ~+$27 at 11:28.
 - Alerts: MU news-momentum long, AMAT hour-momentum long. Data ~15 min delayed; pre-cloned folder diverged again, used fresh clone.
+
+## 23 Nov 2026 evening - Monday +6.7% rebound review
+- Swing held only BIL on Monday: at Friday's close IBS boost 1x x gate 0.5 - inverse leg 0.5 = 0, event risk 0.45 -> sold all at the low.
+  Skill or market? Neither bot read the day: Claude bot +$5 at X 0.25 (no beta, no alpha); swing missed ~+$3k.
+- Fix 1: no inverse leg while the IBS boost is on. Backtest 2003-2026 QQQ: CAGR 26.3->26.8%, Sharpe 1.15->1.16, maxDD -29->-27%, better in both halves.
+- Fix 2: event veto now halves the boost instead of removing it (veto record 1-1; QQQ IBS<0.1 & day<-3% since 2010: next day +0.93%, n=31).
+- Eval signals: last 60 days ORB +0.09R (43% win), TREND -0.16R (32%) -> marked PAPER until a setup passes a multi-year test.

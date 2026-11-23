@@ -120,7 +120,7 @@ def push(title, body, prio="high"):
         return
     short = body.replace("**", "").split("\n\nSkip it")[0][:900]
     subprocess.run(["curl", "-s", "-m", "15", "-H", f"Title: {title[:200]}", "-H", f"Priority: {prio}",
-                    "-H", "Tags: chart_with_upwards_trend", "-d", short, f"https://ntfy.sh/{topic}"],
+                    "-H", "Tags: chart_with_upwards_trend", "-H", "Click: https://claude.ai/artifact/4YfrTBxwsAJfVjS9tQo8xu#signals", "-d", short, f"https://ntfy.sh/{topic}"],
                    check=False, capture_output=True)
 
 
