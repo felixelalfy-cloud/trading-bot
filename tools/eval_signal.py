@@ -102,7 +102,8 @@ def to_order(s, nq):
 def text(s, o, nq, now):
     if s.get("side") is None:
         return f"EVAL SIGNAL {now:%H:%M} NY: {s['setup']} - NO TRADE today", s["why"]
-    title = (f"EVAL SIGNAL {now:%H:%M} NY ({now.astimezone(ZoneInfo('Europe/Berlin')):%H:%M} Berlin): "
+    paper = "PAPER - do NOT place | " if os.environ.get("EVAL_PAPER", "true").lower() == "true" else ""
+    title = (f"{paper}EVAL SIGNAL {now:%H:%M} NY ({now.astimezone(ZoneInfo('Europe/Berlin')):%H:%M} Berlin): "
              f"{s['side']} {o['n']} MNQ - stop {o['pts']:g} pts, target {o['tgt']:g} pts")
     body = (f"**{s['side']} {o['n']} MNQ at market** (account 334757, MNQZ6)\n\n"
             f"- Bracket: stop **{o['pts']:g} pts** ({o['ticks']} ticks), target **{o['tgt']:g} pts** ({o['tgt_ticks']} ticks)\n"
@@ -141,7 +142,7 @@ def gh_sent(day):
     if not (tok and repo):
         return set()
     r = subprocess.run(["gh", "api", f"repos/{repo}/issues?state=all&per_page=50&since={day}T00:00:00Z",
-                        "--jq", ".[]|select(.title|startswith(\"EVAL SIGNAL\"))|(.title+\" \"+(.body//\"\"))"],
+                        "--jq", ".[]|select(.title|test(\"EVAL SIGNAL\"))|(.title+\" \"+(.body//\"\"))"],
                        capture_output=True, text=True)
     return {k for k in ("ORB30", "TREND11") if k in r.stdout}
 
