@@ -320,3 +320,10 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - No trade: DELL/SMCI/TSM/ARM gap fades (sympathy, no own news), TSLA (at VWAP), TXN (no own news). In shadow.csv.
 - NQ: buy stop 26780 (stop 26600, tgt 27140, $360, 1 MNQ) [orb] only if it reclaims VWAP = with the gap.
 - Context: QQQ -1.9% from open after big gap up; data ~15 min delayed. Pre-cloned folder diverged again; used fresh clone.
+
+### 2026-11-23 11:52 NY
+- X ~0.33 (news 1.0; relief rally on Huang's return, NQ +6.0% vs Fri but -0.8% from open, chopping inside 26,450-27,137, below VWAP 26,810). event_risk 0.25 up (no scheduled event; PCE/GDP Wed). No event mode. No Felix ideas in HQ.
+- No new stock trade: news-mover cap (2) used by NVDA/CRWD; MU/AMAT/QCOM/SHOP are sympathy moves without own news -> shadow.csv.
+- NQ: no new idea. Price inside the opening range, below VWAP; a short below 26,450 would be against the gap. 09:52 buy stop 26780 may have filled and been stopped (fill script decides tonight).
+- Open: NVDA long 15 (~flat, just under VWAP 166), CRWD short 6 (in profit, below VWAP 208.6). Day ~+$27 at 11:28.
+- Alerts: MU news-momentum long, AMAT hour-momentum long. Data ~15 min delayed; pre-cloned folder diverged again, used fresh clone.

@@ -1,20 +1,20 @@
 {
  "date": "2026-11-23",
- "updated_utc": "2026-11-23 14:54",
- "X": 0.33,
- "X_data": 0.33,
- "S": 1.91,
+ "updated_utc": "2026-11-23 16:55",
+ "X": 0.25,
+ "X_data": 0.25,
+ "S": 2.54,
  "news_mult": 1.0,
- "news_note": "Huang reinstated as NVDA CEO: NVDA +30%, NQ gap +6.9% then fading",
+ "news_note": "Relief rally: Huang back as Nvidia CEO, Nasdaq gap fading to VWAP",
  "event_risk": 0.25,
  "event_dir": "up",
- "event_note": "relief rally after chip crash, but gap fading; no scheduled event",
+ "event_note": "relief rally after chip crash, no scheduled event; Thanksgiving week thin",
  "swing_mult": 0.75,
  "swing_inverse": false,
  "components": {
-  "vxn_lvl": 1.04,
-  "semi_rel": -0.69,
-  "gap": 5.38
+  "vxn_lvl": 3.01,
+  "semi_rel": -0.9,
+  "gap": 5.5
  },
  "meaning": "size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction"
 }
