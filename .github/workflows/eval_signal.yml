@@ -9,6 +9,9 @@ on:
       dry_run:
         description: "true = only print, no issue"
         default: "true"
+      mode:
+        description: "test = replay + test issue, live = real signal loop (restart after a fix)"
+        default: "test"
 
 permissions:
   contents: write
@@ -37,11 +40,11 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
-          EVAL_TEST: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
+          EVAL_TEST: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.mode != 'live' && 'true' || 'false' }}
         run: |
           if [ "$EVAL_TEST" = "true" ]; then python tools/eval_signal.py --replay 3; if [ "$DRY_RUN" != "true" ]; then python -c "import sys;sys.path.insert(0,'tools');import eval_signal as e;e.notify('EVAL SIGNAL TEST - channel works (no trade)','This is only a test. Real signals arrive here around 16:00-18:00 Berlin (ORB) and 17:00 Berlin (TREND).')"; fi; else python tools/eval_signal.py; fi
       - name: Save log
-        if: always() && github.event_name != 'workflow_dispatch'
+        if: always() && (github.event_name != 'workflow_dispatch' || github.event.inputs.mode == 'live')
         run: |
           git config user.name "trading-bot"
           git config user.email "bot@users.noreply.github.com"
