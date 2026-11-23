@@ -1,23 +1,73 @@
 {
- "updated_ny": "2026-11-23 09:10",
- "market_open": false,
+ "updated_ny": "2026-11-23 09:55",
+ "market_open": true,
  "halted_today": false,
- "equity": 96342.36,
- "claude_pnl_today": 0.0,
- "claude_pnl_total": -935.72,
- "swing_pnl_total": -2721.92,
- "claude_positions": [],
+ "equity": 96343.57,
+ "claude_pnl_today": -0.16,
+ "claude_pnl_total": -935.88,
+ "swing_pnl_total": -2720.55,
+ "claude_positions": [
+  {
+   "symbol": "NVDA",
+   "qty": 15.0,
+   "avg": 165.41,
+   "price": 165.3996,
+   "pnl": -0.156
+  }
+ ],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 525.0,
-   "value": 48091.26,
-   "pnl": 10.61025
+   "value": 48092.625,
+   "pnl": 11.97525
   }
  ],
- "claude_open_orders": [],
- "this_run": [],
- "risk_x": 0.75,
+ "claude_open_orders": [
+  {
+   "symbol": "CRWD",
+   "side": "sell",
+   "type": "market",
+   "qty": 6.0,
+   "limit": 0.0,
+   "stop": 0.0,
+   "client_id": "claude-20261123-crwd0952-s216.93-t185.47"
+  },
+  {
+   "symbol": "NVDA",
+   "side": "sell",
+   "type": "limit",
+   "qty": 15.0,
+   "limit": 174.51,
+   "stop": 0.0,
+   "client_id": "37762f8f-f9ad-4999-b61d-2bb86f92d1d6"
+  }
+ ],
+ "this_run": [
+  {
+   "id": "nvda0952",
+   "symbol": "NVDA",
+   "status": "placed",
+   "qty": 15,
+   "side": "buy",
+   "entry": 165.27,
+   "stop": 158.77,
+   "target": 174.51,
+   "risk": 98
+  },
+  {
+   "id": "crwd0952",
+   "symbol": "CRWD",
+   "status": "placed",
+   "qty": 6,
+   "side": "sell",
+   "entry": 207.21,
+   "stop": 216.93,
+   "target": 185.47,
+   "risk": 58
+  }
+ ],
+ "risk_x": 0.33,
  "regime": {
   "mode": "normal",
   "size_mult": 1.0,
@@ -26,10 +76,10 @@
   "reason": "no regime file for today -> normal day",
   "halted_by_regime": false
  },
- "losers_today": null,
+ "losers_today": 0,
  "goal_10d": {
   "block_days": 10,
-  "pnl": -507.54,
+  "pnl": -525.51,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
