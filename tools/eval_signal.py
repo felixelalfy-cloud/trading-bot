@@ -1,0 +1,181 @@
+"""Live EVAL SIGNAL for Felix's Top One 50K eval (23 Nov 2026). No orders are placed - it only tells Felix what to type in.
+Rules = the ones tested in research/plan/sim5.py (last 49 days: both setups at ~$500 risk passed 24 of 34 21-day windows):
+  ORB30   : high/low of QQQ 9:30-10:00 NY. First 5-min bar (10:00-11:55) that CLOSES outside -> trade that way.
+            stop = middle of the range, target = 2x the stop distance. Skipped if the stop is < 5 NQ points.
+  TREND11 : at 11:00 NY, last close above the day's open AND above VWAP -> buy, below both -> sell, mixed -> nothing.
+            stop = 0.25 x average daily range (10 days), target = 3x the stop.
+Signal from QQQ 5-min bars (yfinance, consolidated volume); distances are % moves converted to NQ points.
+Sends each signal as a GitHub issue (GitHub e-mails/pushes it to Felix) and logs it to logs/eval_signal.md.
+Usage: python tools/eval_signal.py            -> live loop until 11:35 NY
+       python tools/eval_signal.py --replay N -> print the signals the rule would have sent on the last N days
+"""
+import os, sys, json, math, time, subprocess, datetime as dt
+from zoneinfo import ZoneInfo
+import numpy as np, pandas as pd
+
+NY = ZoneInfo("America/New_York")
+RISK_USD, PT_USD, FEE, MAX_C = 500, 2.0, 2.4, 10       # MNQ: $2/pt, ~$2.40 fees+slippage per contract round trip
+MIN_PTS = 5
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LOG = os.path.join(ROOT, "logs", "eval_signal.md")
+STATE = os.path.join(ROOT, "state", "eval_signal.json")
+LOOP_END = dt.time(11, 35)
+
+
+def yf_bars(sym, period, interval):
+    import yfinance as yf
+    x = yf.download(sym, period=period, interval=interval, progress=False, auto_adjust=False, prepost=False)
+    if hasattr(x.columns, "levels"):
+        x.columns = [c[0] for c in x.columns]
+    x.columns = [c.lower() for c in x.columns]
+    if interval != "1d":
+        x.index = x.index.tz_convert(NY)
+    return x
+
+
+def vwap(g):
+    tp = (g.high + g.low + g.close) / 3
+    v = g.volume.replace(0, np.nan).fillna(1)
+    return (tp * v).cumsum() / v.cumsum()
+
+
+def contracts(pts):
+    per = pts * PT_USD + FEE
+    n = int(RISK_USD // per)
+    if n == 0 and per <= 750:      # one contract allowed up to $750 risk (sim5 used $500-750)
+        n = 1
+    return max(0, min(MAX_C, n))
+
+
+def day_signals(g, rng_pct, now_t=None):
+    """g = one day's 5-min QQQ bars from 9:30 (only COMPLETED bars), rng_pct = 10-day average daily range in %.
+    Returns signals that are already decided by now_t (None = whole day)."""
+    out = []
+    t = [ts.strftime("%H:%M") for ts in g.index]
+    if len(g) < 6 or t[0] != "09:30":
+        return out
+    hi, lo = float(g.high.iloc[:6].max()), float(g.low.iloc[:6].min())
+    mid = (hi + lo) / 2
+    for i in range(6, len(g)):
+        if t[i] >= "12:00":
+            break
+        c = float(g.close.iloc[i])
+        if c > hi or c < lo:
+            side = "BUY" if c > hi else "SELL"
+            e = float(g.open.iloc[i + 1]) if i + 1 < len(g) else c
+            stop_pct = abs(e - mid) / e
+            out.append(dict(setup="ORB30", bar=t[i], side=side, stop_pct=stop_pct, tgt_r=2.0,
+                            why=f"5-min close {c:.2f} {'above high' if side == 'BUY' else 'below low'} {hi if side == 'BUY' else lo:.2f} of 9:30-10:00"))
+            break
+    if "10:55" in t:
+        k = t.index("10:55")
+        gg = g.iloc[:k + 1]
+        c, o, v = float(gg.close.iloc[-1]), float(gg.open.iloc[0]), float(vwap(gg).iloc[-1])
+        side = "BUY" if (c > o and c > v) else ("SELL" if (c < o and c < v) else None)
+        if side:
+            out.append(dict(setup="TREND11", bar="11:00", side=side, stop_pct=0.25 * rng_pct, tgt_r=3.0,
+                            why=f"11:00: QQQ {c:.2f} {'above' if side == 'BUY' else 'below'} open {o:.2f} and VWAP {v:.2f}"))
+        else:
+            out.append(dict(setup="TREND11", bar="11:00", side=None, why=f"mixed: QQQ {c:.2f}, open {o:.2f}, VWAP {v:.2f} -> no trade"))
+    return out
+
+
+def to_order(s, nq):
+    pts = round(s["stop_pct"] * nq / 0.25) * 0.25
+    if pts < MIN_PTS:
+        return None
+    tgt = round(pts * s["tgt_r"] / 0.25) * 0.25
+    n = contracts(pts)
+    return dict(pts=pts, tgt=tgt, n=n, risk=round(n * (pts * PT_USD + FEE)), ticks=int(pts * 4), tgt_ticks=int(tgt * 4))
+
+
+def text(s, o, nq, now):
+    if s.get("side") is None:
+        return f"EVAL SIGNAL {now:%H:%M} NY: {s['setup']} - NO TRADE today", s["why"]
+    title = (f"EVAL SIGNAL {now:%H:%M} NY ({now.astimezone(ZoneInfo('Europe/Berlin')):%H:%M} Berlin): "
+             f"{s['side']} {o['n']} MNQ - stop {o['pts']:g} pts, target {o['tgt']:g} pts")
+    body = (f"**{s['side']} {o['n']} MNQ at market** (account 334757, MNQZ6)\n\n"
+            f"- Bracket: stop **{o['pts']:g} pts** ({o['ticks']} ticks), target **{o['tgt']:g} pts** ({o['tgt_ticks']} ticks)\n"
+            f"- Risk ~${o['risk']}, reward ~${int(o['n'] * o['tgt'] * PT_USD)}\n"
+            f"- Setup: {s['setup']} - {s['why']}\n- NQ ~{nq:,.0f} (delayed ~10 min, only used to size the points)\n\n"
+            f"Skip it if you can't enter within ~5 min, or if huge news is breaking right now.")
+    return title, body
+
+
+def notify(title, body):
+    tok = os.environ.get("GH_TOKEN")
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    print(title, "\n", body, flush=True)
+    if tok and repo and os.environ.get("DRY_RUN", "").lower() != "true":
+        subprocess.run(["gh", "api", f"repos/{repo}/issues", "-f", f"title={title}", "-f", f"body={body}"], check=False)
+    os.makedirs(os.path.dirname(LOG), exist_ok=True)
+    with open(LOG, "a") as fh:
+        fh.write(f"\n### {title}\n{body}\n")
+
+
+def ten_day_range():
+    d = yf_bars("QQQ", "1mo", "1d")
+    d = d[d.index.date < dt.datetime.now(NY).date()]
+    return float(((d.high - d.low) / d.close).tail(10).mean())
+
+
+def live():
+    now = dt.datetime.now(NY)
+    if now.weekday() >= 5:
+        print("weekend"); return
+    try:
+        st = json.load(open(STATE))
+    except Exception:
+        st = {}
+    if st.get("date") != str(now.date()):
+        st = {"date": str(now.date()), "sent": []}
+    rng = ten_day_range()
+    start = dt.datetime.combine(now.date(), dt.time(10, 0, 30), NY)
+    if now < start:
+        print(f"waiting {(start - now).seconds / 60:.1f} min for 10:00 NY", flush=True)
+        time.sleep((start - now).total_seconds())
+    while dt.datetime.now(NY).time() < LOOP_END:
+        now = dt.datetime.now(NY)
+        try:
+            x = yf_bars("QQQ", "1d", "5m")
+            g = x[[i.date() == now.date() for i in x.index]].between_time("09:30", "15:55")
+            g = g[g.index + pd.Timedelta(minutes=5) <= now]          # only completed 5-min bars
+            nq = float(yf_bars("NQ=F", "1d", "1m").close.iloc[-1])
+            for s in day_signals(g, rng):
+                if s["setup"] in st["sent"]:
+                    continue
+                o = to_order(s, nq) if s.get("side") else None
+                if s.get("side") and (o is None or o["n"] < 1):
+                    s = dict(s, side=None, why=s["why"] + f" | stop too small/large to size -> skipped")
+                title, body = text(s, o, nq, now)
+                notify(title, body)
+                st["sent"].append(s["setup"])
+                json.dump(st, open(STATE, "w"), indent=1)
+        except Exception as e:
+            print("loop error:", e, flush=True)
+        if {"ORB30", "TREND11"} <= set(st["sent"]):
+            break
+        time.sleep(60)
+    print("done", st, flush=True)
+
+
+def replay(n):
+    x = yf_bars("QQQ", "60d", "5m").between_time("09:30", "15:55")
+    d = yf_bars("QQQ", "6mo", "1d")
+    nq = yf_bars("NQ=F", "60d", "1d")
+    days = sorted({i.date() for i in x.index})[-n:]
+    for day in days:
+        g = x[[i.date() == day for i in x.index]]
+        prior = d[d.index.date < day]
+        rng = float(((prior.high - prior.low) / prior.close).tail(10).mean())
+        p = float(nq[nq.index.date < day].close.iloc[-1])
+        for s in day_signals(g, rng):
+            o = to_order(s, p) if s.get("side") else None
+            print(day, s["setup"], s.get("side"), (f"{o['n']} MNQ stop {o['pts']} tgt {o['tgt']}" if o else "-"), "|", s["why"])
+
+
+if __name__ == "__main__":
+    if "--replay" in sys.argv:
+        replay(int(sys.argv[sys.argv.index("--replay") + 1]))
+    else:
+        live()
