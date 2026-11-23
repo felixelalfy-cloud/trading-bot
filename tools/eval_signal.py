@@ -123,6 +123,29 @@ def notify(title, body):
         fh.write(f"\n### {title}\n{body}\n")
 
 
+def gh_sent(day):
+    """Setups already messaged today, read from the GitHub issues (source of truth across overlapping runs)."""
+    tok, repo = os.environ.get("GH_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
+    if not (tok and repo):
+        return set()
+    r = subprocess.run(["gh", "api", f"repos/{repo}/issues?state=all&per_page=50&since={day}T00:00:00Z",
+                        "--jq", ".[]|select(.title|startswith(\"EVAL SIGNAL\"))|(.title+\" \"+(.body//\"\"))"],
+                       capture_output=True, text=True)
+    return {k for k in ("ORB30", "TREND11") if k in r.stdout}
+
+
+def orb_open(g, orb):
+    """True if today's ORB trade (side, entry, stop, target in QQQ prices) has not hit stop or target yet."""
+    if not orb:
+        return False
+    after = g[[ts.strftime("%H:%M") > orb["bar"] for ts in g.index]]
+    b = 1 if orb["side"] == "BUY" else -1
+    for h, l in zip(after.high, after.low):
+        if (b == 1 and (l <= orb["stop"] or h >= orb["tgt"])) or (b == -1 and (h >= orb["stop"] or l <= orb["tgt"])):
+            return False
+    return True
+
+
 def ten_day_range():
     d = yf_bars("QQQ", "1mo", "1d")
     d = d[d.index.date < dt.datetime.now(NY).date()]
@@ -155,12 +178,25 @@ def live():
             g = x[[i.date() == now.date() for i in x.index]].between_time("09:30", "15:55")
             g = g[g.index + pd.Timedelta(minutes=5) <= now]          # only completed 5-min bars
             nq = float(yf_bars("NQ=F", "1d", "1m").close.iloc[-1])
+            st["sent"] = sorted(set(st["sent"]) | gh_sent(now.date()))   # 23 Nov: 2 overlapping runs sent ORB+TREND twice
             for s in day_signals(g, rng, prev_close=prev_close):
                 if s["setup"] in st["sent"]:
                     continue
+                t_end = dt.datetime.combine(now.date(), dt.time.fromisoformat(s["bar"]), NY) + dt.timedelta(minutes=5)
+                if s["setup"] == "ORB30" and now - t_end > dt.timedelta(minutes=10):
+                    print("stale ORB, not sent:", s["bar"], flush=True)          # never send a breakout >10 min late
+                    st["sent"].append("ORB30"); continue
+                if s["setup"] == "TREND11" and s.get("side") and st.get("orb", {}).get("side") not in (None, s["side"]) \
+                        and orb_open(g, st.get("orb")):
+                    # 60-day test: TREND against a still-open ORB 0/2, and in Tradovate it would just close the ORB
+                    s = dict(s, side=None, why=s["why"] + " | opposite to today's ORB which is still open -> keep the ORB, no TREND")
                 o = to_order(s, nq) if s.get("side") else None
                 if s.get("side") and (o is None or o["n"] < 1):
                     s = dict(s, side=None, why=s["why"] + f" | stop too small/large to size -> skipped")
+                if s["setup"] == "ORB30" and o:
+                    e = float(g.close.iloc[-1]); b = 1 if s["side"] == "BUY" else -1
+                    st["orb"] = dict(side=s["side"], bar=s["bar"], stop=e - b * s["stop_pct"] * e,
+                                     tgt=e + b * s["stop_pct"] * e * s["tgt_r"])
                 title, body = text(s, o, nq, now)
                 notify(title, body)
                 st["sent"].append(s["setup"])
