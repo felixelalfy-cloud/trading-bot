@@ -1,33 +1,33 @@
 {
- "updated_ny": "2026-11-23 11:12",
+ "updated_ny": "2026-11-23 11:28",
  "market_open": true,
  "halted_today": false,
- "equity": 96411.29,
- "claude_pnl_today": 69.87,
- "claude_pnl_total": -865.85,
- "swing_pnl_total": -2722.86,
+ "equity": 96368.03,
+ "claude_pnl_today": 27.39,
+ "claude_pnl_total": -908.33,
+ "swing_pnl_total": -2723.64,
  "claude_positions": [
   {
    "symbol": "CRWD",
    "qty": -6.0,
    "avg": 207.05,
-   "price": 201.83,
-   "pnl": 31.32
+   "price": 205.3596,
+   "pnl": 10.1424
   },
   {
    "symbol": "NVDA",
    "qty": 15.0,
    "avg": 165.41,
-   "price": 167.98,
-   "pnl": 38.55
+   "price": 166.5289,
+   "pnl": 16.7835
   }
  ],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 525.0,
-   "value": 48090.315,
-   "pnl": 9.66525
+   "value": 48090.0,
+   "pnl": 9.35025
   }
  ],
  "claude_open_orders": [
@@ -63,7 +63,7 @@
  "losers_today": 0,
  "goal_10d": {
   "block_days": 10,
-  "pnl": -455.48,
+  "pnl": -497.96,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
