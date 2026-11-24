@@ -1,38 +1,38 @@
 {
- "updated_ny": "2026-11-24 10:06",
+ "updated_ny": "2026-11-24 10:30",
  "market_open": true,
  "halted_today": false,
- "equity": 96632.29,
- "claude_pnl_today": 1.1,
- "claude_pnl_total": -931.71,
- "swing_pnl_total": -2436.0,
+ "equity": 96801.86,
+ "claude_pnl_today": 21.22,
+ "claude_pnl_total": -911.59,
+ "swing_pnl_total": -2286.55,
  "claude_positions": [
   {
    "symbol": "DELL",
    "qty": -4.0,
    "avg": 298.55,
-   "price": 298.275,
-   "pnl": 1.1
+   "price": 293.245,
+   "pnl": 21.22
   }
  ],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 736.0,
-   "value": 67424.96,
-   "pnl": 14.600032
+   "value": 67428.64,
+   "pnl": 18.280032
   },
   {
    "symbol": "QQQ",
    "qty": -19.0,
-   "value": -12148.03,
-   "pnl": 215.979992
+   "value": -12067.28,
+   "pnl": 296.729992
   },
   {
    "symbol": "SPY",
    "qty": -17.0,
-   "value": -12216.71,
-   "pnl": 66.98
+   "value": -12151.26,
+   "pnl": 132.43
   }
  ],
  "claude_open_orders": [
@@ -53,13 +53,13 @@
   "size_mult": 1.0,
   "plan_ok": true,
   "flatten": false,
-  "reason": "no regime file for today -> normal day",
+  "reason": "10:07 check: no Fed decision or intraday event. Nasdaq opens lower, NVDA ~-5% and chips give back Huang rally, ANT briefly below IPO price = sector pullback, not a reason. X 0.35 already cuts size.",
   "halted_by_regime": false
  },
  "losers_today": 0,
  "goal_10d": {
   "block_days": 10,
-  "pnl": -511.24,
+  "pnl": -491.12,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
