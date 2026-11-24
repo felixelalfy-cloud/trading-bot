@@ -18,3 +18,33 @@ Skip it if you can't enter within ~5 min, or if huge news is breaking right now.
 - NQ ~26,908 (delayed ~10 min, only used to size the points)
 
 Skip it if you can't enter within ~5 min, or if huge news is breaking right now.
+
+### PAPER - do NOT place | EVAL SIGNAL 10:35 NY (16:35 Berlin): SELL 1 MNQ - stop 182.75 pts, target 365.5 pts
+**SELL 1 MNQ at market** (account 334757, MNQZ6)
+
+- Bracket: stop **182.75 pts** (731 ticks), target **365.5 pts** (1462 ticks)
+- Risk ~$368, reward ~$731
+- Setup: ORB30 - 5-min close 635.25 below low 635.86 of 9:30-10:00 | gap -1.69%: WITH the gap (stronger, +0.38R avg)
+- NQ ~26,177 (delayed ~10 min, only used to size the points)
+
+Skip it if you can't enter within ~5 min, or if huge news is breaking right now.
+
+### PAPER - do NOT place | EVAL SIGNAL 10:35 NY (16:35 Berlin): SELL 1 MNQ - stop 181.25 pts, target 543.75 pts
+**SELL 1 MNQ at market** (account 334757, MNQZ6)
+
+- Bracket: stop **181.25 pts** (725 ticks), target **543.75 pts** (2175 ticks)
+- Risk ~$365, reward ~$1087
+- Setup: TREND1030 - 10:30: QQQ 635.25 below open 640.02 and VWAP 639.76 | 10-year test: +0.10R/trade, wins 40%, eval pass ~30% at $600
+- NQ ~26,177 (delayed ~10 min, only used to size the points)
+
+Skip it if you can't enter within ~5 min, or if huge news is breaking right now.
+
+### PAPER - do NOT place | EVAL SIGNAL 11:00 NY (17:00 Berlin): SELL 1 MNQ - stop 180.75 pts, target 542.25 pts
+**SELL 1 MNQ at market** (account 334757, MNQZ6)
+
+- Bracket: stop **180.75 pts** (723 ticks), target **542.25 pts** (2169 ticks)
+- Risk ~$364, reward ~$1084
+- Setup: TREND11 - 11:00: QQQ 633.96 below open 640.02 and VWAP 635.67
+- NQ ~26,101 (delayed ~10 min, only used to size the points)
+
+Skip it if you can't enter within ~5 min, or if huge news is breaking right now.
