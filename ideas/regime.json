@@ -1,15 +1,15 @@
 {
- "date": "2026-11-23",
- "written_ny": "2026-11-23 10:10",
+ "date": "2026-11-24",
+ "written_ny": "2026-11-24 10:09",
  "mode": "normal",
  "size_mult": 1.0,
  "plan_ok": true,
  "flatten": false,
- "reason": "10:07 check: no Fed decision or intraday event. NVDA +30% after board reinstated Huang (news settled pre-open); NQ gap ~+6.8% fading. Big gap only, PPI pre-open; X 0.33 already cuts size.",
+ "reason": "10:07 check: no Fed decision or intraday event. Nasdaq opens lower, NVDA ~-5% and chips give back Huang rally, ANT briefly below IPO price = sector pullback, not a reason. X 0.35 already cuts size.",
  "events": [
-  "PPI pre-open (released)",
-  "HPE, Zoom, Agilent earnings (no intraday time)",
-  "no FOMC decision (next 9 Dec)"
+  "no FOMC decision (next 9 Dec)",
+  "PCE/GDP Wed pre-open",
+  "holiday-thin week"
  ],
  "meaning": "agent's event check: can only shrink size / switch TREND-A off / flatten; hard limits stay in claude_bot.py"
 }
