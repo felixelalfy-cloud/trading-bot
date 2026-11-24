@@ -23,3 +23,5 @@ date,utc,X,X_data,S,news_mult,event_risk,vxn_lvl,semi_rel,gap,note
 2026-11-19,2026-11-19 19:54,0.37,0.5,1.44,0.75,0.35,2.98,0.22,1.12,"IPO-day reversal: Nasdaq -3% from open, chips sold as money rotates into ANT; Fed hike talk, 10y ~5.1% | chip/AI selling + IPO supply; opex Fri; no scheduled po"
 2026-11-23,2026-11-23 16:55,0.25,0.25,2.54,1.0,0.25,3.01,-0.90,5.50,"Relief rally: Huang back as Nvidia CEO, Nasdaq gap fading to VWAP | relief rally after chip crash, no scheduled event; Thanksgiving week thin"
 2026-11-23,2026-11-23 19:54,0.25,0.25,2.57,1.0,0.25,2.75,-0.63,5.57,"Huang back at Nvidia, NQ +6.3% vs Fri but fading from open; PCE/GDP Wed, thin holiday week | relief rally after chip crash; no scheduled event before Wed"
+2026-11-24,2026-11-24 14:55,0.31,0.42,1.66,0.75,0.35,2.90,0.51,1.58,"chips give back Huang rally, AI trade under pressure | chip/AI selloff day after +14% SMH; PCE/GDP Wed, holiday-thin week"
+2026-11-24,2026-11-24 14:56,0.35,0.47,1.52,0.75,0.35,2.90,0.57,1.10,"chips give back Huang rally, AI trade under pressure | chip/AI selloff day after +14% SMH; PCE/GDP Wed, holiday-thin week"
