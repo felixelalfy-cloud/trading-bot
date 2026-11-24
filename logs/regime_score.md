@@ -1,12 +1,12 @@
 # Agent regime scorecard (paper)
 
-_Updated 2026-11-23 22:30 UTC. Counting from 2026-11-16._
+_Updated 2026-11-24 22:37 UTC. Counting from 2026-11-16._
 
 Does the agent's event check beat the fixed rule alone?
 
 | | Result |
 |---|---|
-| Days scored | 6 (6 with an agent call) |
+| Days scored | 7 (7 with an agent call) |
 | Fixed TREND-A rule alone | +$750 |
 | Same rule with the agent's size / veto | +$750 |
 | **Agent effect** | **+$0** |
@@ -17,12 +17,13 @@ Context: TREND-A on QQQ, last 60 days: 22 trades, -1.35R in total.
 ## Claude bot real paper P&L by regime mode
 | Mode | Days | Total | Per day |
 |---|---|---|---|
-| normal | 5 | -$157 | -$31 |
+| normal | 6 | -$158 | -$26 |
 | event | 1 | -$157 | -$157 |
 
 ## Day by day
 | Day | Regime | Size | TREND-A | Signal | Rule alone | With agent | Effect | Why |
 |---|---|---|---|---|---|---|---|---|
+| 2026-11-24 | normal | x1.00 | on | none (5 VWAP crosses) | +$0 | +$0 | +$0 | 10:07 check: no Fed decision or intraday event. Nasdaq opens lower, NVDA ~-5% an |
 | 2026-11-23 | normal | x1.00 | on | none (3 VWAP crosses) | +$0 | +$0 | +$0 | 10:07 check: no Fed decision or intraday event. NVDA +30% after board reinstated |
 | 2026-11-20 | normal | x1.00 | on | SHORT (target) | +$1,500 | +$1,500 | +$0 | 10:07 check: no Fed decision or intraday event; Nasdaq opened ~-0.7 to -1.4% as  |
 | 2026-11-19 | event | x0.50 | on | none (5 VWAP crosses) | +$0 | +$0 | +$0 | 10:07 check: largest IPO ever (Anthropic, ~$81B raised) first trade set ~10:00 N |

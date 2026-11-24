@@ -1,8 +1,8 @@
 {
- "updated_utc": "2026-11-23 22:30",
+ "updated_utc": "2026-11-24 22:37",
  "first": "2026-11-16",
- "days": 6,
- "days_with_call": 6,
+ "days": 7,
+ "days_with_call": 7,
  "days_agent_changed_result": 0,
  "baseline_usd": 750,
  "agent_usd": 750,
@@ -10,9 +10,9 @@
  "verdict": "too early (<20 days)",
  "claude_bot_by_mode": {
   "normal": {
-   "days": 5,
-   "usd": -157,
-   "avg": -31
+   "days": 6,
+   "usd": -158,
+   "avg": -26
   },
   "event": {
    "days": 1,
@@ -108,6 +108,20 @@
    "effect_usd": 0,
    "day_mode": "normal",
    "claude_bot_usd": 2.91
+  },
+  {
+   "day": "2026-11-24",
+   "mode": "normal",
+   "size": 1.0,
+   "plan_on": true,
+   "reason": "10:07 check: no Fed decision or intraday event. Nasdaq opens lower, NVDA ~-5% and chips give back Huang rally, ANT briefly below IPO price = sector pullback, not a reason. X 0.35 already cuts size.",
+   "signal": "none",
+   "note": "5 VWAP crosses",
+   "base_usd": 0,
+   "agent_usd": 0,
+   "effect_usd": 0,
+   "day_mode": "normal",
+   "claude_bot_usd": -0.74
   }
  ]
 }
