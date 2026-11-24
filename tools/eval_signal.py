@@ -113,10 +113,11 @@ def to_order(s, nq):
 def text(s, o, nq, now):
     if s.get("side") is None:
         return f"EVAL SIGNAL {now:%H:%M} NY: {s['setup']} - NO TRADE today", s["why"]
-    paper = "PAPER - do NOT place | " if os.environ.get("EVAL_PAPER", "true").lower() == "true" else ""
+    paper = "" if s["setup"] in LIVE_SETUPS else "PAPER - do NOT place | "
     title = (f"{paper}EVAL SIGNAL {now:%H:%M} NY ({now.astimezone(ZoneInfo('Europe/Berlin')):%H:%M} Berlin): "
              f"{s['side']} {o['n']} MNQ - stop {o['pts']:g} pts, target {o['tgt']:g} pts")
-    body = (f"**{s['side']} {o['n']} MNQ at market** (account 334757, MNQZ6)\n\n"
+    acct = "TOF334758" if s["setup"] == "TREND1030" else "TOF334757"
+    body = (f"**{s['side']} {o['n']} MNQ at market** (account {acct}, MNQZ6)\n\n"
             f"- Bracket: stop **{o['pts']:g} pts** ({o['ticks']} ticks), target **{o['tgt']:g} pts** ({o['tgt_ticks']} ticks)\n"
             f"- Risk ~${o['risk']}, reward ~${int(o['n'] * o['tgt'] * PT_USD)}\n"
             f"- Setup: {s['setup']} - {s['why']}\n- NQ ~{nq:,.0f} (delayed ~10 min, only used to size the points)\n\n"
@@ -145,6 +146,23 @@ def notify(title, body):
     os.makedirs(os.path.dirname(LOG), exist_ok=True)
     with open(LOG, "a") as fh:
         fh.write(f"\n### {title}\n{body}\n")
+
+
+LIVE_SETUPS = {"TREND1030"}   # 24 Nov: Felix chose option 1 (acc 334758 = TREND1030, acc 334757 = Claude event calls); ORB30/TREND11 only logged
+
+
+def event_call(day):
+    """Today's Claude event call (state/event_call.json on main, written ~10:10 NY). Returns 'BUY'/'SELL'/'NONE' or None."""
+    tok, repo = os.environ.get("GH_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
+    if not (tok and repo):
+        return None
+    r = subprocess.run(["gh", "api", f"repos/{repo}/contents/state/event_call.json", "-H", "Accept: application/vnd.github.raw"],
+                       capture_output=True, text=True)
+    try:
+        d = json.loads(r.stdout)
+        return d.get("side") if d.get("date") == str(day) else None
+    except Exception:
+        return None
 
 
 def gh_sent(day):
@@ -206,6 +224,13 @@ def live():
             for s in day_signals(g, rng, prev_close=prev_close):
                 if s["setup"] in st["sent"]:
                     continue
+                if s["setup"] not in LIVE_SETUPS:
+                    print("logged only (not pushed):", s["setup"], s.get("side"), flush=True)
+                    st["sent"].append(s["setup"]); continue
+                if s["setup"] == "TREND1030" and s.get("side"):
+                    ec = event_call(now.date())
+                    if ec in ("BUY", "SELL") and ec != s["side"]:
+                        s = dict(s, side=None, why=s["why"] + f" | Claude's event call today is {ec} -> rule skipped (option 1)")
                 t_end = dt.datetime.combine(now.date(), dt.time.fromisoformat(s["bar"]), NY) + dt.timedelta(minutes=5)
                 if s["setup"] == "ORB30" and now - t_end > dt.timedelta(minutes=10):
                     print("stale ORB, not sent:", s["bar"], flush=True)          # never send a breakout >10 min late
