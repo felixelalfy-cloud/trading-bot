@@ -1,58 +1,72 @@
 {
- "updated_ny": "2026-11-24 11:57",
+ "updated_ny": "2026-11-24 12:12",
  "market_open": true,
  "halted_today": false,
- "equity": 96819.24,
- "claude_pnl_today": 14.86,
- "claude_pnl_total": -917.95,
- "swing_pnl_total": -2262.81,
+ "equity": 96626.26,
+ "claude_pnl_today": -48.25,
+ "claude_pnl_total": -981.06,
+ "swing_pnl_total": -2392.68,
  "claude_positions": [
   {
    "symbol": "DELL",
    "qty": -4.0,
    "avg": 298.55,
-   "price": 294.835,
-   "pnl": 14.86
+   "price": 295.95,
+   "pnl": 10.4
+  },
+  {
+   "symbol": "MU",
+   "qty": -5.0,
+   "avg": 626.73,
+   "price": 633.13,
+   "pnl": -32.0
+  },
+  {
+   "symbol": "NVDA",
+   "qty": -12.0,
+   "avg": 150.959167,
+   "price": 153.18,
+   "pnl": -26.649996
   }
  ],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 736.0,
-   "value": 67425.0336,
-   "pnl": 14.673632
+   "value": 67430.6272,
+   "pnl": 20.267232
   },
   {
    "symbol": "QQQ",
    "qty": -19.0,
-   "value": -12041.725,
-   "pnl": 322.284992
+   "value": -12118.96,
+   "pnl": 245.049992
   },
   {
    "symbol": "SPY",
    "qty": -17.0,
-   "value": -12149.9,
-   "pnl": 133.79
+   "value": -12208.125,
+   "pnl": 75.565
   }
  ],
  "claude_open_orders": [
   {
-   "symbol": "MU",
-   "side": "sell",
-   "type": "market",
-   "qty": 5.0,
-   "limit": 0.0,
+   "symbol": "NVDA",
+   "side": "buy",
+   "type": "limit",
+   "qty": 12.0,
+   "limit": 141.5,
    "stop": 0.0,
-   "client_id": "claude-20261124-mu1152-s655.00-t560.00"
+   "client_id": "aaf81382-c657-4539-8f5b-ba1c1c9ff9f8"
   },
   {
-   "symbol": "NVDA",
-   "side": "sell",
-   "type": "market",
-   "qty": 12.0,
-   "limit": 0.0,
+   "symbol": "MU",
+   "side": "buy",
+   "type": "limit",
+   "qty": 5.0,
+   "limit": 560.0,
    "stop": 0.0,
-   "client_id": "claude-20261124-nvda1152-s155.00-t141.50"
+   "client_id": "febf9b52-9277-4abd-b21d-d4582cefc2c4"
   },
   {
    "symbol": "DELL",
@@ -64,30 +78,7 @@
    "client_id": "7c7ecdbc-c29c-4de5-8a5e-ab5ef93def9d"
   }
  ],
- "this_run": [
-  {
-   "id": "nvda1152",
-   "symbol": "NVDA",
-   "status": "placed",
-   "qty": 12,
-   "side": "sell",
-   "entry": 150.94,
-   "stop": 155.0,
-   "target": 141.5,
-   "risk": 49
-  },
-  {
-   "id": "mu1152",
-   "symbol": "MU",
-   "status": "placed",
-   "qty": 5,
-   "side": "sell",
-   "entry": 626.59,
-   "stop": 655.0,
-   "target": 560.0,
-   "risk": 142
-  }
- ],
+ "this_run": [],
  "risk_x": 0.25,
  "regime": {
   "mode": "normal",
@@ -100,7 +91,7 @@
  "losers_today": 0,
  "goal_10d": {
   "block_days": 10,
-  "pnl": -497.48,
+  "pnl": -560.59,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
