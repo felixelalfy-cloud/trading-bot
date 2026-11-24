@@ -1,29 +1,17 @@
 {
-  "written_at": "2026-11-23T11:58:00-05:00",
+  "written_at": "2026-11-24T09:58:00-05:00",
   "ideas": [
     {
-      "id": "nvda0952",
-      "symbol": "NVDA",
-      "side": "buy",
-      "entry_type": "market",
-      "entry_price": 164.0,
-      "stop": 158.77,
-      "target": 174.51,
-      "risk_usd": 300,
-      "valid_until": "11:30",
-      "reason": "[newsreact] Huang reinstated as CEO, NVDA +30%, above VWAP"
-    },
-    {
-      "id": "crwd0952",
-      "symbol": "CRWD",
+      "id": "dell0952",
+      "symbol": "DELL",
       "side": "sell",
       "entry_type": "market",
-      "entry_price": 206.44,
-      "stop": 216.93,
-      "target": 185.47,
+      "entry_price": 299.62,
+      "stop": 314.98,
+      "target": 268.9,
       "risk_usd": 200,
       "valid_until": "11:30",
-      "reason": "[newsreact] $43.9B Zscaler buy, CRWD -10%, below VWAP"
+      "reason": "[newsreact] AI trade cools, backlog doubts, DELL -10%, below VWAP"
     }
   ],
   "cancel": []

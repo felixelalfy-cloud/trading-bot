@@ -55,3 +55,8 @@ date,time_ny,symbol,side,entry,stop,target,tag,why_skipped
 2026-11-23,14:52,INTC,buy,58.20,56.90,60.80,newsreact,chip sympathy (no own news); news cap 2 used; too late with delayed data
 2026-11-23,14:52,GOOGL,buy,282.51,277.24,293.03,newsreact,sympathy to Nvidia news, not own news; cap used; too late
 2026-11-23,14:52,META,buy,598.02,,,newsreact,sympathy move, no own news; cap used; too late
+2026-11-24,09:52,AMD,sell,415.12,437.44,370.49,newsreact,sector selloff, sitting on VWAP (not holding below); Dell picked as cleaner
+2026-11-24,09:52,MU,sell,653.86,682.63,596.31,newsreact,sector sympathy, right at VWAP
+2026-11-24,09:52,KLAC,sell,135.87,140.48,126.66,newsreact,own news is bullish (earnings beat); sympathy move
+2026-11-24,09:52,ARM,sell,165.49,172.48,151.53,newsreact,sector sympathy, near VWAP
+2026-11-24,09:52,TXN,sell,273.00,280.45,258.11,newsreact,sector sympathy, no own news

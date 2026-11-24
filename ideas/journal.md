@@ -348,3 +348,10 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - TREND rule (above/below open AND VWAP) at 10:30 NY, stop 0.25x10d range, target 3R: +0.07R (2015-20, n=1175), +0.16R (2021-25, n=945); positive 9 of 11 years.
 - Eval sim (21 trading days, $2k EOD trail, +$3k target, fees+slippage $3.4/MNQ): $600 risk -> pass 27% (all) / 34% (2021-25), fail 54-65%; $450 -> pass ~23%, fail ~33%, timeout ~44%.
 - Live: TREND1030 added to eval_signal (PAPER label stays until Felix decides).
+
+### 2026-11-24 09:52 NY
+- X 0.35 (news 0.75: chips give back Monday's Huang rally, SMH -5.5%, VIX 28.7; NQ gap -1.7%, flat from open, just above VWAP 26,295). event_risk 0.35 down (AI-trade stress day 2; PCE/GDP Wed, thin holiday week). No event mode; IBS dip-buy blocked if still >= 0.35 at 14:52.
+- DELL short $200 [newsreact]: -10.5%, own backlog headline + AI trade cooling, below VWAP 303.8.
+- Skipped AMD/MU (on VWAP), KLAC/ARM/TXN (sympathy) -> shadow.csv. No Felix ideas.
+- NQ: sell stop 26,185 (OR low 26,192 break, with the gap), stop 26,300, tgt 25,840, $150 (X 0.35).
+- Context: QQQ -1.5% vs Fri, +0.1% from open; data ~15 min delayed.

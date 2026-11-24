@@ -1,20 +1,20 @@
 {
- "date": "2026-11-23",
- "updated_utc": "2026-11-23 19:54",
- "X": 0.25,
- "X_data": 0.25,
- "S": 2.57,
- "news_mult": 1.0,
- "news_note": "Huang back at Nvidia, NQ +6.3% vs Fri but fading from open; PCE/GDP Wed, thin holiday week",
- "event_risk": 0.25,
- "event_dir": "up",
- "event_note": "relief rally after chip crash; no scheduled event before Wed",
- "swing_mult": 0.75,
+ "date": "2026-11-24",
+ "updated_utc": "2026-11-24 14:56",
+ "X": 0.35,
+ "X_data": 0.47,
+ "S": 1.52,
+ "news_mult": 0.75,
+ "news_note": "chips give back Huang rally, AI trade under pressure",
+ "event_risk": 0.35,
+ "event_dir": "down",
+ "event_note": "chip/AI selloff day after +14% SMH; PCE/GDP Wed, holiday-thin week",
+ "swing_mult": 0.65,
  "swing_inverse": false,
  "components": {
-  "vxn_lvl": 2.75,
-  "semi_rel": -0.63,
-  "gap": 5.57
+  "vxn_lvl": 2.9,
+  "semi_rel": 0.57,
+  "gap": 1.1
  },
  "meaning": "size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction"
 }
