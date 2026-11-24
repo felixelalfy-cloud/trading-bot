@@ -1,5 +1,5 @@
 {
-  "written_at": "2026-11-24T09:58:00-05:00",
+  "written_at": "2026-11-24T11:58:00-05:00",
   "ideas": [
     {
       "id": "dell0952",
@@ -12,6 +12,30 @@
       "risk_usd": 200,
       "valid_until": "11:30",
       "reason": "[newsreact] AI trade cools, backlog doubts, DELL -10%, below VWAP"
+    },
+    {
+      "id": "nvda1152",
+      "symbol": "NVDA",
+      "side": "sell",
+      "entry_type": "market",
+      "entry_price": 151.15,
+      "stop": 155.0,
+      "target": 141.5,
+      "risk_usd": 200,
+      "valid_until": "13:30",
+      "reason": "[event] Huang return fails to calm, NVDA -8%, below VWAP"
+    },
+    {
+      "id": "mu1152",
+      "symbol": "MU",
+      "side": "sell",
+      "entry_type": "market",
+      "entry_price": 627.77,
+      "stop": 655.0,
+      "target": 560.0,
+      "risk_usd": 200,
+      "valid_until": "13:30",
+      "reason": "[newsreact] Micron dives with AI-chip selloff, below VWAP"
     }
   ],
   "cancel": []

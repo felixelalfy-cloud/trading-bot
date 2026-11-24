@@ -355,3 +355,11 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - Skipped AMD/MU (on VWAP), KLAC/ARM/TXN (sympathy) -> shadow.csv. No Felix ideas.
 - NQ: sell stop 26,185 (OR low 26,192 break, with the gap), stop 26,300, tgt 25,840, $150 (X 0.35).
 - Context: QQQ -1.5% vs Fri, +0.1% from open; data ~15 min delayed.
+
+### 2026-11-24 11:52 NY
+- X 0.25 (news 0.5: chip selloff deepens, SMH -8%, NVDA -8% on "Huang return fails to dispel doubts", ANT below IPO price, VIX 28.6). event_risk 0.50 down (AI-trade unwind day 2; PCE/GDP Wed). EVENT MODE: only shorts in exposed chips.
+- NVDA short $200 [event]: -8.4%, below VWAP 152.3, near day low; stop 155, tgt 141.5.
+- MU short $200 [newsreact]: -11%, below VWAP 641.5; stop 655, tgt 560. (2nd newsreact today -> cap reached.)
+- Skipped AMD/MRVL/TXN/KLAC (cap / sympathy) -> shadow.csv. No Felix ideas.
+- NQ: no new idea (X 0.25 -> <1 MNQ); 09:52 sell-stop 26,185 likely filled (low 25,998, last ~26,125), stop 26,300.
+- Open: DELL short 4 ~+$15. QQQ -2.5% vs Mon close; data ~15 min delayed, chasing risk after -8..-11% moves noted.
