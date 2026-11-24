@@ -1,38 +1,38 @@
 {
- "updated_ny": "2026-11-24 11:15",
+ "updated_ny": "2026-11-24 11:37",
  "market_open": true,
  "halted_today": false,
- "equity": 96891.39,
- "claude_pnl_today": 20.36,
- "claude_pnl_total": -912.45,
- "swing_pnl_total": -2196.16,
+ "equity": 96867.11,
+ "claude_pnl_today": 15.4,
+ "claude_pnl_total": -917.41,
+ "swing_pnl_total": -2215.48,
  "claude_positions": [
   {
    "symbol": "DELL",
    "qty": -4.0,
    "avg": 298.55,
-   "price": 293.46,
-   "pnl": 20.36
+   "price": 294.7,
+   "pnl": 15.4
   }
  ],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 736.0,
-   "value": 67432.2464,
-   "pnl": 21.886432
+   "value": 67428.64,
+   "pnl": 18.280032
   },
   {
    "symbol": "QQQ",
    "qty": -19.0,
-   "value": -12004.39,
-   "pnl": 359.619992
+   "value": -12013.13,
+   "pnl": 350.879992
   },
   {
    "symbol": "SPY",
    "qty": -17.0,
-   "value": -12127.8,
-   "pnl": 155.89
+   "value": -12134.77,
+   "pnl": 148.92
   }
  ],
  "claude_open_orders": [
@@ -59,7 +59,7 @@
  "losers_today": 0,
  "goal_10d": {
   "block_days": 10,
-  "pnl": -491.98,
+  "pnl": -496.94,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
