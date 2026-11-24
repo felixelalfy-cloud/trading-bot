@@ -342,3 +342,9 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - Open: NVDA long 15 ~-$14, CRWD short 6 ~+$17; closes 15:35. Alert INTC news-momentum.
 - Context: Fri event_risk 0.45 down was WRONG (Mon +6.7% on surprise Huang return) - a single-person news shock nobody could time.
 - DAY SUMMARY: Claude bot ~+$3 (2 newsreact, flat-ish), total ~-$933 vs swing ~-$2,721. Alerts 2/5 right (NVDA, CRWD; DELL fade, MU/AMAT late longs wrong); running 50/100. goal_10d -$523 vs +$2,500 (BEHIND, no size-up). NQ CLAUDE eval day 2, -$162, room ~$1,838; 09:52 buy-stop 26,780 result tonight.
+
+## 24 Nov 2026 - eval setups on 10.5 years of NQ 1-min (research/eval2026)
+- ORB 15/30/60, stop mid/opposite, target 1-3R: ~0R in 2015-20, +0.04..+0.12R in 2021-25 -> weak, not trusted.
+- TREND rule (above/below open AND VWAP) at 10:30 NY, stop 0.25x10d range, target 3R: +0.07R (2015-20, n=1175), +0.16R (2021-25, n=945); positive 9 of 11 years.
+- Eval sim (21 trading days, $2k EOD trail, +$3k target, fees+slippage $3.4/MNQ): $600 risk -> pass 27% (all) / 34% (2021-25), fail 54-65%; $450 -> pass ~23%, fail ~33%, timeout ~44%.
+- Live: TREND1030 added to eval_signal (PAPER label stays until Felix decides).

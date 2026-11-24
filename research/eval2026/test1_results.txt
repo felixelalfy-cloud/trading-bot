@@ -1,0 +1,44 @@
+ORB15 mid R1.0                     IS15-20 n=1454 avgR -0.024 win 49% | OOS21-25 n=1122 avgR +0.038 win 52%
+ORB15 mid R1.5                     IS15-20 n=1454 avgR -0.023 win 40% | OOS21-25 n=1122 avgR +0.042 win 43%
+ORB15 mid R2.0                     IS15-20 n=1454 avgR -0.002 win 35% | OOS21-25 n=1122 avgR +0.058 win 38%
+ORB15 mid R3.0                     IS15-20 n=1454 avgR +0.054 win 32% | OOS21-25 n=1122 avgR +0.109 win 34%
+ORB15 opp R1.0                     IS15-20 n=1454 avgR -0.034 win 48% | OOS21-25 n=1122 avgR +0.074 win 54%
+ORB15 opp R1.5                     IS15-20 n=1454 avgR -0.017 win 43% | OOS21-25 n=1122 avgR +0.098 win 49%
+ORB15 opp R2.0                     IS15-20 n=1454 avgR +0.000 win 41% | OOS21-25 n=1122 avgR +0.107 win 47%
+ORB15 opp R3.0                     IS15-20 n=1454 avgR +0.001 win 40% | OOS21-25 n=1122 avgR +0.117 win 46%
+ORB30 mid R1.0                     IS15-20 n=1349 avgR -0.043 win 47% | OOS21-25 n=1051 avgR +0.004 win 50%
+ORB30 mid R1.5                     IS15-20 n=1349 avgR -0.026 win 40% | OOS21-25 n=1051 avgR +0.028 win 43%
+ORB30 mid R2.0                     IS15-20 n=1349 avgR -0.029 win 37% | OOS21-25 n=1051 avgR +0.043 win 40%
+ORB30 mid R3.0                     IS15-20 n=1349 avgR -0.002 win 35% | OOS21-25 n=1051 avgR +0.044 win 38%
+ORB30 opp R1.0                     IS15-20 n=1349 avgR -0.010 win 49% | OOS21-25 n=1051 avgR +0.051 win 53%
+ORB30 opp R1.5                     IS15-20 n=1349 avgR -0.003 win 46% | OOS21-25 n=1051 avgR +0.042 win 50%
+ORB30 opp R2.0                     IS15-20 n=1349 avgR -0.006 win 44% | OOS21-25 n=1051 avgR +0.050 win 49%
+ORB30 opp R3.0                     IS15-20 n=1349 avgR -0.010 win 44% | OOS21-25 n=1051 avgR +0.064 win 49%
+ORB60 mid R1.0                     IS15-20 n=1076 avgR -0.020 win 48% | OOS21-25 n= 840 avgR +0.062 win 54%
+ORB60 mid R1.5                     IS15-20 n=1076 avgR -0.001 win 43% | OOS21-25 n= 840 avgR +0.041 win 48%
+ORB60 mid R2.0                     IS15-20 n=1076 avgR +0.001 win 41% | OOS21-25 n= 840 avgR +0.053 win 47%
+ORB60 mid R3.0                     IS15-20 n=1076 avgR -0.012 win 40% | OOS21-25 n= 840 avgR +0.075 win 46%
+ORB60 opp R1.0                     IS15-20 n=1076 avgR -0.004 win 50% | OOS21-25 n= 840 avgR +0.046 win 56%
+ORB60 opp R1.5                     IS15-20 n=1076 avgR -0.015 win 48% | OOS21-25 n= 840 avgR +0.050 win 55%
+ORB60 opp R2.0                     IS15-20 n=1076 avgR -0.020 win 48% | OOS21-25 n= 840 avgR +0.052 win 54%
+ORB60 opp R3.0                     IS15-20 n=1076 avgR -0.017 win 48% | OOS21-25 n= 840 avgR +0.053 win 54%
+TREND 10:30 R2.0 k0.15             IS15-20 n=1175 avgR +0.110 win 38% | OOS21-25 n= 945 avgR +0.089 win 37%
+TREND 10:30 R2.0 k0.25             IS15-20 n=1175 avgR +0.069 win 41% | OOS21-25 n= 945 avgR +0.154 win 43%
+TREND 10:30 R2.0 k0.4              IS15-20 n=1175 avgR +0.004 win 45% | OOS21-25 n= 945 avgR +0.104 win 50%
+TREND 10:30 R3.0 k0.15             IS15-20 n=1175 avgR +0.116 win 31% | OOS21-25 n= 945 avgR +0.134 win 32%
+TREND 10:30 R3.0 k0.25             IS15-20 n=1175 avgR +0.067 win 38% | OOS21-25 n= 945 avgR +0.159 win 41%
+TREND 10:30 R3.0 k0.4              IS15-20 n=1175 avgR +0.029 win 44% | OOS21-25 n= 945 avgR +0.105 win 50%
+TREND 11:00 R2.0 k0.15             IS15-20 n=1194 avgR +0.095 win 38% | OOS21-25 n= 927 avgR +0.051 win 36%
+TREND 11:00 R2.0 k0.25             IS15-20 n=1194 avgR +0.047 win 41% | OOS21-25 n= 927 avgR +0.087 win 43%
+TREND 11:00 R2.0 k0.4              IS15-20 n=1194 avgR +0.025 win 47% | OOS21-25 n= 927 avgR +0.076 win 50%
+TREND 11:00 R3.0 k0.15             IS15-20 n=1194 avgR +0.083 win 31% | OOS21-25 n= 927 avgR +0.047 win 30%
+TREND 11:00 R3.0 k0.25             IS15-20 n=1194 avgR +0.060 win 40% | OOS21-25 n= 927 avgR +0.093 win 41%
+TREND 11:00 R3.0 k0.4              IS15-20 n=1194 avgR +0.039 win 46% | OOS21-25 n= 927 avgR +0.061 win 49%
+TREND 12:00 R2.0 k0.15             IS15-20 n=1224 avgR +0.058 win 38% | OOS21-25 n= 947 avgR +0.048 win 37%
+TREND 12:00 R2.0 k0.25             IS15-20 n=1224 avgR +0.069 win 45% | OOS21-25 n= 947 avgR +0.041 win 44%
+TREND 12:00 R2.0 k0.4              IS15-20 n=1224 avgR +0.032 win 49% | OOS21-25 n= 947 avgR +0.030 win 51%
+TREND 12:00 R3.0 k0.15             IS15-20 n=1224 avgR +0.098 win 35% | OOS21-25 n= 947 avgR +0.067 win 33%
+TREND 12:00 R3.0 k0.25             IS15-20 n=1224 avgR +0.061 win 44% | OOS21-25 n= 947 avgR +0.039 win 43%
+TREND 12:00 R3.0 k0.4              IS15-20 n=1224 avgR +0.045 win 49% | OOS21-25 n= 947 avgR +0.024 win 50%
+
+[exited with code 0]

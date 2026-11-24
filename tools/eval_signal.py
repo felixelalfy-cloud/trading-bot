@@ -67,6 +67,17 @@ def day_signals(g, rng_pct, now_t=None, prev_close=None):
             out.append(dict(setup="ORB30", bar=t[i], side=side, stop_pct=stop_pct, tgt_r=2.0,
                             why=f"5-min close {c:.2f} {'above high' if side == 'BUY' else 'below low'} {hi if side == 'BUY' else lo:.2f} of 9:30-10:00" + gap_note(side, g, prev_close)))
             break
+    if "10:25" in t:   # TREND1030: same rule at 10:30 NY (16:30 Berlin). NQ 1-min 2015-2025: +0.07R (2015-20), +0.16R (2021-25), n=2120
+        k = t.index("10:25")
+        gg = g.iloc[:k + 1]
+        c, o, v = float(gg.close.iloc[-1]), float(gg.open.iloc[0]), float(vwap(gg).iloc[-1])
+        side = "BUY" if (c > o and c > v) else ("SELL" if (c < o and c < v) else None)
+        if side:
+            out.append(dict(setup="TREND1030", bar="10:30", side=side, stop_pct=0.25 * rng_pct, tgt_r=3.0,
+                            why=f"10:30: QQQ {c:.2f} {'above' if side == 'BUY' else 'below'} open {o:.2f} and VWAP {v:.2f}"
+                                " | 10-year test: +0.10R/trade, wins 40%, eval pass ~30% at $600"))
+        else:
+            out.append(dict(setup="TREND1030", bar="10:30", side=None, why=f"mixed: QQQ {c:.2f}, open {o:.2f}, VWAP {v:.2f} -> no trade"))
     if "10:55" in t:
         k = t.index("10:55")
         gg = g.iloc[:k + 1]
@@ -144,7 +155,7 @@ def gh_sent(day):
     r = subprocess.run(["gh", "api", f"repos/{repo}/issues?state=all&per_page=50&since={day}T00:00:00Z",
                         "--jq", ".[]|select(.title|test(\"EVAL SIGNAL\"))|(.title+\" \"+(.body//\"\"))"],
                        capture_output=True, text=True)
-    return {k for k in ("ORB30", "TREND11") if k in r.stdout}
+    return {k for k in ("ORB30", "TREND11", "TREND1030") if k in r.stdout}
 
 
 def orb_open(g, orb):
