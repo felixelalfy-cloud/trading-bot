@@ -1,20 +1,20 @@
 {
  "date": "2026-11-24",
- "updated_utc": "2026-11-24 16:56",
+ "updated_utc": "2026-11-24 19:54",
  "X": 0.25,
- "X_data": 0.25,
- "S": 2.3,
- "news_mult": 0.5,
- "news_note": "chip selloff deepens day 2: SMH -8%, NVDA -8% (Huang doubts), ANT below IPO, VIX 28.6",
- "event_risk": 0.5,
+ "X_data": 0.32,
+ "S": 1.95,
+ "news_mult": 0.75,
+ "news_note": "AI/chip selloff day 2: SMH -8%, MU/DELL -11%, NVDA -7%; NQ -2.1% but back at VWAP off 25,998 low",
+ "event_risk": 0.45,
  "event_dir": "down",
- "event_note": "AI-trade unwind spreading; PCE/GDP Wed, thin holiday week",
- "swing_mult": 0.5,
+ "event_note": "AI-trade unwind continues; PCE/GDP Wed 8:30, thin holiday week",
+ "swing_mult": 0.55,
  "swing_inverse": false,
  "components": {
   "vxn_lvl": 2.9,
-  "semi_rel": 1.08,
-  "gap": 2.94
+  "semi_rel": 0.77,
+  "gap": 2.18
  },
  "meaning": "size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction"
 }

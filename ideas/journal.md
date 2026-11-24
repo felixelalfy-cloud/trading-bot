@@ -365,3 +365,11 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - Open: DELL short 4 ~+$15. QQQ -2.5% vs Mon close; data ~15 min delayed, chasing risk after -8..-11% moves noted.
 
 - 24 Nov evening (evalsim2, 17 trading days left, 2021-25): TREND1030 $600 pass 29%; ORB15(opp stop,3R) $600 pass 24%; both accounts with different setups: at least one passes 42%. Combining both setups on one account does not help (pass 28-34%, fail up).
+
+### 2026-11-24 14:52 NY
+- X 0.25 (news 0.75: AI/chip selloff day 2, SMH -8%, MU/DELL -11%, TXN -10%, NVDA -7%; NQ -2.1% but bounced from 25,998 to ~26,240 = on VWAP). event_risk 0.45 down (AI-trade unwind; PCE/GDP Wed 8:30, thin holiday week) -> IBS dip-buy blocked for swing bot. No event mode. No Felix ideas.
+- No new stock trade: newsreact cap used, weak_S/rs rejected after 13:00, 14:52 too late with delayed data. TXN -> shadow.csv. Alert TXN news-momentum.
+- NQ: no idea (price on VWAP inside the day range, no side before 15:15).
+- Open: DELL short 4 ~+$9, MU short 5 ~-$8, NVDA short 12 ~-$24; close 15:35.
+- Context: selling slowed in the afternoon; QQQ -2.2%, IWM +0.5% (rotation out of AI, not a broad crash).
+- DAY SUMMARY: Claude bot ~-$23 (3 shorts, open), total ~-$956 vs swing ~-$2,354. Alerts 1/4 right (DELL; AMD/MU flat, NVDA bounced +1%); running 51/104. goal_10d -$536 vs +$2,500 (BEHIND, no size-up). Mon event_risk 0.25 up was WRONG (Tue -2%). NQ CLAUDE eval day 3, -$167, room ~$1,833; 09:52 sell-stop 26,185 likely filled (low 25,998, target 25,840 not hit), result tonight.
