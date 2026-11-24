@@ -1,11 +1,11 @@
 {
- "updated_ny": "2026-11-23 17:17",
+ "updated_ny": "2026-11-24 09:06",
  "market_open": false,
  "halted_today": false,
- "equity": 96322.34,
- "claude_pnl_today": 2.91,
+ "equity": 96736.51,
+ "claude_pnl_today": 0.0,
  "claude_pnl_total": -932.81,
- "swing_pnl_total": -2744.85,
+ "swing_pnl_total": -2330.68,
  "claude_positions": [],
  "swing_positions": [
   {
@@ -17,25 +17,25 @@
   {
    "symbol": "QQQ",
    "qty": -19.0,
-   "value": -12372.99,
-   "pnl": -8.980008
+   "value": -12122.95,
+   "pnl": 241.059992
   },
   {
    "symbol": "SPY",
    "qty": -17.0,
-   "value": -12301.2,
-   "pnl": -17.51
+   "value": -12136.47,
+   "pnl": 147.22
   }
  ],
  "claude_open_orders": [],
  "this_run": [],
- "risk_x": 0.25,
+ "risk_x": 0.75,
  "regime": {
   "mode": "normal",
   "size_mult": 1.0,
   "plan_ok": true,
   "flatten": false,
-  "reason": "10:07 check: no Fed decision or intraday event. NVDA +30% after board reinstated Huang (news settled pre-open); NQ gap ~+6.8% fading. Big gap only, PPI pre-open; X 0.33 already cuts size.",
+  "reason": "no regime file for today -> normal day",
   "halted_by_regime": false
  },
  "losers_today": null,
