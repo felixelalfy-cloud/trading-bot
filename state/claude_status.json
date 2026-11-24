@@ -1,56 +1,52 @@
 {
- "updated_ny": "2026-11-24 09:57",
+ "updated_ny": "2026-11-24 10:06",
  "market_open": true,
  "halted_today": false,
- "equity": 96633.55,
- "claude_pnl_today": 0.0,
- "claude_pnl_total": -932.81,
- "swing_pnl_total": -2433.64,
- "claude_positions": [],
+ "equity": 96632.29,
+ "claude_pnl_today": 1.1,
+ "claude_pnl_total": -931.71,
+ "swing_pnl_total": -2436.0,
+ "claude_positions": [
+  {
+   "symbol": "DELL",
+   "qty": -4.0,
+   "avg": 298.55,
+   "price": 298.275,
+   "pnl": 1.1
+  }
+ ],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 736.0,
-   "value": 67428.64,
-   "pnl": 18.280032
+   "value": 67424.96,
+   "pnl": 14.600032
   },
   {
    "symbol": "QQQ",
    "qty": -19.0,
-   "value": -12156.58,
-   "pnl": 207.429992
+   "value": -12148.03,
+   "pnl": 215.979992
   },
   {
    "symbol": "SPY",
    "qty": -17.0,
-   "value": -12209.485,
-   "pnl": 74.205
+   "value": -12216.71,
+   "pnl": 66.98
   }
  ],
  "claude_open_orders": [
   {
    "symbol": "DELL",
-   "side": "sell",
-   "type": "market",
+   "side": "buy",
+   "type": "limit",
    "qty": 4.0,
-   "limit": 0.0,
+   "limit": 268.9,
    "stop": 0.0,
-   "client_id": "claude-20261124-dell0952-s314.98-t268.90"
+   "client_id": "7c7ecdbc-c29c-4de5-8a5e-ab5ef93def9d"
   }
  ],
- "this_run": [
-  {
-   "id": "dell0952",
-   "symbol": "DELL",
-   "status": "placed",
-   "qty": 4,
-   "side": "sell",
-   "entry": 298.92,
-   "stop": 314.98,
-   "target": 268.9,
-   "risk": 64
-  }
- ],
+ "this_run": [],
  "risk_x": 0.35,
  "regime": {
   "mode": "normal",
@@ -63,7 +59,7 @@
  "losers_today": 0,
  "goal_10d": {
   "block_days": 10,
-  "pnl": -512.34,
+  "pnl": -511.24,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
