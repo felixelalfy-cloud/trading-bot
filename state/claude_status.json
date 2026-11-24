@@ -1,81 +1,81 @@
 {
- "updated_ny": "2026-11-24 14:56",
+ "updated_ny": "2026-11-24 15:40",
  "market_open": true,
  "halted_today": false,
- "equity": 96754.86,
- "claude_pnl_today": 0.44,
- "claude_pnl_total": -932.37,
- "swing_pnl_total": -2312.77,
+ "equity": 96749.84,
+ "claude_pnl_today": -0.74,
+ "claude_pnl_total": -933.55,
+ "swing_pnl_total": -2316.61,
  "claude_positions": [
   {
    "symbol": "DELL",
    "qty": -4.0,
    "avg": 298.55,
-   "price": 294.8698,
-   "pnl": 14.7208
+   "price": 294.86,
+   "pnl": 14.76
   },
   {
    "symbol": "MU",
    "qty": -5.0,
    "avg": 626.73,
-   "price": 625.6,
-   "pnl": 5.65
+   "price": 625.64,
+   "pnl": 5.45
   },
   {
    "symbol": "NVDA",
    "qty": -12.0,
    "avg": 150.959167,
-   "price": 152.62,
-   "pnl": -19.929996
+   "price": 152.705,
+   "pnl": -20.949996
   }
  ],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 736.0,
-   "value": 67432.32,
-   "pnl": 21.960032
+   "value": 67428.1248,
+   "pnl": 17.764832
   },
   {
    "symbol": "QQQ",
    "qty": -19.0,
-   "value": -12076.02,
-   "pnl": 287.989992
+   "value": -12072.03,
+   "pnl": 291.979992
   },
   {
    "symbol": "SPY",
    "qty": -17.0,
-   "value": -12172.85,
-   "pnl": 110.84
+   "value": -12176.4812,
+   "pnl": 107.2088
   }
  ],
  "claude_open_orders": [
   {
    "symbol": "NVDA",
    "side": "buy",
-   "type": "limit",
+   "type": "market",
    "qty": 12.0,
-   "limit": 141.5,
+   "limit": 0.0,
    "stop": 0.0,
-   "client_id": "aaf81382-c657-4539-8f5b-ba1c1c9ff9f8"
+   "client_id": "19fdbc11-4a08-48ea-a9cf-9590aa369837"
   },
   {
    "symbol": "MU",
    "side": "buy",
-   "type": "limit",
+   "type": "market",
    "qty": 5.0,
-   "limit": 560.0,
+   "limit": 0.0,
    "stop": 0.0,
-   "client_id": "febf9b52-9277-4abd-b21d-d4582cefc2c4"
+   "client_id": "5c91e3f7-c4ff-4f55-b64a-85cf6c349cf6"
   },
   {
    "symbol": "DELL",
    "side": "buy",
-   "type": "limit",
+   "type": "market",
    "qty": 4.0,
-   "limit": 268.9,
+   "limit": 0.0,
    "stop": 0.0,
-   "client_id": "7c7ecdbc-c29c-4de5-8a5e-ab5ef93def9d"
+   "client_id": "bafa8a07-4623-4cf3-8323-442b25f459b7"
   }
  ],
  "this_run": [],
@@ -91,7 +91,7 @@
  "losers_today": 0,
  "goal_10d": {
   "block_days": 10,
-  "pnl": -511.9,
+  "pnl": -513.08,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
