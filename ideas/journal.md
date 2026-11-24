@@ -363,3 +363,5 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - Skipped AMD/MRVL/TXN/KLAC (cap / sympathy) -> shadow.csv. No Felix ideas.
 - NQ: no new idea (X 0.25 -> <1 MNQ); 09:52 sell-stop 26,185 likely filled (low 25,998, last ~26,125), stop 26,300.
 - Open: DELL short 4 ~+$15. QQQ -2.5% vs Mon close; data ~15 min delayed, chasing risk after -8..-11% moves noted.
+
+- 24 Nov evening (evalsim2, 17 trading days left, 2021-25): TREND1030 $600 pass 29%; ORB15(opp stop,3R) $600 pass 24%; both accounts with different setups: at least one passes 42%. Combining both setups on one account does not help (pass 28-34%, fail up).
