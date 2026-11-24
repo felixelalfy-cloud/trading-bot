@@ -1,8 +1,8 @@
 # Shadow score (skipped ideas, paper)
 
-_Updated 2026-11-23 00:20 UTC by tools/live_scorecard.py. Positive R = skipping COST money; negative = skipping SAVED money._
+_Updated 2026-11-24 00:19 UTC by tools/live_scorecard.py. Positive R = skipping COST money; negative = skipping SAVED money._
 
-Ideas: 42, scored 42, total +7.88R -> skipping cost 7.88R.
+Ideas: 56, scored 55, total +5.45R -> skipping cost 5.45R.
 
 | Day | Time | Symbol | Side | Tag | R | Exit | Why skipped |
 |---|---|---|---|---|---|---|---|
@@ -48,3 +48,17 @@ Ideas: 42, scored 42, total +7.88R -> skipping cost 7.88R.
 | 2026-11-20 | 14:52 | NVDA | sell | newsreact | +0.19 | 15:35 | news-mover cap (2/day) used; 20 min to last entry with delayed data |
 | 2026-11-20 | 14:52 | ARM | sell | newsreact | +0.20 | 15:35 | news-mover cap used; late; sympathy not own news |
 | 2026-11-20 | 14:52 | AVGO | sell | newsreact | +0.32 | 15:35 | news-mover cap used; late |
+| 2026-11-23 | 09:52 | DELL | sell | gapfade_S | -0.71 | stop | gap fade, no own news; sympathy |
+| 2026-11-23 | 09:52 | SMCI | sell | gapfade_S | -0.87 | stop | gap fade, low price/sympathy |
+| 2026-11-23 | 09:52 | TSM | sell | gapfade_S | -0.94 | stop | gap fade, no own news |
+| 2026-11-23 | 09:52 | ARM | sell | gapfade_S | -0.82 | stop | gap fade, no own news |
+| 2026-11-23 | 09:52 | TSLA | buy | newsreact | +0.12 | 15:35 | right at VWAP, headline soft |
+| 2026-11-23 | 09:52 | TXN | buy | newsreact | -0.61 | 15:35 | no own news (sympathy) |
+| 2026-11-23 | 11:52 | MU | buy | newsreact | +0.12 | 15:35 | sympathy with NVDA news (no own news); news-mover cap 2/day used |
+| 2026-11-23 | 11:52 | AMAT | buy | newsreact | +0.23 | 15:35 | sympathy |
+| 2026-11-23 | 11:52 | QCOM | buy | newsreact | +0.08 | 15:35 | sympathy |
+| 2026-11-23 | 11:52 | SHOP | buy | newsreact | +0.06 | 15:35 | no own news (Canada tech bounce); cap used |
+| 2026-11-23 | 11:52 | NQ | sell | orb | +0.00 | never filled | below 26450 = against the +6.9% gap (-0.12R history); still inside range; no NQ  |
+| 2026-11-23 | 14:52 | INTC | buy | newsreact | +0.79 | 15:35 | chip sympathy (no own news); news cap 2 used; too late with delayed data |
+| 2026-11-23 | 14:52 | GOOGL | buy | newsreact | +0.12 | 15:35 | sympathy to Nvidia news |
+| 2026-11-23 | 14:52 | META | buy | newsreact | - | no levels | sympathy move |

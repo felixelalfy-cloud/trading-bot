@@ -1,5 +1,5 @@
 # Virtual Topstep 50K evaluations on NQ (paper, no money)
-Updated 2026-11-23T17:30-05:00 NY.
+Updated 2026-11-23T19:24-05:00 NY.
 
 ## ORB: 1 passed, 1 failed, virtual cost $247
 - Attempt #1 2026-11-02 -> 2026-11-09: PASS in 6 days (profit $3,288)
@@ -14,6 +14,8 @@ Updated 2026-11-23T17:30-05:00 NY.
 ## ORBG: 0 passed, 0 failed, virtual cost $49
 - Current attempt #1 (since 2026-11-19): day 3/10, profit $-494, best day $0, floor $48,000
   - 2026-11-20 SHORT 6 MNQ 10:20-10:20 -40.5 pts = $-494 (stop) ORB rule
+
+## SIGG: 0 passed, 0 failed, virtual cost $0
 
 ## TREND: 0 passed, 1 failed, virtual cost $98
 - Current attempt #2 (since 2026-11-16): day 6/10, profit $1,608, best day $1,942, floor $49,608

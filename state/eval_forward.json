@@ -622,7 +622,7 @@
   "passes": 0,
   "fails": 1
  },
- "updated": "2026-11-23T17:30-05:00",
+ "updated": "2026-11-23T19:24-05:00",
  "ORBG": {
   "done_days": [
    "2026-11-19",
@@ -656,6 +656,14 @@
    "log": []
   },
   "cost": 49,
+  "passes": 0,
+  "fails": 0
+ },
+ "SIGG": {
+  "done_days": [],
+  "attempts": [],
+  "cur": null,
+  "cost": 0,
   "passes": 0,
   "fails": 0
  }

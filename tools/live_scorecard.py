@@ -142,7 +142,13 @@ def main():
     if os.path.exists(p):
         for r in csv.DictReader(open(p)):
             long = r["side"].lower() in ("buy", "long")
-            R, note = score(r["symbol"], r["date"], r["time_ny"], long, "market", float(r["entry"]), float(r["stop"]), float(r["target"]))
+            try:
+                lv = [float(r[k]) for k in ("entry", "stop", "target")]
+            except (TypeError, ValueError):
+                sh.append(dict(r, R=None, note="no levels")); continue
+            sym = {"NQ": "NQ=F", "MNQ": "NQ=F", "ES": "ES=F"}.get(r["symbol"], r["symbol"])
+            kind = "stop" if sym.endswith("=F") else "market"  # NQ ideas are stop-entry levels
+            R, note = score(sym, r["date"], r["time_ny"], long, kind, *lv)
             sh.append(dict(r, R=R, note=note))
     o = ["# Shadow score (skipped ideas, paper)", "",
          f"_Updated {datetime.utcnow():%Y-%m-%d %H:%M} UTC by tools/live_scorecard.py. Positive R = skipping COST money; negative = skipping SAVED money._", ""]
