@@ -1,15 +1,16 @@
 {
- "date": "2026-11-24",
- "written_ny": "2026-11-24 10:09",
+ "date": "2026-11-25",
+ "written_ny": "2026-11-25 10:09",
  "mode": "normal",
  "size_mult": 1.0,
  "plan_ok": true,
  "flatten": false,
- "reason": "10:07 check: no Fed decision or intraday event. Nasdaq opens lower, NVDA ~-5% and chips give back Huang rally, ANT briefly below IPO price = sector pullback, not a reason. X 0.35 already cuts size.",
+ "reason": "10:07 check: no Fed decision or intraday event. Nasdaq ~-3.3%, VIX ~31, NVDA ~-8% on hot PCE (core 3.3%) + proposed 20% tariffs (Jan at earliest), all known pre-open. No halts; X 0.25 already cuts size.",
  "events": [
+  "PCE/GDP pre-open (released)",
+  "proposed tariffs (no signing time today)",
   "no FOMC decision (next 9 Dec)",
-  "PCE/GDP Wed pre-open",
-  "holiday-thin week"
+  "market closed Thu, half day Fri"
  ],
  "meaning": "agent's event check: can only shrink size / switch TREND-A off / flatten; hard limits stay in claude_bot.py"
 }
