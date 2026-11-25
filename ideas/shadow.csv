@@ -78,3 +78,5 @@ date,time_ny,symbol,side,entry,stop,target,tag,why_skipped
 2026-11-25,11:52,AMAT,sell,289.2,296.5,271,newsreact,newsreact cap 2/day used (ORCL+MU)
 2026-11-25,11:52,MRVL,sell,,,,newsreact,sympathy/optics headline only; near VWAP
 2026-11-25,11:52,INTC,sell,,,,rs,near VWAP; weak evidence
+2026-11-25,14:52,DKNG,buy,17.51,16.61,19.31,newsreact,sector sympathy (gambling peers up); newsreact cap used; 14:52 too late
+2026-11-25,14:52,MU,buy,,,,other,reversal long at 14:52 with 15-min delayed data = chasing; event mode was shorts-only

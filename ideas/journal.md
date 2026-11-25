@@ -389,3 +389,11 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - NVDA/ORCL 09:52 sell-stops still unfilled (lows held), expire 12:00. Skipped AMD/NVDA/MRVL/INTC (on VWAP), AMAT (cap) -> shadow.csv. No Felix ideas.
 - NQ: no new idea; 09:52 sell-stop 25,040 likely filled (low 25,027.5), now ~25,120, stop 25,180 not hit yet.
 - Context: QQQ -0.8% from open; slow grind lower, no panic low; data ~15 min delayed.
+
+### 2026-11-25 14:52 NY
+- X 0.55 (X_data 0.73, news 0.75: AI/chip rout day 3 REVERSED - Nasdaq pared a -4.6% drop to ~-0.6%, Dow green; NQ ~26,060 vs VWAP 25,458, +2.6% from open, near day high 26,146). event_risk 0.30 down (Thu closed, Fri half day; tariff/Nvidia-stake headline risk, but sellers exhausted). Event mode off; IBS dip-buy allowed again for swing.
+- No new stock trade: 14:52 too late with delayed data; DKNG is sector sympathy; MU reversal long = chasing -> shadow.csv. No Felix ideas.
+- All 4 Claude sell-stops (NVDA, ORCL, MU, LRCX) never filled: the lows held by 2-27 cents and then the market ripped. Stop entries saved us from shorting the low.
+- NQ: no idea. 09:52 sell-stop 25,040 filled near the 25,027 low and was stopped at 25,180 (~-$300, result tonight); rule = next idea only long, but price at day high with 20 min left and delayed data -> none.
+- Context: classic flush-and-reverse into a holiday; one big bounce already failed this week (Mon +6.7%, Tue -2%).
+- DAY SUMMARY: Claude bot ~-$17 (no idea filled; loss likely TREND-A), total ~-$951 vs swing ~-$2,331. Alerts 0/5 right (all down-bias, market reversed); running 51/109. goal_10d -$530 vs +$2,500 (BEHIND, no size-up). Tue event_risk 0.45 down: right for the open (NQ -4.6% low), wrong by the close (-0.6%). NQ CLAUDE eval day 4: -$400 at last close, today likely ~-$300 more -> room ~$1,300; careful Friday.

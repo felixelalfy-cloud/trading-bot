@@ -1,20 +1,20 @@
 {
  "date": "2026-11-25",
- "updated_utc": "2026-11-25 16:57",
- "X": 0.25,
- "X_data": 0.28,
- "S": 2.05,
- "news_mult": 0.5,
- "news_note": "AI/chip rout day 3, MU/LRCX -12%, pre-Thanksgiving thin",
- "event_risk": 0.6,
+ "updated_utc": "2026-11-25 19:54",
+ "X": 0.55,
+ "X_data": 0.73,
+ "S": 0.77,
+ "news_mult": 0.75,
+ "news_note": "AI/chip rout day 3 reversed: Nasdaq -4.6% -> ~-0.6%, Dow green; VIX high, holiday-thin",
+ "event_risk": 0.3,
  "event_dir": "down",
- "event_note": "AI-trade unwind continues, chips below VWAP midday; holiday-thin",
- "swing_mult": 0.4,
+ "event_note": "Thu closed, Fri half day; tariff/Nvidia-stake headline risk over the holiday, but sellers exhausted intraday",
+ "swing_mult": 0.7,
  "swing_inverse": false,
  "components": {
   "vxn_lvl": 2.87,
-  "semi_rel": 0.17,
-  "gap": 3.11
+  "semi_rel": -0.58,
+  "gap": 0.02
  },
  "meaning": "size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction"
 }
