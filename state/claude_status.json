@@ -1,11 +1,11 @@
 {
- "updated_ny": "2026-11-25 11:58",
+ "updated_ny": "2026-11-25 12:21",
  "market_open": true,
  "halted_today": false,
- "equity": 97174.93,
+ "equity": 96976.09,
  "claude_pnl_today": -17.36,
  "claude_pnl_total": -950.91,
- "swing_pnl_total": -1874.16,
+ "swing_pnl_total": -2073.0,
  "claude_positions": [],
  "swing_positions": [
   {
@@ -17,14 +17,14 @@
   {
    "symbol": "QQQ",
    "qty": -14.0,
-   "value": -8591.38,
-   "pnl": 336.440006
+   "value": -8703.1,
+   "pnl": 224.720006
   },
   {
    "symbol": "SPY",
    "qty": -12.0,
-   "value": -8416.68,
-   "pnl": 203.799996
+   "value": -8505.24,
+   "pnl": 115.239996
   }
  ],
  "claude_open_orders": [
@@ -45,50 +45,9 @@
    "limit": 0.0,
    "stop": 547.5,
    "client_id": "claude-20261125-mu1152-s566.50-t500.00"
-  },
-  {
-   "symbol": "ORCL",
-   "side": "sell",
-   "type": "stop",
-   "qty": 75.0,
-   "limit": 0.0,
-   "stop": 99.2,
-   "client_id": "claude-20261125-orcl0952-s102.20-t93.20"
-  },
-  {
-   "symbol": "NVDA",
-   "side": "sell",
-   "type": "stop",
-   "qty": 51.0,
-   "limit": 0.0,
-   "stop": 140.9,
-   "client_id": "claude-20261125-nvda0952-s145.30-t132.10"
   }
  ],
- "this_run": [
-  {
-   "id": "mu1152",
-   "symbol": "MU",
-   "status": "placed",
-   "qty": 11,
-   "side": "sell",
-   "entry": 547.5,
-   "stop": 566.5,
-   "target": 500.0,
-   "risk": 209
-  },
-  {
-   "id": "lrcx1152",
-   "symbol": "LRCX",
-   "status": "placed",
-   "qty": 6,
-   "side": "sell",
-   "entry": 171.3,
-   "stop": 177.0,
-   "target": 157.05,
-   "risk": 34
-  }
- ],
+ "this_run": [],
  "risk_x": 0.25,
  "regime": {
   "mode": "normal",
