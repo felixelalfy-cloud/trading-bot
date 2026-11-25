@@ -1,11 +1,11 @@
 {
- "updated_ny": "2026-11-25 10:30",
+ "updated_ny": "2026-11-25 11:17",
  "market_open": true,
  "halted_today": false,
- "equity": 97264.0,
- "claude_pnl_today": 0.0,
- "claude_pnl_total": -933.55,
- "swing_pnl_total": -1802.45,
+ "equity": 97283.67,
+ "claude_pnl_today": -17.36,
+ "claude_pnl_total": -950.91,
+ "swing_pnl_total": -1765.42,
  "claude_positions": [],
  "swing_positions": [
   {
@@ -17,26 +17,17 @@
   {
    "symbol": "QQQ",
    "qty": -14.0,
-   "value": -8549.31,
-   "pnl": 378.510006
+   "value": -8526.5586,
+   "pnl": 401.261406
   },
   {
    "symbol": "SPY",
    "qty": -12.0,
-   "value": -8387.64,
-   "pnl": 232.839996
+   "value": -8372.76,
+   "pnl": 247.719996
   }
  ],
  "claude_open_orders": [
-  {
-   "symbol": "TQQQ",
-   "side": "sell",
-   "type": "market",
-   "qty": 23.0,
-   "limit": 0.0,
-   "stop": 0.0,
-   "client_id": "claude-20261125-plana-s41.01-t38.54"
-  },
   {
    "symbol": "ORCL",
    "side": "sell",
@@ -56,19 +47,7 @@
    "client_id": "claude-20261125-nvda0952-s145.30-t132.10"
   }
  ],
- "this_run": [
-  {
-   "id": "plana",
-   "symbol": "TQQQ",
-   "status": "placed",
-   "qty": 23,
-   "side": "sell",
-   "entry": 40.2,
-   "stop": 41.01,
-   "target": 38.54,
-   "risk": 19
-  }
- ],
+ "this_run": [],
  "risk_x": 0.25,
  "regime": {
   "mode": "normal",
@@ -78,10 +57,10 @@
   "reason": "10:07 check: no Fed decision or intraday event. Nasdaq ~-3.3%, VIX ~31, NVDA ~-8% on hot PCE (core 3.3%) + proposed 20% tariffs (Jan at earliest), all known pre-open. No halts; X 0.25 already cuts size.",
   "halted_by_regime": false
  },
- "losers_today": 0,
+ "losers_today": 1,
  "goal_10d": {
   "block_days": 10,
-  "pnl": -513.08,
+  "pnl": -530.44,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
