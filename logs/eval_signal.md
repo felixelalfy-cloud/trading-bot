@@ -48,3 +48,13 @@ Skip it if you can't enter within ~5 min, or if huge news is breaking right now.
 - NQ ~26,101 (delayed ~10 min, only used to size the points)
 
 Skip it if you can't enter within ~5 min, or if huge news is breaking right now.
+
+### EVAL SIGNAL 10:36 NY (16:36 Berlin): SELL 1 MNQ - stop 177.75 pts, target 533.25 pts
+**SELL 1 MNQ at market** (account TOF334758, MNQZ6)
+
+- Bracket: stop **177.75 pts** (711 ticks), target **533.25 pts** (2133 ticks)
+- Risk ~$358, reward ~$1066
+- Setup: TREND1030 - 10:30: QQQ 610.50 below open 617.10 and VWAP 614.89 | 10-year test: +0.10R/trade, wins 40%, eval pass ~30% at $600
+- NQ ~25,146 (delayed ~10 min, only used to size the points)
+
+Skip it if you can't enter within ~5 min, or if huge news is breaking right now.
