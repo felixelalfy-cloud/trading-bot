@@ -373,3 +373,11 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - Open: DELL short 4 ~+$9, MU short 5 ~-$8, NVDA short 12 ~-$24; close 15:35.
 - Context: selling slowed in the afternoon; QQQ -2.2%, IWM +0.5% (rotation out of AI, not a broad crash).
 - DAY SUMMARY: Claude bot ~-$23 (3 shorts, open), total ~-$956 vs swing ~-$2,354. Alerts 1/4 right (DELL; AMD/MU flat, NVDA bounced +1%); running 51/104. goal_10d -$536 vs +$2,500 (BEHIND, no size-up). Mon event_risk 0.25 up was WRONG (Tue -2%). NQ CLAUDE eval day 3, -$167, room ~$1,833; 09:52 sell-stop 26,185 likely filled (low 25,998, target 25,840 not hit), result tonight.
+
+### 2026-11-25 09:52 NY
+- X 0.25 (news 0.5: AI/chip rout day 3, NQ gap -3.3% to 25,409, low 25,059, VIX 34, SMH -5.7% (-29% month); Trump Nvidia-stake/Huang-pardon headlines). event_risk 0.70 down (unwind spreading to SPY/IWM, holiday-thin). EVENT MODE: shorts only, no gap-fade longs.
+- NVDA sell-stop 140.9 (below day low 141.17), stop 145.3, tgt 132.1, $300 [news]. Only fills if selling resumes.
+- ORCL sell-stop 99.2 (below low 99.34), stop 102.2, tgt 93.2, $300 [newsreact].
+- Skipped LRCX/MU/AMD (bounced above VWAP = chasing), DELL/KLAC gap-fade longs (event mode), TSLA/SNOW (no own news) -> shadow.csv. No Felix ideas.
+- NQ: sell stop 25,040 (break of 25,059 low, with the gap), stop 25,180, tgt 24,690, $300 (room $1,600).
+- Context: at ~9:40 (delayed) chips bounced back above VWAP, QQQ +0.4% vs VWAP; stop entries avoid shorting the bounce.

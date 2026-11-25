@@ -1,0 +1,16 @@
+{
+  "ideas": [
+    {
+      "id": "nq0952a",
+      "written_at": "2026-11-25T09:58:00-05:00",
+      "side": "sell",
+      "entry_type": "stop",
+      "entry_price": 25040,
+      "stop": 25180,
+      "target": 24690,
+      "risk_usd": 300,
+      "valid_until": "11:30",
+      "reason": "[orb] gap -3.3% + below VWAP 25,215; sell only on break of the 25,059 low (with the gap)"
+    }
+  ]
+}

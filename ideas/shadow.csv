@@ -67,3 +67,10 @@ date,time_ny,symbol,side,entry,stop,target,tag,why_skipped
 2026-11-24,11:52,NQ,sell,25990,26130,25570,trend,X 0.25 -> risk ~$75 < 1 MNQ; 09:52 short already working
 2026-11-24,14:52,TXN,sell,262.72,267.5,253.0,weak_S,after 13:00 (weak_S rejected), sympathy only, delayed data
 2026-11-24,14:52,NQ,sell,26240,26400,25900,trend,at VWAP after bounce off 25,998; no clean side before 15:15
+2026-11-25,09:52,LRCX,sell,178.42,184.6,166.0,newsreact,-9% but bounced above VWAP 177.6; no own fresh headline; chasing
+2026-11-25,09:52,MU,sell,571.0,580,550,event,-9% bounced above VWAP 566.5; chasing after big gap
+2026-11-25,09:52,AMD,sell,382.1,386,370,event,above VWAP 377 (bouncing); one chip short via NVDA is enough
+2026-11-25,09:52,DELL,buy,277.4,262.05,308.1,gapfade_L,event mode down: no longs against the move
+2026-11-25,09:52,KLAC,buy,124.68,120.04,133.95,gapfade_L,event mode down: no longs against the move
+2026-11-25,09:52,TSLA,sell,360.7,369.65,342.8,newsreact,headline (SpaceX/Tesla bid talk) does not explain move; on VWAP
+2026-11-25,09:52,SNOW,sell,253.1,260.2,238.9,newsreact,old analyst notes only; no fresh own news

@@ -1,20 +1,20 @@
 {
- "date": "2026-11-24",
- "updated_utc": "2026-11-24 19:54",
+ "date": "2026-11-25",
+ "updated_utc": "2026-11-25 14:55",
  "X": 0.25,
- "X_data": 0.32,
- "S": 1.95,
- "news_mult": 0.75,
- "news_note": "AI/chip selloff day 2: SMH -8%, MU/DELL -11%, NVDA -7%; NQ -2.1% but back at VWAP off 25,998 low",
- "event_risk": 0.45,
+ "X_data": 0.29,
+ "S": 2.04,
+ "news_mult": 0.5,
+ "news_note": "AI/chip rout day 3: NQ gap -3.3%, chip rally wiped out, hot data + Nvidia stake talk",
+ "event_risk": 0.7,
  "event_dir": "down",
- "event_note": "AI-trade unwind continues; PCE/GDP Wed 8:30, thin holiday week",
- "swing_mult": 0.55,
+ "event_note": "AI-trade unwind accelerating, holiday-thin liquidity",
+ "swing_mult": 0.3,
  "swing_inverse": false,
  "components": {
-  "vxn_lvl": 2.9,
-  "semi_rel": 0.77,
-  "gap": 2.18
+  "vxn_lvl": 2.87,
+  "semi_rel": -0.07,
+  "gap": 3.31
  },
  "meaning": "size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction"
 }
