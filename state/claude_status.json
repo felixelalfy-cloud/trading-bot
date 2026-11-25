@@ -1,33 +1,51 @@
 {
- "updated_ny": "2026-11-25 11:36",
+ "updated_ny": "2026-11-25 11:58",
  "market_open": true,
  "halted_today": false,
- "equity": 97261.43,
+ "equity": 97174.93,
  "claude_pnl_today": -17.36,
  "claude_pnl_total": -950.91,
- "swing_pnl_total": -1787.66,
+ "swing_pnl_total": -1874.16,
  "claude_positions": [],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 736.0,
-   "value": 67445.4208,
-   "pnl": 35.060832
+   "value": 67443.36,
+   "pnl": 33.000032
   },
   {
    "symbol": "QQQ",
    "qty": -14.0,
-   "value": -8541.68,
-   "pnl": 386.140006
+   "value": -8591.38,
+   "pnl": 336.440006
   },
   {
    "symbol": "SPY",
    "qty": -12.0,
-   "value": -8381.94,
-   "pnl": 238.539996
+   "value": -8416.68,
+   "pnl": 203.799996
   }
  ],
  "claude_open_orders": [
+  {
+   "symbol": "LRCX",
+   "side": "sell",
+   "type": "stop",
+   "qty": 6.0,
+   "limit": 0.0,
+   "stop": 171.3,
+   "client_id": "claude-20261125-lrcx1152-s177.00-t157.05"
+  },
+  {
+   "symbol": "MU",
+   "side": "sell",
+   "type": "stop",
+   "qty": 11.0,
+   "limit": 0.0,
+   "stop": 547.5,
+   "client_id": "claude-20261125-mu1152-s566.50-t500.00"
+  },
   {
    "symbol": "ORCL",
    "side": "sell",
@@ -47,7 +65,30 @@
    "client_id": "claude-20261125-nvda0952-s145.30-t132.10"
   }
  ],
- "this_run": [],
+ "this_run": [
+  {
+   "id": "mu1152",
+   "symbol": "MU",
+   "status": "placed",
+   "qty": 11,
+   "side": "sell",
+   "entry": 547.5,
+   "stop": 566.5,
+   "target": 500.0,
+   "risk": 209
+  },
+  {
+   "id": "lrcx1152",
+   "symbol": "LRCX",
+   "status": "placed",
+   "qty": 6,
+   "side": "sell",
+   "entry": 171.3,
+   "stop": 177.0,
+   "target": 157.05,
+   "risk": 34
+  }
+ ],
  "risk_x": 0.25,
  "regime": {
   "mode": "normal",
