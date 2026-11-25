@@ -37,4 +37,14 @@ try:
 except Exception:
     check("real errors still raise", True)
 check("id length <= 48 (Alpaca limit)", len(sw.order_id(d, "QQQ", "flip")) <= 48)
+
+# 25 Nov 2026: a 3rd run with NEW ids (sell after an earlier flip) must also stop -> already_traded()
+class O:
+    def __init__(self, cid, filled): self.client_order_id = cid; self.filled_qty = filled
+d24 = date(2026, 11, 24)
+orders = [O("swing-20261124-QQQ-flip", "19"), O("swing-20261124-SPY-flip", "17"), O("abc-claude-1", "5")]
+check("24 Nov: flip filled earlier -> already traded", sw.already_traded(orders, d24) == ["swing-20261124-QQQ-flip", "swing-20261124-SPY-flip"])
+check("yesterday's swing orders do not block today", sw.already_traded(orders, date(2026, 11, 25)) == [])
+check("unfilled (cancelled/expired) swing order does not block", sw.already_traded([O("swing-20261124-QQQ-buy", "0")], d24) == [])
+check("Claude-bot orders are ignored", sw.already_traded([O("nvda1152-entry", "12")], d24) == [])
 print("ALL PASS" if not fails else f"{fails} FAIL"); sys.exit(1 if fails else 0)

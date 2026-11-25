@@ -1,8 +1,8 @@
 # Shadow score (skipped ideas, paper)
 
-_Updated 2026-11-24 00:19 UTC by tools/live_scorecard.py. Positive R = skipping COST money; negative = skipping SAVED money._
+_Updated 2026-11-25 00:18 UTC by tools/live_scorecard.py. Positive R = skipping COST money; negative = skipping SAVED money._
 
-Ideas: 56, scored 55, total +5.45R -> skipping cost 5.45R.
+Ideas: 68, scored 67, total +10.03R -> skipping cost 10.03R.
 
 | Day | Time | Symbol | Side | Tag | R | Exit | Why skipped |
 |---|---|---|---|---|---|---|---|
@@ -62,3 +62,15 @@ Ideas: 56, scored 55, total +5.45R -> skipping cost 5.45R.
 | 2026-11-23 | 14:52 | INTC | buy | newsreact | +0.79 | 15:35 | chip sympathy (no own news); news cap 2 used; too late with delayed data |
 | 2026-11-23 | 14:52 | GOOGL | buy | newsreact | +0.12 | 15:35 | sympathy to Nvidia news |
 | 2026-11-23 | 14:52 | META | buy | newsreact | - | no levels | sympathy move |
+| 2026-11-24 | 09:52 | AMD | sell | newsreact | +0.14 | 15:35 | sector selloff |
+| 2026-11-24 | 09:52 | MU | sell | newsreact | +0.94 | 15:35 | sector sympathy |
+| 2026-11-24 | 09:52 | KLAC | sell | newsreact | +0.53 | 15:35 | own news is bullish (earnings beat); sympathy move |
+| 2026-11-24 | 09:52 | ARM | sell | newsreact | +0.63 | 15:35 | sector sympathy |
+| 2026-11-24 | 09:52 | TXN | sell | newsreact | +1.64 | 15:35 | sector sympathy |
+| 2026-11-24 | 11:52 | AMD | sell | newsreact | -0.24 | 15:35 | newsreact cap 2/day used (DELL+MU); on VWAP-ish; NVDA/MU picked as most exposed |
+| 2026-11-24 | 11:52 | MRVL | sell | newsreact | -0.16 | 15:35 | cap; sector move |
+| 2026-11-24 | 11:52 | TXN | sell | newsreact | +0.39 | 15:35 | sympathy (analog chips) |
+| 2026-11-24 | 11:52 | KLAC | sell | newsreact | -0.37 | 15:35 | sympathy |
+| 2026-11-24 | 11:52 | NQ | sell | trend | +0.00 | never filled | X 0.25 -> risk ~$75 < 1 MNQ; 09:52 short already working |
+| 2026-11-24 | 14:52 | TXN | sell | weak_S | +0.58 | 15:35 | after 13:00 (weak_S rejected) |
+| 2026-11-24 | 14:52 | NQ | sell | trend | +0.51 | 15:35 | at VWAP after bounce off 25 |

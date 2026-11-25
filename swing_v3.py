@@ -72,6 +72,13 @@ def is_twin_error(e):
     return ("client_order_id" in t) or ("duplicate" in t) or ("insufficient qty" in t) or ("held_for_orders" in t)
 
 
+def already_traded(orders, day):
+    """Client ids of today's swing orders that (partly) filled. Non-empty -> an earlier run already traded today."""
+    pre = f"swing-{day:%Y%m%d}-"
+    return [o.client_order_id for o in orders
+            if str(getattr(o, "client_order_id", "") or "").startswith(pre) and float(getattr(o, "filled_qty", 0) or 0) > 0]
+
+
 def send(tc, day, sym, qty, side, tag, tif):
     """Submit one market order with a fixed id. Returns the order, or None if a twin run already sent it."""
     try:
@@ -128,6 +135,13 @@ def main():
     waiting = [o for o in tc.get_orders() if o.symbol in SYMS + ["BIL"] and "stop" not in str(getattr(o, "type", None) or o.order_type).lower()]
     if waiting and not DRY_RUN:
         log(f"{len(waiting)} {'/'.join(SYMS)}/BIL order(s) still waiting (sent by an earlier run today) -> nothing to do."); return
+    # 25 Nov 2026 fix: ONE trading run per day. 24 Nov: run A (15:54 NY) covered the QQQ/SPY shorts (S=1.49), run B was
+    # refused (same 'flip' id), but backup run C (15:57, S=1.59) used new ids ('sell') and re-shorted 14 QQQ + 12 SPY.
+    # Fixed ids only stop identical orders; any filled swing order with today's id prefix now ends the run.
+    if not DRY_RUN:
+        done = already_traded(tc.get_orders(GetOrdersRequest(status=QueryOrderStatus.CLOSED, after=datetime.combine(today, datetime.min.time(), NY), limit=200)), today)
+        if done:
+            log(f"Already traded today ({', '.join(done[:4])}) -> one trading run per day, nothing to do."); return
     # 3 Nov 2026: Alpaca paper filled a 137-share MOC order only 27 shares, then expired it.
     # Plain DAY market orders fill fully and immediately in paper, so MOC is off.
     use_moc = False
