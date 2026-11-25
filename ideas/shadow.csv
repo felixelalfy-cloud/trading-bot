@@ -74,3 +74,7 @@ date,time_ny,symbol,side,entry,stop,target,tag,why_skipped
 2026-11-25,09:52,KLAC,buy,124.68,120.04,133.95,gapfade_L,event mode down: no longs against the move
 2026-11-25,09:52,TSLA,sell,360.7,369.65,342.8,newsreact,headline (SpaceX/Tesla bid talk) does not explain move; on VWAP
 2026-11-25,09:52,SNOW,sell,253.1,260.2,238.9,newsreact,old analyst notes only; no fresh own news
+2026-11-25,11:52,AMD,sell,,,,newsreact,on VWAP 376 (no clear side)
+2026-11-25,11:52,AMAT,sell,289.2,296.5,271,newsreact,newsreact cap 2/day used (ORCL+MU)
+2026-11-25,11:52,MRVL,sell,,,,newsreact,sympathy/optics headline only; near VWAP
+2026-11-25,11:52,INTC,sell,,,,rs,near VWAP; weak evidence

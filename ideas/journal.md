@@ -381,3 +381,11 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - Skipped LRCX/MU/AMD (bounced above VWAP = chasing), DELL/KLAC gap-fade longs (event mode), TSLA/SNOW (no own news) -> shadow.csv. No Felix ideas.
 - NQ: sell stop 25,040 (break of 25,059 low, with the gap), stop 25,180, tgt 24,690, $300 (room $1,600).
 - Context: at ~9:40 (delayed) chips bounced back above VWAP, QQQ +0.4% vs VWAP; stop entries avoid shorting the bounce.
+
+### 2026-11-25 11:52 NY
+- X 0.25 (news 0.5: AI/chip rout day 3, MU/LRCX -12%, AMAT -10%, NVDA/AMD -9%; NQ ~25,120 under VWAP 25,220, low 25,027). event_risk 0.60 down (unwind continues, holiday-thin; US closed Thu). EVENT MODE: shorts only.
+- MU sell-stop 547.5 (below low 548.13), stop 566.5, tgt 500, $300 [newsreact] (2nd newsreact today).
+- LRCX sell-stop 171.3 (below low 171.53), stop 177, tgt 157.05, $150 [event].
+- NVDA/ORCL 09:52 sell-stops still unfilled (lows held), expire 12:00. Skipped AMD/NVDA/MRVL/INTC (on VWAP), AMAT (cap) -> shadow.csv. No Felix ideas.
+- NQ: no new idea; 09:52 sell-stop 25,040 likely filled (low 25,027.5), now ~25,120, stop 25,180 not hit yet.
+- Context: QQQ -0.8% from open; slow grind lower, no panic low; data ~15 min delayed.

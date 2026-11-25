@@ -1,5 +1,5 @@
 {
-  "written_at": "2026-11-25T09:58:00-05:00",
+  "written_at": "2026-11-25T11:58:00-05:00",
   "ideas": [
     {
       "id": "nvda0952",
@@ -24,6 +24,30 @@
       "risk_usd": 300,
       "valid_until": "12:00",
       "reason": "[newsreact] AI-trade exit hits ORCL -7%; short below day low 99.34"
+    },
+    {
+      "id": "mu1152",
+      "symbol": "MU",
+      "side": "sell",
+      "entry_type": "stop",
+      "entry_price": 547.5,
+      "stop": 566.5,
+      "target": 500.0,
+      "risk_usd": 300,
+      "valid_until": "14:30",
+      "reason": "[newsreact] AI-trade exit, MU -12.5% under VWAP; short below low 548.13"
+    },
+    {
+      "id": "lrcx1152",
+      "symbol": "LRCX",
+      "side": "sell",
+      "entry_type": "stop",
+      "entry_price": 171.3,
+      "stop": 177.0,
+      "target": 157.05,
+      "risk_usd": 150,
+      "valid_until": "14:30",
+      "reason": "[event] chip-equipment rout day 3; short below low 171.53, under VWAP 176"
     }
   ],
   "cancel": []
