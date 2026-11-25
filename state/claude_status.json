@@ -1,41 +1,41 @@
 {
- "updated_ny": "2026-11-24 17:31",
+ "updated_ny": "2026-11-25 09:05",
  "market_open": false,
  "halted_today": false,
- "equity": 96617.69,
- "claude_pnl_today": -0.74,
+ "equity": 97114.71,
+ "claude_pnl_today": 0.0,
  "claude_pnl_total": -933.55,
- "swing_pnl_total": -2448.76,
+ "swing_pnl_total": -1951.74,
  "claude_positions": [],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 736.0,
-   "value": 67428.64,
-   "pnl": 18.280032
+   "value": 67440.1952,
+   "pnl": 29.835232
   },
   {
    "symbol": "QQQ",
    "qty": -14.0,
-   "value": -8947.4,
-   "pnl": -19.579994
+   "value": -8636.88,
+   "pnl": 290.940006
   },
   {
    "symbol": "SPY",
    "qty": -12.0,
-   "value": -8621.04,
-   "pnl": -0.560004
+   "value": -8445.6,
+   "pnl": 174.879996
   }
  ],
  "claude_open_orders": [],
  "this_run": [],
- "risk_x": 0.25,
+ "risk_x": 0.75,
  "regime": {
   "mode": "normal",
   "size_mult": 1.0,
   "plan_ok": true,
   "flatten": false,
-  "reason": "10:07 check: no Fed decision or intraday event. Nasdaq opens lower, NVDA ~-5% and chips give back Huang rally, ANT briefly below IPO price = sector pullback, not a reason. X 0.35 already cuts size.",
+  "reason": "no regime file for today -> normal day",
   "halted_by_regime": false
  },
  "losers_today": null,
