@@ -1,18 +1,18 @@
 {
- "updated_utc": "2026-11-24 22:37",
+ "updated_utc": "2026-11-25 22:34",
  "first": "2026-11-16",
- "days": 7,
- "days_with_call": 7,
+ "days": 8,
+ "days_with_call": 8,
  "days_agent_changed_result": 0,
- "baseline_usd": 750,
- "agent_usd": 750,
+ "baseline_usd": 0,
+ "agent_usd": 0,
  "agent_effect_usd": 0,
  "verdict": "too early (<20 days)",
  "claude_bot_by_mode": {
   "normal": {
-   "days": 6,
-   "usd": -158,
-   "avg": -26
+   "days": 7,
+   "usd": -175,
+   "avg": -25
   },
   "event": {
    "days": 1,
@@ -21,8 +21,8 @@
   }
  },
  "trend_a_last_60d": {
-  "trades": 22,
-  "total_R": -1.35
+  "trades": 23,
+  "total_R": -2.35
  },
  "rows": [
   {
@@ -122,6 +122,20 @@
    "effect_usd": 0,
    "day_mode": "normal",
    "claude_bot_usd": -0.74
+  },
+  {
+   "day": "2026-11-25",
+   "mode": "normal",
+   "size": 1.0,
+   "plan_on": true,
+   "reason": "10:07 check: no Fed decision or intraday event. Nasdaq ~-3.3%, VIX ~31, NVDA ~-8% on hot PCE (core 3.3%) + proposed 20% tariffs (Jan at earliest), all known pre-open. No halts; X 0.25 already cuts size.",
+   "signal": "SHORT",
+   "note": "stop",
+   "base_usd": -750,
+   "agent_usd": -750,
+   "effect_usd": 0,
+   "day_mode": "normal",
+   "claude_bot_usd": -17.36
   }
  ]
 }

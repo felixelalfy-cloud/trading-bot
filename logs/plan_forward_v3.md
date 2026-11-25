@@ -1,8 +1,8 @@
 # Plan forward test: v3 = v2 + chop filters (TREND-A only if ER>=0.36, TREND11 only if <=4 VWAP crosses), Top One 50K rules (paper, no money)
-Updated 2026-11-24 22:37 UTC. Started 2026-11-09.
+Updated 2026-11-25 22:34 UTC. Started 2026-11-09.
 
 Finished attempts: 0 | passed 0 | breached 0 | timed out 0
-Current attempt #1 (since 2026-11-09): day 12/21, profit $-1,829, max-loss line $48,000
+Current attempt #1 (since 2026-11-09): day 13/21, profit $-1,829, max-loss line $48,000
 
 ## Attempt #1 running
 - 2026-11-09 TREND11 LONG 2 MNQ 11:00-11:25 NY $-621
@@ -26,3 +26,5 @@ Current attempt #1 (since 2026-11-09): day 12/21, profit $-1,829, max-loss line 
 - 2026-11-23 TREND11 LONG skipped (stop 190 pts too wide for size rule)
 - 2026-11-24 TREND-A skipped (chop filter: ER 0.27 < 0.36)
 - 2026-11-24 TREND11 skipped (chop filter: >4 VWAP crosses)
+- 2026-11-25 TREND-A skipped (chop filter: ER 0.25 < 0.36)
+- 2026-11-25 TREND11 SHORT skipped (stop 185 pts too wide for size rule)
