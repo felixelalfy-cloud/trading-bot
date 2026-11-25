@@ -302,14 +302,26 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
   Shadow 56 skips +5.45R; 09:52 skips 21 +3.0R over 4 days (gap fades 23 Nov -3.3R) -> still beta, bar not met. trend_a_last_60d 22 trades -1.35R (x0.5 stays).
 - Coach stores (eval days, checklist, journal, trainer, critiques) still EMPTY 5 days after the buy.
 
-## 2. Open paths (ranked, 24 Nov)
+25 Nov 2026 night (Wed 01:17) - SWING DOUBLE-RUN BUG + INVERSE LEG CHECK (research/worker/inv_leg.py; 6 variants x 6 windows; total own+inherited ~740):
+- BUG: 24 Nov three swing runs. 20:39 UTC run traded at 15:54 NY (S 1.49 -> target 0, covered -0.36x shorts with 'flip' ids); 20:43 run refused (same id);
+  20:55 backup run (EXEC_LEFT 3) traded at 15:57 NY with S 1.59 -> INVERSE LEG -> sold 14 QQQ + 12 SPY with NEW ids ('sell'). Fixed ids only block identical orders.
+  FIX swing_v3.already_traded(): any filled order with today's 'swing-YYYYMMDD-' id prefix ends the run. tests/test_swing_twin.py +4 cases; fake-broker main() run stops before trading.
+- Inverse leg (S>1.5, below 20d avg, no boost -> -0.5), 50/50 QQQ+SPY daily replica: last 60d -1.56% vs -3.16% without; 6m +1.4 vs -0.3; 12m +16.2 vs +14.4;
+  2003-13 Sharpe 0.96 vs 0.94 (maxDD -30.6 vs -28.0); 2014-24 1.50 vs 1.45; thresholds 1.0/2.0 and hysteresis 0.3 ~ same. => KEEP inverse leg, no hysteresis. Swing's recent losses
+  come from IBS-boost dip buys (5 Nov -5.0%, 20 Nov -4.7% sleeve days), already addressed by the 23 Nov event veto.
+- Scorecard 37 trades +4.88R / -$847 planned: news 5 +3.86R | newsreact 9 +2.19R | weak_S 13 -0.40R | TREND-A 3 +0.26R. No tag at 20. Real Claude 20d -$934.
+  Swing total -$2,449 (~all since 29 Oct start). Shadow 67 scored +10.03R skipped; 'cap' newsreact skips +2.16R n14 over 4 days only (<10 days -> no decision).
+  trend_a_last_60d 22 trades -1.35R (x0.5 stays; auto-updated by regime_score). Regime agent effect $0 over 7 days.
+- Coach stores still EMPTY (no eval days, checklist, journal, trainer, notes). Paper ORB 24 Nov -$494 (6 MNQ first-bar stop).
+
+## 2. Open paths (ranked, 25 Nov)
 1. Live scorecard nightly (python3 tools/live_scorecard.py): first size decision when weak_S reaches 20 live trades (~2 weeks at current pace).
 1b. Shadow: 09:52 skips +0.46R n15 but 4 days only (beta) -> decide when they cover >= 10 days.
 1c. TREND-A data fix: check each day's log line shows [full volume (yfinance)]; if Yahoo is late at 10:30 and it falls back to IEX often, fetch at 10:31.
 2. weak_S time split: replica 09:55 +0.22R vs 11:55 -0.03R (60 days), live says opposite -> decide at 20+ live trades per time slot.
 3. Winner rule: re-measure on real fills after 10+ trades that reached +1R (real stop-move lines in logs).
 4. IPO days 3-5 (Anthropic from 21 Nov): day-1 close -> day-5 close median +4% but std 23% -> no setup, just watch; test a day-3 opening-range rule if n grows.
-5. Swing: forward-track MA200 version vs backtest weekly; check the 9 Nov jump in swing_pnl_total (-2,316 -> -95, looks like an accounting change, not a trade).
+5. Swing: forward-track vs backtest weekly (replica inv_leg.py: last 60d -1.6% vs live ~-3.6% of sleeve; gap = execution/event-risk layer?). Verify 25 Nov log shows only ONE trading run.
 6a. SIGG forward account (eval_signal ORB30 with-gap only): judge at 20 trades vs ORB/ORBG; if >= 0R and the PAPER gate still applies, propose lifting PAPER for with-gap ORB30 only.
 6. HIS REAL EVAL (Day 1 = 20 Nov; exits tested 23 Nov = keep 3R bracket): score each logged day vs the ORB paper account; re-run orb_eval_size.py with his actual MNQ count.
 6b. ORBG (gap-only ORB) forward account vs ORB: judge at 20 trades each; 10-yr check says no difference with the 40-pt cap.
@@ -321,6 +333,7 @@ Claude bot: total -$428 (6 Nov -$85: ABNB gapfade_S -$78, ISRG weak_S ~-$7). Swi
 event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. 9 Nov 0.25 (CPI) -> CPI hot but NQ range normal (574 pts) -> OK. 10 Nov 0.35 (CoreWeave AMC, NVDA probe) -> NQ +~1% overnight -> too cautious (swing at x0.65). Running 2/3 (judge after 10+ days). X calls: 0.25 all day 6 Nov (no score yet; need rule for scoring X).
 
 ## 4. Usefulness log
+- 2026-11-25 (Wed): systems: all green, but FOUND + FIXED swing double trading (backup run re-shorted after the first run covered) -> one trading run per day + 4 tests. ACTIONABLE: inverse leg kept (helps recent 60d/6m/12m and both long halves). No tag at 20 -> no size change. Coach empty again. Changed approach: audited swing execution logs instead of the Claude bot.
 - 2026-11-24 (Tue): systems OK (all 23 Nov runs green). ACTIONABLE: PAPER gate answered: no eval_signal setup passes 10 yrs (ORB30 -0.045R, TREND11 +0.03R) -> keep PAPER; against-gap ORB30 negative on NQ 10y (t-3.4), ES and 60d -> new paper account SIGG + coach row. Fixed scorecard crash on NQ shadow rows. Changed approach: tested the chat's own gate instead of new ideas.
 - 2026-11-23 (Mon): systems OK (no runs since Fri, all green). ACTIONABLE: ORB exit grid on his real rule -> keep 3R OCO bracket untouched (BE move -0.27R/trade recent with 17:30 exit, -0.09R 10-yr high vol; early close at 17:30 -0.10R) -> coach row + news plan. No bot change (no tag at 20). Changed approach: exits instead of entry filters (entry filters were dead 3 runs in a row).
 - 2026-11-22 (Sun): systems OK (no runs since Fri 22:26 UTC except tests push, all green; 8/8 tests pass locally). No coach notes, no eval days logged (Day 1 still missing). ACTIONABLE (small): ORB after-crash / Thanksgiving-week split = no filter (non-monotonic) -> stop that path; Monday plan: normal size, avoid the 15:45 Berlin PMI spike inside the range. News brief + events refreshed (Nvidia CEO no-return, ~99% Dec hike odds, Wed 14:30 data cluster).
