@@ -1,5 +1,5 @@
 {
- "updated_ny": "2026-11-26 10:07",
+ "updated_ny": "2026-11-26 10:09",
  "market_open": false,
  "halted_today": false,
  "equity": 96726.92,
@@ -23,7 +23,7 @@
   "size_mult": 1.0,
   "plan_ok": true,
   "flatten": false,
-  "reason": "no regime file for today -> normal day",
+  "reason": "10:07 check: US stock market closed for Thanksgiving (Thu 26 Nov); no session, no TREND-A trade possible. No Fed decision (next 9 Dec). Fri half day, close 13:00 NY.",
   "halted_by_regime": false
  },
  "losers_today": null,
