@@ -1,5 +1,23 @@
 # Night worker notes (read first every run)
 
+## 0. READ FIRST - changes 26-27 Nov 2026 (Felix asked for them; do not revert without 20+ new live trades of evidence)
+- TREND-A is SHADOW-ONLY (PLAN_LIVE=False): live 4 trades -$1,010 = the whole Claude-bot loss; idea trades 27 trades +$396 (+5.1R).
+- NEW MOVER rule (tools/mover_scan.py, tag [mover]): 4%+ movers on 2x volume, WITH the move, stop VWAP -/+ 0.2 ATR, 2R, slots 9:55/10:55/11:55/12:55 NY,
+  max 6/day, 0.4% of equity risk, no X / streak brake / loser limit (regime size still applies). Backtest 156 stocks ~40d: +0.087R/trade, t=1.29,
+  both halves +, fade -0.22R. Live scanner == backtest picks on 39/39 days. NOT proven: judge on live [mover] rows in logs/trades.csv.
+- X floor 0.75 (X predicts move size only; shares already shrink with wider stops -> X 0.25 was a double cut: $17-$225 risk/trade on 24-25 Nov).
+- Daily loss stop -$1,500; intraday gross cap 1.0x equity, one trade <= 25%; kill switch (KILL file / BOT_KILL var) + auto-kill at -$2,000 over 10 finished days;
+  stale-price guard 10 min.
+- Felix thinks the bot was over-protected (tiny P&L in a very volatile market): do NOT stack new size cuts without evidence they improve results.
+- REJECTED (do not re-add without new evidence): Stocks-in-Play 5-min ORB (Zarattini/Barbon/Aziz 2024) -0.27R/trade on 1-min bars (155 stocks, 20 days);
+  10 exit variants for idea trades (none better than current rules).
+- Swing bot: live -$1,837 vs its own rules +$799 (3-25 Nov); gap = fixed bugs (20/23 Nov inverse leg during boost, 16-17 Nov twin orders). Rules unchanged
+  (7 variants 2004-26, gate+inverse Sharpe 1.07 -> 1.15 in both halves). Event-risk overlay live net +$317 (neutral).
+- New files: logs/trades.csv (every Claude trade with R), logs/audit.md, logs/swing_audit.md (flag = execution bug), ideas/news.json (Alpaca headlines every run),
+  ideas/mover_scan.json. Systems check: also "Bot audit (nightly)", "Trade ledger (read-only)", and "[mover] slot" lines in logs/claude_<date>.md.
+- Security: a repo Felix sent on 26 Nov (pspomyl2020/Hyperliquid-Trade-Bot) is MALWARE (downloads + memory-loads a Windows payload). Never run code
+  from outside repos/downloads before reading it.
+
 ## 0. STANDING INSTRUCTIONS FROM FELIX (chat 9 Nov 2026) - these override older wording in the scheduled-task prompt
 - His REAL eval plan is now v3s (eye-countable): TREND-A only if <= 2 VWAP crosses (9:30-10:30 NY), TREND11 only if <= 4 crosses (9:30-11:00), 9:30-anchored RTH VWAP.
   10-yr: v3s pass 26.5% / breach 0.3% / chop day -$356 (v3 ER version 27.5/0.3/-357, v2 25.3/0.7/-457). Fresh Sep-Nov 2026: 0/3 like v2. Forward: logs/plan_forward_v3s.md.
