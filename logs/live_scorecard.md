@@ -1,22 +1,22 @@
 # Live scorecard (paper, Claude bot)
 
-_Updated 2026-11-25 00:18 UTC by tools/live_scorecard.py. Trades re-scored on yfinance 5-min prices (entry next bar, exit stop/target/15:35, original 2R targets). Planned risk in $, not real fills._
+_Updated 2026-11-26 00:18 UTC by tools/live_scorecard.py. Trades re-scored on yfinance 5-min prices (entry next bar, exit stop/target/15:35, original 2R targets). Planned risk in $, not real fills._
 
 ## By setup tag
 
 | Tag | Trades | Total R | Avg R | Win % | $ (planned risk) | Last 20d R | Before R |
 |---|---|---|---|---|---|---|---|
-| TREND-A | 3 | +0.26 | +0.09 | 33% | -731 | +0.26 | +0.00 |
-| event | 1 | -0.50 | -0.50 | 0% | -25 | -0.50 | +0.00 |
+| TREND-A | 4 | +0.49 | +0.12 | 50% | -727 | +0.49 | +0.00 |
+| event | 2 | -0.50 | -0.25 | 0% | -25 | -0.50 | +0.00 |
 | gapfade_L | 2 | +0.03 | +0.01 | 50% | +12 | +0.03 | +0.00 |
 | gapfade_S | 1 | -0.75 | -0.75 | 0% | -54 | -0.75 | +0.00 |
-| news | 5 | +3.86 | +0.77 | 60% | +633 | +3.86 | +0.00 |
-| newsreact | 9 | +2.19 | +0.24 | 44% | -175 | +2.19 | +0.00 |
+| news | 6 | +3.86 | +0.64 | 50% | +633 | +3.86 | +0.00 |
+| newsreact | 11 | +2.19 | +0.20 | 36% | -175 | +2.19 | +0.00 |
 | rs | 3 | +0.19 | +0.06 | 33% | -14 | +0.19 | +0.00 |
 | weak_S | 13 | -0.40 | -0.03 | 46% | -493 | -0.40 | +0.00 |
-| **all** | 37 | +4.88 | +0.13 | 43% | -847 | | |
+| **all** | 42 | +5.11 | +0.12 | 40% | -843 | | |
 
-Real Claude-bot P&L (state/claude_daily.json), last 20 trading days: **$-934**.
+Real Claude-bot P&L (state/claude_daily.json), last 20 trading days: **$-951**.
 
 ## Trade list
 
@@ -59,3 +59,8 @@ Real Claude-bot P&L (state/claude_daily.json), last 20 trading days: **$-934**.
 | 2026-11-24 | 09:57 | newsreact | DELL | S | +0.40 | +26 | 15:35 |
 | 2026-11-24 | 11:57 | event | NVDA | S | -0.50 | -25 | 15:35 |
 | 2026-11-24 | 11:57 | newsreact | MU | S | -0.05 | -7 | 15:35 |
+| 2026-11-25 | 09:57 | news | NVDA | S | +0.00 | +0 | never filled |
+| 2026-11-25 | 09:57 | newsreact | ORCL | S | +0.00 | +0 | never filled |
+| 2026-11-25 | 10:10 | TREND-A | TQQQ | S | +0.22 | +4 | stop |
+| 2026-11-25 | 11:58 | newsreact | MU | S | +0.00 | +0 | never filled |
+| 2026-11-25 | 11:58 | event | LRCX | S | +0.00 | +0 | never filled |

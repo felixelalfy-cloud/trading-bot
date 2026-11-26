@@ -1,8 +1,8 @@
 # Shadow score (skipped ideas, paper)
 
-_Updated 2026-11-25 00:18 UTC by tools/live_scorecard.py. Positive R = skipping COST money; negative = skipping SAVED money._
+_Updated 2026-11-26 00:18 UTC by tools/live_scorecard.py. Positive R = skipping COST money; negative = skipping SAVED money._
 
-Ideas: 68, scored 67, total +10.03R -> skipping cost 10.03R.
+Ideas: 81, scored 76, total +7.36R -> skipping cost 7.36R.
 
 | Day | Time | Symbol | Side | Tag | R | Exit | Why skipped |
 |---|---|---|---|---|---|---|---|
@@ -74,3 +74,16 @@ Ideas: 68, scored 67, total +10.03R -> skipping cost 10.03R.
 | 2026-11-24 | 11:52 | NQ | sell | trend | +0.00 | never filled | X 0.25 -> risk ~$75 < 1 MNQ; 09:52 short already working |
 | 2026-11-24 | 14:52 | TXN | sell | weak_S | +0.58 | 15:35 | after 13:00 (weak_S rejected) |
 | 2026-11-24 | 14:52 | NQ | sell | trend | +0.51 | 15:35 | at VWAP after bounce off 25 |
+| 2026-11-25 | 09:52 | LRCX | sell | newsreact | -0.65 | 15:35 | -9% but bounced above VWAP 177.6; no own fresh headline; chasing |
+| 2026-11-25 | 09:52 | MU | sell | event | -1.27 | stop | -9% bounced above VWAP 566.5; chasing after big gap |
+| 2026-11-25 | 09:52 | AMD | sell | event | -1.27 | stop | above VWAP 377 (bouncing); one chip short via NVDA is enough |
+| 2026-11-25 | 09:52 | DELL | buy | gapfade_L | +1.00 | 15:35 | event mode down: no longs against the move |
+| 2026-11-25 | 09:52 | KLAC | buy | gapfade_L | +1.98 | target | event mode down: no longs against the move |
+| 2026-11-25 | 09:52 | TSLA | sell | newsreact | -1.01 | stop | headline (SpaceX/Tesla bid talk) does not explain move; on VWAP |
+| 2026-11-25 | 09:52 | SNOW | sell | newsreact | -0.58 | stop | old analyst notes only; no fresh own news |
+| 2026-11-25 | 11:52 | AMD | sell | newsreact | - | no levels | on VWAP 376 (no clear side) |
+| 2026-11-25 | 11:52 | AMAT | sell | newsreact | -0.69 | stop | newsreact cap 2/day used (ORCL+MU) |
+| 2026-11-25 | 11:52 | MRVL | sell | newsreact | - | no levels | sympathy/optics headline only; near VWAP |
+| 2026-11-25 | 11:52 | INTC | sell | rs | - | no levels | near VWAP; weak evidence |
+| 2026-11-25 | 14:52 | DKNG | buy | newsreact | -0.17 | 15:35 | sector sympathy (gambling peers up); newsreact cap used; 14:52 too late |
+| 2026-11-25 | 14:52 | MU | buy | other | - | no levels | reversal long at 14:52 with 15-min delayed data = chasing; event mode was shorts |
