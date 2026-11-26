@@ -86,4 +86,13 @@ check("12 audit luck flag (profit only from best day)", a["total_without_best_da
 m = au.audit({"a": -100, "b": -400, "c": 50, "d": 60, "e": -100, "f": -500, "g": 40, "h": 50}, capital=10000)
 check("13 audit martingale flag (bigger after losses)", any("MARTINGALE" in v for v in m["verdict"]), str(m.get("size_after_loss_vs_after_win")))
 check("14 audit empty", au.audit({"x": 0})["verdict"][0].startswith("No trading"))
+import datetime as D
+T = D.date(2026, 11, 26)
+check("15 auto-kill: -2,100 in last 10 days -> on", cb.auto_kill_reason({"2026-11-20": -1200, "2026-11-24": -900}, T).startswith("AUTO"))
+check("16 auto-kill: -1,900 -> off", cb.auto_kill_reason({"2026-11-20": -1000, "2026-11-24": -900}, T) == "")
+old = {f"2026-10-{d:02d}": 0.0 for d in range(10, 20)}; old["2026-10-01"] = -5000
+check("17 auto-kill: big loss older than 10 days -> off (self-resets)", cb.auto_kill_reason(old, T) == "")
+check("18 auto-kill: today's own P&L not counted", cb.auto_kill_reason({"2026-11-26": -5000}, T) == "")
+real = __import__("json").load(open(os.path.join(HERE, "state", "claude_daily.json")))
+check("19 auto-kill would never have fired on the real history", all(cb.auto_kill_reason(real, D.date.fromisoformat(k)) == "" for k in real))
 print("\nALL PASS" if not fails else f"\n{fails} FAILED"); sys.exit(1 if fails else 0)

@@ -43,6 +43,7 @@ def run(regime=None, raw=None, position=False):
     if regime is not None: json.dump(regime, open(os.path.join(root, "ideas", "regime.json"), "w"))
     if raw is not None: open(os.path.join(root, "ideas", "regime.json"), "w").write(raw)
     cb.ROOT = root; cb.IDEAS = os.path.join(root, "ideas", "ideas.json"); cb.STATE_DIR = os.path.join(root, "state"); cb.LOG_DIR = os.path.join(root, "logs")
+    cb.PLAN_LIVE = PLAN_LIVE[0]
     cb.datetime = FakeDT; cb.time = types.SimpleNamespace(sleep=lambda s: None); cb.lines.clear()
     tc = FakeTC()
     if position:
@@ -54,6 +55,7 @@ def run(regime=None, raw=None, position=False):
     st = json.load(open(os.path.join(root, "state", "claude_status.json")))
     return tc, st, "\n".join(cb.lines)
 
+PLAN_LIVE = [True]   # these cases test the regime paths with TREND-A live (re-enable path)
 R = lambda **k: dict(dict(date=str(DAY), mode="normal", size_mult=1.0, plan_ok=True, flatten=False, reason="test"), **k)
 fails = 0
 def check(name, cond, detail=""):
@@ -75,4 +77,8 @@ tc, st, lg = run(raw="{not json");            check("8 broken file -> normal, st
 tc, st, lg = run(R(size_mult=5.0));           check("9 agent cannot raise size above 1", len(tc.submitted) == 1 and int(tc.submitted[0].qty) == q1 and st["regime"]["size_mult"] == 1.0)
 tc, st, lg = run(R(mode="event", size_mult=0.5), position=True)
 check("10 no flatten -> existing position untouched", tc.closed == [] )
+PLAN_LIVE[0] = False
+tc, st, lg = run(None)
+check("11 PLAN_LIVE off (default since 26 Nov) -> TREND-A logged as shadow, no order", not tc.submitted and "SHADOW ONLY" in lg and any(r["status"] == "shadow" for r in st["this_run"]))
+check("12 default in claude_bot.py is shadow-only", __import__("importlib").reload(cb).PLAN_LIVE is False)
 print("\nALL PASS" if not fails else f"\n{fails} FAILED"); sys.exit(1 if fails else 0)

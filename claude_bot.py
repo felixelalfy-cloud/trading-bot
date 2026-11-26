@@ -39,6 +39,9 @@ SEATBELT (hard limits, cannot be changed by ideas.json):
   - KILL SWITCH (26 Nov 2026): a file named KILL in the repo root (or repo variable BOT_KILL=1)
     -> cancel all Claude orders, close all Claude positions, no new entries until it is removed.
     Phone: GitHub app/website -> repo -> Add file -> name it KILL -> commit. Delete the file to resume.
+    AUTO: the same happens by itself if the last 10 finished trading days lost more than $2,000
+    (switches itself off again when those days drop out of the 10-day window).
+  - TREND-A is shadow-only since 26 Nov 2026 (PLAN_LIVE = False): logged, not traded.
   - STALE PRICE GUARD (26 Nov 2026): no new entry if the latest trade print is older than
     STALE_MAX_MIN minutes (a stale quote must never size or trigger a trade)
   - REGIME (16 Nov 2026, ideas/regime.json, written by Claude's event check with tools/regime.py):
@@ -123,6 +126,7 @@ def with_move(reason, side, event_risk, event_dir):
 
 
 MAX_LOSERS_PER_DAY = 2        # no revenge trading
+AUTO_KILL_10D = -2000         # 26 Nov 2026: automatic kill if the last 10 finished trading days lost more than this
 STALE_MAX_MIN = 10            # 26 Nov 2026: entry needs a trade print from the last 10 min
 
 
@@ -139,6 +143,14 @@ def kill_reason(root, env=None):
             note = ""
         return "KILL file in repo" + (f" ({note})" if note else "")
     return ""
+
+
+def auto_kill_reason(daily, today):
+    """26 Nov 2026 automatic kill switch: rolling loss of the last 10 FINISHED trading days.
+    Turns itself off again when the bad days slide out of the window (halted days count as 0)."""
+    past = [float(v) for k, v in sorted(daily.items()) if k < str(today)][-10:]
+    s = sum(past)
+    return f"AUTO: last {len(past)} days lost ${s:,.0f} (limit ${AUTO_KILL_10D:,})" if s <= AUTO_KILL_10D else ""
 
 
 def stale_minutes(ts, now):
@@ -163,6 +175,10 @@ WAIT_FLATTEN_MIN = 30
 # traded in QQQM because QQQ belongs to the swing bot. TREND11 (17:00) is NOT traded here: alone it is
 # ~0R (2015-20: +0.001R), it only adds variance, which helps an eval pass but not a bot.
 PLAN_ON = True
+# 26 Nov 2026: TREND-A is SHADOW ONLY (signal is logged, not traded). Live record 29 Oct-25 Nov: 4 trades, 1 win,
+# -$1,010 = the whole Claude-bot loss (idea trades: 27 trades +$396, +5.1R). Its last-60-day backtest is negative too.
+# Re-enable (True) only if the shadow log turns positive over 20+ signals.
+PLAN_LIVE = False
 # 12 Nov 2026 (evening): trade the 3x ETF. With 1x QQQM a $750-risk trade needs ~$130k and was cut to the
 # $50k sleeve (avg risk $208). Same rule, same 786 backtest trades, real size limits: $2,663/yr at 1x -> $7,651/yr
 # at 3x (2015-20: $4,291/yr, 2021-25: $12,033/yr, 10 of 11 years positive, max drawdown -$8,112).
@@ -358,6 +374,10 @@ def main():
         log(f"[plana] TREND-A check {PLAN_SIGNAL} [{src}]: {info}")
         if not side:
             return None
+        if not PLAN_LIVE:
+            log(f"[plana] SHADOW ONLY: TREND-A says {side.upper()} - not traded (PLAN_LIVE off, 26 Nov 2026)")
+            results.append({"id": "plana", "symbol": PLAN_TRADE, "status": "shadow", "why": f"would {side}"})
+            return None
         px = price_of(PLAN_TRADE); s = 1 if side == "buy" else -1
         return {"id": "plana", "symbol": PLAN_TRADE, "side": side, "entry_type": "market",
                 "stop": round(px * (1 - s * PLAN_LEV * stop_pct), 2), "target": round(px * (1 + s * PLAN_TGT_R * PLAN_LEV * stop_pct), 2),
@@ -506,7 +526,7 @@ def main():
         time.sleep(secs)
         now = datetime.now(NY); clock = tc.get_clock()
 
-    KILL = kill_reason(ROOT)
+    KILL = kill_reason(ROOT) or auto_kill_reason(daily, today)
     if KILL:
         log(f"KILL SWITCH: {KILL}")
 
