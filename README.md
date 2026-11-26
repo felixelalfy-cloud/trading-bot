@@ -1,6 +1,6 @@
 # 📊 Trading bot scoreboard (PAPER)
 
-_Last update: 2026-11-26 16:29 New York · market closed_
+_Last update: 2026-11-26 17:25 New York · market closed_
 
 | | P&L since start |
 |---|---|
@@ -8,6 +8,7 @@ _Last update: 2026-11-26 16:29 New York · market closed_
 | 🤖 Swing bot (50%) | -$2,322.17 |
 | 🧠 Claude bot (50%) | -$950.91 |
 | Claude today | +$0.00 |
+| Kill switch | off |
 | Regime today (agent) | normal · size x1.00 · TREND-A on |
 
 ## 🧠 Claude bot: open trades
@@ -41,4 +42,4 @@ Waiting orders: 0
 | 2026-11-06 | -$85.14 |
 | 2026-11-05 | -$560.66 |
 
-Details: `logs/` (every run) · Rules: `swing_v3.py`, `claude_bot.py` · Claude's ideas: `ideas/ideas.json`
+Honest audit (luck / martingale / t-stat): `logs/audit.md` · Details: `logs/` (every run) · Rules: `swing_v3.py`, `claude_bot.py` · Claude's ideas: `ideas/ideas.json`

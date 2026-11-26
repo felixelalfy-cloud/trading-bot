@@ -1,7 +1,8 @@
 {
- "updated_ny": "2026-11-26 16:29",
+ "updated_ny": "2026-11-26 17:25",
  "market_open": false,
  "halted_today": false,
+ "kill_switch": false,
  "equity": 96726.92,
  "claude_pnl_today": 0.0,
  "claude_pnl_total": -950.91,
@@ -39,6 +40,7 @@
   "daily_loss_stop": -500,
   "max_losers_per_day": 2,
   "last_entry_ny": "15:15",
-  "flatten_ny": "15:35"
+  "flatten_ny": "15:35",
+  "stale_price_max_min": 10
  }
 }
