@@ -981,7 +981,7 @@ Waiting orders: {len(status['claude_open_orders'])}
 |---|---|
 {days}
 
-Honest audit (luck / martingale / t-stat): `logs/audit.md` · Details: `logs/` (every run) · Rules: `swing_v3.py`, `claude_bot.py` · Claude's ideas: `ideas/ideas.json`
+Honest audit (luck / martingale / t-stat): `logs/audit.md` · Swing live vs rules: `logs/swing_audit.md` · Details: `logs/` (every run) · Rules: `swing_v3.py`, `claude_bot.py` · Claude's ideas: `ideas/ideas.json`
 """
     open(os.path.join(ROOT, "README.md"), "w").write(readme)
     log("Status + README updated.")

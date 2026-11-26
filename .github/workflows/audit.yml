@@ -2,7 +2,7 @@ name: Bot audit (nightly)
 # 26 Nov 2026: honest track-record check of the Claude bot -> logs/audit.md, state/audit.json (no network, no orders)
 on:
   schedule:
-    - cron: "40 22 * * 1-5"   # after the US close
+    - cron: "15 23 * * 1-5"   # after the US close and after the ledger (22:50)
   workflow_dispatch:
 permissions:
   contents: write
@@ -15,11 +15,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: pip install pandas numpy yfinance
       - run: python tools/audit.py --capital 30000
+      - run: python tools/swing_audit.py
       - name: Save audit
         run: |
           git config user.name "trading-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add state/audit.json logs/audit.md
+          git add state/audit.json logs/audit.md state/swing_audit.json logs/swing_audit.md
           git commit -m "audit $(date -u +%F)" || exit 0
           for i in 1 2 3; do git pull --rebase && git push && break; sleep 3; done
