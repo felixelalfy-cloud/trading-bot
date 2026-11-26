@@ -400,3 +400,6 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 
 ### 2026-11-26 11:52 NY
 - US market CLOSED (Thanksgiving). No stock or NQ ideas, no news desk update, no alerts. Friday = half day (close 13:00 NY).
+
+### 2026-11-26 14:52 NY
+- US market CLOSED (Thanksgiving). No ideas, no scorecard (no trading). Swing bot keeps last event_risk. Friday half day (close 13:00 NY).
