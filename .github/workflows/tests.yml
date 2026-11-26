@@ -1,7 +1,7 @@
 name: Bot tests (fake broker)
 on:
   push:
-    paths: ["claude_bot.py", "swing_v3.py", "tests/**", "tools/regime.py"]
+    paths: ["claude_bot.py", "swing_v3.py", "tests/**", "tools/regime.py", "tools/audit.py"]
   workflow_dispatch:
 jobs:
   test:
@@ -21,3 +21,4 @@ jobs:
       - run: python tests/test_tag_policy.py
       - run: python tests/test_with_move.py
       - run: python tests/test_plan_bars.py
+      - run: python tests/test_kill_stale.py

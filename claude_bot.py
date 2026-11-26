@@ -36,6 +36,11 @@ SEATBELT (hard limits, cannot be changed by ideas.json):
     Never size up to catch up: the risk rules above don't change when behind)
   - no new entries after 15:15 NY, everything closed from 15:35 NY (no overnight trades)
   - every position always has a stop
+  - KILL SWITCH (26 Nov 2026): a file named KILL in the repo root (or repo variable BOT_KILL=1)
+    -> cancel all Claude orders, close all Claude positions, no new entries until it is removed.
+    Phone: GitHub app/website -> repo -> Add file -> name it KILL -> commit. Delete the file to resume.
+  - STALE PRICE GUARD (26 Nov 2026): no new entry if the latest trade print is older than
+    STALE_MAX_MIN minutes (a stale quote must never size or trigger a trade)
   - REGIME (16 Nov 2026, ideas/regime.json, written by Claude's event check with tools/regime.py):
     the agent reads news + calendar before the open and can make the bot SAFER only:
     size_mult 0..1 on every trade (also TREND-A), plan_ok false = TREND-A not traded today,
@@ -118,6 +123,34 @@ def with_move(reason, side, event_risk, event_dir):
 
 
 MAX_LOSERS_PER_DAY = 2        # no revenge trading
+STALE_MAX_MIN = 10            # 26 Nov 2026: entry needs a trade print from the last 10 min
+
+
+def kill_reason(root, env=None):
+    """26 Nov 2026 kill switch. Returns a reason string if the bot must stand down, else ''."""
+    env = os.environ if env is None else env
+    if str(env.get("BOT_KILL", "")).strip().lower() in ("1", "true", "yes", "on"):
+        return "repo variable BOT_KILL is on"
+    kp = os.path.join(root, "KILL")
+    if os.path.exists(kp):
+        try:
+            note = open(kp).read().strip()[:120]
+        except Exception:
+            note = ""
+        return "KILL file in repo" + (f" ({note})" if note else "")
+    return ""
+
+
+def stale_minutes(ts, now):
+    """Age of a trade print in minutes, or None if the timestamp is unknown."""
+    if ts is None:
+        return None
+    try:
+        if ts.tzinfo is None:
+            ts = ts.replace(tzinfo=ZoneInfo("UTC"))
+        return max(0.0, (now - ts).total_seconds() / 60)
+    except Exception:
+        return None
 GOAL_10D = 0.05               # +5% of the sleeve per 10 trading days
 X_DEFAULT = 0.75
 LAST_ENTRY = dtime(15, 15)
@@ -286,9 +319,12 @@ def main():
     equity = f(acct.equity)
     sleeve = equity * SLEEVE_SHARE
 
+    def last_trade(sym):
+        return dc.get_stock_latest_trade(StockLatestTradeRequest(
+            symbol_or_symbols=sym, feed=DataFeed.IEX))[sym]
+
     def price_of(sym):
-        return f(dc.get_stock_latest_trade(StockLatestTradeRequest(
-            symbol_or_symbols=sym, feed=DataFeed.IEX))[sym].price)
+        return f(last_trade(sym).price)
 
     def recent_mult():
         """17 Nov 2026: recent-window check. TREND-A's last 60 days (nightly scorecard) < 0R -> half size."""
@@ -470,6 +506,10 @@ def main():
         time.sleep(secs)
         now = datetime.now(NY); clock = tc.get_clock()
 
+    KILL = kill_reason(ROOT)
+    if KILL:
+        log(f"KILL SWITCH: {KILL}")
+
     if not clock.is_open:
         log("Market closed. Nothing to manage." + (" WARNING: Claude positions still open (will be closed at the next open)." if claude_positions() else ""))
     else:
@@ -494,6 +534,13 @@ def main():
         if pnl <= DAILY_LOSS_STOP:
             flatten(f"daily loss {pnl:,.0f} <= {DAILY_LOSS_STOP}")
             halted = True
+
+        # ---- 1a. Kill switch (26 Nov 2026) ----
+        elif KILL:
+            if claude_positions() or any(o.symbol not in SWING_SYMBOLS for o in open_orders()):
+                flatten(f"KILL SWITCH: {KILL}")
+            else:
+                log(f"KILL SWITCH on ({KILL}): no positions, no new entries.")
 
         # ---- 1b. Regime says: get out and stand aside ----
         elif REG["flatten"] and now.time() < FLATTEN_AT:
@@ -753,7 +800,13 @@ def main():
                     if why_new:
                         reject(why_new); continue
 
-                    last = price_of(sym)
+                    lt = last_trade(sym)
+                    last = f(lt.price)
+                    age = stale_minutes(getattr(lt, "timestamp", None), datetime.now(NY))
+                    if age is not None and age > STALE_MAX_MIN:
+                        reject(f"stale price: last trade {age:.0f} min old (> {STALE_MAX_MIN})"); continue
+                    if last <= 0:
+                        reject("no valid last price"); continue
                     entry = last if etype == "market" else float(raw.get("entry_price") or 0)
                     if entry <= 0:
                         reject("entry_price missing"); continue
@@ -841,6 +894,7 @@ def main():
         "updated_ny": now.strftime("%Y-%m-%d %H:%M"),
         "market_open": clock.is_open,
         "halted_today": halted,
+        "kill_switch": KILL or False,
         "equity": round(equity, 2),
         "claude_pnl_today": daily.get(str(today), 0.0),
         "claude_pnl_total": round(claude_total, 2),
@@ -861,7 +915,7 @@ def main():
         "goal_10d": goal10(),
         "limits": {"max_risk_per_trade": MAX_RISK_PER_TRADE, "max_open_risk": MAX_OPEN_RISK,
                    "daily_loss_stop": DAILY_LOSS_STOP, "max_losers_per_day": MAX_LOSERS_PER_DAY,
-                   "last_entry_ny": "15:15", "flatten_ny": "15:35"},
+                   "last_entry_ny": "15:15", "flatten_ny": "15:35", "stale_price_max_min": STALE_MAX_MIN},
     }
     json.dump(status, open(os.path.join(STATE_DIR, "claude_status.json"), "w"), indent=1)
     json.dump(daily, open(daily_path, "w"), indent=1)
@@ -887,6 +941,7 @@ _Last update: {status['updated_ny']} New York · market {'OPEN' if clock.is_open
 | 🤖 Swing bot (50%) | {money(status['swing_pnl_total'])} |
 | 🧠 Claude bot (50%) | {money(claude_total)} |
 | Claude today | {money(status['claude_pnl_today'])}{'  ⛔ daily stop hit' if halted else ''} |
+| Kill switch | {'⛔ ON – ' + KILL + ' (delete the KILL file to resume)' if KILL else 'off'} |
 | Regime today (agent) | {REG['mode']} · size x{REG['size_mult']:.2f} · TREND-A {'on' if REG['plan_ok'] else 'OFF'}{' · FLAT' if REG['flatten'] else ''} |
 
 ## 🧠 Claude bot: open trades
@@ -906,7 +961,7 @@ Waiting orders: {len(status['claude_open_orders'])}
 |---|---|
 {days}
 
-Details: `logs/` (every run) · Rules: `swing_v3.py`, `claude_bot.py` · Claude's ideas: `ideas/ideas.json`
+Honest audit (luck / martingale / t-stat): `logs/audit.md` · Details: `logs/` (every run) · Rules: `swing_v3.py`, `claude_bot.py` · Claude's ideas: `ideas/ideas.json`
 """
     open(os.path.join(ROOT, "README.md"), "w").write(readme)
     log("Status + README updated.")

@@ -52,6 +52,12 @@ EXEC_LEFT = float(os.environ.get("EXEC_LEFT", "").strip() or 6)   # trade when 6
 WAIT_MAX = 50     # a run that starts up to 50 min before that waits for it (GitHub starts runs ~25-30 min late)
 MIN_LEFT = 1      # a late run still trades if >= 1 min is left
 DRY_RUN = os.environ.get("DRY_RUN", "false").strip().lower() == "true"
+# 26 Nov 2026 kill switch (same as claude_bot.py): KILL file in the repo root or repo variable BOT_KILL=1
+# -> the swing bot sends NO orders (runs as a dry run). Holdings are kept, not sold. Delete KILL to resume.
+KILL = (str(os.environ.get("BOT_KILL", "")).strip().lower() in ("1", "true", "yes", "on")
+        or os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "KILL")))
+if KILL:
+    DRY_RUN = True
 KEY = os.environ.get("ALPACA_KEY", "").strip(); SECRET = os.environ.get("ALPACA_SECRET", "").strip()
 
 
@@ -110,6 +116,8 @@ def main():
     data = StockHistoricalDataClient(KEY, SECRET)
     now = datetime.now(NY); today = now.date()
     log(f"=== Swing v3 Vol core + IBS boost | {now:%Y-%m-%d %H:%M} NY | {'DRY RUN' if DRY_RUN else 'LIVE PAPER'} ===")
+    if KILL:
+        log("KILL SWITCH on -> no orders this run (holdings unchanged). Delete the KILL file to resume.")
 
     clock = tc.get_clock(); mins_left = (clock.next_close - clock.timestamp).total_seconds() / 60
     if not clock.is_open and not DRY_RUN:

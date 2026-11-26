@@ -1,0 +1,25 @@
+name: Bot audit (nightly)
+# 26 Nov 2026: honest track-record check of the Claude bot -> logs/audit.md, state/audit.json (no network, no orders)
+on:
+  schedule:
+    - cron: "40 22 * * 1-5"   # after the US close
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/audit.py --capital 30000
+      - name: Save audit
+        run: |
+          git config user.name "trading-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add state/audit.json logs/audit.md
+          git commit -m "audit $(date -u +%F)" || exit 0
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 3; done
