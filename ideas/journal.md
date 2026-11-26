@@ -397,3 +397,6 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - NQ: no idea. 09:52 sell-stop 25,040 filled near the 25,027 low and was stopped at 25,180 (~-$300, result tonight); rule = next idea only long, but price at day high with 20 min left and delayed data -> none.
 - Context: classic flush-and-reverse into a holiday; one big bounce already failed this week (Mon +6.7%, Tue -2%).
 - DAY SUMMARY: Claude bot ~-$17 (no idea filled; loss likely TREND-A), total ~-$951 vs swing ~-$2,331. Alerts 0/5 right (all down-bias, market reversed); running 51/109. goal_10d -$530 vs +$2,500 (BEHIND, no size-up). Tue event_risk 0.45 down: right for the open (NQ -4.6% low), wrong by the close (-0.6%). NQ CLAUDE eval day 4: -$400 at last close, today likely ~-$300 more -> room ~$1,300; careful Friday.
+
+### 2026-11-26 11:52 NY
+- US market CLOSED (Thanksgiving). No stock or NQ ideas, no news desk update, no alerts. Friday = half day (close 13:00 NY).
