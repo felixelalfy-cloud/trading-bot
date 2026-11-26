@@ -1,0 +1,29 @@
+name: Trade ledger (read-only)
+# 26 Nov 2026: rebuilds every Claude-bot trade from Alpaca -> logs/trades.csv. Sends NO orders.
+on:
+  schedule:
+    - cron: "50 22 * * 1-5"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  ledger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install alpaca-py
+      - env:
+          ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+        run: python tools/trade_ledger.py
+      - name: Save ledger
+        run: |
+          git config user.name "trading-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add logs/trades.csv
+          git commit -m "trade ledger $(date -u +%F)" || exit 0
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 3; done
