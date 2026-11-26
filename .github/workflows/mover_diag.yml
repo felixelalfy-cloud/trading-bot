@@ -1,0 +1,23 @@
+name: Mover rule check (read-only)
+on:
+  workflow_dispatch:
+    inputs:
+      day:
+        description: "past trading day YYYY-MM-DD"
+        default: "2026-11-25"
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install alpaca-py yfinance pandas
+      - env:
+          ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+          DIAG_DAY: ${{ inputs.day }}
+          NEWS_HOURS: "48"
+        run: python tools/mover_diag.py && python tools/news_feed.py

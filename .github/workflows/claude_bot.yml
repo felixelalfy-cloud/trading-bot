@@ -34,12 +34,14 @@ jobs:
           ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
           BOT_KILL: ${{ vars.BOT_KILL }}
-        run: python claude_bot.py
+        run: |
+          python tools/news_feed.py || echo "news feed failed (bot still runs)"
+          python claude_bot.py
       - name: Save status and logs
         if: always()
         run: |
           git config user.name "trading-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add README.md state logs || true
+          git add README.md state logs ideas/news.json ideas/mover_scan.json || true
           git commit -m "bot status $(date -u +%H:%M)" || exit 0
           for i in 1 2 3; do git pull --rebase && git push && break; sleep 3; done

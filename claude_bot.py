@@ -42,6 +42,9 @@ SEATBELT (hard limits, cannot be changed by ideas.json):
     AUTO: the same happens by itself if the last 10 finished trading days lost more than $2,000
     (switches itself off again when those days drop out of the 10-day window).
   - TREND-A is shadow-only since 26 Nov 2026 (PLAN_LIVE = False): logged, not traded.
+  - MOVER rule (27 Nov 2026, tools/mover_scan.py): the bot scans ~155 stocks itself at 9:55/10:55/11:55/12:55 NY
+    (4%+ movers on 2x volume, with the move, stop beyond VWAP), 0.4% of equity risk each, max 6/day.
+  - intraday gross limit 1.0x equity (was the 30% sleeve), one trade <= 25% of equity; daily loss stop -$1,500
   - STALE PRICE GUARD (26 Nov 2026): no new entry if the latest trade print is older than
     STALE_MAX_MIN minutes (a stale quote must never size or trigger a trade)
   - REGIME (16 Nov 2026, ideas/regime.json, written by Claude's event check with tools/regime.py):
@@ -63,6 +66,8 @@ from alpaca.data.historical import StockHistoricalDataClient
 from alpaca.data.requests import StockLatestTradeRequest, StockBarsRequest
 from alpaca.data.timeframe import TimeFrame, TimeFrameUnit
 from alpaca.data.enums import DataFeed
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools"))
+import mover_scan   # 27 Nov 2026: in-code MOVER rule (see tools/mover_scan.py)
 
 NY = ZoneInfo("America/New_York")
 SWING_SYMBOLS = {"SPY", "QQQ", "SSO", "QLD", "BIL"}
@@ -70,7 +75,8 @@ SWING_SYMBOLS = {"SPY", "QQQ", "SSO", "QLD", "BIL"}
 SLEEVE_SHARE = 0.30   # 23 Nov 2026: see swing_v3.py SLEEVE (70/30). Claude trades are sized by $ risk, so this only caps exposure.
 MAX_RISK_PER_TRADE = 2000     # 6 Nov 2026: doubled (Felix), scaled by X
 MAX_OPEN_RISK = 10000
-DAILY_LOSS_STOP = -500        # 17 Nov 2026: was -1500, never triggered before a single trade lost $750
+DAILY_LOSS_STOP = -1500        # 27 Nov 2026: -500 -> -1500 (1.5% of the account): MOVER risks 0.4%/trade, -500 stopped it after 1 loser
+_OLD_DAILY_STOP = -500        # 17 Nov 2026: was -1500, never triggered before a single trade lost $750
 BRAKE_DAYS, BRAKE_LOSS, BRAKE_MULT = 5, -500, 0.5   # 17 Nov 2026: last 5 days <= -$500 -> every trade x0.5
 # 18 Nov 2026: mirror of the brake = size up slowly ONLY after a proven winning stretch (never 5x on one good day):
 # last 20 days >= +$1,000 and last 5 days > 0 -> x1.25; last 20 days >= +$2,500 and last 5 days > 0 -> x1.5. Never above x1.5.
@@ -165,6 +171,11 @@ def stale_minutes(ts, now):
         return None
 GOAL_10D = 0.05               # +5% of the sleeve per 10 trading days
 X_DEFAULT = 0.75
+X_MIN = 0.75   # 27 Nov 2026: X only predicts move SIZE (never tested on trade results); shares already shrink with wider
+               # stops, so X 0.25 cut volatile days twice (24/25 Nov: $17-$225 risk per trade). Floor 0.75.
+MOVER_ON = True
+GROSS_CAP_X = 1.0      # 27 Nov 2026: Claude intraday positions up to 1.0x account equity (closed every day; was the 30% sleeve)
+MAX_NOTIONAL_X = 0.25  # one trade at most 25% of equity
 LAST_ENTRY = dtime(15, 15)
 FLATTEN_AT = dtime(15, 35)
 WAIT_FLATTEN_MIN = 30
@@ -384,6 +395,49 @@ def main():
                 "risk_usd": PLAN_RISK * recent_mult(), "fixed_risk": True, "valid_until": f"{PLAN_UNTIL:%H:%M}",
                 "reason": f"rule TREND-A: move {info['move']}%, {'above' if side == 'buy' else 'below'} VWAP, {info['crosses']} crosses"}
 
+    def mover_ideas():
+        """27 Nov 2026: MOVER rule ideas for the slot that is due now (each slot once a day), else []."""
+        if not MOVER_ON:
+            return []
+        sp = os.path.join(STATE_DIR, "mover_slots.json")
+        try:
+            st = json.load(open(sp))
+        except Exception:
+            st = {}
+        if st.get("date") != str(today):
+            st = {"date": str(today), "done": [], "entered": []}
+        slot = mover_scan.due_slot(now.strftime("%H:%M"), st["done"])
+        if not slot:
+            return []
+        left = mover_scan.MAX_PER_DAY - len(st["entered"])
+        st["done"].append(slot)
+        out = []
+        try:
+            if left > 0:
+                syms = [x for x in mover_scan.universe() if x not in SWING_SYMBOLS]
+                intra, dly = mover_scan.fetch_yf(syms, today)
+                cands = [c for c in mover_scan.candidates(intra, dly, slot) if c["symbol"] not in st["entered"]][:left]
+                news = mover_scan.headlines(KEY, SECRET, [c["symbol"] for c in cands], now - timedelta(hours=24)) if cands else {}
+                log(f"[mover] slot {slot}: {len(intra)} stocks scanned, {len(cands)} picked")
+                for c in cands:
+                    st["entered"].append(c["symbol"])
+                    out.append({"id": ("mv" + c["symbol"].lower())[:12], "symbol": c["symbol"], "side": c["side"],
+                                "entry_type": "market", "stop": c["stop"], "target": c["target"],
+                                "risk_usd": mover_scan.RISK_PCT * equity, "auto": True, "valid_until": "15:15",
+                                "reason": f"[mover] {c['move']:+.1f}% rvol {c['rvol']}x, {'above' if c['side'] == 'buy' else 'below'} VWAP {c['vwap']}"
+                                          + (f" | news: {news[c['symbol']]}" if c['symbol'] in news else " | no headline found")})
+            else:
+                log(f"[mover] slot {slot}: daily max {mover_scan.MAX_PER_DAY} reached")
+        except Exception as e:
+            log(f"[mover] slot {slot}: scan failed ({e}) -> no mover trades this slot")
+        try:
+            json.dump(st, open(sp, "w"))
+            json.dump({"updated_ny": now.strftime("%Y-%m-%d %H:%M"), "slot": slot, "ideas": out},
+                      open(os.path.join(ROOT, "ideas", "mover_scan.json"), "w"), indent=1)
+        except Exception:
+            pass
+        return out
+
     def claude_positions():
         return [p for p in tc.get_all_positions() if p.symbol not in SWING_SYMBOLS]
 
@@ -486,7 +540,7 @@ def main():
     try:
         rx = json.load(open(os.path.join(ROOT, "ideas", "risk_x.json")))
         if rx.get("date") == str(today):
-            X, x_note = min(1.5, max(0.25, float(rx["X"]))), rx.get("news_note", "")
+            X, x_note = min(1.5, max(X_MIN, float(rx["X"]))), rx.get("news_note", "")
             EV_RISK, EV_DIR = float(rx.get("event_risk", 0) or 0), str(rx.get("event_dir", "") or "")
     except Exception:
         pass
@@ -520,7 +574,7 @@ def main():
             now = datetime.now(NY); clock = tc.get_clock()
 
     # 12 Nov 2026: GitHub drops most scheduled runs, so a run starting 10:10-10:30 NY waits for the TREND-A check.
-    if PLAN_ON and clock.is_open and dtime(10, 10) <= now.time() < PLAN_FROM:
+    if PLAN_ON and PLAN_LIVE and clock.is_open and dtime(10, 10) <= now.time() < PLAN_FROM:   # 27 Nov: no wait while shadow-only (would miss the 9:55 MOVER slot)
         secs = (datetime.combine(today, PLAN_FROM, NY) - now).total_seconds() + 20
         log(f"[plana] waiting {secs/60:.1f} min for the 10:30 TREND-A check")
         time.sleep(secs)
@@ -592,6 +646,9 @@ def main():
                 pi = None
             if pi:
                 ideas = dict(ideas, ideas=list(ideas.get("ideas", [])) + [pi])
+            mv_ideas = mover_ideas()
+            if mv_ideas:
+                ideas = dict(ideas, ideas=list(ideas.get("ideas", [])) + mv_ideas)
             by_id = {re.sub(r"[^a-z0-9]", "", str(i.get("id", "")).lower())[:12]: i
                      for i in ideas.get("ideas", [])}
             cancel_ids = {re.sub(r"[^a-z0-9]", "", str(c).lower())[:12] for c in ideas.get("cancel", [])}
@@ -785,22 +842,25 @@ def main():
                         reject("risk must be > 0"); continue
                     # 17 Nov 2026: X (live market read) now also shrinks TREND-A. Before, fixed_risk ignored X, so on 16.11.
                     # X was 0.35 but TREND-A still risked the full $750.
-                    tmult, twhy = tag_policy(raw.get("reason", ""), datetime.now(NY).time())
+                    auto = bool(raw.get("auto"))
+                    tmult, twhy = tag_policy(raw.get("reason", ""), datetime.now(NY).time()) if not auto else (1.0, "")
                     if twhy:
                         reject(twhy); continue
                     wm = with_move(raw.get("reason", ""), side, EV_RISK, EV_DIR)
                     x_use = max(X, WITH_MOVE_X_FLOOR) if wm else X
+                    if auto:
+                        x_use = 1.0   # MOVER: sized as backtested (no X, no streak brake, no loser limit; regime still applies)
                     risk_usd = min(risk_usd * x_use, MAX_RISK_PER_TRADE) * tmult
                     if wm:
                         log(f"{tag} WITH THE MOVE ({side} on a '{EV_DIR}' day, event_risk {EV_RISK:.2f}): X {X:.2f} -> {x_use:.2f}, no brake")
                     if tmult != 1.0:
                         log(f"{tag} setup size x{tmult} (per-setup rule 19 Nov)")
-                    if BRAKE_ON and not wm:
+                    if BRAKE_ON and not wm and not auto:
                         risk_usd *= STREAK_MULT
                     if REG["size_mult"] <= 0:
                         reject(f"regime {REG['mode']}: size 0 today"); continue
                     risk_usd *= REG["size_mult"]   # agent's event check: can only shrink
-                    if losers_today() >= MAX_LOSERS_PER_DAY:
+                    if not auto and losers_today() >= MAX_LOSERS_PER_DAY:
                         reject(f"{MAX_LOSERS_PER_DAY} losing trades today -> no new entries (no revenge trading)"); continue
                     try:
                         asset = tc.get_asset(sym)
@@ -851,14 +911,20 @@ def main():
                     gross, open_risk = exposure_and_risk()
                     if open_risk + qty * dist > MAX_OPEN_RISK:
                         reject(f"total open risk would be ${open_risk + qty * dist:,.0f} > ${MAX_OPEN_RISK:,}"); continue
-                    if raw.get("fixed_risk") and gross + qty * entry > sleeve:
+                    gross_cap = equity * GROSS_CAP_X
+                    if qty * entry > equity * MAX_NOTIONAL_X:
+                        qty = math.floor(equity * MAX_NOTIONAL_X / entry)
+                        log(f"{tag} size capped to {MAX_NOTIONAL_X:.0%} of equity: {qty} sh, risk ${qty * dist:,.0f}")
+                        if qty < 1:
+                            reject("too big for one trade"); continue
+                    if (raw.get("fixed_risk") or auto) and gross + qty * entry > gross_cap:
                         # 12 Nov 2026: a 0.57% QQQ stop needs ~$130k of QQQM for $750 risk; shrink to what fits the sleeve
-                        qty = math.floor(max(0.0, sleeve - gross) / entry)
-                        log(f"{tag} size capped to the sleeve: {qty} sh, risk ${qty * dist:,.0f} instead of ${risk_usd:,.0f}")
+                        qty = math.floor(max(0.0, gross_cap - gross) / entry)
+                        log(f"{tag} size capped to the intraday limit: {qty} sh, risk ${qty * dist:,.0f} instead of ${risk_usd:,.0f}")
                         if qty < 1:
                             reject("no room left in the sleeve"); continue
-                    if gross + qty * entry > sleeve:
-                        reject(f"Claude positions would be ${gross + qty * entry:,.0f} > sleeve ${sleeve:,.0f}"); continue
+                    if gross + qty * entry > gross_cap:
+                        reject(f"Claude positions would be ${gross + qty * entry:,.0f} > intraday limit ${gross_cap:,.0f}"); continue
 
                     client_id = cid(today, iid, stop, target)
                     common = dict(symbol=sym, qty=qty, side=side_enum(side), time_in_force=TimeInForce.DAY,
