@@ -1,6 +1,6 @@
 # Agent regime scorecard (paper)
 
-_Updated 2026-11-25 22:34 UTC. Counting from 2026-11-16._
+_Updated 2026-11-26 22:35 UTC. Counting from 2026-11-16._
 
 Does the agent's event check beat the fixed rule alone?
 
