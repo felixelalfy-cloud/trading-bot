@@ -1,8 +1,80 @@
 {
- "updated_utc": "2026-11-27 19:47",
- "hours": "13:47",
- "n": 24,
+ "updated_utc": "2026-11-27 22:39",
+ "hours": "16:39",
+ "n": 18,
  "news": [
+  {
+   "time_utc": "2026-11-27 21:31",
+   "symbols": [
+    "AAPL"
+   ],
+   "headline": "OpenAI Files Counterclaims Against Apple in Trade Secret Dispute",
+   "source": "fiscal.ai",
+   "url": "https://newsfilter.io/articles/openai-countersues-apple-for-stealing-trade-secrets-0d87ce11b27055aa8258a54eec95e532"
+  },
+  {
+   "time_utc": "2026-11-27 21:31",
+   "symbols": [
+    "HOOD"
+   ],
+   "headline": "Federal Court Rules Robinhood Must Face Class-Action Lawsuit Over Event Contracts",
+   "source": "fiscal.ai",
+   "url": "https://dailycallernewsfoundation.org/2026/11/27/robinhood-dragged-to-court-for-sports-betting/"
+  },
+  {
+   "time_utc": "2026-11-27 21:31",
+   "symbols": [
+    "MRK"
+   ],
+   "headline": "Lupin Launches Generic Sitagliptin in the U.S. Market",
+   "source": "fiscal.ai",
+   "url": "https://www.prnewswire.com/news-releases/lupin-announces-us-fda-approval-and-launch-of-sitagliptin-tablets-usp-in-the-united-states-302951831.html"
+  },
+  {
+   "time_utc": "2026-11-27 21:31",
+   "symbols": [
+    "SHOP"
+   ],
+   "headline": "Shopify Enhances Chargeback Evidence Tools for Agentic Commerce",
+   "source": "fiscal.ai",
+   "url": "https://www.pymnts.com/commerce/ecommerce/2026/shopify-gives-merchants-proof-to-fight-agentic-order-chargebacks/"
+  },
+  {
+   "time_utc": "2026-11-27 20:02",
+   "symbols": [
+    "AAPL"
+   ],
+   "headline": "Apple Officer Discloses Sale of 55,000 Shares",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/stock/AAPL-US?chain_id=Name1K9-3FXPhg.1lgjh90&global_content=%7B%22promote_id%22%3A%22%22%2C%22sub_promote_id%22%3A64%2C%22subpromote_id%22%3A%22%22%2C%22f%22%3A%22www.moomoo.com%2Fcommunity%2Fprofile%2Fchris-strazzeri-151367145%22%7D"
+  },
+  {
+   "time_utc": "2026-11-27 20:02",
+   "symbols": [
+    "AAPL"
+   ],
+   "headline": "Apple Increases US Smartphone Market Share to 57% in Q3 2026",
+   "source": "fiscal.ai",
+   "url": "https://telcomagazine.com/news/apple-hits-57-share-as-q3-us-smartphone-shipments-fall-9"
+  },
+  {
+   "time_utc": "2026-11-27 20:01",
+   "symbols": [
+    "COST"
+   ],
+   "headline": "Amskor Corp. Files Lawsuit Against Costco Wholesale Canada",
+   "source": "fiscal.ai",
+   "url": "https://newsfilter.io/articles/costcos-return-policy-pushed-a-toronto-rug-supplier-to-the-brink-lawsuit-alleges-edd0f989d1fd573c8aaa5af21c8162cb"
+  },
+  {
+   "time_utc": "2026-11-27 20:01",
+   "symbols": [
+    "LOW"
+   ],
+   "headline": "Gemmy Industries Launches Grinchmas D\u00e9cor at Lowe's",
+   "source": "fiscal.ai",
+   "url": "https://newsfilter.io/articles/spread-heart-growing-holiday-cheer-with-whimsical-grinch-decorations-efb2b477e3795361a7bbec595084b30d"
+  },
   {
    "time_utc": "2026-11-27 19:02",
    "symbols": [
@@ -92,132 +164,6 @@
    "headline": "Unconfirmed Firmware Discovery Suggests Potential European Robotaxi Geofencing",
    "source": "fiscal.ai",
    "url": "https://www.basenor.com/blogs/news/tesla-robotaxi-geofences-found-in-firmware-for-9-european-cities"
-  },
-  {
-   "time_utc": "2026-11-27 16:02",
-   "symbols": [
-    "PANW"
-   ],
-   "headline": "Palo Alto Networks Collaborates with Google Cloud and Fujitsu on AI-Driven Security",
-   "source": "fiscal.ai",
-   "url": "https://technologymagazine.com/news/behind-fujitsu-and-google-clouds-high-security-ai-alliance"
-  },
-  {
-   "time_utc": "2026-11-27 16:01",
-   "symbols": [
-    "JPM"
-   ],
-   "headline": "JPMorgan Chase Discloses Change in Voting Rights in Ashtead Technology",
-   "source": "fiscal.ai",
-   "url": "https://www.investegate.co.uk/announcement/rns/ashtead-technology-holdings--at./holding-s-in-company/9897534"
-  },
-  {
-   "time_utc": "2026-11-27 16:01",
-   "symbols": [
-    "PEP"
-   ],
-   "headline": "SodaStream Updates Cylinder Exchange Process",
-   "source": "fiscal.ai",
-   "url": "https://www.finanznachrichten.de/nachrichten-aktien/pepsico-inc.htm"
-  },
-  {
-   "time_utc": "2026-11-27 14:33",
-   "symbols": [
-    "ZS"
-   ],
-   "headline": "B. Riley Downgrades Zscaler to Neutral",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/b-riley-downgrades-zscaler-to-neutral-from-buy-cuts-price-target-to-245-from-260-ce7851d9df8ff626"
-  },
-  {
-   "time_utc": "2026-11-27 14:32",
-   "symbols": [
-    "T"
-   ],
-   "headline": "CRTC Issues Decision Regarding TELUS Wireless Device Unlocking Rules",
-   "source": "fiscal.ai",
-   "url": "https://www.newswire.ca/news-releases/crtc-takes-action-to-eliminate-extra-cellphone-fees-876909701.html"
-  },
-  {
-   "time_utc": "2026-11-27 14:31",
-   "symbols": [
-    "META"
-   ],
-   "headline": "Meta Cited in South African High Court Ruling Regarding Pseudonymous Content",
-   "source": "fiscal.ai",
-   "url": "https://www.einnews.com/pr_news/959345946/government-welcomes-high-court-ruling-against-pseudonymous-facebook-account"
-  },
-  {
-   "time_utc": "2026-11-27 14:31",
-   "symbols": [
-    "META"
-   ],
-   "headline": "Meta Launches Instagram for TV in India",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/meta-platforms-brings-instagram-for-tv-to-india-ce7851d9df8df327"
-  },
-  {
-   "time_utc": "2026-11-27 14:31",
-   "symbols": [
-    "JPM"
-   ],
-   "headline": "JPMorgan and BlackRock Contending to Manage Portion of Singapore's Public Pension Fund",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/jpmorgan-blackrock-contending-to-manage-portion-of-singapore-s-543-62-billion-public-pension-fund-ce7851d9df8df324"
-  },
-  {
-   "time_utc": "2026-11-27 14:31",
-   "symbols": [
-    "SNAP"
-   ],
-   "headline": "Snap Integrates Linktree for Profile Links",
-   "source": "fiscal.ai",
-   "url": "https://stockanalysis.com/private/linktree/"
-  },
-  {
-   "time_utc": "2026-11-27 14:31",
-   "symbols": [
-    "UNH"
-   ],
-   "headline": "UnitedHealthcare to Close Medicare Advantage Plans in Idaho",
-   "source": "fiscal.ai",
-   "url": "https://insurancenewsnet.com/oarticle/health-insurers-are-dropping-idaho-medicare-advantage-plans-that-cover-tens-of-thousands-2"
-  },
-  {
-   "time_utc": "2026-11-27 14:31",
-   "symbols": [
-    "TGT"
-   ],
-   "headline": "Target Announces Cyber Monday Sale and New AI-Powered Shopping Tools",
-   "source": "fiscal.ai",
-   "url": "https://www.morningstar.com/news/pr-newswire/20261127cg06548/targets-cyber-monday-sale-helps-families-save-big-on-thousands-of-must-have-gifts"
-  },
-  {
-   "time_utc": "2026-11-27 14:02",
-   "symbols": [
-    "CLSK"
-   ],
-   "headline": "Chardan Cuts Price Target on CleanSpark to $15",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/chardan-cuts-price-target-on-cleanspark-to-15-from-20-keeps-buy-rating-ce7851d9dc80f022"
-  },
-  {
-   "time_utc": "2026-11-27 14:02",
-   "symbols": [
-    "PDD"
-   ],
-   "headline": "Temu Commits to Aligning Commercial Practices with EU Consumer Protection Laws",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/stock/PDD-US?chain_id=Name1K9-3FXPhg.1lgil50&global_content=%7B%22promote_id%22%3A13764%2C%22sub_promote_id%22%3A57%2C%22f%22%3A%22www.moomoo.com%2Fstock%2FPDD-US%22%7D"
-  },
-  {
-   "time_utc": "2026-11-27 14:01",
-   "symbols": [
-    "ASML"
-   ],
-   "headline": "Dutch Government to Request US Non-Enforcement of MATCH Act",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/ja/news/post/1005989189"
   }
  ]
 }
