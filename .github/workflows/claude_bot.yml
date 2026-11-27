@@ -42,6 +42,7 @@ jobs:
         run: |
           git config user.name "trading-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add README.md state logs ideas/news.json ideas/mover_scan.json || true
+          git add README.md state logs || true
+          for f in ideas/news.json ideas/mover_scan.json; do [ -f "$f" ] && git add "$f"; done; true
           git commit -m "bot status $(date -u +%H:%M)" || exit 0
           for i in 1 2 3; do git pull --rebase && git push && break; sleep 3; done
