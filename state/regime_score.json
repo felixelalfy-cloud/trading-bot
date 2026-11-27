@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-11-26 22:35",
+ "updated_utc": "2026-11-27 22:36",
  "first": "2026-11-16",
  "days": 8,
  "days_with_call": 8,
@@ -21,8 +21,8 @@
   }
  },
  "trend_a_last_60d": {
-  "trades": 23,
-  "total_R": -2.35
+  "trades": 22,
+  "total_R": -1.43
  },
  "rows": [
   {
