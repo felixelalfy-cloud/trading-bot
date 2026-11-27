@@ -5,6 +5,10 @@
 - NEW MOVER rule (tools/mover_scan.py, tag [mover]): 4%+ movers on 2x volume, WITH the move, stop VWAP -/+ 0.2 ATR, 2R, slots 9:55/10:55/11:55/12:55 NY,
   max 6/day, 0.4% of equity risk, no X / streak brake / loser limit (regime size still applies). Backtest 156 stocks ~40d: +0.087R/trade, t=1.29,
   both halves +, fade -0.22R. Live scanner == backtest picks on 39/39 days. NOT proven: judge on live [mover] rows in logs/trades.csv.
+- 27 Nov UPDATE: MOVER is now SHADOW-ONLY (MOVER_LIVE=False). 2-year backtest (research/mover/results.md, Alpaca SIP 5-min, 155 stocks,
+  2,505 trades): -0.01R/trade, t=-0.48; lost 2024-25, won 2026Q1-Q2, lost 2026Q3; no variant better. The 40-day result was luck.
+  Scan still logs picks to ideas/mover_scan.json. Open task: find a rule with t>=2 over 2 years on this same data pipeline
+  (research/mover/long_bt.py fetch/test, workflow mover_long_bt.yml) before giving the Claude bot real size again.
 - X floor 0.75 (X predicts move size only; shares already shrink with wider stops -> X 0.25 was a double cut: $17-$225 risk/trade on 24-25 Nov).
 - Daily loss stop -$1,500; intraday gross cap 1.0x equity, one trade <= 25%; kill switch (KILL file / BOT_KILL var) + auto-kill at -$2,000 over 10 finished days;
   stale-price guard 10 min.
