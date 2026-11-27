@@ -1,0 +1,16 @@
+{
+ "ideas": [
+  {
+   "id": "nq1152a",
+   "written_at": "2026-11-27T11:58:00-05:00",
+   "side": "buy",
+   "entry_type": "market",
+   "entry_price": 26620,
+   "stop": 26555,
+   "target": 26750,
+   "risk_usd": 150,
+   "valid_until": "12:45",
+   "reason": "[orb] 11:30 break above OR high 26,589 WITH the +1.8% gap, above VWAP 26,415; half day"
+  }
+ ]
+}

@@ -1,20 +1,20 @@
 {
  "date": "2026-11-27",
- "updated_utc": "2026-11-27 14:55",
+ "updated_utc": "2026-11-27 16:55",
  "X": 0.27,
- "X_data": 0.36,
- "S": 1.82,
- "news_mult": 0.75,
- "news_note": "Nvidia new export curbs (SE Asia server halt), GS warns 100B systematic selling; half day",
- "event_risk": 0.3,
+ "X_data": 0.27,
+ "S": 2.09,
+ "news_mult": 1.0,
+ "news_note": "chips rebound into half day; NVDA export curbs priced",
+ "event_risk": 0.2,
  "event_dir": "down",
- "event_note": "gap-up fading on export-curb news, thin half day",
- "swing_mult": 0.7,
+ "event_note": "weekend headline risk (export curbs, tariffs); market recovered",
+ "swing_mult": 0.8,
  "swing_inverse": false,
  "components": {
   "vxn_lvl": 3.3,
-  "semi_rel": 2.16,
-  "gap": 0.01
+  "semi_rel": 1.88,
+  "gap": 1.08
  },
  "meaning": "size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction"
 }

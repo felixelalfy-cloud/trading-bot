@@ -410,3 +410,10 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - Skipped SHOP (no own news), MRVL gap-fade (at VWAP), DELL (no headline) -> shadow.csv. Mover scan has no picks yet (first at 9:55).
 - NQ: no idea; gap up +1.8% faded under VWAP, with-gap long trigger (26,590) far away; room $1,600.
 - Context: QQQ +0.9% vs Wed but -1% from open; data ~15 min delayed. Pre-cloned folder diverged again; used fresh clone.
+
+### 2026-11-27 11:52 NY (half day, close 13:00; bot last entry 12:15, flat 12:35)
+- X 0.27 (news 1.0: chips rebound, NVDA export-curb dip bought; NQ ~26,620 above VWAP 26,415, broke OR high at 11:30). event_risk 0.20 down (weekend headline risk). No event mode. No Felix ideas.
+- Cancel nvda0952 sell-stop 145.2: never filled (low 145.39), NVDA now flat and above VWAP -> thesis dead.
+- No new stock trade: MU/QCOM/ANET = sector rebound without own news, DELL = mover pick; <20 min to last entry -> shadow.csv.
+- NQ: buy market ~26,620, stop 26,555, tgt 26,750, $150, until 12:45 [orb] with-gap range break above VWAP.
+- Context: gap up, morning fade to 26,208, then full recovery; data ~15 min delayed. Pre-cloned folder diverged again; used fresh clone.
