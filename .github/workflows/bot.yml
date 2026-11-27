@@ -12,6 +12,9 @@ on:
     # every later run, so the bot missed the close. These runs trade 3 min later (EXEC_LEFT=3) and only if needed.
     - cron: "5,20 20 * * 1-5"   # backup, winter
     - cron: "5,20 19 * * 1-5"   # backup, summer
+    # 27 Nov 2026: HALF DAYS close 13:00 NY (day after Thanksgiving = Fri, Christmas Eve 2026 = Thu). The runs above start
+    # after that close and found the market shut. On normal Thu/Fri these runs see >50 min left and skip in ~1 s.
+    - cron: "*/5 17 * * 4,5"    # 12:00-12:55 NY in winter
   workflow_dispatch:
     inputs:
       dry_run:

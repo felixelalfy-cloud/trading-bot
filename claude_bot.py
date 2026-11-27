@@ -180,6 +180,24 @@ LAST_ENTRY = dtime(15, 15)
 FLATTEN_AT = dtime(15, 35)
 WAIT_FLATTEN_MIN = 30
 
+
+def session_times(clock, last_entry=LAST_ENTRY, flatten_at=FLATTEN_AT):
+    """27 Nov 2026: half days (day after Thanksgiving, Christmas Eve) close 13:00 NY. The fixed 15:15/15:35 times
+    would keep positions through the 13:00 close into the weekend. Shift both by (16:00 - today's close).
+    Returns (last_entry, flatten_at, close_time_or_None)."""
+    try:
+        if not getattr(clock, "is_open", False) or getattr(clock, "next_close", None) is None:
+            return last_entry, flatten_at, None
+        close = clock.next_close.astimezone(NY)
+        if close.time() >= dtime(16, 0):
+            return last_entry, flatten_at, close.time()
+        shift = datetime.combine(close.date(), dtime(16, 0)) - datetime.combine(close.date(), close.time().replace(tzinfo=None))
+        le = (datetime.combine(close.date(), last_entry) - shift).time()
+        fa = (datetime.combine(close.date(), flatten_at) - shift).time()
+        return le, fa, close.time()
+    except Exception:
+        return last_entry, flatten_at, None
+
 # 12 Nov 2026: rule-based TREND-A (the 16:30-Berlin rule of Felix's eval plan), runs every day without
 # needing Claude's ideas.json. Backtest on NQ 2015-Jul 2025 at $750 risk: 786 trades, +0.175R/trade,
 # +$103k total, 10 of 11 years positive, max drawdown -$9.7k. Signal from QQQ bars (data only);
@@ -342,6 +360,9 @@ def main():
     log(f"=== Claude bot | {now:%Y-%m-%d %H:%M} NY ===")
 
     clock = tc.get_clock()
+    LAST_ENTRY, FLATTEN_AT, close_t = session_times(clock)
+    if close_t and close_t < dtime(16, 0):
+        log(f"EARLY CLOSE {close_t:%H:%M} NY today -> last entry {LAST_ENTRY:%H:%M}, flatten {FLATTEN_AT:%H:%M}")
     acct = tc.get_account()
     equity = f(acct.equity)
     sleeve = equity * SLEEVE_SHARE
@@ -771,7 +792,7 @@ def main():
 
             # ---- 5. New entries ----
             if now.time() >= LAST_ENTRY:
-                log("After 15:15 NY: no new entries.")
+                log(f"After {LAST_ENTRY:%H:%M} NY: no new entries.")
             else:
                 existing = set()
                 for o in today_closed_orders() + list(open_orders()):

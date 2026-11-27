@@ -1,20 +1,20 @@
 # Live scorecard (paper, Claude bot)
 
-_Updated 2026-11-26 00:18 UTC by tools/live_scorecard.py. Trades re-scored on yfinance 5-min prices (entry next bar, exit stop/target/15:35, original 2R targets). Planned risk in $, not real fills._
+_Updated 2026-11-27 00:18 UTC by tools/live_scorecard.py. Trades re-scored on yfinance 5-min prices (entry next bar, exit stop/target/15:35, original 2R targets). Planned risk in $, not real fills._
 
 ## By setup tag
 
 | Tag | Trades | Total R | Avg R | Win % | $ (planned risk) | Last 20d R | Before R |
 |---|---|---|---|---|---|---|---|
-| TREND-A | 4 | +0.49 | +0.12 | 50% | -727 | +0.49 | +0.00 |
+| TREND-A | 4 | +0.51 | +0.13 | 50% | -714 | +0.51 | +0.00 |
 | event | 2 | -0.50 | -0.25 | 0% | -25 | -0.50 | +0.00 |
 | gapfade_L | 2 | +0.03 | +0.01 | 50% | +12 | +0.03 | +0.00 |
 | gapfade_S | 1 | -0.75 | -0.75 | 0% | -54 | -0.75 | +0.00 |
-| news | 6 | +3.86 | +0.64 | 50% | +633 | +3.86 | +0.00 |
+| news | 6 | +4.01 | +0.67 | 50% | +664 | +4.01 | +0.00 |
 | newsreact | 11 | +2.19 | +0.20 | 36% | -175 | +2.19 | +0.00 |
 | rs | 3 | +0.19 | +0.06 | 33% | -14 | +0.19 | +0.00 |
 | weak_S | 13 | -0.40 | -0.03 | 46% | -493 | -0.40 | +0.00 |
-| **all** | 42 | +5.11 | +0.12 | 40% | -843 | | |
+| **all** | 42 | +5.28 | +0.13 | 40% | -799 | | |
 
 Real Claude-bot P&L (state/claude_daily.json), last 20 trading days: **$-951**.
 
@@ -39,11 +39,11 @@ Real Claude-bot P&L (state/claude_daily.json), last 20 trading days: **$-951**.
 | 2026-11-12 | 10:33 | TREND-A | QQQM | L | +1.99 | +561 | target |
 | 2026-11-13 | 10:28 | TREND-A | TQQQ | S | -1.02 | -765 | stop |
 | 2026-11-16 | 09:56 | weak_S | RBLX | S | +0.19 | +20 | 15:35 |
-| 2026-11-16 | 10:12 | TREND-A | TQQQ | S | -0.70 | -527 | stop |
+| 2026-11-16 | 10:12 | TREND-A | TQQQ | S | -0.68 | -514 | stop |
 | 2026-11-16 | 11:55 | weak_S | ARM | S | +0.44 | +35 | 15:35 |
 | 2026-11-16 | 11:55 | weak_S | HOOD | S | +0.60 | +48 | 15:35 |
 | 2026-11-17 | 09:56 | news | CRM | S | +1.08 | +322 | 15:35 |
-| 2026-11-17 | 09:56 | news | NOW | S | +0.96 | +191 | 15:35 |
+| 2026-11-17 | 09:56 | news | NOW | S | +1.12 | +222 | 15:35 |
 | 2026-11-17 | 11:55 | weak_S | HOOD | S | -0.52 | -78 | 15:35 |
 | 2026-11-18 | 09:57 | newsreact | NVDA | S | +0.79 | +28 | 15:35 |
 | 2026-11-18 | 09:57 | rs | CRM | S | -0.24 | -19 | 15:35 |
