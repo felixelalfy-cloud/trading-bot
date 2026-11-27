@@ -1,20 +1,20 @@
 {
  "date": "2026-11-27",
- "updated_utc": "2026-11-27 16:55",
- "X": 0.27,
- "X_data": 0.27,
- "S": 2.09,
+ "updated_utc": "2026-11-27 19:53",
+ "X": 0.25,
+ "X_data": 0.25,
+ "S": 2.22,
  "news_mult": 1.0,
- "news_note": "chips rebound into half day; NVDA export curbs priced",
+ "news_note": "QQQ +2.7% half day, chips rebound; export curbs priced",
  "event_risk": 0.2,
  "event_dir": "down",
- "event_note": "weekend headline risk (export curbs, tariffs); market recovered",
+ "event_note": "weekend headline risk (export curbs, tariffs); jobs data next week",
  "swing_mult": 0.8,
  "swing_inverse": false,
  "components": {
   "vxn_lvl": 3.3,
-  "semi_rel": 1.88,
-  "gap": 1.08
+  "semi_rel": 1.67,
+  "gap": 1.67
  },
  "meaning": "size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction"
 }

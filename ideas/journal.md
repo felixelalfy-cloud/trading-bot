@@ -417,3 +417,9 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - No new stock trade: MU/QCOM/ANET = sector rebound without own news, DELL = mover pick; <20 min to last entry -> shadow.csv.
 - NQ: buy market ~26,620, stop 26,555, tgt 26,750, $150, until 12:45 [orb] with-gap range break above VWAP.
 - Context: gap up, morning fade to 26,208, then full recovery; data ~15 min delayed. Pre-cloned folder diverged again; used fresh clone.
+
+### 2026-11-27 14:52 NY (half day, market closed 13:00)
+- X floor 0.75 in bot (risk_x X_data low; news 1.0: QQQ +2.7%, NQ ~26,765 +2.5%, chips led, MU +7.6% HBM booked, TSLA +5.2% Emag deal). event_risk 0.20 down (weekend headline risk: export curbs, tariffs; jobs week next). No event mode. No Felix ideas.
+- No trades: market closed. News desk updated for Monday.
+- Mover rule: 4 picks at 11:55 were SHADOW ONLY (live=false) - TSLA/MU closed above entry, IONQ flat, BABA below.
+- DAY SUMMARY: Claude bot $0 (NVDA sell-stop 145.2 never filled, low 145.39 - again saved by stop entry), total ~-$951 vs swing ~-$2,396 (swing held small QQQ/SPY shorts into a +2.7% day). Alerts 2/4 (SHOP, MU right; NVDA fade, QCOM wrong); running 53/113. goal_10d -$1,093 vs +$2,500 (BEHIND, no size-up). Fri event_risk 0.30 down: right for the first hour (dip to 26,208), wrong by the close. NQ CLAUDE eval attempt 2 day 5: -$400; 11:52 long 26,620 (tgt 26,750) - NQ closed above target, likely +~$260, result tonight. Nov 25 idea was NOT filled (journal said stopped - wrong).
