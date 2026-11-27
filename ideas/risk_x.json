@@ -1,20 +1,20 @@
 {
- "date": "2026-11-25",
- "updated_utc": "2026-11-25 19:54",
- "X": 0.55,
- "X_data": 0.73,
- "S": 0.77,
+ "date": "2026-11-27",
+ "updated_utc": "2026-11-27 14:55",
+ "X": 0.27,
+ "X_data": 0.36,
+ "S": 1.82,
  "news_mult": 0.75,
- "news_note": "AI/chip rout day 3 reversed: Nasdaq -4.6% -> ~-0.6%, Dow green; VIX high, holiday-thin",
+ "news_note": "Nvidia new export curbs (SE Asia server halt), GS warns 100B systematic selling; half day",
  "event_risk": 0.3,
  "event_dir": "down",
- "event_note": "Thu closed, Fri half day; tariff/Nvidia-stake headline risk over the holiday, but sellers exhausted intraday",
+ "event_note": "gap-up fading on export-curb news, thin half day",
  "swing_mult": 0.7,
  "swing_inverse": false,
  "components": {
-  "vxn_lvl": 2.87,
-  "semi_rel": -0.58,
-  "gap": 0.02
+  "vxn_lvl": 3.3,
+  "semi_rel": 2.16,
+  "gap": 0.01
  },
  "meaning": "size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction"
 }

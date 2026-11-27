@@ -1,53 +1,17 @@
 {
-  "written_at": "2026-11-25T11:58:00-05:00",
+  "written_at": "2026-11-27T09:58:00-05:00",
   "ideas": [
     {
       "id": "nvda0952",
       "symbol": "NVDA",
       "side": "sell",
       "entry_type": "stop",
-      "entry_price": 140.9,
-      "stop": 145.3,
-      "target": 132.1,
+      "entry_price": 145.2,
+      "stop": 149.6,
+      "target": 136.4,
       "risk_usd": 300,
       "valid_until": "12:00",
-      "reason": "[news] chip rout day 3 + stake talk; short only below day low 141.17"
-    },
-    {
-      "id": "orcl0952",
-      "symbol": "ORCL",
-      "side": "sell",
-      "entry_type": "stop",
-      "entry_price": 99.2,
-      "stop": 102.2,
-      "target": 93.2,
-      "risk_usd": 300,
-      "valid_until": "12:00",
-      "reason": "[newsreact] AI-trade exit hits ORCL -7%; short below day low 99.34"
-    },
-    {
-      "id": "mu1152",
-      "symbol": "MU",
-      "side": "sell",
-      "entry_type": "stop",
-      "entry_price": 547.5,
-      "stop": 566.5,
-      "target": 500.0,
-      "risk_usd": 300,
-      "valid_until": "14:30",
-      "reason": "[newsreact] AI-trade exit, MU -12.5% under VWAP; short below low 548.13"
-    },
-    {
-      "id": "lrcx1152",
-      "symbol": "LRCX",
-      "side": "sell",
-      "entry_type": "stop",
-      "entry_price": 171.3,
-      "stop": 177.0,
-      "target": 157.05,
-      "risk_usd": 150,
-      "valid_until": "14:30",
-      "reason": "[event] chip-equipment rout day 3; short below low 171.53, under VWAP 176"
+      "reason": "[newsreact] new US export curbs, gap-up faded; short below low"
     }
   ],
   "cancel": []

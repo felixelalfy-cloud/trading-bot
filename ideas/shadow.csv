@@ -80,3 +80,7 @@ date,time_ny,symbol,side,entry,stop,target,tag,why_skipped
 2026-11-25,11:52,INTC,sell,,,,rs,near VWAP; weak evidence
 2026-11-25,14:52,DKNG,buy,17.51,16.61,19.31,newsreact,sector sympathy (gambling peers up); newsreact cap used; 14:52 too late
 2026-11-25,14:52,MU,buy,,,,other,reversal long at 14:52 with 15-min delayed data = chasing; event mode was shorts-only
+2026-11-27,09:52,SHOP,buy,141.3,137.19,148.48,newsreact,no own news (Meta/Amazon shopping talk); half day
+2026-11-27,09:52,MRVL,sell,134.8,140.9,122.8,gapfade_S,back at VWAP; sympathy gap, half day thin
+2026-11-27,09:52,DELL,buy,310,,,other,no own headline found
+2026-11-27,09:52,NQ,buy,26600,26370,27060,orb,price 270 pts below the with-gap trigger; room 1600, sit out first run

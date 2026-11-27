@@ -403,3 +403,10 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 
 ### 2026-11-26 14:52 NY
 - US market CLOSED (Thanksgiving). No ideas, no scorecard (no trading). Swing bot keeps last event_risk. Friday half day (close 13:00 NY).
+
+### 2026-11-27 09:52 NY (half day, close 13:00)
+- X 0.27 (X_data 0.36, news 0.75: new US export curbs on Nvidia AI servers, GS warns $100B systematic selling). event_risk 0.30 down (gap-up fading). No event mode. No Felix ideas.
+- NVDA sell-stop 145.2 (below low 145.39), stop 149.6, tgt 136.4, $300 [newsreact]: own news, gap +1.8% turned -1.7%.
+- Skipped SHOP (no own news), MRVL gap-fade (at VWAP), DELL (no headline) -> shadow.csv. Mover scan has no picks yet (first at 9:55).
+- NQ: no idea; gap up +1.8% faded under VWAP, with-gap long trigger (26,590) far away; room $1,600.
+- Context: QQQ +0.9% vs Wed but -1% from open; data ~15 min delayed. Pre-cloned folder diverged again; used fresh clone.
