@@ -1,19 +1,55 @@
 {
- "updated_ny": "2026-11-27 09:57",
- "slot": "09:55",
+ "updated_ny": "2026-11-27 11:57",
+ "slot": "11:55",
  "live": false,
  "ideas": [
   {
-   "id": "mvdell",
-   "symbol": "DELL",
+   "id": "mvtsla",
+   "symbol": "TSLA",
    "side": "buy",
    "entry_type": "market",
-   "stop": 296.6,
-   "target": 333.83,
-   "risk_usd": 386.996,
+   "stop": 393.87,
+   "target": 414.02,
+   "risk_usd": 386.98128,
    "auto": true,
    "valid_until": "15:15",
-   "reason": "[mover] +4.0% rvol 4.3x, above VWAP 304.31 | news: Wall Street Analysts Update Ratings and Price Targets for Dell Technologies"
+   "reason": "[mover] +5.4% rvol 4.5x, above VWAP 397.88 | news: Tesla Files Plans to Acquire German Company Emag"
+  },
+  {
+   "id": "mvionq",
+   "symbol": "IONQ",
+   "side": "buy",
+   "entry_type": "market",
+   "stop": 24.3,
+   "target": 27.45,
+   "risk_usd": 386.98128,
+   "auto": true,
+   "valid_until": "15:15",
+   "reason": "[mover] +7.7% rvol 2.7x, above VWAP 24.91 | no headline found"
+  },
+  {
+   "id": "mvmu",
+   "symbol": "MU",
+   "side": "buy",
+   "entry_type": "market",
+   "stop": 615.6,
+   "target": 705.82,
+   "risk_usd": 386.98128,
+   "auto": true,
+   "valid_until": "15:15",
+   "reason": "[mover] +7.4% rvol 2.3x, above VWAP 629.79 | news: Micron Reports High Bandwidth Memory (HBM) Capacity Largely Booked for Upcoming Year"
+  },
+  {
+   "id": "mvbaba",
+   "symbol": "BABA",
+   "side": "buy",
+   "entry_type": "market",
+   "stop": 89.31,
+   "target": 92.33,
+   "risk_usd": 386.98128,
+   "auto": true,
+   "valid_until": "15:15",
+   "reason": "[mover] +4.7% rvol 3.3x, above VWAP 90.11 | no headline found"
   }
  ]
 }

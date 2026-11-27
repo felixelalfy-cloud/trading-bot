@@ -1,8 +1,35 @@
 {
- "updated_utc": "2026-11-27 15:17",
- "hours": "09:17",
- "n": 39,
+ "updated_utc": "2026-11-27 16:57",
+ "hours": "10:57",
+ "n": 40,
  "news": [
+  {
+   "time_utc": "2026-11-27 16:02",
+   "symbols": [
+    "PANW"
+   ],
+   "headline": "Palo Alto Networks Collaborates with Google Cloud and Fujitsu on AI-Driven Security",
+   "source": "fiscal.ai",
+   "url": "https://technologymagazine.com/news/behind-fujitsu-and-google-clouds-high-security-ai-alliance"
+  },
+  {
+   "time_utc": "2026-11-27 16:01",
+   "symbols": [
+    "JPM"
+   ],
+   "headline": "JPMorgan Chase Discloses Change in Voting Rights in Ashtead Technology",
+   "source": "fiscal.ai",
+   "url": "https://www.investegate.co.uk/announcement/rns/ashtead-technology-holdings--at./holding-s-in-company/9897534"
+  },
+  {
+   "time_utc": "2026-11-27 16:01",
+   "symbols": [
+    "PEP"
+   ],
+   "headline": "SodaStream Updates Cylinder Exchange Process",
+   "source": "fiscal.ai",
+   "url": "https://www.finanznachrichten.de/nachrichten-aktien/pepsico-inc.htm"
+  },
   {
    "time_utc": "2026-11-27 14:33",
    "symbols": [
@@ -335,24 +362,6 @@
    "headline": "Target Implements New Pricing Strategy for Holiday Season",
    "source": "fiscal.ai",
    "url": "https://newsfilter.io/articles/inflation-has-shoppers-hunting-for-value-that-bodes-well-for-black-friday-6f76218415ef561a9512842a4d06e577"
-  },
-  {
-   "time_utc": "2026-11-27 10:01",
-   "symbols": [
-    "NIO"
-   ],
-   "headline": "NIO's Firefly Brand Reaches 100,000 Cumulative Deliveries",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/news/post/1005995712/nio-firefly-reaches-100000-cumulative-deliveries-about-19-months-after"
-  },
-  {
-   "time_utc": "2026-11-27 10:01",
-   "symbols": [
-    "TM"
-   ],
-   "headline": "Toyota Reports Decline in October Group Production and Sales",
-   "source": "fiscal.ai",
-   "url": "https://www.finanzen.ch/nachrichten/aktien/toyota-motor-worldwide-production-sales-drop-in-october-1036804796"
   }
  ]
 }

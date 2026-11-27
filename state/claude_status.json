@@ -1,33 +1,48 @@
 {
- "updated_ny": "2026-11-27 10:17",
+ "updated_ny": "2026-11-27 11:57",
  "market_open": true,
  "halted_today": false,
  "kill_switch": false,
- "equity": 96743.41,
+ "equity": 96748.93,
  "claude_pnl_today": 0.0,
  "claude_pnl_total": -950.91,
- "swing_pnl_total": -2305.68,
+ "swing_pnl_total": -2300.16,
  "claude_positions": [],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 736.0,
-   "value": 67463.5264,
-   "pnl": 53.166432
+   "value": 67469.0464,
+   "pnl": 58.686432
   }
  ],
- "claude_open_orders": [
+ "claude_open_orders": [],
+ "this_run": [
   {
-   "symbol": "NVDA",
-   "side": "sell",
-   "type": "stop",
-   "qty": 51.0,
-   "limit": 0.0,
-   "stop": 145.2,
-   "client_id": "claude-20261127-nvda0952-s149.60-t136.40"
+   "id": "mvtsla",
+   "symbol": "TSLA",
+   "status": "shadow",
+   "why": "[mover] +5.4% rvol 4.5x, above VWAP 397.88 | news: Tesla Files Plans to Acquire German Company Emag"
+  },
+  {
+   "id": "mvionq",
+   "symbol": "IONQ",
+   "status": "shadow",
+   "why": "[mover] +7.7% rvol 2.7x, above VWAP 24.91 | no headline found"
+  },
+  {
+   "id": "mvmu",
+   "symbol": "MU",
+   "status": "shadow",
+   "why": "[mover] +7.4% rvol 2.3x, above VWAP 629.79 | news: Micron Reports High Bandwidth Memory (HBM) Capacity Largely Booked fo"
+  },
+  {
+   "id": "mvbaba",
+   "symbol": "BABA",
+   "status": "shadow",
+   "why": "[mover] +4.7% rvol 3.3x, above VWAP 90.11 | no headline found"
   }
  ],
- "this_run": [],
  "risk_x": 0.75,
  "regime": {
   "mode": "normal",
