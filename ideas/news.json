@@ -1,8 +1,35 @@
 {
- "updated_utc": "2026-11-27 22:39",
- "hours": "16:39",
- "n": 18,
+ "updated_utc": "2026-11-27 23:33",
+ "hours": "17:33",
+ "n": 21,
  "news": [
+  {
+   "time_utc": "2026-11-27 23:02",
+   "symbols": [
+    "RIVN"
+   ],
+   "headline": "Rivian Automotive Issues Recall for Certain Vehicles Due to Tire Inflation and Replacement Issues",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/stock/RIVN-US?chain_id=Name1K9-3FXPhg.1lgjh90&global_content=%7B%22promote_id%22%3A%22%22%2C%22sub_promote_id%22%3A64%2C%22subpromote_id%22%3A%22%22%2C%22f%22%3A%22www.moomoo.com%2Fcommunity%2Fprofile%2Fstock-review-103692347%2Fpost%2Fall%22%7D"
+  },
+  {
+   "time_utc": "2026-11-27 23:01",
+   "symbols": [
+    "T"
+   ],
+   "headline": "TELUS Foundation for a Better Future Announces $1 Million Scholarship Collaboration",
+   "source": "fiscal.ai",
+   "url": "https://www.newswire.ca/fr/news-releases/l-uqar-sa-fondation-et-la-fondation-telus-pour-un-futur-meilleur-investissent-un-million-de-dollars-dans-la-reussite-des-jeunes-871203417.html"
+  },
+  {
+   "time_utc": "2026-11-27 23:01",
+   "symbols": [
+    "RBLX"
+   ],
+   "headline": "Philippine Authorities Investigate Use of Roblox in Youth Violence",
+   "source": "fiscal.ai",
+   "url": "https://www.manilatimes.net/2026/11/28/news/national/pnp-logs-over-100-youth-violence-cases/2479137"
+  },
   {
    "time_utc": "2026-11-27 21:31",
    "symbols": [
