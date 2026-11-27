@@ -58,3 +58,6 @@ Skip it if you can't enter within ~5 min, or if huge news is breaking right now.
 - NQ ~25,146 (delayed ~10 min, only used to size the points)
 
 Skip it if you can't enter within ~5 min, or if huge news is breaking right now.
+
+### EVAL SIGNAL 10:30 NY: TREND1030 - NO TRADE today
+mixed: QQQ 641.57, open 645.72, VWAP 640.29 -> no trade
