@@ -1,15 +1,15 @@
 {
- "date": "2026-11-26",
- "written_ny": "2026-11-26 10:09",
+ "date": "2026-11-27",
+ "written_ny": "2026-11-27 10:09",
  "mode": "normal",
  "size_mult": 1.0,
  "plan_ok": true,
  "flatten": false,
- "reason": "10:07 check: US stock market closed for Thanksgiving (Thu 26 Nov); no session, no TREND-A trade possible. No Fed decision (next 9 Dec). Fri half day, close 13:00 NY.",
+ "reason": "10:07 check: no Fed decision or intraday event; half day (close 13:00). QQQ ~+0.9% fading from +1.9% open, NVDA ~-4% on new export curbs (known pre-open), VIX ~27. X 0.27 already cuts size.",
  "events": [
-  "Thanksgiving: NYSE/Nasdaq closed Thu 26 Nov",
-  "Fri 27 Nov half day, stocks close 13:00 NY",
-  "no FOMC decision (next 9 Dec)"
+  "Black Friday half day, stocks close 13:00 NY",
+  "no FOMC decision (next 9 Dec)",
+  "no scheduled intraday release"
  ],
  "meaning": "agent's event check: can only shrink size / switch TREND-A off / flatten; hard limits stay in claude_bot.py"
 }
