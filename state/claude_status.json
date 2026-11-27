@@ -1,19 +1,19 @@
 {
- "updated_ny": "2026-11-27 09:57",
+ "updated_ny": "2026-11-27 10:09",
  "market_open": true,
  "halted_today": false,
  "kill_switch": false,
- "equity": 96747.9,
+ "equity": 96745.32,
  "claude_pnl_today": 0.0,
  "claude_pnl_total": -950.91,
- "swing_pnl_total": -2301.19,
+ "swing_pnl_total": -2303.77,
  "claude_positions": [],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 736.0,
-   "value": 67468.016,
-   "pnl": 57.656032
+   "value": 67465.44,
+   "pnl": 55.080032
   }
  ],
  "claude_open_orders": [
@@ -27,32 +27,14 @@
    "client_id": "claude-20261127-nvda0952-s149.60-t136.40"
   }
  ],
- "this_run": [
-  {
-   "id": "mvdell",
-   "symbol": "DELL",
-   "status": "shadow",
-   "why": "[mover] +4.0% rvol 4.3x, above VWAP 304.31 | news: Wall Street Analysts Update Ratings and Price Targets for Dell Techno"
-  },
-  {
-   "id": "nvda0952",
-   "symbol": "NVDA",
-   "status": "placed",
-   "qty": 51,
-   "side": "sell",
-   "entry": 145.2,
-   "stop": 149.6,
-   "target": 136.4,
-   "risk": 224
-  }
- ],
+ "this_run": [],
  "risk_x": 0.75,
  "regime": {
   "mode": "normal",
   "size_mult": 1.0,
   "plan_ok": true,
   "flatten": false,
-  "reason": "no regime file for today -> normal day",
+  "reason": "10:07 check: no Fed decision or intraday event; half day (close 13:00). QQQ ~+0.9% fading from +1.9% open, NVDA ~-4% on new export curbs (known pre-open), VIX ~27. X 0.27 already cuts size.",
   "halted_by_regime": false
  },
  "losers_today": 0,
