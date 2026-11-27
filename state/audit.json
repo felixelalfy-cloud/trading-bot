@@ -1,21 +1,21 @@
 {
- "days": 20,
+ "days": 21,
  "traded_days": 15,
  "capital": 30000.0,
  "total": -950.91,
- "mean_day": -47.55,
+ "mean_day": -45.28,
  "win_rate": 0.467,
  "avg_win": 193.12,
  "avg_loss": -287.85,
  "profit_factor": 0.59,
  "best_day": 562.5,
  "worst_day": -760.5,
- "sharpe": -2.38,
- "sortino": -2.82,
+ "sharpe": -2.33,
+ "sortino": -2.75,
  "max_drawdown": -1547.19,
  "max_drawdown_pct_capital": -5.16,
- "longest_underwater_days": 15,
- "calmar": -7.74,
+ "longest_underwater_days": 16,
+ "calmar": -7.38,
  "t_stat": -0.67,
  "days_needed_for_t2": 135,
  "total_without_best_day": -1513.41,
@@ -25,7 +25,7 @@
   "Edge: t-stat -0.67 on 15 trading days -> NOT proven (needs |t| >= 2). At this mean/spread you'd need ~135 trading days.",
   "Profit factor 0.59 (loses money per $ risked overall).",
   "No martingale pattern (day after a loss is 0.9x the size of the day after a win).",
-  "Worst drawdown -$1,547 (-5.16% of the $30,000 sleeve), longest time under water 15 days."
+  "Worst drawdown -$1,547 (-5.16% of the $30,000 sleeve), longest time under water 16 days."
  ],
- "through": "2026-11-25"
+ "through": "2026-11-27"
 }
