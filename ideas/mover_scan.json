@@ -1,0 +1,19 @@
+{
+ "updated_ny": "2026-11-27 09:57",
+ "slot": "09:55",
+ "live": false,
+ "ideas": [
+  {
+   "id": "mvdell",
+   "symbol": "DELL",
+   "side": "buy",
+   "entry_type": "market",
+   "stop": 296.6,
+   "target": 333.83,
+   "risk_usd": 386.996,
+   "auto": true,
+   "valid_until": "15:15",
+   "reason": "[mover] +4.0% rvol 4.3x, above VWAP 304.31 | news: Wall Street Analysts Update Ratings and Price Targets for Dell Technologies"
+  }
+ ]
+}
