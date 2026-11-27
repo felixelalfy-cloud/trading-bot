@@ -343,7 +343,22 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
   => X has no live skill yet (wrong sign, tiny n). No change. Re-check at 20 days; if still wrong-signed, freeze X=0.5 for ideas (paper).
 - Coach stores EMPTY again (7 days after buy). News brief: holiday plan (no Thu trade; Fri half day one try, flat 18:55 Berlin).
 
-## 2. Open paths (ranked, 26 Nov)
+27 Nov 2026 night (Fri 01:17, Black Friday half day) - HALF-DAY CLOSE BUG (no research cell; total own+inherited ~745):
+- FOUND before it hit: claude_bot used fixed LAST_ENTRY 15:15 / FLATTEN_AT 15:35 NY. Today closes 13:00 NY -> any Claude position
+  (MOVER 9:55-11:55 slots, ideas) would have stayed open through the close into the weekend ("Market closed. Nothing to manage").
+  Swing crons all start 14:00 NY+ -> swing would miss today's close. Same on Thu 24 Dec.
+- FIX: claude_bot.session_times(clock) shifts both by (16:00 - Alpaca next_close): half day -> last entry 12:15, flatten 12:35 NY;
+  bot.yml +cron "*/5 17 * * 4,5" (12:xx NY winter; normal days skip, >50 min left). tests/test_early_close.py 10 cases in CI (green);
+  all 12 test files pass locally (test_kill_stale needs ~4 min locally: yfinance mover fetch). CHECK logs/claude_2026-11-27.md for
+  "EARLY CLOSE 13:00" and a flatten at ~12:35, and one swing trading run ~12:54 NY.
+- Systems 26 Nov (holiday): all runs green (bot runs found market closed). No Claude positions. Scorecard unchanged: 42 trades +5.28R / -$799 planned;
+  weak_S 13 -0.40R, news 6 +4.01R, newsreact 11 +2.19R; no tag at 20 -> no size change. Real Claude 20d -$951. Swing since 3 Nov -$1,837 (rules +$799).
+  trend_a_last_60d 23 trades -2.35R (TREND-A shadow-only anyway). Regime agent effect $0 over 8 days.
+- Coach stores EMPTY again (8 days after the buy). News brief: half-day plan (no entry after 18:00, flat 18:55 Berlin).
+
+## 2. Open paths (ranked, 27 Nov)
+0. Verify half-day fix in the 27 Nov logs (Claude flatten ~12:35 NY, swing one run ~12:54 NY). Same fix applies 24 Dec.
+0b. MOVER rule (new 27 Nov): first live [mover] rows in logs/trades.csv; judge at 20 trades vs backtest +0.087R.
 1. Live scorecard nightly (python3 tools/live_scorecard.py): first size decision when weak_S reaches 20 live trades (~2 weeks at current pace).
 1b. Shadow: 09:52 skips +0.46R n15 but 4 days only (beta) -> decide when they cover >= 10 days.
 1c. X multiplier: re-run research/worker/x_effect.py at 20 logged days; freeze X=0.5 for ideas if still wrong-signed.
@@ -362,6 +377,7 @@ Claude bot: total -$428 (6 Nov -$85: ABNB gapfade_S -$78, ISRG weak_S ~-$7). Swi
 event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. 9 Nov 0.25 (CPI) -> CPI hot but NQ range normal (574 pts) -> OK. 10 Nov 0.35 (CoreWeave AMC, NVDA probe) -> NQ +~1% overnight -> too cautious (swing at x0.65). Running 2/3 (judge after 10+ days). X calls: 0.25 all day 6 Nov (no score yet; need rule for scoring X).
 
 ## 4. Usefulness log
+- 2026-11-27 (Fri, half day): systems green (holiday). ACTIONABLE: found + fixed half-day close bug before the open (Claude bot would have held positions over the weekend; swing would have skipped the close) - 10 tests, CI green. No size change. Changed approach: checked the calendar against the bot's fixed times instead of results (no new trades to score).
 - 2026-11-26 (Thu, holiday): systems all green; swing twin fix confirmed in real logs (second run refused by broker, backup exited). ACTIONABLE (small): X multiplier has no live skill (higher X days worse, n26) -> no change, rule set for day 20; TREND-A data path closed. Holiday news plan. Changed approach: judged the sizing layer instead of entries/exits.
 - 2026-11-25 (Wed): systems: all green, but FOUND + FIXED swing double trading (backup run re-shorted after the first run covered) -> one trading run per day + 4 tests. ACTIONABLE: inverse leg kept (helps recent 60d/6m/12m and both long halves). No tag at 20 -> no size change. Coach empty again. Changed approach: audited swing execution logs instead of the Claude bot.
 - 2026-11-24 (Tue): systems OK (all 23 Nov runs green). ACTIONABLE: PAPER gate answered: no eval_signal setup passes 10 yrs (ORB30 -0.045R, TREND11 +0.03R) -> keep PAPER; against-gap ORB30 negative on NQ 10y (t-3.4), ES and 60d -> new paper account SIGG + coach row. Fixed scorecard crash on NQ shadow rows. Changed approach: tested the chat's own gate instead of new ideas.
