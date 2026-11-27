@@ -1,8 +1,98 @@
 {
- "updated_utc": "2026-11-27 16:57",
- "hours": "10:57",
- "n": 40,
+ "updated_utc": "2026-11-27 19:47",
+ "hours": "13:47",
+ "n": 24,
  "news": [
+  {
+   "time_utc": "2026-11-27 19:02",
+   "symbols": [
+    "ADBE"
+   ],
+   "headline": "Adobe Digital Insights Reports US Online Spending Exceeded $7 Billion on Thanksgiving Day",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/us-consumers-online-spending-exceeded-7-billion-on-thanksgiving-day-adobe-digital-insights-says-ce7851d9de8fff21"
+  },
+  {
+   "time_utc": "2026-11-27 19:02",
+   "symbols": [
+    "META"
+   ],
+   "headline": "Meta Platforms in Talks with JERA for Tokyo-Area Data Centers",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/anthropic-meta-others-tech-giants-in-talks-with-jera-to-build-tokyo-area-data-centers-ce7851d9de8df422"
+  },
+  {
+   "time_utc": "2026-11-27 19:02",
+   "symbols": [
+    "VZ"
+   ],
+   "headline": "Verizon Wireless Responds to FCC Interrogatories in Proceeding 26-249",
+   "source": "fiscal.ai",
+   "url": "https://newsfilter.io/articles/answer-to-interrogatory-by-cellco-partnership-d-b-a-verizon-wireless-in-26-249-adcaa6b506b855b3be50f0e529c4b16a"
+  },
+  {
+   "time_utc": "2026-11-27 19:02",
+   "symbols": [
+    "VZ"
+   ],
+   "headline": "Verizon in Talks to Acquire Fidium for Approximately $6 Billion",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/verizon-communications-in-talks-to-buy-fidium-for-6-billion-ce7851d9d189f727"
+  },
+  {
+   "time_utc": "2026-11-27 19:02",
+   "symbols": [
+    "T"
+   ],
+   "headline": "CRTC Orders TELUS to Remove 'Junk Fees'",
+   "source": "fiscal.ai",
+   "url": "https://newsfilter.io/articles/crtc-says-bell-telus-and-rogers-violated-its-ban-on-junk-fees-07172af2da1b5349b36c6330364f0ad4"
+  },
+  {
+   "time_utc": "2026-11-27 19:02",
+   "symbols": [
+    "T"
+   ],
+   "headline": "Survey Indicates Public Preference for TELUS Independence",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/hans/news/post/1006011355/most-canadians-prefer-telus-to-remain-independent-on-high-prices"
+  },
+  {
+   "time_utc": "2026-11-27 19:01",
+   "symbols": [
+    "CRM"
+   ],
+   "headline": "Salesforce Holiday Sales Forecast",
+   "source": "fiscal.ai",
+   "url": "https://newsfilter.io/articles/inflation-has-shoppers-hunting-for-value-that-bodes-well-for-black-friday-6f76218415ef561a9512842a4d06e577"
+  },
+  {
+   "time_utc": "2026-11-27 19:01",
+   "symbols": [
+    "JPM"
+   ],
+   "headline": "JPMorgan Chase Discloses 6.34% Stake in Sibanye-Stillwater",
+   "source": "fiscal.ai",
+   "url": "https://irw-press.com/en/notification-of-an-acquisition-of-beneficial-interest-in-securities-by-jpmorgan-chase-co-4/"
+  },
+  {
+   "time_utc": "2026-11-27 19:01",
+   "symbols": [
+    "V"
+   ],
+   "headline": "Visa and Rally Announce Strategic Collaboration to Launch Visa Fleet 2.0 in Europe and the UK",
+   "source": "fiscal.ai",
+   "url": "https://news.europawire.eu/visa-fleet-2-0-collaboration-with-rally-brings-ai-powered-expense-management-to-european-businesses/2026/11/27/17/59/03/190077/"
+  },
+  {
+   "time_utc": "2026-11-27 19:01",
+   "symbols": [
+    "TSLA"
+   ],
+   "headline": "Unconfirmed Firmware Discovery Suggests Potential European Robotaxi Geofencing",
+   "source": "fiscal.ai",
+   "url": "https://www.basenor.com/blogs/news/tesla-robotaxi-geofences-found-in-firmware-for-9-european-cities"
+  },
   {
    "time_utc": "2026-11-27 16:02",
    "symbols": [
@@ -128,240 +218,6 @@
    "headline": "Dutch Government to Request US Non-Enforcement of MATCH Act",
    "source": "fiscal.ai",
    "url": "https://www.moomoo.com/ja/news/post/1005989189"
-  },
-  {
-   "time_utc": "2026-11-27 13:01",
-   "symbols": [
-    "CRM"
-   ],
-   "headline": "Erste Group Downgrades Salesforce to Hold",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/hans/news/post/1006000527/erste-group-downgrades-salesforce-crmus-to-hold-rating"
-  },
-  {
-   "time_utc": "2026-11-27 13:01",
-   "symbols": [
-    "DIS"
-   ],
-   "headline": "Disney+ Series 'The Remarried Empress' Sets Viewership Record",
-   "source": "fiscal.ai",
-   "url": "https://www.koreaherald.com/article/10952228"
-  },
-  {
-   "time_utc": "2026-11-27 13:01",
-   "symbols": [
-    "HON"
-   ],
-   "headline": "Honeywell Executive Discusses Pure-Play Automation and AI Strategy",
-   "source": "fiscal.ai",
-   "url": "https://technologymagazine.com/news/cognitive-ai-buildings-infrastructure-tech-by-honeywell"
-  },
-  {
-   "time_utc": "2026-11-27 13:01",
-   "symbols": [
-    "MA"
-   ],
-   "headline": "Mastercard Executive to Present at UBS Global Technology and AI Conference",
-   "source": "fiscal.ai",
-   "url": "https://www.businesswire.com/newsroom/industry/technology/payments"
-  },
-  {
-   "time_utc": "2026-11-27 13:01",
-   "symbols": [
-    "ORCL"
-   ],
-   "headline": "Security Breach Reported at US Air Force Cloud One Platform",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/hackers-breach-us-air-force-cloud-platform-powered-by-microsoft-amazon-oracle-alphabet-ce7851d9df88f521"
-  },
-  {
-   "time_utc": "2026-11-27 13:01",
-   "symbols": [
-    "SPOT"
-   ],
-   "headline": "Erste Group Upgrades Spotify Technology to Buy",
-   "source": "fiscal.ai",
-   "url": "https://www.quantisnow.com/insight/spotify-upgraded-by-erste-group-6808105"
-  },
-  {
-   "time_utc": "2026-11-27 13:01",
-   "symbols": [
-    "NVDA"
-   ],
-   "headline": "NVIDIA Faces New U.S. Export Controls and Regional Market Shifts",
-   "source": "fiscal.ai",
-   "url": "https://world.storm.mg/articles/1184970"
-  },
-  {
-   "time_utc": "2026-11-27 13:01",
-   "symbols": [
-    "WFC"
-   ],
-   "headline": "Wells Fargo & Company Securities Admitted to FCA Official List",
-   "source": "fiscal.ai",
-   "url": "https://www.finanznachrichten.de/nachrichten-2026-11/70243468-financial-conduct-authority-notice-of-admission-to-the-official-list-015.htm"
-  },
-  {
-   "time_utc": "2026-11-27 12:32",
-   "symbols": [
-    "MRVL"
-   ],
-   "headline": "HSBC Adjusts Price Target on Marvell Technology to $200 From $450",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/hsbc-adjusts-price-target-on-marvell-technology-to-200-from-450-ce7851d9dc8ff425"
-  },
-  {
-   "time_utc": "2026-11-27 12:31",
-   "symbols": [
-    "MS"
-   ],
-   "headline": "Morgan Stanley Discloses Major Holding in tk accelis Group AG & Co. KGaA",
-   "source": "fiscal.ai",
-   "url": "https://www.finanzen.ch/nachrichten/aktien/eqs-pvr-tk-accelis-group-ag-&-co-kgaa-release-according-to-article-40-section-1-of-the-wphg-[the-german-securities-trading-act]-with-the-objective-of-europe-wide-distribution-1036805282"
-  },
-  {
-   "time_utc": "2026-11-27 11:32",
-   "symbols": [
-    "MRNA"
-   ],
-   "headline": "Jefferies Adjusts Price Target on Moderna to $215 From $200",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/jefferies-adjusts-price-target-on-moderna-to-215-from-200-ce7851d9dc8af025"
-  },
-  {
-   "time_utc": "2026-11-27 11:32",
-   "symbols": [
-    "WMT"
-   ],
-   "headline": "Daiwa Adjusts Price Target on Walmart to $140 From $113",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/daiwa-adjusts-price-target-on-walmart-to-140-from-113-ce7851d9dc8af520"
-  },
-  {
-   "time_utc": "2026-11-27 11:31",
-   "symbols": [
-    "BMY"
-   ],
-   "headline": "Jefferies Adjusts Price Target on Bristol-Myers Squibb to $77 From $76",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/jefferies-adjusts-price-target-on-bristol-myers-squibb-to-77-from-76-ce7851d9dc8af02d"
-  },
-  {
-   "time_utc": "2026-11-27 11:31",
-   "symbols": [
-    "DIS"
-   ],
-   "headline": "Disney Issues Cease-and-Desist to ByteDance Over AI Copyright Concerns",
-   "source": "fiscal.ai",
-   "url": "https://stockanalysis.com/private/bytedance/"
-  },
-  {
-   "time_utc": "2026-11-27 11:31",
-   "symbols": [
-    "C"
-   ],
-   "headline": "Citigroup Launches Reviews of Data Center Clients Following New U.S. Export Rules",
-   "source": "fiscal.ai",
-   "url": "https://world.storm.mg/articles/1184970"
-  },
-  {
-   "time_utc": "2026-11-27 11:31",
-   "symbols": [
-    "CRM"
-   ],
-   "headline": "Salesforce Releases Global Consumer Research on AI Adoption and Data Privacy",
-   "source": "fiscal.ai",
-   "url": "https://www.euro2day.gr/news/world/article/2382230/salesforce-to-ai-kai-h-hrhsh-se-agores-758-dis-th.html"
-  },
-  {
-   "time_utc": "2026-11-27 11:31",
-   "symbols": [
-    "AMZN"
-   ],
-   "headline": "ScitiX Launches Model Inference Services on AWS Marketplace",
-   "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/apac/news-releases/scitix-model-inference-now-available-in-aws-marketplace-302951612.html"
-  },
-  {
-   "time_utc": "2026-11-27 11:31",
-   "symbols": [
-    "LOW"
-   ],
-   "headline": "Lowe's Reports November Sales Performance",
-   "source": "fiscal.ai",
-   "url": "https://newsfilter.io/articles/inflation-has-shoppers-hunting-for-value-that-bodes-well-for-black-friday-6f76218415ef561a9512842a4d06e577"
-  },
-  {
-   "time_utc": "2026-11-27 11:31",
-   "symbols": [
-    "GS"
-   ],
-   "headline": "Goldman Sachs Warns of $100 Billion in Upcoming Systematic Selling",
-   "source": "fiscal.ai",
-   "url": "https://www.morningstar.com/news/marketwatch/20261127105/stocks-are-poised-for-a-friday-jump-right-into-a-100-billion-wave-of-automated-selling-goldman-sachs-warns"
-  },
-  {
-   "time_utc": "2026-11-27 11:31",
-   "symbols": [
-    "NET"
-   ],
-   "headline": "Cloudflare Reports Significant Internet Traffic Surges During Grand Theft Auto 6 Launch",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/hans/news/post/1005461031/gta-6-breaks-entertainment-launch-record-with-us-3-8"
-  },
-  {
-   "time_utc": "2026-11-27 11:31",
-   "symbols": [
-    "KO"
-   ],
-   "headline": "The Coca-Cola Company Completes Sale of Controlling Interest in Coca-Cola Beverages Africa",
-   "source": "fiscal.ai",
-   "url": "https://www.finanzen.ch/nachrichten/aktien/coca-cola-company-gfi-complete-sale-of-75percent-controlling-interest-in-ccba-1036804771"
-  },
-  {
-   "time_utc": "2026-11-27 11:31",
-   "symbols": [
-    "MU"
-   ],
-   "headline": "Micron Reports High Bandwidth Memory (HBM) Capacity Largely Booked for Upcoming Year",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/news/post/1005986341/where-is-the-memory-market-headed-analysts-debate-whether-dram"
-  },
-  {
-   "time_utc": "2026-11-27 11:31",
-   "symbols": [
-    "TSLA"
-   ],
-   "headline": "Tesla Files Plans to Acquire German Company Emag",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/stock/TSLA-US/news?chain_id=Name1K9-3FXPhg.1l60200&global_content=%7B%22promote_id%22%3A13764,%22sub_promote_id%22%3A57,%22f%22%3A%22www.moomoo.com%2Fstock%2FUROY-US%22%7D"
-  },
-  {
-   "time_utc": "2026-11-27 11:31",
-   "symbols": [
-    "PLTR"
-   ],
-   "headline": "Palantir Technologies Reportedly to Supply Maven Smart System to Poland's Defence Ministry",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/palantir-technologies-to-reportedly-supply-maven-smart-system-to-poland-s-defence-ministry-ce7851d9dc8df726"
-  },
-  {
-   "time_utc": "2026-11-27 11:31",
-   "symbols": [
-    "UBER"
-   ],
-   "headline": "Uber Secures Approximately 87% of Delivery Hero Shares",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/news/post/1005986680/press-release-uber-secures-approximately-87-of-delivery-hero-shares"
-  },
-  {
-   "time_utc": "2026-11-27 11:31",
-   "symbols": [
-    "TGT"
-   ],
-   "headline": "Target Implements New Pricing Strategy for Holiday Season",
-   "source": "fiscal.ai",
-   "url": "https://newsfilter.io/articles/inflation-has-shoppers-hunting-for-value-that-bodes-well-for-black-friday-6f76218415ef561a9512842a4d06e577"
   }
  ]
 }
