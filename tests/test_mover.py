@@ -75,6 +75,7 @@ def fake_fetch(syms, today):
     return {"UPX": up, "DNX": dn}, {"UPX": D(), "DNX": D()}
 ms.fetch_yf = fake_fetch; ms.headlines = lambda *a, **k: {"UPX": "UPX wins big contract"}
 ms.universe = lambda: ["UPX", "DNX"]
+cb.MOVER_LIVE = True   # integration cases below test the live path (re-enable path)
 
 def run(root=None, now=None, X=None, kill=False, ideas=None):
     if now: NOW[0] = now
@@ -115,4 +116,8 @@ tc6, lg6, _ = run(now=_dt.datetime(2026, 11, 16, 9, 50, tzinfo=NY), X=0.25, idea
 nv = [o for o in tc6.submitted if o.symbol == "NVDA"]
 check("23 Claude idea with X=0.25 -> sized at X floor 0.75 ($300 risk)", len(nv) == 1 and abs(risk(nv[0]) - 300) < 2.01, f"{risk(nv[0]) if nv else None}")
 check("24 daily loss stop is -1500", cb.DAILY_LOSS_STOP == -1500)
+cb.MOVER_LIVE = False
+tc7, lg7, _ = run(now=_dt.datetime(2026, 11, 16, 10, 5, tzinfo=NY))
+check("25 default SHADOW: scan runs and logs, NO orders", not tc7.submitted and "SHADOW ONLY" in lg7)
+check("26 default in claude_bot.py is MOVER_LIVE False", __import__("importlib").reload(cb).MOVER_LIVE is False)
 print("\nALL PASS" if not fails else f"\n{fails} FAILED"); sys.exit(1 if fails else 0)

@@ -174,6 +174,10 @@ X_DEFAULT = 0.75
 X_MIN = 0.75   # 27 Nov 2026: X only predicts move SIZE (never tested on trade results); shares already shrink with wider
                # stops, so X 0.25 cut volatile days twice (24/25 Nov: $17-$225 risk per trade). Floor 0.75.
 MOVER_ON = True
+# 27 Nov 2026: MOVER is SHADOW-ONLY. 2-year backtest (research/mover/results.md, Alpaca SIP, 155 stocks, 2,505 trades):
+# -0.01R/trade (t=-0.48), lost 2024-25, won 2026Q1-Q2, lost Q3; the +0.087R in the 40-day test was luck. Picks are still
+# logged to ideas/mover_scan.json (status "shadow") so it can be judged forward; no orders.
+MOVER_LIVE = False
 GROSS_CAP_X = 1.0      # 27 Nov 2026: Claude intraday positions up to 1.0x account equity (closed every day; was the 30% sleeve)
 MAX_NOTIONAL_X = 0.25  # one trade at most 25% of equity
 LAST_ENTRY = dtime(15, 15)
@@ -439,7 +443,7 @@ def main():
                 intra, dly = mover_scan.fetch_yf(syms, today)
                 cands = [c for c in mover_scan.candidates(intra, dly, slot) if c["symbol"] not in st["entered"]][:left]
                 news = mover_scan.headlines(KEY, SECRET, [c["symbol"] for c in cands], now - timedelta(hours=24)) if cands else {}
-                log(f"[mover] slot {slot}: {len(intra)} stocks scanned, {len(cands)} picked")
+                log(f"[mover] slot {slot}: {len(intra)} stocks scanned, {len(cands)} picked" + ("" if MOVER_LIVE else " (SHADOW ONLY, no orders)"))
                 for c in cands:
                     st["entered"].append(c["symbol"])
                     out.append({"id": ("mv" + c["symbol"].lower())[:12], "symbol": c["symbol"], "side": c["side"],
@@ -451,13 +455,16 @@ def main():
                 log(f"[mover] slot {slot}: daily max {mover_scan.MAX_PER_DAY} reached")
         except Exception as e:
             log(f"[mover] slot {slot}: scan failed ({e}) -> no mover trades this slot")
+        if not MOVER_LIVE:
+            for o in out:
+                results.append({"id": o["id"], "symbol": o["symbol"], "status": "shadow", "why": o["reason"][:120]})
         try:
             json.dump(st, open(sp, "w"))
-            json.dump({"updated_ny": now.strftime("%Y-%m-%d %H:%M"), "slot": slot, "ideas": out},
+            json.dump({"updated_ny": now.strftime("%Y-%m-%d %H:%M"), "slot": slot, "live": MOVER_LIVE, "ideas": out},
                       open(os.path.join(ROOT, "ideas", "mover_scan.json"), "w"), indent=1)
         except Exception:
             pass
-        return out
+        return out if MOVER_LIVE else []
 
     def claude_positions():
         return [p for p in tc.get_all_positions() if p.symbol not in SWING_SYMBOLS]
