@@ -1,8 +1,8 @@
 # Shadow score (skipped ideas, paper)
 
-_Updated 2026-11-27 00:18 UTC by tools/live_scorecard.py. Positive R = skipping COST money; negative = skipping SAVED money._
+_Updated 2026-11-28 00:24 UTC by tools/live_scorecard.py. Positive R = skipping COST money; negative = skipping SAVED money._
 
-Ideas: 81, scored 76, total +7.36R -> skipping cost 7.36R.
+Ideas: 89, scored 83, total +6.46R -> skipping cost 6.46R.
 
 | Day | Time | Symbol | Side | Tag | R | Exit | Why skipped |
 |---|---|---|---|---|---|---|---|
@@ -87,3 +87,11 @@ Ideas: 81, scored 76, total +7.36R -> skipping cost 7.36R.
 | 2026-11-25 | 11:52 | INTC | sell | rs | - | no levels | near VWAP; weak evidence |
 | 2026-11-25 | 14:52 | DKNG | buy | newsreact | -0.17 | 15:35 | sector sympathy (gambling peers up); newsreact cap used; 14:52 too late |
 | 2026-11-25 | 14:52 | MU | buy | other | - | no levels | reversal long at 14:52 with 15-min delayed data = chasing; event mode was shorts |
+| 2026-11-27 | 09:52 | SHOP | buy | newsreact | +0.13 | 12:35 | no own news (Meta/Amazon shopping talk); half day |
+| 2026-11-27 | 09:52 | MRVL | sell | gapfade_S | -0.33 | 12:35 | back at VWAP; sympathy gap |
+| 2026-11-27 | 09:52 | DELL | buy | other | - | no levels | no own headline found |
+| 2026-11-27 | 09:52 | NQ | buy | orb | +0.13 | 12:35 | price 270 pts below the with-gap trigger; room 1600 |
+| 2026-11-27 | 11:52 | MU | buy | newsreact | -0.25 | 12:35 | chip sector rebound no own news; half day last entry 12:15 |
+| 2026-11-27 | 11:52 | QCOM | buy | newsreact | -0.50 | 12:35 | sector sympathy (tariff spares chips = market news); half day |
+| 2026-11-27 | 11:52 | ANET | buy | newsreact | +0.01 | 12:35 | no own news; half day |
+| 2026-11-27 | 11:52 | DELL | buy | newsreact | -0.10 | 12:35 | already a mover-rule pick today |

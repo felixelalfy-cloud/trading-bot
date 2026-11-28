@@ -14,6 +14,11 @@ import yfinance as yf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CLOSE = time(15, 35)
+HALF_DAYS = {"2026-11-27", "2026-12-24", "2027-11-26", "2027-12-24"}   # 28 Nov 2026: bot flattens 12:35 NY on 13:00-close days
+
+
+def close_for(day):
+    return time(12, 35) if day in HALF_DAYS else CLOSE
 HDR = re.compile(r"=== Claude bot \| (\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}) NY ===")
 PL = re.compile(r"\[(\S+) (\S+)\] PLACED (LONG|SHORT) (\d+) sh, (market|stop|limit) entry ~([\d.]+), stop ([\d.]+), target ([\d.]+), risk ~\$(\d+)\s+\((.*)\)")
 _cache = {}
@@ -40,7 +45,7 @@ def score(sym, day, t_place, long, kind, entry, stop, target):
     hh, mm = map(int, t_place.split(":"))
     start = datetime.strptime(day, "%Y-%m-%d").replace(hour=hh, minute=mm)
     df = df[(df.index.tz_localize(None) >= start + timedelta(minutes=5 - start.minute % 5 if start.minute % 5 else 5))
-            & (df.index.time < CLOSE)]
+            & (df.index.time < close_for(day))]
     if not len(df):
         return None, "placed after close-out"
     risk = abs(entry - stop)
@@ -67,7 +72,7 @@ def score(sym, day, t_place, long, kind, entry, stop, target):
     if not filled:
         return 0.0, "never filled"
     last = float(df.iloc[-1]["Close"])
-    return ((last - entry) if long else (entry - last)) / risk, "15:35"
+    return ((last - entry) if long else (entry - last)) / risk, close_for(day).strftime("%H:%M")
 
 
 def tag_of(why, idea_id):

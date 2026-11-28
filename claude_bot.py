@@ -183,6 +183,7 @@ MAX_NOTIONAL_X = 0.25  # one trade at most 25% of equity
 LAST_ENTRY = dtime(15, 15)
 FLATTEN_AT = dtime(15, 35)
 WAIT_FLATTEN_MIN = 30
+WAIT_FLATTEN_MIN_HALF = 60   # 28 Nov 2026: on 27 Nov GitHub ran 11:57 then 14:47 NY - no run near the 12:35 half-day close-out
 
 
 def session_times(clock, last_entry=LAST_ENTRY, flatten_at=FLATTEN_AT):
@@ -596,7 +597,8 @@ def main():
     # 4 positions stayed open overnight. A run that starts in the 30 min before FLATTEN_AT now waits for it.
     if clock.is_open and claude_positions():
         secs = (datetime.combine(today, FLATTEN_AT, NY) - now).total_seconds()
-        if 0 < secs <= WAIT_FLATTEN_MIN * 60:
+        wait_min = WAIT_FLATTEN_MIN_HALF if (close_t and close_t < dtime(16, 0)) else WAIT_FLATTEN_MIN
+        if 0 < secs <= wait_min * 60:
             log(f"Positions open, {secs/60:.0f} min to the {FLATTEN_AT:%H:%M} close-out -> waiting for it in this run.")
             time.sleep(secs + 5)
             now = datetime.now(NY); clock = tc.get_clock()
