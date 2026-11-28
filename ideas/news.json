@@ -1,8 +1,98 @@
 {
- "updated_utc": "2026-11-27 23:33",
- "hours": "17:33",
- "n": 21,
+ "updated_utc": "2026-11-28 02:13",
+ "hours": "20:13",
+ "n": 17,
  "news": [
+  {
+   "time_utc": "2026-11-28 01:01",
+   "symbols": [
+    "CRM"
+   ],
+   "headline": "Carahsoft Technology Corp. Awarded $413.8 Million Contract for Salesforce Products and Services",
+   "source": "fiscal.ai",
+   "url": "https://newsfilter.io/articles/contracts-for-nov-27-2026-e40502c07d095a3586568e40f6288637"
+  },
+  {
+   "time_utc": "2026-11-28 01:01",
+   "symbols": [
+    "AAPL"
+   ],
+   "headline": "Reports Suggest Apple Exploring Ceramic Components for 2027 iPhone",
+   "source": "fiscal.ai",
+   "url": "https://www.finanzen.ch/nachrichten/aktien/apple-may-consider-ceramic-design-for-20th-anniversary-iphone-1036806444"
+  },
+  {
+   "time_utc": "2026-11-28 01:01",
+   "symbols": [
+    "AMZN"
+   ],
+   "headline": "Amazon Blocks AI Shopping Agents from Its Platform",
+   "source": "fiscal.ai",
+   "url": "https://newsfilter.io/articles/ai-shopping-agents-are-having-a-moment-but-amazon-and-a-growing-number-of-sites-797242a1e1cc57d9b4086f1febb2da9b"
+  },
+  {
+   "time_utc": "2026-11-28 01:01",
+   "symbols": [
+    "NFLX"
+   ],
+   "headline": "Netflix Announces New Spanish Comedy Series 'O Aristocrata Decadente'",
+   "source": "fiscal.ai",
+   "url": "https://gente.ig.com.br/colunas/franklin-valverde/2026-11-27/oaristocratadecadente.html"
+  },
+  {
+   "time_utc": "2026-11-28 01:01",
+   "symbols": [
+    "MSFT"
+   ],
+   "headline": "Anthropic's Expansion in Enterprise AI Challenges Microsoft's Market Position",
+   "source": "fiscal.ai",
+   "url": "https://www.varindia.com/news/microsoft-copilot-holds-ground-against-claude"
+  },
+  {
+   "time_utc": "2026-11-28 01:01",
+   "symbols": [
+    "SHOP"
+   ],
+   "headline": "Shopify Enhances Chargeback Management Tools for Merchants",
+   "source": "fiscal.ai",
+   "url": "https://www.pymnts.com/commerce/ecommerce/2026/shopify-gives-merchants-proof-to-fight-agentic-order-chargebacks/"
+  },
+  {
+   "time_utc": "2026-11-28 00:01",
+   "symbols": [
+    "CRM"
+   ],
+   "headline": "J.P. Morgan Maintains Buy Rating on Salesforce",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/news/post/1006014871/jp-morgan-maintains-salesforce-crmus-with-buy-rating-announces-target"
+  },
+  {
+   "time_utc": "2026-11-28 00:01",
+   "symbols": [
+    "NET"
+   ],
+   "headline": "Cloudflare Announces Strategic Shift to AI Infrastructure and 'System 1' Architecture",
+   "source": "fiscal.ai",
+   "url": "https://newsfilter.io/interviews/why-cloudflare-became-a-neolab-michelle-chen-cloudflare-dd7a9bc411ea5a4daef224a1b50990e9"
+  },
+  {
+   "time_utc": "2026-11-28 00:01",
+   "symbols": [
+    "GS"
+   ],
+   "headline": "The Goldman Sachs Group, Inc. Files Major Holdings Notification for Evotec SE",
+   "source": "fiscal.ai",
+   "url": "https://www.finanzen.ch/nachrichten/aktien/eqs-pvr-evotec-se-release-according-to-article-40-section-1-of-the-wphg-[the-german-securities-trading-act]-with-the-objective-of-europe-wide-distribution-1036805435"
+  },
+  {
+   "time_utc": "2026-11-28 00:01",
+   "symbols": [
+    "UBER"
+   ],
+   "headline": "Qatar Tourism and Uber Sign Five-Year Mobility Agreement",
+   "source": "fiscal.ai",
+   "url": "https://travelprnews.com/article/qatar-tourism-and-uber-explore-a-new-approach-to-getting-around-doha-and-beyond/amp/"
+  },
   {
    "time_utc": "2026-11-27 23:02",
    "symbols": [
@@ -65,132 +155,6 @@
    "headline": "Shopify Enhances Chargeback Evidence Tools for Agentic Commerce",
    "source": "fiscal.ai",
    "url": "https://www.pymnts.com/commerce/ecommerce/2026/shopify-gives-merchants-proof-to-fight-agentic-order-chargebacks/"
-  },
-  {
-   "time_utc": "2026-11-27 20:02",
-   "symbols": [
-    "AAPL"
-   ],
-   "headline": "Apple Officer Discloses Sale of 55,000 Shares",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/stock/AAPL-US?chain_id=Name1K9-3FXPhg.1lgjh90&global_content=%7B%22promote_id%22%3A%22%22%2C%22sub_promote_id%22%3A64%2C%22subpromote_id%22%3A%22%22%2C%22f%22%3A%22www.moomoo.com%2Fcommunity%2Fprofile%2Fchris-strazzeri-151367145%22%7D"
-  },
-  {
-   "time_utc": "2026-11-27 20:02",
-   "symbols": [
-    "AAPL"
-   ],
-   "headline": "Apple Increases US Smartphone Market Share to 57% in Q3 2026",
-   "source": "fiscal.ai",
-   "url": "https://telcomagazine.com/news/apple-hits-57-share-as-q3-us-smartphone-shipments-fall-9"
-  },
-  {
-   "time_utc": "2026-11-27 20:01",
-   "symbols": [
-    "COST"
-   ],
-   "headline": "Amskor Corp. Files Lawsuit Against Costco Wholesale Canada",
-   "source": "fiscal.ai",
-   "url": "https://newsfilter.io/articles/costcos-return-policy-pushed-a-toronto-rug-supplier-to-the-brink-lawsuit-alleges-edd0f989d1fd573c8aaa5af21c8162cb"
-  },
-  {
-   "time_utc": "2026-11-27 20:01",
-   "symbols": [
-    "LOW"
-   ],
-   "headline": "Gemmy Industries Launches Grinchmas D\u00e9cor at Lowe's",
-   "source": "fiscal.ai",
-   "url": "https://newsfilter.io/articles/spread-heart-growing-holiday-cheer-with-whimsical-grinch-decorations-efb2b477e3795361a7bbec595084b30d"
-  },
-  {
-   "time_utc": "2026-11-27 19:02",
-   "symbols": [
-    "ADBE"
-   ],
-   "headline": "Adobe Digital Insights Reports US Online Spending Exceeded $7 Billion on Thanksgiving Day",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/us-consumers-online-spending-exceeded-7-billion-on-thanksgiving-day-adobe-digital-insights-says-ce7851d9de8fff21"
-  },
-  {
-   "time_utc": "2026-11-27 19:02",
-   "symbols": [
-    "META"
-   ],
-   "headline": "Meta Platforms in Talks with JERA for Tokyo-Area Data Centers",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/anthropic-meta-others-tech-giants-in-talks-with-jera-to-build-tokyo-area-data-centers-ce7851d9de8df422"
-  },
-  {
-   "time_utc": "2026-11-27 19:02",
-   "symbols": [
-    "VZ"
-   ],
-   "headline": "Verizon Wireless Responds to FCC Interrogatories in Proceeding 26-249",
-   "source": "fiscal.ai",
-   "url": "https://newsfilter.io/articles/answer-to-interrogatory-by-cellco-partnership-d-b-a-verizon-wireless-in-26-249-adcaa6b506b855b3be50f0e529c4b16a"
-  },
-  {
-   "time_utc": "2026-11-27 19:02",
-   "symbols": [
-    "VZ"
-   ],
-   "headline": "Verizon in Talks to Acquire Fidium for Approximately $6 Billion",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/verizon-communications-in-talks-to-buy-fidium-for-6-billion-ce7851d9d189f727"
-  },
-  {
-   "time_utc": "2026-11-27 19:02",
-   "symbols": [
-    "T"
-   ],
-   "headline": "CRTC Orders TELUS to Remove 'Junk Fees'",
-   "source": "fiscal.ai",
-   "url": "https://newsfilter.io/articles/crtc-says-bell-telus-and-rogers-violated-its-ban-on-junk-fees-07172af2da1b5349b36c6330364f0ad4"
-  },
-  {
-   "time_utc": "2026-11-27 19:02",
-   "symbols": [
-    "T"
-   ],
-   "headline": "Survey Indicates Public Preference for TELUS Independence",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/hans/news/post/1006011355/most-canadians-prefer-telus-to-remain-independent-on-high-prices"
-  },
-  {
-   "time_utc": "2026-11-27 19:01",
-   "symbols": [
-    "CRM"
-   ],
-   "headline": "Salesforce Holiday Sales Forecast",
-   "source": "fiscal.ai",
-   "url": "https://newsfilter.io/articles/inflation-has-shoppers-hunting-for-value-that-bodes-well-for-black-friday-6f76218415ef561a9512842a4d06e577"
-  },
-  {
-   "time_utc": "2026-11-27 19:01",
-   "symbols": [
-    "JPM"
-   ],
-   "headline": "JPMorgan Chase Discloses 6.34% Stake in Sibanye-Stillwater",
-   "source": "fiscal.ai",
-   "url": "https://irw-press.com/en/notification-of-an-acquisition-of-beneficial-interest-in-securities-by-jpmorgan-chase-co-4/"
-  },
-  {
-   "time_utc": "2026-11-27 19:01",
-   "symbols": [
-    "V"
-   ],
-   "headline": "Visa and Rally Announce Strategic Collaboration to Launch Visa Fleet 2.0 in Europe and the UK",
-   "source": "fiscal.ai",
-   "url": "https://news.europawire.eu/visa-fleet-2-0-collaboration-with-rally-brings-ai-powered-expense-management-to-european-businesses/2026/11/27/17/59/03/190077/"
-  },
-  {
-   "time_utc": "2026-11-27 19:01",
-   "symbols": [
-    "TSLA"
-   ],
-   "headline": "Unconfirmed Firmware Discovery Suggests Potential European Robotaxi Geofencing",
-   "source": "fiscal.ai",
-   "url": "https://www.basenor.com/blogs/news/tesla-robotaxi-geofences-found-in-firmware-for-9-european-cities"
   }
  ]
 }
