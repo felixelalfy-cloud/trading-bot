@@ -360,7 +360,18 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
   trend_a_last_60d 23 trades -2.35R (TREND-A shadow-only anyway). Regime agent effect $0 over 8 days.
 - Coach stores EMPTY again (8 days after the buy). News brief: half-day plan (no entry after 18:00, flat 18:55 Berlin).
 
-## 2. Open paths (ranked, 27 Nov)
+29 Nov 2026 night (Sun 01:17) - ORB 30 RANGE WIDTH + ENTRY TIME (research/worker/orb_width.py, orb_time.py; ~45 cells; total own+inherited ~720 own+inh. counted loosely):
+- 10-yr NQ (cap 0.0615 ATR, 3R, hold): width (range/ATR10) quintiles all days -0.17..-0.39R, no order; HIGH VOL -0.11..+0.14R, no order, halves flip. Cap binds on 99.7% of days
+  (range <= cap n6) -> 'stop = whole range' case does not exist now (recent median range 192 pts vs 40 cap).
+- Entry time hv: 10:05 -0.24R n148, 10:10 +0.17, 10:15-10:45 +0.24R n187, 10:45-11:30 -0.23R. Recent 60d: 10:00-10:15 -0.30R n11, 10:45+ +2.37R n7.
+  Variant 'ignore breaks before T': hv T10:10 +0.001R, T10:15 +0.026R (halves -0.09/+0.11), T10:30 -0.089R; recent T10:15 +15.9R vs base +19.9R. => DEAD (post-hoc bins, no stable gain).
+- => ORB 30 FILTER FAMILY CLOSED: VWAP, gap (cap version), after-crash, exits, 2nd try, width, time all dead. Do not spend more runs on ORB filters; next ORB work only = scoring his logged eval days.
+- Systems: weekend, no runs since Sat 02:57 UTC (all green: bot, swing, tests, HQ, audit, ledger, eval forward). Scorecard unchanged (43 trades +5.11R / -$843 planned; no tag at 20).
+  Real Claude last 20d -$951; swing since 3 Nov -$1,837. Shadow 83 scored, skipping cost +6.46R. trend_a_last_60d 22 trades -1.43R (current, TREND-A shadow-only).
+- Coach stores EMPTY (10 days after the buy). Artifact tools: mcp__claude-artifacts__* do not exist in this environment -> use ArtifactData (url claude.ai/artifact/<slug>) + Artifact publish asset.
+- News: Huang at 3 House panels Tue 1 Dec, testimony reported Wed 2 Dec (newsquawk). Jobs report Fri 4 Dec still 'usual date, check'.
+
+## 2. Open paths (ranked, 29 Nov; ORB filters closed)
 0. Half-day: 27 Nov verified (no positions; swing 12:46 run). 28 Nov: runs wait up to 60 min for the 12:35 close-out. Re-check on 24 Dec.
 0b. MOVER rule (new 27 Nov): first live [mover] rows in logs/trades.csv; judge at 20 trades vs backtest +0.087R.
 1. Live scorecard nightly (python3 tools/live_scorecard.py): first size decision when weak_S reaches 20 live trades (~2 weeks at current pace).
@@ -381,6 +392,7 @@ Claude bot: total -$428 (6 Nov -$85: ABNB gapfade_S -$78, ISRG weak_S ~-$7). Swi
 event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. 9 Nov 0.25 (CPI) -> CPI hot but NQ range normal (574 pts) -> OK. 10 Nov 0.35 (CoreWeave AMC, NVDA probe) -> NQ +~1% overnight -> too cautious (swing at x0.65). Running 2/3 (judge after 10+ days). X calls: 0.25 all day 6 Nov (no score yet; need rule for scoring X).
 
 ## 4. Usefulness log
+- 2026-11-29 (Sun): systems green (weekend). ACTIONABLE (stop a dead path): ORB 30 range-width and early-break filters tested 10 yrs + 60 days = no stable gain -> no filter; whole ORB filter family closed. Coach row + Monday plan (Huang hearings Tue-Wed, jobs Fri). No bot change (no tag at 20). Changed approach vs 27-28 Nov (systems fixes): research cell on his real rule.
 - 2026-11-28 (Sat): systems all green (27 Nov half day: 0 Claude trades, NVDA entry cancelled; swing 12:46 NY run OK). ACTIONABLE: found a hole in the half-day fix - GitHub ran 11:57 then 14:47 NY, no run near 12:35 -> runs now wait up to 60 min for the half-day close-out (job timeout 75), 2 new tests, 12/12 test files pass; scorecard scores half days to 12:35. Scorecard: 43 trades +5.11R / -$843 planned; real Claude last 20d -$951; swing since 3 Nov -$1,837 (rules +$799). No tag at 20 (weak_S 13, newsreact 12) -> no size change. ORB30 his rule NQ last 39d +0.61R (last 20 +0.57R), 2/2 losses since 20 Nov = normal. Coach/eval data still empty. Changed approach: checked actual run times vs the fix instead of trusting the code.
 - 2026-11-27 (Fri, half day): systems green (holiday). ACTIONABLE: found + fixed half-day close bug before the open (Claude bot would have held positions over the weekend; swing would have skipped the close) - 10 tests, CI green. No size change. Changed approach: checked the calendar against the bot's fixed times instead of results (no new trades to score).
 - 2026-11-26 (Thu, holiday): systems all green; swing twin fix confirmed in real logs (second run refused by broker, backup exited). ACTIONABLE (small): X multiplier has no live skill (higher X days worse, n26) -> no change, rule set for day 20; TREND-A data path closed. Holiday news plan. Changed approach: judged the sizing layer instead of entries/exits.
