@@ -1,8 +1,134 @@
 {
- "updated_utc": "2026-11-30 15:47",
- "hours": "09:47",
- "n": 80,
+ "updated_utc": "2026-11-30 16:57",
+ "hours": "10:57",
+ "n": 93,
  "news": [
+  {
+   "time_utc": "2026-11-30 16:31",
+   "symbols": [
+    "ARM"
+   ],
+   "headline": "Arm Holdings plc to Invest in Nuvacore and Establish CPU Technology Partnership",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/news/post/1006155162/arm-plans-to-join-more-than-200-million-nuvacore-funding"
+  },
+  {
+   "time_utc": "2026-11-30 16:31",
+   "symbols": [
+    "ASML"
+   ],
+   "headline": "ASML Reports Transactions Under Share Buyback Program",
+   "source": "fiscal.ai",
+   "url": "https://www.globenewswire.com/news-release/2026/11/30/3411858/0/en/asml-reports-transactions-under-its-current-share-buyback-program.html"
+  },
+  {
+   "time_utc": "2026-11-30 16:02",
+   "symbols": [
+    "CVX"
+   ],
+   "headline": "Chevron Commences Drilling Exploration Well Offshore Namibia",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/chevron-commences-drilling-exploration-well-offshore-namibia-ce7851dede88f32d"
+  },
+  {
+   "time_utc": "2026-11-30 16:02",
+   "symbols": [
+    "LLY"
+   ],
+   "headline": "UBS Adjusts Eli Lilly Price Target to $1,720",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/ubs-adjusts-eli-lilly-price-target-to-1-720-from-1-625-maintains-buy-rating-ce7851dede8bf421"
+  },
+  {
+   "time_utc": "2026-11-30 16:02",
+   "symbols": [
+    "LLY"
+   ],
+   "headline": "Eli Lilly Successfully Challenges SkinnyRx Advertising Claims",
+   "source": "fiscal.ai",
+   "url": "https://www.globenewswire.com/news-release/2026/11/30/3412099/0/en/in-national-advertising-division-challenge-skinnyrx-voluntarily-discontinues-claims-for-compounded-tirzepatide.html"
+  },
+  {
+   "time_utc": "2026-11-30 16:01",
+   "symbols": [
+    "AAPL"
+   ],
+   "headline": "Apple Partners with Global News Publishers for Siri AI",
+   "source": "fiscal.ai",
+   "url": "https://newsfilter.io/articles/apple-strikes-deals-with-news-publishers-to-make-siri-ai-more-useful-fdf04d1f26355b63a06bf4de40250729"
+  },
+  {
+   "time_utc": "2026-11-30 16:01",
+   "symbols": [
+    "AAPL"
+   ],
+   "headline": "Apple Launches New (RED) Collection for World AIDS Day",
+   "source": "fiscal.ai",
+   "url": "https://www.streetinsider.com/news.php?id=27411192&classic=1"
+  },
+  {
+   "time_utc": "2026-11-30 16:01",
+   "symbols": [
+    "CMCSA"
+   ],
+   "headline": "Comcast Begins Broadband Expansion in Connecticut",
+   "source": "fiscal.ai",
+   "url": "https://www.morningstar.com/news/business-wire/20261130759978/comcast-breaks-ground-to-connect-more-than-1600-connecticut-homes-and-businesses"
+  },
+  {
+   "time_utc": "2026-11-30 16:01",
+   "symbols": [
+    "AMZN"
+   ],
+   "headline": "eGain integrates AI Knowledge Hub with Amazon Bedrock and Amazon Quick",
+   "source": "fiscal.ai",
+   "url": "https://www.globenewswire.com/news-release/2026/11/30/3411800/0/en/egain-brings-trusted-knowledge-to-amazon-quick-and-amazon-bedrock.html"
+  },
+  {
+   "time_utc": "2026-11-30 16:01",
+   "symbols": [
+    "NKE"
+   ],
+   "headline": "Nike Enters Multi-Year Offtake Agreement with Loop Industries",
+   "source": "fiscal.ai",
+   "url": "https://newsfilter.io/ticker/LOOP"
+  },
+  {
+   "time_utc": "2026-11-30 16:01",
+   "symbols": [
+    "MCD"
+   ],
+   "headline": "McDonald's Partners with Deliverect for McDelivery Operations",
+   "source": "fiscal.ai",
+   "url": "https://www.prnewswire.com/news-releases/deliverect-partners-with-mcdonalds-to-support-mcdelivery-operations-in-key-markets-302951304.html"
+  },
+  {
+   "time_utc": "2026-11-30 16:01",
+   "symbols": [
+    "JPM"
+   ],
+   "headline": "JPMorgan Chase Files Notification of Major Holdings in Bodycote Plc",
+   "source": "fiscal.ai",
+   "url": "https://www.finanznachrichten.de/nachrichten-2026-11/70256762-bodycote-plc-holding-s-in-company-008.htm"
+  },
+  {
+   "time_utc": "2026-11-30 16:01",
+   "symbols": [
+    "QCOM"
+   ],
+   "headline": "Sonatus Collaborates with Qualcomm on In-Vehicle AI Use Cases",
+   "source": "fiscal.ai",
+   "url": "https://www.businesswire.com/newsroom/industry/automotive"
+  },
+  {
+   "time_utc": "2026-11-30 16:01",
+   "symbols": [
+    "NVDA"
+   ],
+   "headline": "Serve Robotics Expands Collaboration with NVIDIA",
+   "source": "fiscal.ai",
+   "url": "https://www.globenewswire.com/news-release/2026/11/30/3411879/0/en/serve-robotics-advances-physical-ai-services-with-nvidia.html"
+  },
   {
    "time_utc": "2026-11-30 14:32",
    "symbols": [
@@ -713,15 +839,6 @@
    "headline": "Sereact, MS Direct, and BESTSECRET Launch NVIDIA-Powered Robotics for Fashion Returns",
    "source": "fiscal.ai",
    "url": "https://www.globenewswire.com/news-release/2026/11/30/3411665/0/en/sereact-ms-direct-and-bestsecret-start-live-operations-of-nvidia-powered-dual-arm-returns-handling-program-for-fashion.html"
-  },
-  {
-   "time_utc": "2026-11-30 10:01",
-   "symbols": [
-    "AI"
-   ],
-   "headline": "Deutsche Bank Research Raises Price Target for Air Liquide",
-   "source": "fiscal.ai",
-   "url": "https://www.finanzen.ch/analyse/air-liquide-buy-1123563"
   }
  ]
 }
