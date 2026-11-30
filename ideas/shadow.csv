@@ -98,3 +98,5 @@ date,time_ny,symbol,side,entry,stop,target,tag,why_skipped
 2026-11-30,11:52,PANW,buy,407.0,394.0,433.0,newsreact,rumor-driven; already +11%
 2026-11-30,11:52,SNOW,buy,291.5,284.5,305.7,newsreact,no own headline
 2026-11-30,11:52,NQ,sell,26925,27010,26700,orb,after 09:52 long likely stopped: short = against gap, inside range -> none
+2026-11-30,14:52,GOOGL,buy,292.55,287.33,302.98,newsreact,news cap 2 used; 14:52 too late with delayed data
+2026-11-30,14:52,MU,buy,701.62,,,newsreact,news cap used; late; sympathy to Meta capex view

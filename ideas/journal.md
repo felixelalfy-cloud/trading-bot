@@ -441,3 +441,11 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - NQ: no idea. 09:52 buy-stop 27,110 likely filled (high 27,141) and maybe stopped (low after?); rule b -> next must be short, but short = against gap inside range 26,893-27,141 -> none.
 - Alerts: GOOGL + CRWD news-momentum long.
 - Context: QQQ +1.0%, NQ ~26,980 below VWAP 27,010; data ~15 min delayed. Scheduled GH runs still missing; bot was dispatched by hand 10:46; I dispatch again now. Pre-cloned folder diverged again; used fresh clone.
+
+### 2026-11-30 14:52 NY
+- X 0.54 (bot floor 0.75; news 1.0: AI rebound broad - GOOGL +6%, MU +8%, STX +10%, PANW +11%, CRWD +8%; NVDA only +0.4%). event_risk 0.30 down (Huang House panels Tue + testimony Wed, ISM/JOLTS Tue, jobs Fri). No event mode. No Felix ideas.
+- No new stock trade: news cap used, 14:52 too late with delayed data (GOOGL, MU -> shadow.csv).
+- NQ: no idea (~27,120 above VWAP 27,050 near highs, but < 25 min to 15:15).
+- Open: none. Scheduled GH runs still missing today; dispatched bot by hand to refresh status (nothing to close).
+- Alerts: MU news-momentum long. News desk updated for Tuesday.
+- DAY SUMMARY: Claude bot $0 (STX buy-stop missed by 0.3, ANET never hit 185), total ~-$951 vs swing ~-$2,584. Alerts 2/5 (PANW, GOOGL right; STX/ANET/CRWD flat); running 55/118. goal_10d -$332 vs +$2,500 (BEHIND, no size-up). Fri event_risk 0.20 down was WRONG (Mon QQQ +1.3%). NQ CLAUDE eval attempt 2 day 6: 09:52 buy-stop 27,110 filled (high 27,238 < tgt 27,350); stop 26,990 maybe hit - result tonight.
