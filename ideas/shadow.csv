@@ -93,3 +93,8 @@ date,time_ny,symbol,side,entry,stop,target,tag,why_skipped
 2026-11-30,09:52,DELL,buy,334,319,364,newsreact,only a price-target tweak; sympathy
 2026-11-30,09:52,WDC,buy,,,,newsreact,sympathy to STX, no own headline
 2026-11-30,09:52,AVGO,buy,326,317,344,newsreact,sympathy, no own news
+2026-11-30,11:52,CRWD,buy,235.0,227.5,250.0,newsreact,cyber move on rumors (same as PANW skip); news cap 2 used
+2026-11-30,11:52,GOOGL,buy,291.5,284.0,306.0,newsreact,no company news (AI rebound flow)
+2026-11-30,11:52,PANW,buy,407.0,394.0,433.0,newsreact,rumor-driven; already +11%
+2026-11-30,11:52,SNOW,buy,291.5,284.5,305.7,newsreact,no own headline
+2026-11-30,11:52,NQ,sell,26925,27010,26700,orb,after 09:52 long likely stopped: short = against gap, inside range -> none

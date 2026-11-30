@@ -432,3 +432,12 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - NQ: buy-stop 27,110 (above OR high 27,100), stop 26,990, tgt 27,350, $240 [orb] with the +0.8% gap.
 - PROBLEM: no GitHub Actions scheduled runs at all today (last 28 Nov 02:57 UTC). Dispatched Claude paper bot by hand at 09:56 (ran OK). Brackets protect trades at Alpaca, but the 15:35 close needs runs; will re-dispatch next runs.
 - Context: QQQ +0.75%, flat from open, near VWAP; data ~15 min delayed. Pre-cloned folder diverged again; used fresh clone.
+
+### 2026-11-30 11:52 NY
+- X 0.60 (news 1.0: broad AI rebound - GOOGL +6% no company news, PANW +11%/CRWD +8% on AI/encryption rumors, MU +7%, STX +9%; NVDA lags before Huang hearings). event_risk 0.30 down (Huang Dec 1-2, jobs Fri). No event mode. No Felix ideas.
+- CANCEL stx0952 buy-stop 566.6: never filled (high 566.28), STX now under VWAP 557 -> thesis weak.
+- Keep anet0952 buy-stop 185 (until 12:00): ANET 183.2 above VWAP 182.2.
+- No new stock trade: news cap 2 used; CRWD/PANW rumor-driven, GOOGL no own news, SNOW no headline -> shadow.csv.
+- NQ: no idea. 09:52 buy-stop 27,110 likely filled (high 27,141) and maybe stopped (low after?); rule b -> next must be short, but short = against gap inside range 26,893-27,141 -> none.
+- Alerts: GOOGL + CRWD news-momentum long.
+- Context: QQQ +1.0%, NQ ~26,980 below VWAP 27,010; data ~15 min delayed. Scheduled GH runs still missing; bot was dispatched by hand 10:46; I dispatch again now. Pre-cloned folder diverged again; used fresh clone.
