@@ -1,8 +1,116 @@
 {
- "updated_utc": "2026-11-30 16:57",
- "hours": "10:57",
- "n": 93,
+ "updated_utc": "2026-11-30 19:56",
+ "hours": "13:56",
+ "n": 43,
  "news": [
+  {
+   "time_utc": "2026-11-30 19:03",
+   "symbols": [
+    "PFE"
+   ],
+   "headline": "Jefferies Adjusts Pfizer Price Target to $37 From $36",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/jefferies-adjusts-pfizer-price-target-to-37-from-36-ce7851ded18ef220"
+  },
+  {
+   "time_utc": "2026-11-30 19:02",
+   "symbols": [
+    "BMY"
+   ],
+   "headline": "Jefferies Adjusts Bristol-Myers Squibb Price Target to $79 From $77",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/jefferies-adjusts-bristol-myers-squibb-price-target-to-79-from-77-ce7851ded18ef224"
+  },
+  {
+   "time_utc": "2026-11-30 19:02",
+   "symbols": [
+    "BA"
+   ],
+   "headline": "Moody's Affirms Boeing's Baa3 Senior Unsecured Rating with Positive Outlook",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/boeing-s-baa3-senior-unsecured-rating-affirmed-by-moody-s-with-a-positive-outlook-ce7851ded18ef427"
+  },
+  {
+   "time_utc": "2026-11-30 19:02",
+   "symbols": [
+    "MDB"
+   ],
+   "headline": "Cantor Fitzgerald Maintains Buy Rating for MongoDB, Lowers Price Target",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/stock/MDB-US?chain_id=Name1K9-3FXPhg.1lgrasg&global_content=%7B%22promote_id%22%3A13764%2C%22sub_promote_id%22%3A57%2C%22f%22%3A%22www.moomoo.com%2Fstock%2FMDB-US%22%7D"
+  },
+  {
+   "time_utc": "2026-11-30 19:02",
+   "symbols": [
+    "JPM"
+   ],
+   "headline": "JPMorgan Deploys $10 Billion Into UK Defense Firms",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/jpmorgan-deploys-10-billion-into-uk-defense-firms-ce7851ded181f127"
+  },
+  {
+   "time_utc": "2026-11-30 19:01",
+   "symbols": [
+    "COST"
+   ],
+   "headline": "BTIG Adjusts Price Target on Costco Wholesale to $1,275 From $1,125",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/btig-adjusts-price-target-on-costco-wholesale-to-1-275-from-1-125-ce7851ded18ef32d"
+  },
+  {
+   "time_utc": "2026-11-30 19:01",
+   "symbols": [
+    "DDOG"
+   ],
+   "headline": "Datadog Unveils Autonomous Bits AI Capabilities and New AI Control Plane",
+   "source": "fiscal.ai",
+   "url": "https://www.globenewswire.com/news-release/2026/11/30/3412317/0/en/datadog-makes-operations-fully-autonomous-with-new-bits-ai-capabilities-and-ai-control-plane.html"
+  },
+  {
+   "time_utc": "2026-11-30 19:01",
+   "symbols": [
+    "ESTC"
+   ],
+   "headline": "Elastic Integrates Search Platform with AWS Services for AI Agent Development",
+   "source": "fiscal.ai",
+   "url": "https://newsfilter.io/articles/elastic-achieves-the-aws-data-competency-to-bring-trusted-enterprise-data-to-626a29e249505e3fb81b83e41f7f2371"
+  },
+  {
+   "time_utc": "2026-11-30 19:01",
+   "symbols": [
+    "AVGO"
+   ],
+   "headline": "Morgan Stanley Names Broadcom as Top Semiconductor Pick",
+   "source": "fiscal.ai",
+   "url": "https://www.morningstar.com/news/marketwatch/2026113044/this-chip-stock-is-morgan-stanleys-new-top-pick-after-nvidia-got-the-boot"
+  },
+  {
+   "time_utc": "2026-11-30 19:01",
+   "symbols": [
+    "NFLX"
+   ],
+   "headline": "Netflix Co-CEO Ted Sarandos to Participate in the UBS Global TMT Conference",
+   "source": "fiscal.ai",
+   "url": "https://www.morningstar.com/news/pr-newswire/20261130sf05207/netflix-co-ceo-ted-sarandos-to-participate-in-the-ubs-global-tmt-conference"
+  },
+  {
+   "time_utc": "2026-11-30 19:01",
+   "symbols": [
+    "SOFI"
+   ],
+   "headline": "UBS Maintains Hold Rating and $22 Price Target for SoFi Technologies",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/hans/news/post/1006145497/ubs-maintains-sofi-technologies-sofius-with-hold-rating-maintains-target"
+  },
+  {
+   "time_utc": "2026-11-30 19:01",
+   "symbols": [
+    "NVDA"
+   ],
+   "headline": "NVIDIA Announces Massive AI Infrastructure Buildout in Israel",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/news/post/1006162635/nvidia-and-partners-power-israel-s-ai-infrastructure-buildout"
+  },
   {
    "time_utc": "2026-11-30 16:31",
    "symbols": [
@@ -281,564 +389,6 @@
    "headline": "Bernstein Maintains Hold Rating on Texas Instruments",
    "source": "fiscal.ai",
    "url": "https://www.moomoo.com/news/post/1006145274/bernstein-maintains-texas-instruments-txnus-with-hold-rating-maintains-target"
-  },
-  {
-   "time_utc": "2026-11-30 13:03",
-   "symbols": [
-    "TXN"
-   ],
-   "headline": "Texas Instruments Receives Price Target Upgrade",
-   "source": "fiscal.ai",
-   "url": "https://br.advfn.com/noticias/acoes-estrangeiras"
-  },
-  {
-   "time_utc": "2026-11-30 13:02",
-   "symbols": [
-    "MS"
-   ],
-   "headline": "Morgan Stanley Downgrades Progressive to Underweight",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/morgan-stanley-downgrades-progressive-to-underweight-from-equalweight-200-price-target-ce7851dedc81f627"
-  },
-  {
-   "time_utc": "2026-11-30 13:02",
-   "symbols": [
-    "MS"
-   ],
-   "headline": "Morgan Stanley Adjusts Price Target on Marvell Technology",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/morgan-stanley-adjusts-price-target-on-marvell-technology-to-196-from-300-ce7851dedc89f222"
-  },
-  {
-   "time_utc": "2026-11-30 13:02",
-   "symbols": [
-    "MS"
-   ],
-   "headline": "Morgan Stanley Strategists Recommend Rotation into Cyclical Stocks",
-   "source": "fiscal.ai",
-   "url": "https://www.morningstar.com/news/marketwatch/2026113017/the-next-phase-of-the-bull-market-is-about-to-begin-heres-what-to-buy-according-to-morgan-stanleys-mike-wilson"
-  },
-  {
-   "time_utc": "2026-11-30 13:02",
-   "symbols": [
-    "SHOP"
-   ],
-   "headline": "DZ Bank Upgrades Shopify to Buy From Hold",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/dz-bank-upgrades-shopify-to-buy-from-hold-price-target-is-ca-220-12-ce7851dedc80f021"
-  },
-  {
-   "time_utc": "2026-11-30 13:01",
-   "symbols": [
-    "CMCSA"
-   ],
-   "headline": "Comcast Accelerates Network Virtualization and AI Technologies with DriveNets",
-   "source": "fiscal.ai",
-   "url": "https://stockanalysis.com/private/drivenets/"
-  },
-  {
-   "time_utc": "2026-11-30 13:01",
-   "symbols": [
-    "HON"
-   ],
-   "headline": "Honeywell Technologies Appoints Udit Batra to Board of Directors",
-   "source": "fiscal.ai",
-   "url": "https://www.businesswire.com/newsroom"
-  },
-  {
-   "time_utc": "2026-11-30 13:01",
-   "symbols": [
-    "GS"
-   ],
-   "headline": "The Goldman Sachs Group, Inc. Discloses Major Holdings in Adtran Holdings, Inc.",
-   "source": "fiscal.ai",
-   "url": "https://www.placera.se/pressmeddelanden/adtran-adtran-holdings-inc-release-according-to-article-40-section-1-of-the-wphg-the-german-securities-trading-act-with-the-objective-of-europe-wide-distribution-20261130"
-  },
-  {
-   "time_utc": "2026-11-30 13:01",
-   "symbols": [
-    "NOC"
-   ],
-   "headline": "Northrop Grumman Cygnus Spacecraft Launches Lockheed Martin's JOINS Payload to ISS",
-   "source": "fiscal.ai",
-   "url": "https://finviz.com/news/427727/lockheed-martin-launches-nasa-backed-robotic-welding-technology-to-international-space-station-ahead-of-2027-testing"
-  },
-  {
-   "time_utc": "2026-11-30 13:01",
-   "symbols": [
-    "GILD"
-   ],
-   "headline": "Gilead Sciences Hong Kong Supports Breast Cancer Awareness Exhibition",
-   "source": "fiscal.ai",
-   "url": "https://www.media-outreach.com/news/hong-kong/2026/11/30/505171/%E5%85%A8%E7%90%83%E8%8F%AF%E2%BC%88%E4%B9%B3%E7%99%8C%E7%B5%84%E7%B9%94%E8%81%AF%E7%9B%9F20%E9%80%B1%E5%B9%B4%E5%91%88%E7%8D%BB%EF%BC%9A-%E3%80%8C%E5%9B%A0%E7%82%BA%E6%82%A8%EF%BC%8C%E6%88%91/"
-  },
-  {
-   "time_utc": "2026-11-30 13:01",
-   "symbols": [
-    "MSFT"
-   ],
-   "headline": "Microsoft Threat Intelligence Reports on AI-Powered Hacking Framework",
-   "source": "fiscal.ai",
-   "url": "https://www.pymnts.com/cybersecurity/2026/ai-cyberattacks-leave-businesses-less-time-to-respond/"
-  },
-  {
-   "time_utc": "2026-11-30 13:01",
-   "symbols": [
-    "JNJ"
-   ],
-   "headline": "Johnson & Johnson Announces Positive Phase 2b Results for JNJ-7528 in Atopic Dermatitis",
-   "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/health-latest-news/health-latest-news-list/"
-  },
-  {
-   "time_utc": "2026-11-30 13:01",
-   "symbols": [
-    "UBER"
-   ],
-   "headline": "Uber and Nuro Expand Autonomous Delivery Services",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/stock/UBER-US?chain_id=Name1K9-3FXPhg.1lgqeog&global_content=%7B%22promote_id%22%3A13764%2C%22sub_promote_id%22%3A107%2C%22f%22%3A%22www.moomoo.com%2Fetfs%2FUBRL-US%22%7D"
-  },
-  {
-   "time_utc": "2026-11-30 13:01",
-   "symbols": [
-    "NVDA"
-   ],
-   "headline": "Corsair Gaming and NVIDIA Collaborate on Enterprise XR and AI Infrastructure",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/corsair-gaming-nvidia-team-up-on-enterprise-xr-and-ai-infrastructure-ce7851dedf89f32c"
-  },
-  {
-   "time_utc": "2026-11-30 13:01",
-   "symbols": [
-    "TM"
-   ],
-   "headline": "Toyota Postpones Construction of EV Battery Plant in Fukuoka",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/hans/news/post/1006132503/yomiuri-toyota-postpones-ev-battery-plant-construction-for-third-time"
-  },
-  {
-   "time_utc": "2026-11-30 13:01",
-   "symbols": [
-    "TGT"
-   ],
-   "headline": "Target Announces Over $4 Million in Holiday Community Giving",
-   "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/target-gives-more-than-4m-to-communities-this-holiday-season-to-bring-joy-to-local-families-302952579.html"
-  },
-  {
-   "time_utc": "2026-11-30 12:32",
-   "symbols": [
-    "AFRM"
-   ],
-   "headline": "UBS Upgrades Affirm to Buy From Neutral",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/ubs-upgrades-affirm-to-buy-from-neutral-price-target-is-90-ce7851dedc8efe26"
-  },
-  {
-   "time_utc": "2026-11-30 12:32",
-   "symbols": [
-    "HD"
-   ],
-   "headline": "Stifel Adjusts Price Target on Home Depot to $320 From $322",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/stifel-adjusts-price-target-on-home-depot-to-320-from-322-ce7851dedd80f124"
-  },
-  {
-   "time_utc": "2026-11-30 12:32",
-   "symbols": [
-    "LULU"
-   ],
-   "headline": "Lululemon Appoints Paula Conhain as Chief Communications Officer",
-   "source": "fiscal.ai",
-   "url": "https://www.finanznachrichten.de/nachrichten-aktien/lululemon-athletica-inc.htm"
-  },
-  {
-   "time_utc": "2026-11-30 12:32",
-   "symbols": [
-    "TSLA"
-   ],
-   "headline": "Norway Wealth Fund to Vote Against Elon Musk's Compensation Package",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/tesla-ceo-elon-musk-s-compensation-package-to-see-opposition-vote-by-norway-wealth-fund-ce7851dedc8df621"
-  },
-  {
-   "time_utc": "2026-11-30 12:32",
-   "symbols": [
-    "RBLX"
-   ],
-   "headline": "DA Davidson Upgrades Roblox to Buy",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/da-davidson-upgrades-roblox-to-buy-from-neutral-from-buy-ce7851dedc8df32d"
-  },
-  {
-   "time_utc": "2026-11-30 12:32",
-   "symbols": [
-    "RGTI"
-   ],
-   "headline": "Rigetti Computing Participates in Riverlane's $140 Million Series D Funding Round",
-   "source": "fiscal.ai",
-   "url": "https://newsfilter.io/articles/riverlane-raises-140-million-series-d-round-to-deepen-its-global-lead-in-quantum-247438f997e753749f944cb878ee52f6"
-  },
-  {
-   "time_utc": "2026-11-30 12:32",
-   "symbols": [
-    "WFC"
-   ],
-   "headline": "Rothschild & Co Redburn Initiates Coverage of Wells Fargo",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/rothschild-co-redburn-initiates-wells-fargo-at-neutral-with-79-price-target-ce7851dedd80f72d"
-  },
-  {
-   "time_utc": "2026-11-30 12:31",
-   "symbols": [
-    "ABBV"
-   ],
-   "headline": "Morgan Stanley Removes AbbVie from List of Recommended Stocks",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/news/post/1006139199/global-research-highlights-morgan-stanley-us-equity-correction-has-ended"
-  },
-  {
-   "time_utc": "2026-11-30 12:31",
-   "symbols": [
-    "AMD"
-   ],
-   "headline": "AMD Ventures Participates in $140 Million Funding Round for Quantum Startup Riverlane",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/news/post/1006134000/nvidia-and-amd-join-forces-to-back-uk-quantum-computing"
-  },
-  {
-   "time_utc": "2026-11-30 12:31",
-   "symbols": [
-    "AVGO"
-   ],
-   "headline": "Morgan Stanley Adds Broadcom to High-Conviction Buy List",
-   "source": "fiscal.ai",
-   "url": "https://www.morningstar.com/news/marketwatch/2026113017/the-next-phase-of-the-bull-market-is-about-to-begin-heres-what-to-buy-according-to-morgan-stanleys-mike-wilson"
-  },
-  {
-   "time_utc": "2026-11-30 12:31",
-   "symbols": [
-    "LOW"
-   ],
-   "headline": "Morgan Stanley Adds Lowe's to High-Conviction Buy List",
-   "source": "fiscal.ai",
-   "url": "https://www.morningstar.com/news/marketwatch/2026113017/the-next-phase-of-the-bull-market-is-about-to-begin-heres-what-to-buy-according-to-morgan-stanleys-mike-wilson"
-  },
-  {
-   "time_utc": "2026-11-30 12:31",
-   "symbols": [
-    "LRCX"
-   ],
-   "headline": "Morgan Stanley Adds Lam Research to High-Conviction Buy List",
-   "source": "fiscal.ai",
-   "url": "https://www.morningstar.com/news/marketwatch/2026113017/the-next-phase-of-the-bull-market-is-about-to-begin-heres-what-to-buy-according-to-morgan-stanleys-mike-wilson"
-  },
-  {
-   "time_utc": "2026-11-30 12:31",
-   "symbols": [
-    "JPM"
-   ],
-   "headline": "JPMorgan Chase Participates in Powerfleet Debt Refinancing",
-   "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/powerfleet-closes-330-million-refinancing-extending-maturities-to-2031-302952110.html"
-  },
-  {
-   "time_utc": "2026-11-30 12:31",
-   "symbols": [
-    "PG"
-   ],
-   "headline": "Caprock Group LLC Reduces Position in The Procter & Gamble Company",
-   "source": "fiscal.ai",
-   "url": "https://insurancenewsnet.com/oarticle/caprock-group-llc-sells-57824-shares-of-procter-gamble-company-the-pg"
-  },
-  {
-   "time_utc": "2026-11-30 12:31",
-   "symbols": [
-    "ORCL"
-   ],
-   "headline": "Brand Engagement Network's Cataneo MYDAS Platform Available on Oracle Cloud Marketplace",
-   "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/brand-engagement-networks-cataneo-mydas-platform-now-available-on-oracle-cloud-marketplace-302952325.html"
-  },
-  {
-   "time_utc": "2026-11-30 12:31",
-   "symbols": [
-    "WMT"
-   ],
-   "headline": "Morgan Stanley Removes Walmart from List",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/news/post/1006139199/global-research-highlights-morgan-stanley-us-equity-correction-has-ended"
-  },
-  {
-   "time_utc": "2026-11-30 12:01",
-   "symbols": [
-    "STX"
-   ],
-   "headline": "Morgan Stanley Adds Seagate Technology to High-Conviction Buy List",
-   "source": "fiscal.ai",
-   "url": "https://www.morningstar.com/news/marketwatch/2026113017/the-next-phase-of-the-bull-market-is-about-to-begin-heres-what-to-buy-according-to-morgan-stanleys-mike-wilson"
-  },
-  {
-   "time_utc": "2026-11-30 11:33",
-   "symbols": [
-    "FDX"
-   ],
-   "headline": "Wells Fargo Initiates Coverage of FedEx Freight",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/wells-fargo-initiates-fedex-freight-at-overweight-with-160-price-target-ce7851dedd81f32d"
-  },
-  {
-   "time_utc": "2026-11-30 11:32",
-   "symbols": [
-    "BAC"
-   ],
-   "headline": "Rothschild & Co Redburn Initiates Coverage of Bank of America",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/rothschild-co-redburn-initiates-bank-of-america-at-neutral-with-54-price-target-ce7851dedd80f726"
-  },
-  {
-   "time_utc": "2026-11-30 11:32",
-   "symbols": [
-    "CRM"
-   ],
-   "headline": "Wells Fargo Adjusts Price Target on Salesforce",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/wells-fargo-adjusts-price-target-on-salesforce-to-215-from-250-ce7851dedd80f222"
-  },
-  {
-   "time_utc": "2026-11-30 11:32",
-   "symbols": [
-    "GS"
-   ],
-   "headline": "UBS Upgrades Goldman Sachs to Buy",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/ubs-upgrades-goldman-sachs-to-buy-price-target-is-1-010-ce7851dedd81f322"
-  },
-  {
-   "time_utc": "2026-11-30 11:32",
-   "symbols": [
-    "MRVL"
-   ],
-   "headline": "Morgan Stanley and Cantor Fitzgerald Adjust Price Targets for Marvell Technology",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/morgan-stanley-adjusts-price-target-on-marvell-technology-to-196-from-300-ce7851dedc89f222"
-  },
-  {
-   "time_utc": "2026-11-30 11:32",
-   "symbols": [
-    "VZ"
-   ],
-   "headline": "Arete Downgrades Verizon Communications to Neutral",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/arete-downgrades-verizon-communications-to-neutral-price-target-is-50-ce7851dedd81f026"
-  },
-  {
-   "time_utc": "2026-11-30 11:32",
-   "symbols": [
-    "XOM"
-   ],
-   "headline": "BNP Paribas Adjusts Price Target on Exxon Mobil",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/bnp-paribas-adjusts-price-target-on-exxon-mobil-to-165-from-160-ce7851dedd80f72c"
-  },
-  {
-   "time_utc": "2026-11-30 11:31",
-   "symbols": [
-    "CVX"
-   ],
-   "headline": "BNP Paribas Adjusts Price Target on Chevron",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/bnp-paribas-adjusts-price-target-on-chevron-to-240-from-224-ce7851dedd80f721"
-  },
-  {
-   "time_utc": "2026-11-30 11:31",
-   "symbols": [
-    "CVX"
-   ],
-   "headline": "Woodside Energy Completes Asset Swap With Chevron",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/woodside-energy-completes-asset-swap-with-chevron-ce7851deda80fe24"
-  },
-  {
-   "time_utc": "2026-11-30 11:31",
-   "symbols": [
-    "DELL"
-   ],
-   "headline": "Loop Capital Adjusts Price Target for Dell Technologies",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/loop-capital-adjusts-price-target-on-dell-technologies-to-500-from-700-ce7851dedc89f225"
-  },
-  {
-   "time_utc": "2026-11-30 11:31",
-   "symbols": [
-    "AXP"
-   ],
-   "headline": "Rothschild & Co Redburn Adjusts Price Target on American Express to $355 From $360",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/rothschild-co-redburn-adjusts-price-target-on-american-express-to-355-from-360-ce7851dedd81fe22"
-  },
-  {
-   "time_utc": "2026-11-30 11:31",
-   "symbols": [
-    "C"
-   ],
-   "headline": "Citi Upgrades Sanofi Stock Recommendation",
-   "source": "fiscal.ai",
-   "url": "https://www.abcbourse.com/marches/sanofi-releve-a-acheter-par-citi-l-objectif-porte-a-120-euros_706825"
-  },
-  {
-   "time_utc": "2026-11-30 11:31",
-   "symbols": [
-    "C"
-   ],
-   "headline": "Citi Serves as Lead Financial Advisor for Targa Resources' Acquisition of Kinetik Holdings",
-   "source": "fiscal.ai",
-   "url": "https://www.globenewswire.com/news-release/2026/11/30/3411751/14074/en/targa-resources-corp-to-acquire-kinetik-holdings-inc-in-an-immediately-accretive-transaction.html"
-  },
-  {
-   "time_utc": "2026-11-30 11:31",
-   "symbols": [
-    "AMZN"
-   ],
-   "headline": "Amazon Unveils AWS Quick AI-Powered Productivity Suite",
-   "source": "fiscal.ai",
-   "url": "https://newsfilter.io/articles/amazon-unveils-ai-powered-word-processor-spreadsheet-apps-to-challenge-microsoft-e3ff1421b1585dceb1f1ec6a9177b160"
-  },
-  {
-   "time_utc": "2026-11-30 11:31",
-   "symbols": [
-    "AMZN"
-   ],
-   "headline": "Genomics Ltd. Integrates Mystra Platform with AWS Quick",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/news/post/1006129451/genomics-ltd-s-mystra-platform-set-to-connect-to-aws"
-  },
-  {
-   "time_utc": "2026-11-30 11:31",
-   "symbols": [
-    "LMT"
-   ],
-   "headline": "Lockheed Martin Partners with EPFL for Semiconductor and Sustainable Fuel Projects",
-   "source": "fiscal.ai",
-   "url": "https://www.myscience.ch/de/news/wire/les_affaires_compensatoires_renforcent_la_haute_technologie_suisse-2026-epfl"
-  },
-  {
-   "time_utc": "2026-11-30 11:31",
-   "symbols": [
-    "JPM"
-   ],
-   "headline": "JPMorgan Chase Bank Participates in Financing for La Alegr\u00eda Solar Project",
-   "source": "fiscal.ai",
-   "url": "https://www.morningstar.com/news/pr-newswire/20261130hs07927/copenhagen-infrastructure-partners-reaches-financial-close-on-la-alegra-solar-mexicos-largest-solar-and-battery-cluster"
-  },
-  {
-   "time_utc": "2026-11-30 11:31",
-   "symbols": [
-    "JPM"
-   ],
-   "headline": "Rothschild & Co Redburn Initiates Coverage of JPMorgan Chase",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/rothschild-co-redburn-initiates-jpmorgan-at-buy-with-390-price-target-ce7851dedd81f021"
-  },
-  {
-   "time_utc": "2026-11-30 11:31",
-   "symbols": [
-    "MS"
-   ],
-   "headline": "Morgan Stanley Strategists Recommend Buying US Equities",
-   "source": "fiscal.ai",
-   "url": "https://www.newsquawk.com/headlines/market-analysis-dxy-firmer-as-risk-sentiment-improves-eur-digests-german-state-cpis--spanish-elections"
-  },
-  {
-   "time_utc": "2026-11-30 11:31",
-   "symbols": [
-    "META"
-   ],
-   "headline": "Meta Commits to Simplifying Illegal Content Reporting for EU Users",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/eu-says-meta-agreed-to-make-it-easier-to-flag-suspected-illegal-content-ce7851dedc8bf32d"
-  },
-  {
-   "time_utc": "2026-11-30 11:31",
-   "symbols": [
-    "MSFT"
-   ],
-   "headline": "Amazon Unveils Productivity Apps to Compete with Microsoft Office",
-   "source": "fiscal.ai",
-   "url": "https://newsfilter.io/articles/amazon-unveils-ai-powered-word-processor-spreadsheet-apps-to-challenge-microsoft-e3ff1421b1585dceb1f1ec6a9177b160"
-  },
-  {
-   "time_utc": "2026-11-30 11:31",
-   "symbols": [
-    "T"
-   ],
-   "headline": "Arete Downgrades AT&T to Sell",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/arete-downgrades-at-t-to-sell-price-target-is-19-ce7851dedd81f12d"
-  },
-  {
-   "time_utc": "2026-11-30 11:31",
-   "symbols": [
-    "PG"
-   ],
-   "headline": "TD Cowen Upgrades Procter & Gamble to Buy",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/td-cowen-upgrades-procter-gamble-to-buy-price-target-is-193-ce7851dedd81f426"
-  },
-  {
-   "time_utc": "2026-11-30 11:31",
-   "symbols": [
-    "PANW"
-   ],
-   "headline": "Palo Alto Networks Unit 42 Reports on Rise of AI-Driven Cyberattacks",
-   "source": "fiscal.ai",
-   "url": "https://www.pymnts.com/cybersecurity/2026/ai-cyberattacks-leave-businesses-less-time-to-respond/"
-  },
-  {
-   "time_utc": "2026-11-30 11:31",
-   "symbols": [
-    "SNOW"
-   ],
-   "headline": "Barclays Analyst Adjusts Snowflake Price Target",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/ja/news/post/1006124022/barclays-maintains-snowflake-snowus-with-hold-rating-cuts-target-price"
-  },
-  {
-   "time_utc": "2026-11-30 11:31",
-   "symbols": [
-    "QCOM"
-   ],
-   "headline": "Quectel Partners with Canonical to Certify Ubuntu on Qualcomm-Powered Platforms",
-   "source": "fiscal.ai",
-   "url": "https://businessnewsthisweek.com/business/strategic-partnership-targets-iot-growth/"
-  },
-  {
-   "time_utc": "2026-11-30 11:31",
-   "symbols": [
-    "PEP"
-   ],
-   "headline": "PepsiCo Announces Agricultural Investment in Tamil Nadu, India",
-   "source": "fiscal.ai",
-   "url": "https://www.agronews.gr/branding/etairika-nea/232258/h-pepsico-ependuei-94-ekat-dolaria-gia-nea-monada-snak-stin-india/"
-  },
-  {
-   "time_utc": "2026-11-30 11:31",
-   "symbols": [
-    "NVDA"
-   ],
-   "headline": "NVIDIA CEO Jensen Huang Scheduled to Testify Before Senate Banking Committee",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/th/news/post/1006127780/nvidia-hearings-payroll-data-what-to-watch-this-week-wsj"
-  },
-  {
-   "time_utc": "2026-11-30 11:31",
-   "symbols": [
-    "NVDA"
-   ],
-   "headline": "Sereact, MS Direct, and BESTSECRET Launch NVIDIA-Powered Robotics for Fashion Returns",
-   "source": "fiscal.ai",
-   "url": "https://www.globenewswire.com/news-release/2026/11/30/3411665/0/en/sereact-ms-direct-and-bestsecret-start-live-operations-of-nvidia-powered-dual-arm-returns-handling-program-for-fashion.html"
   }
  ]
 }
