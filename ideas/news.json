@@ -1,8 +1,53 @@
 {
- "updated_utc": "2026-11-30 19:56",
- "hours": "13:56",
- "n": 43,
+ "updated_utc": "2026-11-30 20:39",
+ "hours": "14:39",
+ "n": 31,
  "news": [
+  {
+   "time_utc": "2026-11-30 20:01",
+   "symbols": [
+    "C"
+   ],
+   "headline": "Dow Inc. to Participate in Citi's 2026 Basic Materials Conference",
+   "source": "fiscal.ai",
+   "url": "https://finviz.com/news/427926/dow-to-participate-in-citis-2026-basic-materials-conference"
+  },
+  {
+   "time_utc": "2026-11-30 20:01",
+   "symbols": [
+    "GS"
+   ],
+   "headline": "Goldman Sachs Releases Survey on European High-Net-Worth Investor Interest in Alternative Investments",
+   "source": "fiscal.ai",
+   "url": "https://www.milanofinanza.it/news/piu-dell-80-degli-investitori-ue-ad-alto-patrimonio-puntano-su-alternativi-negli-usa-solo-il-50-202611301611153869"
+  },
+  {
+   "time_utc": "2026-11-30 20:01",
+   "symbols": [
+    "MS"
+   ],
+   "headline": "Morgan Stanley Names Broadcom Top Semiconductor Pick",
+   "source": "fiscal.ai",
+   "url": "https://www.morningstar.com/news/marketwatch/2026113044/this-chip-stock-is-morgan-stanleys-new-top-pick-after-nvidia-got-the-boot"
+  },
+  {
+   "time_utc": "2026-11-30 20:01",
+   "symbols": [
+    "JPM"
+   ],
+   "headline": "JPMorgan Chase Bank Acts as Administrative Agent for Sherwin-Williams Credit Agreement",
+   "source": "fiscal.ai",
+   "url": "https://newsfilter.io/articles/sherwin-williams-co-8-k-item-1-01-f7b4ae0497e250dcbc1fb4546d8e302a"
+  },
+  {
+   "time_utc": "2026-11-30 20:01",
+   "symbols": [
+    "PANW"
+   ],
+   "headline": "Palo Alto Networks Executive Comments on Surge in Cyber Breaches",
+   "source": "fiscal.ai",
+   "url": "https://www.pymnts.com/cybersecurity/2026/cybersecurity-firms-turn-down-work-as-breeches-jump-100percent/"
+  },
   {
    "time_utc": "2026-11-30 19:03",
    "symbols": [
@@ -236,159 +281,6 @@
    "headline": "Serve Robotics Expands Collaboration with NVIDIA",
    "source": "fiscal.ai",
    "url": "https://www.globenewswire.com/news-release/2026/11/30/3411879/0/en/serve-robotics-advances-physical-ai-services-with-nvidia.html"
-  },
-  {
-   "time_utc": "2026-11-30 14:32",
-   "symbols": [
-    "MARA"
-   ],
-   "headline": "MARA Holdings, Inc. Completes Acquisition of Long Ridge Energy & Power LLC",
-   "source": "fiscal.ai",
-   "url": "https://www.globenewswire.com/news-release/2026/11/30/3411902/0/en/mara-completes-acquisition-of-long-ridge-energy-power.html"
-  },
-  {
-   "time_utc": "2026-11-30 14:32",
-   "symbols": [
-    "INTU"
-   ],
-   "headline": "Susquehanna Adjusts Price Target on Intuit to $395 From $415",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/susquehanna-adjusts-price-target-on-intuit-to-395-from-415-ce7851dedc8cf624"
-  },
-  {
-   "time_utc": "2026-11-30 14:31",
-   "symbols": [
-    "ADBE"
-   ],
-   "headline": "Adobe Analytics Reports Record Black Friday Spending and Cyber Monday Forecast",
-   "source": "fiscal.ai",
-   "url": "https://newsfilter.io/articles/cyber-monday-could-set-a-daily-online-spending-record-as-shoppers-try-to-snag-3dd8d3918485543e80bf3dd23b2a7bc1"
-  },
-  {
-   "time_utc": "2026-11-30 14:31",
-   "symbols": [
-    "COIN"
-   ],
-   "headline": "Hilbert Group Reports Impact of Deribit Outage on Investment Strategy",
-   "source": "fiscal.ai",
-   "url": "https://www.morningstar.com/news/accesswire/1547097msn/hilbert-group-update-deribit-outage-hits-one-strategy-all-other-strategies-positive"
-  },
-  {
-   "time_utc": "2026-11-30 14:31",
-   "symbols": [
-    "CRWD"
-   ],
-   "headline": "CrowdStrike Cloud Security Surpasses $1 Billion Ending ARR and Launches AI Security Innovations",
-   "source": "fiscal.ai",
-   "url": "https://www.businesswire.com/newsroom/industry/technology/security"
-  },
-  {
-   "time_utc": "2026-11-30 14:31",
-   "symbols": [
-    "CSCO"
-   ],
-   "headline": "Cisco Launches Splunk SecOps on AWS",
-   "source": "fiscal.ai",
-   "url": "https://www.placera.se/pressmeddelanden/cisco-systems-cisco-launches-security-operations-solution-with-aws-for-the-agentic-era-20261130"
-  },
-  {
-   "time_utc": "2026-11-30 14:31",
-   "symbols": [
-    "CRM"
-   ],
-   "headline": "WhiteBridge Launches 'WhiteBridge for Salesforce' Integration",
-   "source": "fiscal.ai",
-   "url": "https://www.einpresswire.com/article/959829727/whitebridge-brings-verified-person-intelligence-to-salesforce-buying-committees"
-  },
-  {
-   "time_utc": "2026-11-30 14:31",
-   "symbols": [
-    "CMCSA"
-   ],
-   "headline": "Comcast Participates in Broadband and AI Policy Event",
-   "source": "fiscal.ai",
-   "url": "https://www.einpresswire.com/article/959832403/8-members-of-congress-including-sen-ed-markey-reps-ted-lieu-primila-jayapal-and-others-at-broadband-and-ai-dec-1"
-  },
-  {
-   "time_utc": "2026-11-30 14:31",
-   "symbols": [
-    "COST"
-   ],
-   "headline": "Caputo Flour Launches Signature \"00\" Baking Flour at Costco Locations in Texas",
-   "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/caputo-flour-brings-its-signature-00-baking-flour-to-all-59-costco-locations-across-texas-this-holiday-season-302949997.html"
-  },
-  {
-   "time_utc": "2026-11-30 14:31",
-   "symbols": [
-    "JNJ"
-   ],
-   "headline": "Johnson & Johnson Receives FDA Approval for Varipulse Pro Platform",
-   "source": "fiscal.ai",
-   "url": "https://www.morningstar.com/news/dow-jones/202611304347/johnson-johnson-gets-fda-approval-for-platform-to-treat-heart-rythm-problem"
-  },
-  {
-   "time_utc": "2026-11-30 14:31",
-   "symbols": [
-    "MSFT"
-   ],
-   "headline": "TierPoint Earns Microsoft Azure Expert Managed Services Provider Designation",
-   "source": "fiscal.ai",
-   "url": "https://www.globenewswire.com/news-release/2026/11/30/3411960/0/en/tierpoint-earns-azure-expert-msp-designation-expands-azure-managed-services.html"
-  },
-  {
-   "time_utc": "2026-11-30 14:31",
-   "symbols": [
-    "MSFT"
-   ],
-   "headline": "Densitas Launches radVox\u00ae Assist for Dragon Copilot on Microsoft Marketplace",
-   "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/densitas-radvox-assist-now-available-in-the-microsoft-marketplace-302951343.html"
-  },
-  {
-   "time_utc": "2026-11-30 14:31",
-   "symbols": [
-    "TTD"
-   ],
-   "headline": "The Trade Desk Launches Advanced Curation White Label Platform",
-   "source": "fiscal.ai",
-   "url": "https://www.einpresswire.com/article/957799533/advanced-curation-democratizes-deal-ids-launching-white-label-curation-platform-for-curators-data-companies-sellers"
-  },
-  {
-   "time_utc": "2026-11-30 14:31",
-   "symbols": [
-    "SHOP"
-   ],
-   "headline": "iDenfy Earns Built for Shopify Status",
-   "source": "fiscal.ai",
-   "url": "https://www.manilatimes.net/2026/11/30/tmt-newswire/plentisoft/idenfy-earns-built-for-shopify-status-for-its-id-verification-app/2479962"
-  },
-  {
-   "time_utc": "2026-11-30 14:31",
-   "symbols": [
-    "NVDA"
-   ],
-   "headline": "NVIDIA Expands National Security and Export Control Compliance Programs",
-   "source": "fiscal.ai",
-   "url": "https://www.globenewswire.com/news-release/2026/11/30/3411956/0/en/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs.html"
-  },
-  {
-   "time_utc": "2026-11-30 14:31",
-   "symbols": [
-    "TSLA"
-   ],
-   "headline": "CLSA Raises Tesla Price Target to $520",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/hans/news/post/1006143099/tesla-price-target-raised-to-520-00-share-from-400"
-  },
-  {
-   "time_utc": "2026-11-30 14:31",
-   "symbols": [
-    "TXN"
-   ],
-   "headline": "Bernstein Maintains Hold Rating on Texas Instruments",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/news/post/1006145274/bernstein-maintains-texas-instruments-txnus-with-hold-rating-maintains-target"
   }
  ]
 }
