@@ -1,20 +1,30 @@
 {
-  "written_at": "2026-11-27T11:58:00-05:00",
+  "written_at": "2026-11-30T10:05:00-05:00",
   "ideas": [
     {
-      "id": "nvda0952",
-      "symbol": "NVDA",
-      "side": "sell",
+      "id": "stx0952",
+      "symbol": "STX",
+      "side": "buy",
       "entry_type": "stop",
-      "entry_price": 145.2,
-      "stop": 149.6,
-      "target": 136.4,
+      "entry_price": 566.6,
+      "stop": 545.0,
+      "target": 620.6,
       "risk_usd": 300,
       "valid_until": "12:00",
-      "reason": "[newsreact] new US export curbs, gap-up faded; short below low"
+      "reason": "[newsreact] Morgan Stanley high-conviction buy, +10%, above VWAP; buy new high"
+    },
+    {
+      "id": "anet0952",
+      "symbol": "ANET",
+      "side": "buy",
+      "entry_type": "stop",
+      "entry_price": 185.0,
+      "stop": 178.5,
+      "target": 198.0,
+      "risk_usd": 200,
+      "valid_until": "12:00",
+      "reason": "[newsreact] JPM sees Meta capex +78%, ANET +4.5% above VWAP; buy new high"
     }
   ],
-  "cancel": [
-    "nvda0952"
-  ]
+  "cancel": []
 }

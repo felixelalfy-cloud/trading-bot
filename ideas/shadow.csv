@@ -88,3 +88,8 @@ date,time_ny,symbol,side,entry,stop,target,tag,why_skipped
 2026-11-27,11:52,QCOM,buy,180.2,174.0,192.5,newsreact,sector sympathy (tariff spares chips = market news); half day
 2026-11-27,11:52,ANET,buy,174.6,168.8,186.1,newsreact,no own news; half day
 2026-11-27,11:52,DELL,buy,316.6,301.4,347.0,newsreact,already a mover-rule pick today
+2026-11-30,09:52,PANW,buy,390.8,384.5,403,newsreact,news weak (Unit 42 report + encryption rumor); STX/ANET picked; news cap 2
+2026-11-30,09:52,MU,buy,685,659,737,newsreact,memory sector move without fresh own headline
+2026-11-30,09:52,DELL,buy,334,319,364,newsreact,only a price-target tweak; sympathy
+2026-11-30,09:52,WDC,buy,,,,newsreact,sympathy to STX, no own headline
+2026-11-30,09:52,AVGO,buy,326,317,344,newsreact,sympathy, no own news

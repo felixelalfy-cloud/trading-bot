@@ -423,3 +423,12 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - No trades: market closed. News desk updated for Monday.
 - Mover rule: 4 picks at 11:55 were SHADOW ONLY (live=false) - TSLA/MU closed above entry, IONQ flat, BABA below.
 - DAY SUMMARY: Claude bot $0 (NVDA sell-stop 145.2 never filled, low 145.39 - again saved by stop entry), total ~-$951 vs swing ~-$2,396 (swing held small QQQ/SPY shorts into a +2.7% day). Alerts 2/4 (SHOP, MU right; NVDA fade, QCOM wrong); running 53/113. goal_10d -$1,093 vs +$2,500 (BEHIND, no size-up). Fri event_risk 0.30 down: right for the first hour (dip to 26,208), wrong by the close. NQ CLAUDE eval attempt 2 day 5: -$400; 11:52 long 26,620 (tgt 26,750) - NQ closed above target, likely +~$260, result tonight. Nov 25 idea was NOT filled (journal said stopped - wrong).
+
+### 2026-11-30 09:52 NY
+- X 0.58 (news 1.0: memory/network/cyber lead on JPM Meta-capex view; NVDA slips before Huang testimony Dec 1-2; jobs Fri). event_risk 0.30 down (Huang hearings, jobs week). No event mode. No Felix ideas.
+- STX buy-stop 566.6 (new high), stop 545, tgt 620.6, $300 [newsreact]: Morgan Stanley high-conviction buy, +10%, above VWAP.
+- ANET buy-stop 185.0, stop 178.5, tgt 198, $200 [newsreact]: Meta capex view, +4.5%, above VWAP.
+- Skipped PANW (rumor-ish news), MU/DELL/WDC/AVGO (sympathy) -> shadow.csv. Mover rule is SHADOW (MOVER_LIVE=False), so no duplicate issue.
+- NQ: buy-stop 27,110 (above OR high 27,100), stop 26,990, tgt 27,350, $240 [orb] with the +0.8% gap.
+- PROBLEM: no GitHub Actions scheduled runs at all today (last 28 Nov 02:57 UTC). Dispatched Claude paper bot by hand at 09:56 (ran OK). Brackets protect trades at Alpaca, but the 15:35 close needs runs; will re-dispatch next runs.
+- Context: QQQ +0.75%, flat from open, near VWAP; data ~15 min delayed. Pre-cloned folder diverged again; used fresh clone.
