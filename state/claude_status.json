@@ -1,34 +1,53 @@
 {
- "updated_ny": "2026-11-30 09:59",
+ "updated_ny": "2026-11-30 10:00",
  "market_open": true,
  "halted_today": false,
  "kill_switch": false,
- "equity": 96511.16,
+ "equity": 96524.8,
  "claude_pnl_today": 0.0,
  "claude_pnl_total": -950.91,
- "swing_pnl_total": -2537.93,
+ "swing_pnl_total": -2524.29,
  "claude_positions": [],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 736.0,
-   "value": 67472.8,
-   "pnl": 62.440032
+   "value": 67476.48,
+   "pnl": 66.120032
   },
   {
    "symbol": "QQQ",
    "qty": -20.0,
-   "value": -13108.0,
-   "pnl": -163.2
+   "value": -13102.0,
+   "pnl": -157.2
   },
   {
    "symbol": "SPY",
    "qty": -18.0,
-   "value": -13160.16,
-   "pnl": -77.770008
+   "value": -13156.2,
+   "pnl": -73.810008
   }
  ],
- "claude_open_orders": [],
+ "claude_open_orders": [
+  {
+   "symbol": "ANET",
+   "side": "buy",
+   "type": "stop",
+   "qty": 23.0,
+   "limit": 0.0,
+   "stop": 185.0,
+   "client_id": "claude-20261130-anet0952-s178.50-t198.00"
+  },
+  {
+   "symbol": "STX",
+   "side": "buy",
+   "type": "stop",
+   "qty": 10.0,
+   "limit": 0.0,
+   "stop": 566.6,
+   "client_id": "claude-20261130-stx0952-s545.00-t620.60"
+  }
+ ],
  "this_run": [],
  "risk_x": 0.75,
  "regime": {
