@@ -1,6 +1,6 @@
 # Shadow score (skipped ideas, paper)
 
-_Updated 2026-11-29 00:19 UTC by tools/live_scorecard.py. Positive R = skipping COST money; negative = skipping SAVED money._
+_Updated 2026-11-30 00:19 UTC by tools/live_scorecard.py. Positive R = skipping COST money; negative = skipping SAVED money._
 
 Ideas: 89, scored 83, total +6.46R -> skipping cost 6.46R.
 

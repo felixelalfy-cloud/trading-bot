@@ -371,11 +371,21 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
 - Coach stores EMPTY (10 days after the buy). Artifact tools: mcp__claude-artifacts__* do not exist in this environment -> use ArtifactData (url claude.ai/artifact/<slug>) + Artifact publish asset.
 - News: Huang at 3 House panels Tue 1 Dec, testimony reported Wed 2 Dec (newsquawk). Jobs report Fri 4 Dec still 'usual date, check'.
 
-## 2. Open paths (ranked, 29 Nov; ORB filters closed)
+30 Nov 2026 night (Mon 01:17) - ORB 30 ON JOBS FRIDAYS + SHADOW SKIP SPLIT (research/worker/orb_nfp.py; ~10 cells; total own+inherited ~730):
+- 10-yr NQ (orb_width engine, cap 0.0615 ATR, 3R hold): all -0.263R n2372 | other Fridays -0.364R n361 | NFP Fridays -0.416R n112 (halves -0.60/-0.17)
+  | high vol: NFP n24 -0.086R (halves +0.21/-0.26) vs non-NFP +0.007R n451. Opening range/ATR median 0.427 vs 0.410 (+4%); day range +4%. 12/124 NFP days no break.
+  => No jobs-day skip or size cut (same as CPI/PPI 8:30 result). Fri 4 Dec 8:30 ET confirmed on bls.gov; JOLTS Tue 1 Dec 10:00 ET.
+- SHADOW split (taken+skipped, scorecard R): newsreact sympathy skips n31 +0.06R (+1.7R), own/other newsreact n22 +0.12R; 'cap' skips n16 +1.3R over 5 days
+  (11-19..11-25: -0.09, +1.68, +0.97, -0.40, -0.86). gapfade_S sympathy skips n5 -0.73R. => keep newsreact cap 2/day (extra slots ~0R). Closed for now.
+- Systems: weekend, no runs since Sat 02:57 UTC (all green). Scorecard unchanged (43 trades +5.11R / -$843 planned; weak_S 13, newsreact 12: no tag at 20).
+  Real Claude last 20d -$951; swing since 3 Nov -$1,837. X logged on 12 days (decision at 20). trend_a_last_60d 22 / -1.43R (current).
+- Coach stores EMPTY (11 days after the buy). Local main branch is unrelated history; work on branch from origin/main, push night:main.
+
+## 2. Open paths (ranked, 30 Nov; ORB filters closed, jobs-day check done)
 0. Half-day: 27 Nov verified (no positions; swing 12:46 run). 28 Nov: runs wait up to 60 min for the 12:35 close-out. Re-check on 24 Dec.
 0b. MOVER rule (new 27 Nov): first live [mover] rows in logs/trades.csv; judge at 20 trades vs backtest +0.087R.
 1. Live scorecard nightly (python3 tools/live_scorecard.py): first size decision when weak_S reaches 20 live trades (~2 weeks at current pace).
-1b. Shadow: 09:52 skips +0.46R n15 but 4 days only (beta) -> decide when they cover >= 10 days.
+1b. Shadow: 09:52 skips -> decide when they cover >= 10 days (8 now). News cap: sympathy skips ~0R (n31) -> cap stays; re-check at 10 cap days.
 1c. X multiplier: re-run research/worker/x_effect.py at 20 logged days; freeze X=0.5 for ideas if still wrong-signed.
 2. weak_S time split: replica 09:55 +0.22R vs 11:55 -0.03R (60 days), live says opposite -> decide at 20+ live trades per time slot.
 3. Winner rule: re-measure on real fills after 10+ trades that reached +1R (real stop-move lines in logs).
@@ -392,6 +402,7 @@ Claude bot: total -$428 (6 Nov -$85: ABNB gapfade_S -$78, ISRG weak_S ~-$7). Swi
 event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. 9 Nov 0.25 (CPI) -> CPI hot but NQ range normal (574 pts) -> OK. 10 Nov 0.35 (CoreWeave AMC, NVDA probe) -> NQ +~1% overnight -> too cautious (swing at x0.65). Running 2/3 (judge after 10+ days). X calls: 0.25 all day 6 Nov (no score yet; need rule for scoring X).
 
 ## 4. Usefulness log
+- 2026-11-30 (Mon): systems green (weekend). ACTIONABLE (small): jobs-Friday ORB check 10 yrs = no skip/size cut -> Friday plan row; sympathy skips ~0R -> news cap stays. Coach + news brief (gap up ~+0.7%: only upside break) + events (JOLTS added, jobs date confirmed). No bot change (no tag at 20; weekend = no new trades).
 - 2026-11-29 (Sun): systems green (weekend). ACTIONABLE (stop a dead path): ORB 30 range-width and early-break filters tested 10 yrs + 60 days = no stable gain -> no filter; whole ORB filter family closed. Coach row + Monday plan (Huang hearings Tue-Wed, jobs Fri). No bot change (no tag at 20). Changed approach vs 27-28 Nov (systems fixes): research cell on his real rule.
 - 2026-11-28 (Sat): systems all green (27 Nov half day: 0 Claude trades, NVDA entry cancelled; swing 12:46 NY run OK). ACTIONABLE: found a hole in the half-day fix - GitHub ran 11:57 then 14:47 NY, no run near 12:35 -> runs now wait up to 60 min for the half-day close-out (job timeout 75), 2 new tests, 12/12 test files pass; scorecard scores half days to 12:35. Scorecard: 43 trades +5.11R / -$843 planned; real Claude last 20d -$951; swing since 3 Nov -$1,837 (rules +$799). No tag at 20 (weak_S 13, newsreact 12) -> no size change. ORB30 his rule NQ last 39d +0.61R (last 20 +0.57R), 2/2 losses since 20 Nov = normal. Coach/eval data still empty. Changed approach: checked actual run times vs the fix instead of trusting the code.
 - 2026-11-27 (Fri, half day): systems green (holiday). ACTIONABLE: found + fixed half-day close bug before the open (Claude bot would have held positions over the weekend; swing would have skipped the close) - 10 tests, CI green. No size change. Changed approach: checked the calendar against the bot's fixed times instead of results (no new trades to score).
