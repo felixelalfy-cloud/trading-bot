@@ -114,13 +114,15 @@ def text(s, o, nq, now):
     if s.get("side") is None:
         return f"EVAL SIGNAL {now:%H:%M} NY: {s['setup']} - NO TRADE today", s["why"]
     paper = "" if s["setup"] in LIVE_SETUPS else "PAPER - do NOT place | "
-    title = (f"{paper}EVAL SIGNAL {now:%H:%M} NY ({now.astimezone(ZoneInfo('Europe/Berlin')):%H:%M} Berlin): "
+    ev = EVIDENCE.get(s["setup"], "UNPROVEN: no record")
+    title = (f"{paper}{ev.split(':')[0]} | EVAL SIGNAL {now:%H:%M} NY ({now.astimezone(ZoneInfo('Europe/Berlin')):%H:%M} Berlin): "
              f"{s['side']} {o['n']} MNQ - stop {o['pts']:g} pts, target {o['tgt']:g} pts")
     acct = "TOF334758" if s["setup"] == "TREND1030" else "TOF334757"
     body = (f"**{s['side']} {o['n']} MNQ at market** (account {acct}, MNQZ6)\n\n"
             f"- Bracket: stop **{o['pts']:g} pts** ({o['ticks']} ticks), target **{o['tgt']:g} pts** ({o['tgt_ticks']} ticks)\n"
             f"- Risk ~${o['risk']}, reward ~${int(o['n'] * o['tgt'] * PT_USD)}\n"
             f"- Setup: {s['setup']} - {s['why']}\n- NQ ~{nq:,.0f} (delayed ~10 min, only used to size the points)\n\n"
+            f"- **Evidence: {ev}.** This is NOT a recommendation. Treat it as a gamble with ~${o['risk']} at risk.\n\n"
             f"Skip it if you can't enter within ~5 min, or if huge news is breaking right now.")
     return title, body
 
@@ -148,7 +150,16 @@ def notify(title, body):
         fh.write(f"\n### {title}\n{body}\n")
 
 
-LIVE_SETUPS = {"TREND1030"}   # 24 Nov: Felix chose option 1 (acc 334758 = TREND1030, acc 334757 = Claude event calls); ORB30/TREND11 only logged
+LIVE_SETUPS = set()   # 1 Dec 2026: NO setup is proven live -> every signal is PAPER (log only). TREND1030 was live for
+#   acc 334758 since 24 Nov: 4 live paper trades -$1,010, last 60 days -1.4R. Put a setup back here only after 20+ logged
+#   paper trades with total R > 0 (judged in logs/live_scorecard.md). Felix 1 Dec: "don't present unproven signals as good".
+# 1 Dec 2026: honest evidence line on EVERY signal (title + body), so a signal never reads like a recommendation.
+EVIDENCE = {
+    "TREND1030": "UNPROVEN: live 4 trades -$1,010, last 60d -1.4R; 10-yr backtest only +0.16R/trade",
+    "TREND11":   "UNPROVEN: 10-yr backtest ~0R without a TREND-A day; no live record",
+    "ORB30":     "UNPROVEN: 10-yr backtest -0.26R/trade; paper ORB 3 stops in a row since 20 Nov",
+}
+#   # 24 Nov: Felix chose option 1 (acc 334758 = TREND1030, acc 334757 = Claude event calls); ORB30/TREND11 only logged
 
 
 def event_call(day):
