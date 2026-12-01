@@ -1,8 +1,242 @@
 {
- "updated_utc": "2026-11-30 20:39",
- "hours": "14:39",
- "n": 31,
+ "updated_utc": "2026-12-01 00:26",
+ "hours": "18:26",
+ "n": 43,
  "news": [
+  {
+   "time_utc": "2026-12-01 00:02",
+   "symbols": [
+    "LMT"
+   ],
+   "headline": "Lockheed Martin Awarded $46.9 Million US Navy Contract Modification",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/lockheed-martin-receives-46-9-million-us-navy-contract-modification-ce7851dfd988f521"
+  },
+  {
+   "time_utc": "2026-12-01 00:02",
+   "symbols": [
+    "NET"
+   ],
+   "headline": "Update on Cloudflare Recapitalization Legal Proceedings",
+   "source": "fiscal.ai",
+   "url": "https://natlawreview.com/article/growth-equity-docket-vol-1-no-11-whats-moving-market-now"
+  },
+  {
+   "time_utc": "2026-12-01 00:01",
+   "symbols": [
+    "MS"
+   ],
+   "headline": "Morgan Stanley Issues Updated Market Outlook and S&P 500 Forecast",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/news/post/1006139199/global-research-highlights-morgan-stanley-us-equity-correction-has-ended"
+  },
+  {
+   "time_utc": "2026-12-01 00:01",
+   "symbols": [
+    "NFLX"
+   ],
+   "headline": "Netflix Announces Strategic Restructuring and New Film Leadership",
+   "source": "fiscal.ai",
+   "url": "https://newsfilter.io/articles/netflix-taps-seasoned-wbd-execs-for-new-film-label-d7966ebe6ae55149851683ae49d13875"
+  },
+  {
+   "time_utc": "2026-12-01 00:01",
+   "symbols": [
+    "WFC"
+   ],
+   "headline": "Wells Fargo Initiates Coverage of FedEx Freight",
+   "source": "fiscal.ai",
+   "url": "https://www.barchart.com/story/news/9064044/why-wells-fargo-is-betting-on-32-upside-in-fedex-freight-stock"
+  },
+  {
+   "time_utc": "2026-11-30 23:01",
+   "symbols": [
+    "CHWY"
+   ],
+   "headline": "UBS Maintains Hold Rating on Chewy, Inc.",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/news/post/1006145257/ubs-maintains-chewy-chwyus-with-hold-rating-maintains-target-price"
+  },
+  {
+   "time_utc": "2026-11-30 23:01",
+   "symbols": [
+    "ESTC"
+   ],
+   "headline": "Elastic Achieves AWS Data Competency Across Multiple Categories",
+   "source": "fiscal.ai",
+   "url": "https://www.barchart.com/press-releases/9061374/elastic-achieves-the-aws-data-competency-to-bring-trusted-enterprise-data-to-search-security-observability-and-ai"
+  },
+  {
+   "time_utc": "2026-11-30 23:01",
+   "symbols": [
+    "COIN"
+   ],
+   "headline": "Coinbase Global, Inc. Appoints Saqib Baig as Chief Accounting Officer",
+   "source": "fiscal.ai",
+   "url": "https://newsfilter.io/articles/coinbase-global-inc-8-k-item-5-02-b269bd4eb9815efcb99d5a994e90e0b7"
+  },
+  {
+   "time_utc": "2026-11-30 23:01",
+   "symbols": [
+    "ON"
+   ],
+   "headline": "onsemi Selected by Nidec Mobility for EliteSiC JFET Technology in Hybrid Electric Vehicles",
+   "source": "fiscal.ai",
+   "url": "https://antaranusa.com/antaranusa-business/onsemi-Secures-Design-Win-with-Nidec-Mobility-for-Hybrid-Vehicle-Power-Systems"
+  },
+  {
+   "time_utc": "2026-11-30 23:01",
+   "symbols": [
+    "S"
+   ],
+   "headline": "Jefferies Maintains Buy Rating and Raises Price Target for SentinelOne",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/news/post/1006130797/jefferies-maintains-sentinelone-sus-with-buy-rating-raises-target-price"
+  },
+  {
+   "time_utc": "2026-11-30 22:32",
+   "symbols": [
+    "AI"
+   ],
+   "headline": "Atrium Mortgage Investment Corporation Declares Dividend",
+   "source": "fiscal.ai",
+   "url": "https://www.finanznachrichten.de/nachrichten-2026-11/70255389-dividendenbekanntmachungen-30-11-2026-035.htm"
+  },
+  {
+   "time_utc": "2026-11-30 22:31",
+   "symbols": [
+    "BA"
+   ],
+   "headline": "The Boeing Company Awarded Government Contract for Corrosion Inhibited Primer",
+   "source": "fiscal.ai",
+   "url": "https://newsfilter.io/articles/the-boeing-company-was-awarded-a-new-government-contract-elastomeric-non-9317d530e4ee5d2184f3df0cbd434b82"
+  },
+  {
+   "time_utc": "2026-11-30 22:31",
+   "symbols": [
+    "ABBV"
+   ],
+   "headline": "Allergan Aesthetics Announces 'Collagen Conversations' Research Study",
+   "source": "fiscal.ai",
+   "url": "https://www.prnewswire.com/br/comunicados-para-a-imprensa/allergan-aesthetics---percepcoes-sobre-o-colageno-na-pesquisa-collagen-conversations-302953068.html"
+  },
+  {
+   "time_utc": "2026-11-30 22:31",
+   "symbols": [
+    "MS"
+   ],
+   "headline": "Morgan Stanley Acts as Administrative Agent for Powerfleet Refinancing",
+   "source": "fiscal.ai",
+   "url": "https://www.prnewswire.com/news-releases/powerfleet-closes-330-million-refinancing-extending-maturities-to-2031-302952110.html"
+  },
+  {
+   "time_utc": "2026-11-30 22:31",
+   "symbols": [
+    "T"
+   ],
+   "headline": "AT&T Announces Fourth-Quarter 2026 Earnings Release Date",
+   "source": "fiscal.ai",
+   "url": "https://www.morningstar.com/news/pr-newswire/20261130da08170/att-to-release-fourth-quarter-2026-earnings-on-jan-27"
+  },
+  {
+   "time_utc": "2026-11-30 21:33",
+   "symbols": [
+    "APP"
+   ],
+   "headline": "AppLovin to Participate in UBS Global Technology & AI Conference",
+   "source": "fiscal.ai",
+   "url": "https://newsfilter.io/articles/applovin-to-participate-at-the-ubs-global-technology-and-ai-conference-c17421079b5555ec98d5fc2a6764bbd8"
+  },
+  {
+   "time_utc": "2026-11-30 21:33",
+   "symbols": [
+    "APP"
+   ],
+   "headline": "Wedbush Names AppLovin a Top Media and Entertainment Stock for 2027",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/applovin-take-two-imax-named-top-media-entertainment-stocks-for-2027-by-wedbush-ce7851ded088f327"
+  },
+  {
+   "time_utc": "2026-11-30 21:32",
+   "symbols": [
+    "DASH"
+   ],
+   "headline": "DoorDash Reports Surge in Late-Night Orders During 'GTA 6' Launch",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/hans/news/post/1006173770/launch-of-gta-6-was-so-big-it-kept-people"
+  },
+  {
+   "time_utc": "2026-11-30 21:31",
+   "symbols": [
+    "ADBE"
+   ],
+   "headline": "Adobe Announces Q4 and Fiscal Year 2026 Earnings Release Date",
+   "source": "fiscal.ai",
+   "url": "https://www.businesswire.com/newsroom/subject/earnings"
+  },
+  {
+   "time_utc": "2026-11-30 21:31",
+   "symbols": [
+    "AMZN"
+   ],
+   "headline": "Teamsters Organize Rallies at Amazon Facilities on Cyber Monday",
+   "source": "fiscal.ai",
+   "url": "https://www.morningstar.com/news/pr-newswire/20261130ph08575/amazon-teamsters-take-action-on-cyber-monday"
+  },
+  {
+   "time_utc": "2026-11-30 21:31",
+   "symbols": [
+    "GILD"
+   ],
+   "headline": "Hetero Begins Shipping Generic Lenacapavir to Africa",
+   "source": "fiscal.ai",
+   "url": "https://www.africatradenews.com/news/zambia-hetero-launches-generic-hiv-prevention-drug-also-targeting-uganda-and-zimbabwe"
+  },
+  {
+   "time_utc": "2026-11-30 21:31",
+   "symbols": [
+    "GILD"
+   ],
+   "headline": "Gilead Sciences CEO Participates in National AIDS Memorial Gala",
+   "source": "fiscal.ai",
+   "url": "https://www.einpresswire.com/article/959714601/mayor-daniel-lurie-scott-wiener-and-gilead-ceo-daniel-o-day-to-join-national-aids-memorial-for-light-in-the-grove"
+  },
+  {
+   "time_utc": "2026-11-30 21:31",
+   "symbols": [
+    "NOC"
+   ],
+   "headline": "Northrop Grumman Elects Ben Davies as President of Aeronautics Systems",
+   "source": "fiscal.ai",
+   "url": "https://www.globenewswire.com/news-release/2026/11/30/3412468/189/en/ben-davies-elected-corporate-vice-president-and-president-of-aeronautics-systems-sector-tom-jones-to-retire.html"
+  },
+  {
+   "time_utc": "2026-11-30 21:31",
+   "symbols": [
+    "NOW"
+   ],
+   "headline": "Kiteworks Announces Integration with ServiceNow AI Platform",
+   "source": "fiscal.ai",
+   "url": "https://www.einpresswire.com/article/958567049/kiteworks-servicenow"
+  },
+  {
+   "time_utc": "2026-11-30 21:31",
+   "symbols": [
+    "LLY"
+   ],
+   "headline": "Eli Lilly Updates Prescribing Information for GLP-1 Medications",
+   "source": "fiscal.ai",
+   "url": "https://www.morningstar.com/news/pr-newswire/20261130ny08389/parker-waichman-llp-comments-on-new-naion-vision-loss-warnings-added-to-mounjaro-zepbound-and-trulicity"
+  },
+  {
+   "time_utc": "2026-11-30 21:31",
+   "symbols": [
+    "MSFT"
+   ],
+   "headline": "AnywhereNow Launches Tendfor 3.21 for Microsoft Teams",
+   "source": "fiscal.ai",
+   "url": "https://directorsclub.news/2026/11/30/anywherenow-advances-ai-to-human-customer-service-with-tendfor-3-21/"
+  },
   {
    "time_utc": "2026-11-30 20:01",
    "symbols": [
@@ -155,132 +389,6 @@
    "headline": "NVIDIA Announces Massive AI Infrastructure Buildout in Israel",
    "source": "fiscal.ai",
    "url": "https://www.moomoo.com/news/post/1006162635/nvidia-and-partners-power-israel-s-ai-infrastructure-buildout"
-  },
-  {
-   "time_utc": "2026-11-30 16:31",
-   "symbols": [
-    "ARM"
-   ],
-   "headline": "Arm Holdings plc to Invest in Nuvacore and Establish CPU Technology Partnership",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/news/post/1006155162/arm-plans-to-join-more-than-200-million-nuvacore-funding"
-  },
-  {
-   "time_utc": "2026-11-30 16:31",
-   "symbols": [
-    "ASML"
-   ],
-   "headline": "ASML Reports Transactions Under Share Buyback Program",
-   "source": "fiscal.ai",
-   "url": "https://www.globenewswire.com/news-release/2026/11/30/3411858/0/en/asml-reports-transactions-under-its-current-share-buyback-program.html"
-  },
-  {
-   "time_utc": "2026-11-30 16:02",
-   "symbols": [
-    "CVX"
-   ],
-   "headline": "Chevron Commences Drilling Exploration Well Offshore Namibia",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/chevron-commences-drilling-exploration-well-offshore-namibia-ce7851dede88f32d"
-  },
-  {
-   "time_utc": "2026-11-30 16:02",
-   "symbols": [
-    "LLY"
-   ],
-   "headline": "UBS Adjusts Eli Lilly Price Target to $1,720",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/ubs-adjusts-eli-lilly-price-target-to-1-720-from-1-625-maintains-buy-rating-ce7851dede8bf421"
-  },
-  {
-   "time_utc": "2026-11-30 16:02",
-   "symbols": [
-    "LLY"
-   ],
-   "headline": "Eli Lilly Successfully Challenges SkinnyRx Advertising Claims",
-   "source": "fiscal.ai",
-   "url": "https://www.globenewswire.com/news-release/2026/11/30/3412099/0/en/in-national-advertising-division-challenge-skinnyrx-voluntarily-discontinues-claims-for-compounded-tirzepatide.html"
-  },
-  {
-   "time_utc": "2026-11-30 16:01",
-   "symbols": [
-    "AAPL"
-   ],
-   "headline": "Apple Partners with Global News Publishers for Siri AI",
-   "source": "fiscal.ai",
-   "url": "https://newsfilter.io/articles/apple-strikes-deals-with-news-publishers-to-make-siri-ai-more-useful-fdf04d1f26355b63a06bf4de40250729"
-  },
-  {
-   "time_utc": "2026-11-30 16:01",
-   "symbols": [
-    "AAPL"
-   ],
-   "headline": "Apple Launches New (RED) Collection for World AIDS Day",
-   "source": "fiscal.ai",
-   "url": "https://www.streetinsider.com/news.php?id=27411192&classic=1"
-  },
-  {
-   "time_utc": "2026-11-30 16:01",
-   "symbols": [
-    "CMCSA"
-   ],
-   "headline": "Comcast Begins Broadband Expansion in Connecticut",
-   "source": "fiscal.ai",
-   "url": "https://www.morningstar.com/news/business-wire/20261130759978/comcast-breaks-ground-to-connect-more-than-1600-connecticut-homes-and-businesses"
-  },
-  {
-   "time_utc": "2026-11-30 16:01",
-   "symbols": [
-    "AMZN"
-   ],
-   "headline": "eGain integrates AI Knowledge Hub with Amazon Bedrock and Amazon Quick",
-   "source": "fiscal.ai",
-   "url": "https://www.globenewswire.com/news-release/2026/11/30/3411800/0/en/egain-brings-trusted-knowledge-to-amazon-quick-and-amazon-bedrock.html"
-  },
-  {
-   "time_utc": "2026-11-30 16:01",
-   "symbols": [
-    "NKE"
-   ],
-   "headline": "Nike Enters Multi-Year Offtake Agreement with Loop Industries",
-   "source": "fiscal.ai",
-   "url": "https://newsfilter.io/ticker/LOOP"
-  },
-  {
-   "time_utc": "2026-11-30 16:01",
-   "symbols": [
-    "MCD"
-   ],
-   "headline": "McDonald's Partners with Deliverect for McDelivery Operations",
-   "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/deliverect-partners-with-mcdonalds-to-support-mcdelivery-operations-in-key-markets-302951304.html"
-  },
-  {
-   "time_utc": "2026-11-30 16:01",
-   "symbols": [
-    "JPM"
-   ],
-   "headline": "JPMorgan Chase Files Notification of Major Holdings in Bodycote Plc",
-   "source": "fiscal.ai",
-   "url": "https://www.finanznachrichten.de/nachrichten-2026-11/70256762-bodycote-plc-holding-s-in-company-008.htm"
-  },
-  {
-   "time_utc": "2026-11-30 16:01",
-   "symbols": [
-    "QCOM"
-   ],
-   "headline": "Sonatus Collaborates with Qualcomm on In-Vehicle AI Use Cases",
-   "source": "fiscal.ai",
-   "url": "https://www.businesswire.com/newsroom/industry/automotive"
-  },
-  {
-   "time_utc": "2026-11-30 16:01",
-   "symbols": [
-    "NVDA"
-   ],
-   "headline": "Serve Robotics Expands Collaboration with NVIDIA",
-   "source": "fiscal.ai",
-   "url": "https://www.globenewswire.com/news-release/2026/11/30/3411879/0/en/serve-robotics-advances-physical-ai-services-with-nvidia.html"
   }
  ]
 }
