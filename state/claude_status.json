@@ -1,12 +1,12 @@
 {
- "updated_ny": "2026-12-01 09:56",
+ "updated_ny": "2026-12-01 10:09",
  "market_open": true,
  "halted_today": false,
  "kill_switch": false,
- "equity": 95960.87,
+ "equity": 96071.88,
  "claude_pnl_today": 0.0,
  "claude_pnl_total": -950.91,
- "swing_pnl_total": -3088.22,
+ "swing_pnl_total": -2977.21,
  "claude_positions": [],
  "swing_positions": [
   {
@@ -18,62 +18,25 @@
   {
    "symbol": "QQQ",
    "qty": -20.0,
-   "value": -13316.6,
-   "pnl": -371.8
+   "value": -13253.2,
+   "pnl": -308.4
   },
   {
    "symbol": "SPY",
    "qty": -18.0,
-   "value": -13288.41,
-   "pnl": -206.020008
+   "value": -13240.8,
+   "pnl": -158.410008
   }
  ],
  "claude_open_orders": [],
- "this_run": [
-  {
-   "id": "mvmstr",
-   "symbol": "MSTR",
-   "status": "shadow",
-   "why": "[mover] +9.1% rvol 4.3x, above VWAP 85.5 | no headline found"
-  },
-  {
-   "id": "mvcoin",
-   "symbol": "COIN",
-   "status": "shadow",
-   "why": "[mover] +8.5% rvol 3.6x, above VWAP 111.8 | news: Coinbase CFO to Participate in Goldman Sachs Financial Services Confer"
-  },
-  {
-   "id": "mvhood",
-   "symbol": "HOOD",
-   "status": "shadow",
-   "why": "[mover] +7.5% rvol 3.7x, above VWAP 73.4 | news: Robinhood Plans January Launch of Weekend Trading for Stocks"
-  },
-  {
-   "id": "mvclsk",
-   "symbol": "CLSK",
-   "status": "shadow",
-   "why": "[mover] +9.3% rvol 2.3x, above VWAP 5.42 | no headline found"
-  },
-  {
-   "id": "mvmara",
-   "symbol": "MARA",
-   "status": "shadow",
-   "why": "[mover] +9.5% rvol 2.1x, above VWAP 6.13 | no headline found"
-  },
-  {
-   "id": "mvrgti",
-   "symbol": "RGTI",
-   "status": "shadow",
-   "why": "[mover] +6.4% rvol 2.9x, above VWAP 9.3 | no headline found"
-  }
- ],
+ "this_run": [],
  "risk_x": 1.05,
  "regime": {
   "mode": "normal",
   "size_mult": 1.0,
   "plan_ok": true,
   "flatten": false,
-  "reason": "no regime file for today -> normal day",
+  "reason": "10:07 check: no Fed decision or intraday decision. QQQ +0.8%, NVDA +3.6%, SMH +2%, VIX ~20 (down 8%). ISM 10:00 out. Huang closed-door House interview = headlines, not a decision. X 1.05.",
   "halted_by_regime": false
  },
  "losers_today": 0,

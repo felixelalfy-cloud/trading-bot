@@ -1,7 +1,7 @@
 {
- "updated_utc": "2026-12-01 14:56",
- "hours": "08:56",
- "n": 100,
+ "updated_utc": "2026-12-01 15:09",
+ "hours": "09:09",
+ "n": 99,
  "news": [
   {
    "time_utc": "2026-12-01 14:32",
@@ -893,15 +893,6 @@
    "headline": "Temu Partners with the International Network for Small and Medium Enterprises",
    "source": "fiscal.ai",
    "url": "https://www.finanznachrichten.de/nachrichten-2026-12/70269586-temu-partners-with-the-international-network-for-small-and-medium-enterprises-to-support-european-smes-digital-growth-008.htm"
-  },
-  {
-   "time_utc": "2026-12-01 09:02",
-   "symbols": [
-    "COST"
-   ],
-   "headline": "Costain Selected for Thames Water's \u00a34 Billion Infrastructure Framework",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/costain-selected-for-thames-water-s-gbp4-billion-infrastructure-framework-ce7851deda8ef626"
   }
  ]
 }
