@@ -1,31 +1,31 @@
 {
- "updated_ny": "2026-11-30 19:26",
- "market_open": false,
+ "updated_ny": "2026-12-01 09:35",
+ "market_open": true,
  "halted_today": false,
  "kill_switch": false,
- "equity": 96415.86,
+ "equity": 96125.52,
  "claude_pnl_today": 0.0,
  "claude_pnl_total": -950.91,
- "swing_pnl_total": -2633.23,
+ "swing_pnl_total": -2923.57,
  "claude_positions": [],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 736.0,
-   "value": 67469.12,
-   "pnl": 58.760032
+   "value": 67259.36,
+   "pnl": -150.999968
   },
   {
    "symbol": "QQQ",
    "qty": -20.0,
-   "value": -13161.78,
-   "pnl": -216.98
+   "value": -13210.0,
+   "pnl": -265.2
   },
   {
    "symbol": "SPY",
    "qty": -18.0,
-   "value": -13198.0014,
-   "pnl": -115.611408
+   "value": -13230.36,
+   "pnl": -147.970008
   }
  ],
  "claude_open_orders": [],
@@ -36,13 +36,13 @@
   "size_mult": 1.0,
   "plan_ok": true,
   "flatten": false,
-  "reason": "10:07 check: no Fed decision or intraday event. QQQ ~+0.5%, chips SMH +1.5% (Meta capex view), NVDA ~-1.5%, VIX ~23 (down from 27). X 0.58 already sets size.",
+  "reason": "no regime file for today -> normal day",
   "halted_by_regime": false
  },
- "losers_today": null,
+ "losers_today": 0,
  "goal_10d": {
   "block_days": 10,
-  "pnl": -332.44,
+  "pnl": 378.66,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },

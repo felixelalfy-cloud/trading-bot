@@ -1,11 +1,11 @@
 # 📊 Trading bot scoreboard (PAPER)
 
-_Last update: 2026-11-30 19:26 New York · market closed_
+_Last update: 2026-12-01 09:35 New York · market OPEN_
 
 | | P&L since start |
 |---|---|
-| **Whole account** ($96,416) | **-$3,584.14** |
-| 🤖 Swing bot (50%) | -$2,633.23 |
+| **Whole account** ($96,126) | **-$3,874.48** |
+| 🤖 Swing bot (50%) | -$2,923.57 |
 | 🧠 Claude bot (50%) | -$950.91 |
 | Claude today | +$0.00 |
 | Kill switch | off |
@@ -21,13 +21,14 @@ Waiting orders: 0
 ## 🤖 Swing bot: holdings
 | ETF | Shares | Value | P&L |
 |---|---|---|---|
-| BIL | 736.00 | $67,469 | +$58.76 |
-| QQQ | -20.00 | $-13,162 | -$216.98 |
-| SPY | -18.00 | $-13,198 | -$115.61 |
+| BIL | 736.00 | $67,259 | -$151.00 |
+| QQQ | -20.00 | $-13,210 | -$265.20 |
+| SPY | -18.00 | $-13,230 | -$147.97 |
 
 ## 🧠 Claude bot: day by day
 | Day | P&L |
 |---|---|
+| 2026-12-01 | +$0.00 |
 | 2026-11-30 | +$0.00 |
 | 2026-11-27 | +$0.00 |
 | 2026-11-25 | -$17.36 |
@@ -42,6 +43,5 @@ Waiting orders: 0
 | 2026-11-12 | +$562.50 |
 | 2026-11-11 | +$0.00 |
 | 2026-11-10 | -$10.10 |
-| 2026-11-09 | +$17.81 |
 
 Honest audit (luck / martingale / t-stat): `logs/audit.md` · Swing live vs rules: `logs/swing_audit.md` · Details: `logs/` (every run) · Rules: `swing_v3.py`, `claude_bot.py` · Claude's ideas: `ideas/ideas.json`
