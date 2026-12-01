@@ -11,6 +11,18 @@
       "risk_usd": 300,
       "valid_until": "11:30",
       "reason": "[orb] gap up +0.5%, above VWAP 27,196: long only on break above opening range high ~27,266 (with the gap)"
+    },
+    {
+      "id": "nq1152a",
+      "written_at": "2026-12-01T11:58:00-05:00",
+      "side": "buy",
+      "entry_type": "stop",
+      "entry_price": 27500,
+      "stop": 27330,
+      "target": 27840,
+      "risk_usd": 300,
+      "valid_until": "13:30",
+      "reason": "[trend] above VWAP 27,317 and OR high 27,439 with the gap; buy break of day high 27,494"
     }
   ]
 }

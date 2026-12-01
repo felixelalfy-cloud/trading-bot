@@ -1,5 +1,18 @@
 {
-  "written_at": "2026-12-01T09:58:00-05:00",
-  "ideas": [],
+  "written_at": "2026-12-01T11:58:00-05:00",
+  "ideas": [
+    {
+      "id": "amd1152",
+      "symbol": "AMD",
+      "side": "buy",
+      "entry_type": "market",
+      "entry_price": 0,
+      "stop": 441.6,
+      "target": 503.5,
+      "risk_usd": 300,
+      "valid_until": "13:30",
+      "reason": "[newsreact] Waymo self-driving deal, chips lead, at highs"
+    }
+  ],
   "cancel": []
 }

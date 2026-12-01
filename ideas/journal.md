@@ -455,3 +455,10 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - No stock trade: movers are COIN/MSTR/HOOD (bitcoin) and PLTR (Stifel Buy) - all in the mover rule's list, which scans at 9:55; left to it -> shadow.csv. SMCI no own news.
 - NQ: buy-stop 27,275 (above OR high ~27,266), stop 27,180, tgt 27,465, $300 [orb] with the +0.5% gap; room_to_floor $1,358 -> small.
 - Context: QQQ +0.4% from open, NQ 27,236 above VWAP 27,196; data ~15 min delayed. ISM at 10:00 may spike the range.
+
+### 2026-12-01 11:52 NY
+- X 0.99 (news 1.0: AI/chip rebound day 3, AMD +8% Waymo deal, crypto +8%; Huang at House panels, no bad headlines yet). event_risk 0.25 down (Huang testimony Wed, jobs Fri). No event mode. No Felix ideas.
+- AMD buy market ~462, stop 441.6 (under VWAP 449.8), tgt 503.5 (2R), $300 [newsreact]: Waymo deal, at day high.
+- Skipped SMCI (no own news), HOOD/COIN/MSTR (crypto, mover list), MSFT weak RS no news -> shadow.csv.
+- NQ: 09:52 buy-stop 27,275 likely filled and hit tgt 27,465 (high 27,494). New: buy-stop 27,500, stop 27,330, tgt 27,840, $300 [trend] with gap, above VWAP 27,317.
+- Context: QQQ +1.0% at day high; data ~15 min delayed. Scheduled Claude-bot runs still missing (last 10:09 push run); dispatching by hand.

@@ -105,3 +105,6 @@ date,time_ny,symbol,side,entry,stop,target,tag,why_skipped
 2026-12-01,09:52,HOOD,buy,74.16,72.16,78.16,newsreact,same bitcoin driver as COIN; left to mover rule
 2026-12-01,09:52,PLTR,buy,176.19,172.34,183.88,newsreact,Stifel initiates Buy +4.6%; left to mover rule (in its list)
 2026-12-01,09:52,SMCI,buy,25.05,24.15,26.86,newsreact,no real own news (trending-stock article)
+2026-12-01,11:52,SMCI,buy,25.68,24.74,27.58,newsreact,no own news (sympathy/fluff headlines)
+2026-12-01,11:52,HOOD,buy,75.71,73.5,80.13,newsreact,crypto movers already in mover list; news cap
+2026-12-01,11:52,MSFT,sell,474.45,482.14,459.08,rs,no headline; weak RS only, skip

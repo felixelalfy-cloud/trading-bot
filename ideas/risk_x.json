@@ -1,20 +1,20 @@
 {
  "date": "2026-12-01",
- "updated_utc": "2026-12-01 14:55",
- "X": 1.05,
- "X_data": 1.05,
- "S": -0.14,
+ "updated_utc": "2026-12-01 16:55",
+ "X": 0.99,
+ "X_data": 0.99,
+ "S": 0.02,
  "news_mult": 1.0,
- "news_note": "futures firm, AI rebound day 2; Huang congressional interview + ISM today; crypto +7-9% rebound",
- "event_risk": 0.3,
+ "news_note": "AI/chip rebound day 3: AMD +8% Waymo deal, crypto +8%; Huang at House",
+ "event_risk": 0.25,
  "event_dir": "down",
- "event_note": "Huang under oath (export/regulation headlines), jobs Fri",
- "swing_mult": 0.7,
+ "event_note": "Huang testimony Wed, jobs Fri",
+ "swing_mult": 0.75,
  "swing_inverse": false,
  "components": {
   "vxn_lvl": 1.35,
-  "semi_rel": -1.38,
-  "gap": -0.39
+  "semi_rel": -1.53,
+  "gap": 0.24
  },
  "meaning": "size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction"
 }
