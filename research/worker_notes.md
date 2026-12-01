@@ -381,7 +381,24 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
   Real Claude last 20d -$951; swing since 3 Nov -$1,837. X logged on 12 days (decision at 20). trend_a_last_60d 22 / -1.43R (current).
 - Coach stores EMPTY (11 days after the buy). Local main branch is unrelated history; work on branch from origin/main, push night:main.
 
-## 2. Open paths (ranked, 30 Nov; ORB filters closed, jobs-day check done)
+1 Dec 2026 night (Tue 01:17) - GITHUB CRON DEATH (no research cell; total own+inherited ~730):
+- FOUND: GitHub fired ZERO scheduled runs since Sat 28 Nov 02:57 UTC (Mon 30 Nov: only dispatch/push runs). Workflows all 'active', repo not archived.
+  Damage 30 Nov: swing missed its close (dry run 19:20 NY: should have covered -0.39x QQQ + -0.39x SPY shorts and gone 0.44x long SPY, event x0.70);
+  no eval ORB/TREND phone signal (replay: ORB30 SELL 3 MNQ against the +0.74% gap, TREND1030 SELL, TREND11 BUY); no eval_forward/ledger/audit/nq_log/HQ-close runs.
+  Claude bot itself OK (7 dispatches from the Claude tasks; 15:39 NY close-out run happened; 0 trades: STX/ANET stop entries never filled).
+- FIX 1: disable+enable all 9 scheduled workflows via REST (re-registers crons). FIX 2 (robust, commit 'Fallback when GitHub cron dies'):
+  bot.yml + eval_signal.yml also start on workflow_run of "Claude paper bot" (started by idea/regime pushes, not cron). Guard step exits in ~2 s
+  outside 11:30-13:00 / 14:45-15:59 NY (swing) or 09:30-11:30 NY (signal); swing WAIT_MAX env 65 for chained runs (14:52 push -> run ends ~15:00 -> waits to 15:54).
+  Double trades blocked by already_traded()+fixed order ids; double signals by gh_sent() + concurrency. Verified: chained runs fired at 00:27 UTC, guard -> go=false, all steps skipped.
+  12/12 test files pass. Manually dispatched eval_forward, nq_log, ledger, audit, hq_data for 30 Nov (all green).
+- CHECK TONIGHT: did crons come back on Tue 1 Dec (event=schedule runs)? Did a chained swing run trade at ~15:54 NY (go=true path, first live use)? Did eval_signal start ~10:00 NY?
+- Scorecard 43 trades +5.59R / -$762 planned: news 6 +4.01R | newsreact 12 +2.49R | weak_S 13 -0.39R | TREND-A 4 +0.51R. No tag at 20 -> no size change.
+  Real Claude last 20d -$951 (30 Nov $0). Shadow 101 ideas, 93 scored, skipping cost +8.80R (30 Nov sympathy skips mostly + on an up day = beta). trend_a_last_60d 22 / -1.43R (current).
+  Paper ORB (his rule, 6 MNQ): 3 stops in a row since 20 Nov (-$1,482); 30 Nov break was against the gap. Regime agent effect $0 over 9 days.
+- Coach stores EMPTY (12 days after the buy).
+
+## 2. Open paths (ranked, 1 Dec; cron fallback added)
+00. GitHub cron: confirm schedules fire again; confirm chained swing trades ~15:54 NY and eval_signal starts ~10:00 NY via workflow_run. If cron stays dead 2+ days: also chain eval_forward/ledger/audit/hq_data (or ask Felix for a Claude task that dispatches them).
 0. Half-day: 27 Nov verified (no positions; swing 12:46 run). 28 Nov: runs wait up to 60 min for the 12:35 close-out. Re-check on 24 Dec.
 0b. MOVER rule (new 27 Nov): first live [mover] rows in logs/trades.csv; judge at 20 trades vs backtest +0.087R.
 1. Live scorecard nightly (python3 tools/live_scorecard.py): first size decision when weak_S reaches 20 live trades (~2 weeks at current pace).
@@ -402,6 +419,7 @@ Claude bot: total -$428 (6 Nov -$85: ABNB gapfade_S -$78, ISRG weak_S ~-$7). Swi
 event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. 9 Nov 0.25 (CPI) -> CPI hot but NQ range normal (574 pts) -> OK. 10 Nov 0.35 (CoreWeave AMC, NVDA probe) -> NQ +~1% overnight -> too cautious (swing at x0.65). Running 2/3 (judge after 10+ days). X calls: 0.25 all day 6 Nov (no score yet; need rule for scoring X).
 
 ## 4. Usefulness log
+- 2026-12-01 (Tue): FOUND + FIXED: GitHub cron dead since 28 Nov (Mon: swing missed its close = still short QQQ+SPY instead of 0.44x long SPY; no eval phone signal). Re-registered schedules + backup trigger chain (swing/eval signal start after each Claude-bot run), verified + 12/12 tests. Scorecard: no tag at 20 -> no size change. Changed approach: checked WHICH runs happened, not only that runs were green.
 - 2026-11-30 (Mon): systems green (weekend). ACTIONABLE (small): jobs-Friday ORB check 10 yrs = no skip/size cut -> Friday plan row; sympathy skips ~0R -> news cap stays. Coach + news brief (gap up ~+0.7%: only upside break) + events (JOLTS added, jobs date confirmed). No bot change (no tag at 20; weekend = no new trades).
 - 2026-11-29 (Sun): systems green (weekend). ACTIONABLE (stop a dead path): ORB 30 range-width and early-break filters tested 10 yrs + 60 days = no stable gain -> no filter; whole ORB filter family closed. Coach row + Monday plan (Huang hearings Tue-Wed, jobs Fri). No bot change (no tag at 20). Changed approach vs 27-28 Nov (systems fixes): research cell on his real rule.
 - 2026-11-28 (Sat): systems all green (27 Nov half day: 0 Claude trades, NVDA entry cancelled; swing 12:46 NY run OK). ACTIONABLE: found a hole in the half-day fix - GitHub ran 11:57 then 14:47 NY, no run near 12:35 -> runs now wait up to 60 min for the half-day close-out (job timeout 75), 2 new tests, 12/12 test files pass; scorecard scores half days to 12:35. Scorecard: 43 trades +5.11R / -$843 planned; real Claude last 20d -$951; swing since 3 Nov -$1,837 (rules +$799). No tag at 20 (weak_S 13, newsreact 12) -> no size change. ORB30 his rule NQ last 39d +0.61R (last 20 +0.57R), 2/2 losses since 20 Nov = normal. Coach/eval data still empty. Changed approach: checked actual run times vs the fix instead of trusting the code.
