@@ -1,23 +1,24 @@
 # Virtual Topstep 50K evaluations on NQ (paper, no money)
-Updated 2026-11-27T17:36-05:00 NY.
+Updated 2026-11-30T19:23-05:00 NY.
 
 ## ORB: 1 passed, 1 failed, virtual cost $296
-- Current attempt #3 (since 2026-11-24): day 2/10, profit $-494, best day $0, floor $48,000
+- Current attempt #3 (since 2026-11-24): day 3/10, profit $-989, best day $0, floor $48,000
 - Attempt #1 2026-11-02 -> 2026-11-09: PASS in 6 days (profit $3,288)
 - Attempt #2 2026-11-10 -> 2026-11-23: FAIL: 10 days over, profit $1,805 (profit $1,805)
   - 2026-11-24 SHORT 6 MNQ 10:30-10:30 -40.5 pts = $-494 (stop) ORB rule
+  - 2026-11-30 SHORT 6 MNQ 10:15-10:15 -40.5 pts = $-494 (stop) ORB rule
 
 ## ORBG: 0 passed, 0 failed, virtual cost $49
-- Current attempt #1 (since 2026-11-19): day 5/10, profit $-989, best day $0, floor $48,000
+- Current attempt #1 (since 2026-11-19): day 6/10, profit $-989, best day $0, floor $48,000
   - 2026-11-20 SHORT 6 MNQ 10:20-10:20 -40.5 pts = $-494 (stop) ORB rule
   - 2026-11-24 SHORT 6 MNQ 10:30-10:30 -40.5 pts = $-494 (stop) ORB rule
 
 ## SIGG: 0 passed, 0 failed, virtual cost $49
-- Current attempt #1 (since 2026-11-24): day 2/10, profit $-359, best day $0, floor $48,000
+- Current attempt #1 (since 2026-11-24): day 3/10, profit $-359, best day $0, floor $48,000
   - 2026-11-24 SHORT 1 MNQ 10:30-12:30 -178.9 pts = $-359 (stop) ORB rule
 
 ## TREND: 0 passed, 1 failed, virtual cost $98
-- Current attempt #2 (since 2026-11-16): day 8/10, profit $114, best day $1,942, floor $49,608
+- Current attempt #2 (since 2026-11-16): day 9/10, profit $114, best day $1,942, floor $49,608
 - Attempt #1 2026-11-02 -> 2026-11-13: FAIL: 10 days over, profit $-1,865 (profit $-1,865)
   - 2026-11-17 SHORT 2 MNQ 11:00-12:15 -160.9 pts = $-646 (stop) TREND rule
   - 2026-11-18 SHORT 2 MNQ 11:00-12:30 -172.5 pts = $-693 (stop) TREND rule
@@ -27,11 +28,12 @@ Updated 2026-11-27T17:36-05:00 NY.
   - 2026-11-25 SHORT 2 MNQ 11:00-12:00 -185.3 pts = $-744 (stop) TREND rule
 
 ## CLAUDE: 0 passed, 1 failed, virtual cost $98
-- Current attempt #2 (since 2026-11-19): day 5/10, profit $-400, best day $0, floor $48,000
+- Current attempt #2 (since 2026-11-19): day 6/10, profit $-642, best day $0, floor $48,000
 - Attempt #1 2026-11-05 -> 2026-11-18: FAIL: 10 days over, profit $-1,296 (profit $-1,296)
   - 2026-11-20 SHORT 1 MNQ 10:15-10:15 -80.5 pts = $-162 (stop) [orb] break of OR low 26117 WITH the -1% gap, below VWAP 262
   - 2026-11-23 LONG 1 MNQ 10:00-15:55 -1.8 pts = $-5 (15:55 close) [orb] gap +6.9% fading; buy only if NQ reclaims VWAP ~26700 
   - 2026-11-24 SHORT 1 MNQ 10:25-12:10 -115.5 pts = $-232 (stop) [orb] gap down -1.7%, break of opening-range low 26,192 = wi
-  - note: 2026-11-23 nq0952a: risk $360 < 1 MNQ ($362) -> rounded up to 1 MNQ
+  - 2026-11-30 LONG 1 MNQ 11:15-11:35 -120.5 pts = $-242 (stop) [orb] gap up +0.8%: long only on break above opening range h
   - note: 2026-11-24 nq0952a: risk $150 < 1 MNQ ($232) -> rounded up to 1 MNQ
   - note: 2026-11-25 nq0952a: not filled
+  - note: 2026-11-30 nq0952a: risk $240 < 1 MNQ ($242) -> rounded up to 1 MNQ

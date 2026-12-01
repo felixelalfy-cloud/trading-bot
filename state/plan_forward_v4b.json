@@ -7,7 +7,8 @@
   "2026-11-20",
   "2026-11-23",
   "2026-11-24",
-  "2026-11-25"
+  "2026-11-25",
+  "2026-11-30"
  ],
  "attempts": [
   {
@@ -31,14 +32,15 @@
  "cur": {
   "no": 2,
   "start": "2026-11-23",
-  "days": 3,
+  "days": 4,
   "bal": 48480.56250000001,
   "hic": 50000,
   "floor": 48000,
   "trades": [
    "2026-11-23 BOLD LONG 3 MNQ 10:30-10:55 NY $-1,144",
    "2026-11-24 BOLD SHORT 1 MNQ 10:30-12:30 NY $-375",
-   "2026-11-25 BOLD skipped (room too small)"
+   "2026-11-25 BOLD skipped (room too small)",
+   "2026-11-30 BOLD skipped (room too small)"
   ]
  }
 }
