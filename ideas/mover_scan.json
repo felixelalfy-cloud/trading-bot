@@ -1,6 +1,79 @@
 {
- "updated_ny": "2026-11-30 11:57",
- "slot": "11:55",
+ "updated_ny": "2026-12-01 09:56",
+ "slot": "09:55",
  "live": false,
- "ideas": []
+ "ideas": [
+  {
+   "id": "mvmstr",
+   "symbol": "MSTR",
+   "side": "buy",
+   "entry_type": "market",
+   "stop": 83.9,
+   "target": 92.65,
+   "risk_usd": 383.8768,
+   "auto": true,
+   "valid_until": "15:15",
+   "reason": "[mover] +9.1% rvol 4.3x, above VWAP 85.5 | no headline found"
+  },
+  {
+   "id": "mvcoin",
+   "symbol": "COIN",
+   "side": "buy",
+   "entry_type": "market",
+   "stop": 110.35,
+   "target": 117.5,
+   "risk_usd": 383.8768,
+   "auto": true,
+   "valid_until": "15:15",
+   "reason": "[mover] +8.5% rvol 3.6x, above VWAP 111.8 | news: Coinbase CFO to Participate in Goldman Sachs Financial Services Conference"
+  },
+  {
+   "id": "mvhood",
+   "symbol": "HOOD",
+   "side": "buy",
+   "entry_type": "market",
+   "stop": 72.45,
+   "target": 78.56,
+   "risk_usd": 383.8768,
+   "auto": true,
+   "valid_until": "15:15",
+   "reason": "[mover] +7.5% rvol 3.7x, above VWAP 73.4 | news: Robinhood Plans January Launch of Weekend Trading for Stocks"
+  },
+  {
+   "id": "mvclsk",
+   "symbol": "CLSK",
+   "side": "buy",
+   "entry_type": "market",
+   "stop": 5.29,
+   "target": 6.15,
+   "risk_usd": 383.8768,
+   "auto": true,
+   "valid_until": "15:15",
+   "reason": "[mover] +9.3% rvol 2.3x, above VWAP 5.42 | no headline found"
+  },
+  {
+   "id": "mvmara",
+   "symbol": "MARA",
+   "side": "buy",
+   "entry_type": "market",
+   "stop": 5.99,
+   "target": 6.97,
+   "risk_usd": 383.8768,
+   "auto": true,
+   "valid_until": "15:15",
+   "reason": "[mover] +9.5% rvol 2.1x, above VWAP 6.13 | no headline found"
+  },
+  {
+   "id": "mvrgti",
+   "symbol": "RGTI",
+   "side": "buy",
+   "entry_type": "market",
+   "stop": 9.1,
+   "target": 10.23,
+   "risk_usd": 383.8768,
+   "auto": true,
+   "valid_until": "15:15",
+   "reason": "[mover] +6.4% rvol 2.9x, above VWAP 9.3 | no headline found"
+  }
+ ]
 }
