@@ -61,3 +61,13 @@ Skip it if you can't enter within ~5 min, or if huge news is breaking right now.
 
 ### EVAL SIGNAL 10:30 NY: TREND1030 - NO TRADE today
 mixed: QQQ 641.57, open 645.72, VWAP 640.29 -> no trade
+
+### EVAL SIGNAL 10:31 NY (16:31 Berlin): BUY 1 MNQ - stop 202 pts, target 606 pts
+**BUY 1 MNQ at market** (account TOF334758, MNQZ6)
+
+- Bracket: stop **202 pts** (808 ticks), target **606 pts** (2424 ticks)
+- Risk ~$406, reward ~$1212
+- Setup: TREND1030 - 10:30: QQQ 661.91 above open 661.37 and VWAP 661.76 | 10-year test: +0.10R/trade, wins 40%, eval pass ~30% at $600
+- NQ ~27,217 (delayed ~10 min, only used to size the points)
+
+Skip it if you can't enter within ~5 min, or if huge news is breaking right now.
