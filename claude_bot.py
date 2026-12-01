@@ -98,12 +98,19 @@ def size_mult_from_history(past):
 # -0.07R after 14:30 in all three thirds; live 15 trades -0.39R. -> half size, and no new entries after 13:00 NY.
 # News-thesis trades ([news], [newsreact], [felix]) keep full size (live: 5 filled, +4.6R). Everything else unchanged.
 TAG_RULES = {"weak_s": (0.5, dtime(13, 0)), "rs": (0.5, dtime(13, 0))}
+# 1 Dec 2026: relative-weakness shorts OFF (rejected, so they land in the shadow log and keep being scored). Evidence: 2-yr hourly
+# backtest negative in all three thirds (-0.062/-0.044/-0.052R), late entries negative in every third, live 13 weak_S -0.39R
+# (-$492 planned) while news-thesis tags are +6.5R. Standard practice (cut setups whose out-of-sample expectancy is < 0).
+# Back on only if the shadow score turns positive over 20+ ideas. Set env TAG_OFF="" to undo.
+TAG_OFF = {t.strip().lower() for t in os.environ.get("TAG_OFF", "weak_s,rs").split(",") if t.strip()}
 
 
 def tag_policy(reason, now_t):
     """reason = idea reason text ('[rs] ...'); now_t = datetime.time in NY. Returns (size_mult, reject_reason or None)."""
     m = re.match(r"\s*\[([A-Za-z_]+)\]", str(reason or ""))
     tag = m.group(1).lower() if m else ""
+    if tag in TAG_OFF:
+        return 0.0, f"[{tag}] setup switched off 1 Dec 2026 (negative out-of-sample: 2-yr -0.05R, live -0.39R); shadow only"
     if tag in TAG_RULES:
         mult, last = TAG_RULES[tag]
         if now_t >= last:

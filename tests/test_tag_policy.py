@@ -9,8 +9,8 @@ def check(name, got, want_mult, want_reject):
     global fails
     ok = got[0] == want_mult and (got[1] is not None) == want_reject; fails += not ok
     print(("PASS " if ok else "FAIL ") + name, got)
-check("rs at 09:56 -> x0.5", f("[rs] RS -3.1, below VWAP", t(9, 56)), 0.5, False)
-check("weak_S at 11:57 -> x0.5", f("[weak_S] weak vs QQQ", t(11, 57)), 0.5, False)
+check("rs at 09:56 -> off (1 Dec)", f("[rs] RS -3.1, below VWAP", t(9, 56)), 0.0, True)
+check("weak_S at 11:57 -> off (1 Dec)", f("[weak_S] weak vs QQQ", t(11, 57)), 0.0, True)
 check("rs at 14:55 -> rejected", f("[rs] late", t(14, 55)), 0.0, True)
 check("weak_S at 13:00 -> rejected", f("[weak_S] x", t(13, 0)), 0.0, True)
 check("news at 14:55 -> unchanged", f("[news] CMS audit", t(14, 55)), 1.0, False)
