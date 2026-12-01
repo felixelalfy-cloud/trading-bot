@@ -15,6 +15,12 @@ on:
     # 27 Nov 2026: HALF DAYS close 13:00 NY (day after Thanksgiving = Fri, Christmas Eve 2026 = Thu). The runs above start
     # after that close and found the market shut. On normal Thu/Fri these runs see >50 min left and skip in ~1 s.
     - cron: "*/5 17 * * 4,5"    # 12:00-12:55 NY in winter
+  # 1 Dec 2026: GitHub fired NO scheduled run on Mon 30 Nov (last cron run Sat 28 Nov 02:57 UTC) -> swing missed the close.
+  # Fallback: also start after every "Claude paper bot" run (those are started by Claude's idea pushes, not by cron).
+  # A guard step stops in ~2 s outside 11:30-13:00 / 14:45-15:59 NY; already_traded() stops double trading.
+  workflow_run:
+    workflows: ["Claude paper bot"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -32,16 +38,29 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
+      - name: Time window (chained runs only)
+        id: win
+        run: |
+          t=$(TZ=America/New_York date +%H%M); go=true
+          if [ "${{ github.event_name }}" = "workflow_run" ]; then
+            if ! { [ "$t" -ge 1130 ] && [ "$t" -le 1300 ]; } && ! { [ "$t" -ge 1445 ] && [ "$t" -le 1559 ]; }; then go=false; fi
+          fi
+          echo "NY $t -> go=$go"; echo "go=$go" >> $GITHUB_OUTPUT
       - uses: actions/checkout@v4
+        if: steps.win.outputs.go == 'true'
       - uses: actions/setup-python@v5
+        if: steps.win.outputs.go == 'true'
         with:
           python-version: "3.12"
       - run: pip install alpaca-py pandas yfinance
+        if: steps.win.outputs.go == 'true'
       - name: Run bot
+        if: steps.win.outputs.go == 'true'
         env:
           ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
           BOT_KILL: ${{ vars.BOT_KILL }}
           EXEC_LEFT: ${{ startsWith(github.event.schedule, '5,20') && '3' || '6' }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+          WAIT_MAX: ${{ github.event_name == 'workflow_run' && '65' || '' }}
         run: python swing_v3.py

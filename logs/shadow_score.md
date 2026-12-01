@@ -1,8 +1,8 @@
 # Shadow score (skipped ideas, paper)
 
-_Updated 2026-11-30 00:19 UTC by tools/live_scorecard.py. Positive R = skipping COST money; negative = skipping SAVED money._
+_Updated 2026-12-01 00:20 UTC by tools/live_scorecard.py. Positive R = skipping COST money; negative = skipping SAVED money._
 
-Ideas: 89, scored 83, total +6.46R -> skipping cost 6.46R.
+Ideas: 101, scored 93, total +8.80R -> skipping cost 8.80R.
 
 | Day | Time | Symbol | Side | Tag | R | Exit | Why skipped |
 |---|---|---|---|---|---|---|---|
@@ -28,7 +28,7 @@ Ideas: 89, scored 83, total +6.46R -> skipping cost 6.46R.
 | 2026-11-18 | 14:52 | CVX | sell | weak_S | -0.03 | 15:35 | oil theme |
 | 2026-11-19 | 09:52 | INTC | buy | newsreact | -0.89 | stop | mostly chip sympathy (Anthropic IPO) |
 | 2026-11-19 | 09:52 | CRWD | buy | newsreact | -0.74 | stop | sympathy with PANW beat |
-| 2026-11-19 | 09:52 | MU | buy | newsreact | -0.84 | stop | chip sympathy |
+| 2026-11-19 | 09:52 | MU | buy | newsreact | -0.85 | stop | chip sympathy |
 | 2026-11-19 | 09:52 | AMAT | sell | gapfade_S | +1.82 | target | fading a gap on a strong chip day = against the move |
 | 2026-11-19 | 11:52 | UNH | sell | newsreact | -0.53 | 15:35 | 3rd down day, no clear new headline; news-mover cap (2) used |
 | 2026-11-19 | 11:52 | NKE | sell | newsreact | +0.24 | 15:35 | no own news (opinion pieces only) |
@@ -43,7 +43,7 @@ Ideas: 89, scored 83, total +6.46R -> skipping cost 6.46R.
 | 2026-11-20 | 11:52 | ANET | sell | newsreact | +0.28 | 15:35 | news-mover cap (2/day used: MU, AMD); sympathy, no own news |
 | 2026-11-20 | 11:52 | ARM | sell | newsreact | +0.44 | 15:35 | news-mover cap; sympathy |
 | 2026-11-20 | 11:52 | DELL | sell | newsreact | +0.25 | 15:35 | news-mover cap; AI-trade sympathy |
-| 2026-11-20 | 11:52 | AVGO | sell | rs | +1.11 | 15:35 | too many chip shorts; correlated with MU/AMD |
+| 2026-11-20 | 11:52 | AVGO | sell | rs | +1.02 | 15:35 | too many chip shorts; correlated with MU/AMD |
 | 2026-11-20 | 11:52 | AMD | sell | newsreact | +0.52 | 15:35 | bot rejected: risk too small for 1 share (resent as amd1206) |
 | 2026-11-20 | 14:52 | NVDA | sell | newsreact | +0.19 | 15:35 | news-mover cap (2/day) used; 20 min to last entry with delayed data |
 | 2026-11-20 | 14:52 | ARM | sell | newsreact | +0.20 | 15:35 | news-mover cap used; late; sympathy not own news |
@@ -80,7 +80,7 @@ Ideas: 89, scored 83, total +6.46R -> skipping cost 6.46R.
 | 2026-11-25 | 09:52 | DELL | buy | gapfade_L | +1.00 | 15:35 | event mode down: no longs against the move |
 | 2026-11-25 | 09:52 | KLAC | buy | gapfade_L | +1.98 | target | event mode down: no longs against the move |
 | 2026-11-25 | 09:52 | TSLA | sell | newsreact | -1.01 | stop | headline (SpaceX/Tesla bid talk) does not explain move; on VWAP |
-| 2026-11-25 | 09:52 | SNOW | sell | newsreact | -0.58 | stop | old analyst notes only; no fresh own news |
+| 2026-11-25 | 09:52 | SNOW | sell | newsreact | -0.76 | stop | old analyst notes only; no fresh own news |
 | 2026-11-25 | 11:52 | AMD | sell | newsreact | - | no levels | on VWAP 376 (no clear side) |
 | 2026-11-25 | 11:52 | AMAT | sell | newsreact | -0.69 | stop | newsreact cap 2/day used (ORCL+MU) |
 | 2026-11-25 | 11:52 | MRVL | sell | newsreact | - | no levels | sympathy/optics headline only; near VWAP |
@@ -94,4 +94,16 @@ Ideas: 89, scored 83, total +6.46R -> skipping cost 6.46R.
 | 2026-11-27 | 11:52 | MU | buy | newsreact | -0.25 | 12:35 | chip sector rebound no own news; half day last entry 12:15 |
 | 2026-11-27 | 11:52 | QCOM | buy | newsreact | -0.50 | 12:35 | sector sympathy (tariff spares chips = market news); half day |
 | 2026-11-27 | 11:52 | ANET | buy | newsreact | +0.01 | 12:35 | no own news; half day |
-| 2026-11-27 | 11:52 | DELL | buy | newsreact | -0.10 | 12:35 | already a mover-rule pick today |
+| 2026-11-27 | 11:52 | DELL | buy | newsreact | -0.14 | 12:35 | already a mover-rule pick today |
+| 2026-11-30 | 09:52 | PANW | buy | newsreact | +1.62 | target | news weak (Unit 42 report + encryption rumor); STX/ANET picked; news cap 2 |
+| 2026-11-30 | 09:52 | MU | buy | newsreact | +0.40 | 15:35 | memory sector move without fresh own headline |
+| 2026-11-30 | 09:52 | DELL | buy | newsreact | -0.48 | 15:35 | only a price-target tweak; sympathy |
+| 2026-11-30 | 09:52 | WDC | buy | newsreact | - | no levels | sympathy to STX |
+| 2026-11-30 | 09:52 | AVGO | buy | newsreact | +0.08 | 15:35 | sympathy |
+| 2026-11-30 | 11:52 | CRWD | buy | newsreact | +0.24 | 15:35 | cyber move on rumors (same as PANW skip); news cap 2 used |
+| 2026-11-30 | 11:52 | GOOGL | buy | newsreact | +0.17 | 15:35 | no company news (AI rebound flow) |
+| 2026-11-30 | 11:52 | PANW | buy | newsreact | +0.21 | 15:35 | rumor-driven; already +11% |
+| 2026-11-30 | 11:52 | SNOW | buy | newsreact | +0.47 | 15:35 | no own headline |
+| 2026-11-30 | 11:52 | NQ | sell | orb | +0.00 | never filled | after 09:52 long likely stopped: short = against gap |
+| 2026-11-30 | 14:52 | GOOGL | buy | newsreact | -0.02 | 15:35 | news cap 2 used; 14:52 too late with delayed data |
+| 2026-11-30 | 14:52 | MU | buy | newsreact | - | no levels | news cap used; late; sympathy to Meta capex view |

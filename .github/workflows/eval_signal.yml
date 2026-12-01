@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: "35 14 * * 1-5"   # 09:35 NY (winter). The script waits for 10:00 NY and loops until 11:35 NY.
     - cron: "50 14 * * 1-5"   # backup start if GitHub drops the first run (concurrency group stops a double run)
+  # 1 Dec 2026: GitHub fired NO scheduled run on Mon 30 Nov -> no ORB signal that day. Fallback: start after each
+  # "Claude paper bot" run (started by Claude's 9:52 idea push / 10:07 regime push). Guard: only 09:30-11:30 NY.
+  # Double sends are blocked by gh_sent() (GitHub issues) + the 'Already done today?' step + concurrency.
+  workflow_run:
+    workflows: ["Claude paper bot"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -26,17 +32,27 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 140
     steps:
+      - name: Time window (chained runs only)
+        id: win
+        run: |
+          t=$(TZ=America/New_York date +%H%M); go=true
+          if [ "${{ github.event_name }}" = "workflow_run" ] && { [ "$t" -lt 930 ] || [ "$t" -gt 1130 ]; }; then go=false; fi
+          echo "NY $t -> go=$go"; echo "go=$go" >> $GITHUB_OUTPUT
       - uses: actions/checkout@v4
+        if: steps.win.outputs.go == 'true'
       - uses: actions/setup-python@v5
+        if: steps.win.outputs.go == 'true'
         with:
           python-version: "3.12"
       - run: pip install yfinance pandas numpy
+        if: steps.win.outputs.go == 'true'
       - name: Already done today?
         id: chk
+        if: steps.win.outputs.go == 'true'
         run: |
           if python -c "import json,datetime,zoneinfo,sys;s=json.load(open('state/eval_signal.json'));d=str(datetime.datetime.now(zoneinfo.ZoneInfo('America/New_York')).date());sys.exit(0 if s.get('date')==d and len(s.get('sent',[]))>=2 else 1)" 2>/dev/null; then echo "skip=true" >> $GITHUB_OUTPUT; fi
       - name: Live signal loop
-        if: steps.chk.outputs.skip != 'true'
+        if: steps.win.outputs.go == 'true' && steps.chk.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NTFY_TOPIC: felix-tof-60466f77
@@ -45,7 +61,7 @@ jobs:
         run: |
           if [ "$EVAL_TEST" = "true" ]; then python tools/eval_signal.py --replay 3; if [ "$DRY_RUN" != "true" ]; then python -c "import sys;sys.path.insert(0,'tools');import eval_signal as e;e.notify('EVAL SIGNAL TEST - channel works (no trade)','This is only a test. Real signals arrive here around 16:00-18:00 Berlin (ORB) and 17:00 Berlin (TREND).')"; fi; else python tools/eval_signal.py; fi
       - name: Save log
-        if: always() && (github.event_name != 'workflow_dispatch' || github.event.inputs.mode == 'live')
+        if: always() && steps.win.outputs.go == 'true' && (github.event_name != 'workflow_dispatch' || github.event.inputs.mode == 'live')
         run: |
           git config user.name "trading-bot"
           git config user.email "bot@users.noreply.github.com"

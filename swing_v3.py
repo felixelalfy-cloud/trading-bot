@@ -49,7 +49,7 @@ OLD = ["SSO", "QLD"]                  # swing v2 leftovers, always sold
 SYMS = ["QQQ", "SPY"]
 SPLIT = {"QQQ": 0.5, "SPY": 0.5}
 EXEC_LEFT = float(os.environ.get("EXEC_LEFT", "").strip() or 6)   # trade when 6 min are left (~15:54 NY); backup runs use 3 (bot.yml)
-WAIT_MAX = 50     # a run that starts up to 50 min before that waits for it (GitHub starts runs ~25-30 min late)
+WAIT_MAX = float(os.environ.get("WAIT_MAX", "").strip() or 50)     # 1 Dec 2026: env override (chained runs use 65). A run that starts up to 50 min before that waits for it (GitHub starts runs ~25-30 min late)
 MIN_LEFT = 1      # a late run still trades if >= 1 min is left
 DRY_RUN = os.environ.get("DRY_RUN", "false").strip().lower() == "true"
 # 26 Nov 2026 kill switch (same as claude_bot.py): KILL file in the repo root or repo variable BOT_KILL=1
