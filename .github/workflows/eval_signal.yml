@@ -2,7 +2,7 @@ name: Eval signal (Top One, message only, no orders)
 
 on:
   schedule:
-    - cron: "35 14 * * 1-5"   # 09:35 NY (winter). The script waits for 10:00 NY and loops until 11:35 NY.
+    - cron: "36 14 * * 1-5"   # 09:35 NY (winter). The script waits for 10:00 NY and loops until 11:35 NY.
     - cron: "50 14 * * 1-5"   # backup start if GitHub drops the first run (concurrency group stops a double run)
   # 1 Dec 2026: GitHub fired NO scheduled run on Mon 30 Nov -> no ORB signal that day. Fallback: start after each
   # "Claude paper bot" run (started by Claude's 9:52 idea push / 10:07 regime push). Guard: only 09:30-11:30 NY.

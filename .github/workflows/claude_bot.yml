@@ -7,7 +7,7 @@ on:
       - "ideas/regime.json"
       - "KILL"                    # 26 Nov 2026: kill switch acts at once (added or removed)       # 16 Nov 2026: a regime change (size / veto / flatten) is applied at once
   schedule:
-    - cron: "*/15 13-18 * * 1-5"  # every 15 min during US hours (UTC): manage trades
+    - cron: "1-59/15 13-18 * * 1-5"  # every 15 min during US hours (UTC): manage trades
     - cron: "*/10 19-21 * * 1-5"  # every 10 min near the close, so the end-of-day close-out is not missed
     - cron: "20,31,41 14,15 * * 1-5"  # extra runs around 10:30 NY (winter 15:xx UTC, summer 14:xx UTC) for the TREND-A rule
   workflow_dispatch:
