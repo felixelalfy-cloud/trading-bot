@@ -247,6 +247,15 @@ def main():
     # ~$30k QQQ/SPY while Claude's event call was 'down 0.35'; QQQ fell -5.7% next day (~-$1.5k). Rule: event_risk >= 0.35 with
     # direction down -> no NEW boost and an open boost is dropped (core stays). Not backtestable (judgment input); the event
     # call was right 9 of 11 days (logs/regime_score, journal). Forward-tracked in the swing log.
+    # 1 Dec 2026 (Felix: "it's obviously not working, change it"): the judgment overlay below is now OFF by default.
+    # Evidence: logs/swing_audit.md since 3 Nov -> live -$1,918 vs the tested rules alone +$811 (gap -$2,729), worst on
+    # 4 Nov (-1,208) and 23 Nov (-1,966), both overlay days. The rules (vol core + IBS + X_swing + inverse leg) are backtested
+    # 2002-2026; the overlay is not. It still runs as a SHADOW: the log says what it would have done, so it can be re-judged.
+    # Turn back on with repo variable / env SWING_EVENT_OVERLAY=on.
+    overlay_on = os.environ.get("SWING_EVENT_OVERLAY", "off").strip().lower() == "on"
+    if not overlay_on and ev > 0:
+        log(f"EVENT OVERLAY OFF (shadow): event_risk {ev:.2f} {ev_dir}{' inverse' if ev_inv else ''} ({ev_note}) would have changed exposure; ignored")
+        ev, ev_inv = 0.0, False
     if ev >= BOOST_VETO and ev_dir == "down":
         for sym in SYMS:
             if sig[sym]["boost"]:
