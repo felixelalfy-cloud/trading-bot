@@ -108,3 +108,6 @@ date,time_ny,symbol,side,entry,stop,target,tag,why_skipped
 2026-12-01,11:52,SMCI,buy,25.68,24.74,27.58,newsreact,no own news (sympathy/fluff headlines)
 2026-12-01,11:52,HOOD,buy,75.71,73.5,80.13,newsreact,crypto movers already in mover list; news cap
 2026-12-01,11:52,MSFT,sell,474.45,482.14,459.08,rs,no headline; weak RS only, skip
+2026-12-01,14:52,AVGO,buy,345.4,,,newsreact,chip sympathy no clear own news; 14:52 too late with delayed data
+2026-12-01,14:52,ANET,buy,197.0,,,newsreact,sector move no own news; too late
+2026-12-01,14:52,MRVL,buy,155.0,,,newsreact,sympathy to AMD/chips; too late; news cap

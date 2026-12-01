@@ -462,3 +462,12 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - Skipped SMCI (no own news), HOOD/COIN/MSTR (crypto, mover list), MSFT weak RS no news -> shadow.csv.
 - NQ: 09:52 buy-stop 27,275 likely filled and hit tgt 27,465 (high 27,494). New: buy-stop 27,500, stop 27,330, tgt 27,840, $300 [trend] with gap, above VWAP 27,317.
 - Context: QQQ +1.0% at day high; data ~15 min delayed. Scheduled Claude-bot runs still missing (last 10:09 push run); dispatching by hand.
+
+### 2026-12-01 14:52 NY
+- X 0.96 (news 1.0: AI/chip rebound day 3 - AMD +8.5%, AVGO +6.5%, MRVL +7%, PLTR +8%, NVDA +3.3%). event_risk 0.25 down (Huang public testimony Wed, jobs Fri). No event mode. No Felix ideas.
+- No new stock trade: 14:52 too late with ~15 min delayed data; AVGO/ANET/MRVL sympathy -> shadow.csv.
+- Hold AMD long (461.5, +$32 at 14:55), bot flattens 15:35.
+- NQ: no idea (< 25 min to 15:15; 11:52 buy-stop 27,500 likely filled, high 27,564, NQ ~27,545).
+- Alerts: AVGO, ANET hour-momentum long.
+- GitHub crons still dead: dispatched Claude bot 14:55 by hand; its chained swing run schedules the 15:08 close-out dispatch (fallback in bot.yml).
+- DAY SUMMARY: Claude bot ~+$32 (AMD open), total ~-$919 vs swing ~-$3,185. Alerts 2/3 (PLTR, AMD right; COIN wrong); running 57/121. goal_10d +$410 vs +$2,500 (BEHIND, no size-up). Mon event_risk 0.30 down was WRONG (Tue QQQ +1.8%). NQ CLAUDE eval day 7: 09:52 ORB long likely hit target 27,465; 11:52 trend long open into close - result tonight (room_to_floor was $1,358).
