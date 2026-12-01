@@ -1,8 +1,152 @@
 {
- "updated_utc": "2026-12-01 15:09",
- "hours": "09:09",
- "n": 99,
+ "updated_utc": "2026-12-01 16:56",
+ "hours": "10:56",
+ "n": 111,
  "news": [
+  {
+   "time_utc": "2026-12-01 16:02",
+   "symbols": [
+    "DELL"
+   ],
+   "headline": "Analyst Price Target Adjustments for Dell Technologies",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/stock/DELL-US?chain_id=Name1K9-3FXPhg.1lgta5g&global_content=%7B%22promote_id%22%3A13764%2C%22sub_promote_id%22%3A57%2C%22f%22%3A%22www.moomoo.com%2Fstock%2FLI-US%2Fcommunity%22%7D"
+  },
+  {
+   "time_utc": "2026-12-01 16:02",
+   "symbols": [
+    "FDX"
+   ],
+   "headline": "FedEx Agrees to Acquire 16 Boeing 777 Freighters",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/fedex-agrees-to-acquire-16-boeing-777-freighters-ce7851dfde8cf626"
+  },
+  {
+   "time_utc": "2026-12-01 16:02",
+   "symbols": [
+    "MS"
+   ],
+   "headline": "Morgan Stanley Downgrades Zillow Group to Underweight",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/morgan-stanley-downgrades-zillow-to-underweight-from-equalweight-adjusts-price-target-to-26-from--ce7851dfdf8ef72d"
+  },
+  {
+   "time_utc": "2026-12-01 16:02",
+   "symbols": [
+    "MSFT"
+   ],
+   "headline": "Expensify Launches Direct Integration with Microsoft Dynamics 365 Business Central",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/stock/MSFT-US?chain_id=Name1K9-3FXPhg.1lgrhtg&global_content=%7B%22promote_id%22%3A13764%2C%22sub_promote_id%22%3A107%2C%22f%22%3A%22www.moomoo.com%2Fetfs%2FSMCZ-US%22%7D"
+  },
+  {
+   "time_utc": "2026-12-01 16:02",
+   "symbols": [
+    "TSLA"
+   ],
+   "headline": "Tesla November 2026 Vehicle Registrations Show Mixed Results in Europe",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/tesla-november-registrations-increase-in-france-sweden-denmark-fall-in-norway-ce7851dfda8df221"
+  },
+  {
+   "time_utc": "2026-12-01 16:01",
+   "symbols": [
+    "CRM"
+   ],
+   "headline": "Salesforce Launches Missionforce Foundry Platform for Government AI",
+   "source": "fiscal.ai",
+   "url": "https://finviz.com/news/428549/salesforce-launches-missionforce-foundry-for-government-ai-development-and-expands-nvidia-collaboration"
+  },
+  {
+   "time_utc": "2026-12-01 16:01",
+   "symbols": [
+    "C"
+   ],
+   "headline": "Citi Structures Senior Secured Warehouse Facility for Stratos Aircraft Leasing Joint Venture",
+   "source": "fiscal.ai",
+   "url": "https://www.newswire.ca/news-releases/whitehorse-capital-and-stratos-announce-aircraft-leasing-venture-846051229.html"
+  },
+  {
+   "time_utc": "2026-12-01 16:01",
+   "symbols": [
+    "BAC"
+   ],
+   "headline": "Bank of America Announces $15 Million Commitment to (RED)",
+   "source": "fiscal.ai",
+   "url": "https://investingnews.com/bank-of-america-announces-15-million-commitment-to-bringing-total-partnership-to-50-million/"
+  },
+  {
+   "time_utc": "2026-12-01 16:01",
+   "symbols": [
+    "AXP"
+   ],
+   "headline": "American Express Reaches $12 Million Settlement in TCPA Class Action Lawsuit",
+   "source": "fiscal.ai",
+   "url": "https://www.classaction.org/news/american-express-settlement-12m-deal-ends-class-action-lawsuit-over-alleged-prerecorded-phone-calls"
+  },
+  {
+   "time_utc": "2026-12-01 16:01",
+   "symbols": [
+    "ABBV"
+   ],
+   "headline": "AbbVie Announces Positive Phase 2 Results for Bretisilocin in Major Depressive Disorder",
+   "source": "fiscal.ai",
+   "url": "https://www.prnewswire.com/news-releases/abbvie-plans-to-advance-bretisilocin-to-phase-3-development-in-major-depressive-disorder-following-results-from-phase-2-study-302953408.html"
+  },
+  {
+   "time_utc": "2026-12-01 16:01",
+   "symbols": [
+    "LRCX"
+   ],
+   "headline": "Bernstein Maintains Buy Rating for Lam Research",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/hans/news/post/1006271267/bernstein-maintains-lam-research-lrcxus-with-buy-rating-maintains-target"
+  },
+  {
+   "time_utc": "2026-12-01 16:01",
+   "symbols": [
+    "LLY"
+   ],
+   "headline": "Lilly's Foundayo\u00ae Approved in Canada for Weight Loss",
+   "source": "fiscal.ai",
+   "url": "https://www.newswire.ca/news-releases/lilly-s-foundayo-r-orforglipron-approved-as-canada-s-first-and-only-once-daily-glp-1-pill-for-weight-loss-819355194.html"
+  },
+  {
+   "time_utc": "2026-12-01 16:01",
+   "symbols": [
+    "INTC"
+   ],
+   "headline": "GIGAIPC Launches New Industrial Computing Solutions Powered by Intel Core Ultra Series 3",
+   "source": "fiscal.ai",
+   "url": "https://www.prnewswire.com/news-releases/gigaipc-introduces-new-industrial-computing-products-powered-by-intel-core-ultra-series-3-processors-302953906.html"
+  },
+  {
+   "time_utc": "2026-12-01 16:01",
+   "symbols": [
+    "PLTR"
+   ],
+   "headline": "Palantir Signs Five-Year Enterprise Partnership with Italy's FIS",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/palantir-expands-european-footprint-with-five-year-deal-at-italy-s-fis-ce7851dfde8cf420"
+  },
+  {
+   "time_utc": "2026-12-01 16:01",
+   "symbols": [
+    "PG"
+   ],
+   "headline": "Old Spice Launches 'Smell Like a Legend' Campaign in Canada",
+   "source": "fiscal.ai",
+   "url": "https://www.newswire.ca/news-releases/old-spice-brings-the-best-smell-in-the-nhl-to-hockey-fans-across-canada-860872695.html"
+  },
+  {
+   "time_utc": "2026-12-01 16:01",
+   "symbols": [
+    "WMT"
+   ],
+   "headline": "Walmart Canada Launches Holiday Fundraising Campaign for Children's Miracle Network",
+   "source": "fiscal.ai",
+   "url": "https://www.globenewswire.com/news-release/2026/12/01/3413114/0/en/walmart-canada-launches-annual-spark-a-miracle-campaign-for-children-s-miracle-network.html"
+  },
   {
    "time_utc": "2026-12-01 14:32",
    "symbols": [
@@ -857,42 +1001,6 @@
    "headline": "Seagate Releases Inaugural State of Data Value Report",
    "source": "fiscal.ai",
    "url": "https://newsfilter.io/articles/seagates-inaugural-2026-state-of-data-valuetm-report-reveals-a-costly-gap-9819fd3fac0d5ed79244044135188d6c"
-  },
-  {
-   "time_utc": "2026-12-01 10:02",
-   "symbols": [
-    "NIO"
-   ],
-   "headline": "NIO Inc. Reports November 2026 Vehicle Deliveries",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/nio-delivers-34-323-vehicles-in-november-ce7851dfdb81f423"
-  },
-  {
-   "time_utc": "2026-12-01 10:01",
-   "symbols": [
-    "AI"
-   ],
-   "headline": "Air Liquide Completes Acquisition of Lumiar Healthcare in Brazil",
-   "source": "fiscal.ai",
-   "url": "https://www.abcbourse.com/marches/air-liquide-renforce-sa-division-sante-en-amerique-latine-avec-le-rachat-de-lumi_706902"
-  },
-  {
-   "time_utc": "2026-12-01 10:01",
-   "symbols": [
-    "JD"
-   ],
-   "headline": "JD.com to Delist CECONOMY from Frankfurt Stock Exchange",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/jd-com-to-delist-ceconomy-on-germany-s-frankfurt-stock-exchange-ce7851dfdb80f622"
-  },
-  {
-   "time_utc": "2026-12-01 09:31",
-   "symbols": [
-    "PDD"
-   ],
-   "headline": "Temu Partners with the International Network for Small and Medium Enterprises",
-   "source": "fiscal.ai",
-   "url": "https://www.finanznachrichten.de/nachrichten-2026-12/70269586-temu-partners-with-the-international-network-for-small-and-medium-enterprises-to-support-european-smes-digital-growth-008.htm"
   }
  ]
 }

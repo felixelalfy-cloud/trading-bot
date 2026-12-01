@@ -1,36 +1,58 @@
 {
- "updated_ny": "2026-12-01 10:09",
+ "updated_ny": "2026-12-01 11:56",
  "market_open": true,
  "halted_today": false,
  "kill_switch": false,
- "equity": 96071.88,
+ "equity": 95906.03,
  "claude_pnl_today": 0.0,
  "claude_pnl_total": -950.91,
- "swing_pnl_total": -2977.21,
+ "swing_pnl_total": -3143.06,
  "claude_positions": [],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 736.0,
-   "value": 67259.36,
-   "pnl": -150.999968
+   "value": 67259.0656,
+   "pnl": -151.294368
   },
   {
    "symbol": "QQQ",
    "qty": -20.0,
-   "value": -13253.2,
-   "pnl": -308.4
+   "value": -13359.0,
+   "pnl": -414.2
   },
   {
    "symbol": "SPY",
    "qty": -18.0,
-   "value": -13240.8,
-   "pnl": -158.410008
+   "value": -13300.47,
+   "pnl": -218.080008
   }
  ],
- "claude_open_orders": [],
- "this_run": [],
- "risk_x": 1.05,
+ "claude_open_orders": [
+  {
+   "symbol": "AMD",
+   "side": "buy",
+   "type": "market",
+   "qty": 14.0,
+   "limit": 0.0,
+   "stop": 0.0,
+   "client_id": "claude-20261201-amd1152-s441.60-t503.50"
+  }
+ ],
+ "this_run": [
+  {
+   "id": "amd1152",
+   "symbol": "AMD",
+   "status": "placed",
+   "qty": 14,
+   "side": "buy",
+   "entry": 461.49,
+   "stop": 441.6,
+   "target": 503.5,
+   "risk": 278
+  }
+ ],
+ "risk_x": 0.99,
  "regime": {
   "mode": "normal",
   "size_mult": 1.0,
