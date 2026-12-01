@@ -1,0 +1,16 @@
+{
+  "ideas": [
+    {
+      "id": "nq0952a",
+      "written_at": "2026-12-01T09:58:00-05:00",
+      "side": "buy",
+      "entry_type": "stop",
+      "entry_price": 27275,
+      "stop": 27180,
+      "target": 27465,
+      "risk_usd": 300,
+      "valid_until": "11:30",
+      "reason": "[orb] gap up +0.5%, above VWAP 27,196: long only on break above opening range high ~27,266 (with the gap)"
+    }
+  ]
+}

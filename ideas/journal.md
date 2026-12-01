@@ -449,3 +449,9 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - Open: none. Scheduled GH runs still missing today; dispatched bot by hand to refresh status (nothing to close).
 - Alerts: MU news-momentum long. News desk updated for Tuesday.
 - DAY SUMMARY: Claude bot $0 (STX buy-stop missed by 0.3, ANET never hit 185), total ~-$951 vs swing ~-$2,584. Alerts 2/5 (PANW, GOOGL right; STX/ANET/CRWD flat); running 55/118. goal_10d -$332 vs +$2,500 (BEHIND, no size-up). Fri event_risk 0.20 down was WRONG (Mon QQQ +1.3%). NQ CLAUDE eval attempt 2 day 6: 09:52 buy-stop 27,110 filled (high 27,238 < tgt 27,350); stop 26,990 maybe hit - result tonight.
+
+### 2026-12-01 09:52 NY
+- X 1.05 (news 1.0: futures firm, AI rebound day 2; crypto +7-9% as bitcoin rebounds after encryption rumor called silly). event_risk 0.30 down (Huang meets House panels today + testimony Wed, ISM/JOLTS 10:00, jobs Fri). No event mode. No Felix ideas.
+- No stock trade: movers are COIN/MSTR/HOOD (bitcoin) and PLTR (Stifel Buy) - all in the mover rule's list, which scans at 9:55; left to it -> shadow.csv. SMCI no own news.
+- NQ: buy-stop 27,275 (above OR high ~27,266), stop 27,180, tgt 27,465, $300 [orb] with the +0.5% gap; room_to_floor $1,358 -> small.
+- Context: QQQ +0.4% from open, NQ 27,236 above VWAP 27,196; data ~15 min delayed. ISM at 10:00 may spike the range.

@@ -1,20 +1,20 @@
 {
- "date": "2026-11-30",
- "updated_utc": "2026-11-30 19:54",
- "X": 0.54,
- "X_data": 0.54,
- "S": 1.32,
+ "date": "2026-12-01",
+ "updated_utc": "2026-12-01 14:55",
+ "X": 1.05,
+ "X_data": 1.05,
+ "S": -0.14,
  "news_mult": 1.0,
- "news_note": "AI rebound continues (GOOGL +6%, memory/cyber strong); Huang testimony Dec 1-2, jobs Fri",
+ "news_note": "futures firm, AI rebound day 2; Huang congressional interview + ISM today; crypto +7-9% rebound",
  "event_risk": 0.3,
  "event_dir": "down",
- "event_note": "Huang hearings Dec 1-2 + jobs Fri; AI rebound could fade",
+ "event_note": "Huang under oath (export/regulation headlines), jobs Fri",
  "swing_mult": 0.7,
  "swing_inverse": false,
  "components": {
-  "vxn_lvl": 2.04,
-  "semi_rel": -0.8,
-  "gap": 2.72
+  "vxn_lvl": 1.35,
+  "semi_rel": -1.38,
+  "gap": -0.39
  },
  "meaning": "size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction"
 }
