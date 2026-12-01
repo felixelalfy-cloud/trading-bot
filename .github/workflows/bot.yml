@@ -28,6 +28,10 @@ on:
         type: boolean
         default: true
 
+permissions:
+  contents: read
+  actions: write   # 1 Dec 2026: lets the chained swing run start the Claude bot close-out run (cron fallback)
+
 concurrency:
   # one queue per cron line: a stuck run in one queue can no longer block the others (11 Nov 2026 problem)
   group: swing-bot-${{ github.event.schedule || 'manual' }}
@@ -54,6 +58,22 @@ jobs:
           python-version: "3.12"
       - run: pip install alpaca-py pandas yfinance
         if: steps.win.outputs.go == 'true'
+      - name: Close-out fallback (start Claude bot at 15:08 NY; it waits and flattens at 15:35)
+        # 1 Dec 2026: GitHub crons dead since 28 Nov -> nothing started the 15:35 NY close-out of Claude-bot positions.
+        # A run that starts within 30 min of FLATTEN_AT waits and flattens on time (claude_bot.py). Background job,
+        # lives while the swing step below waits for ~15:54 NY. Only on chained runs, only once per day (guard file in /tmp).
+        if: steps.win.outputs.go == 'true' && github.event_name == 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          now=$(date +%s); tgt=$(TZ=America/New_York date -d "15:08" +%s); d=$((tgt-now))
+          if [ "$d" -gt 0 ] && [ "$d" -lt 3900 ]; then
+            nohup bash -c "sleep $d; gh api -X POST repos/$REPO/actions/workflows/claude_bot.yml/dispatches -f ref=main && echo dispatched" > /tmp/closeout.log 2>&1 &
+            echo "close-out dispatch scheduled in ${d}s"
+          else
+            echo "not in window (d=$d), skip"
+          fi
       - name: Run bot
         if: steps.win.outputs.go == 'true'
         env:
