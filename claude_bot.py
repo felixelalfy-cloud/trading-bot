@@ -561,7 +561,12 @@ def main():
         try:
             prev = json.load(open(os.path.join(STATE_DIR, "claude_status.json")))
             if not str(prev.get("updated_ny", "")).startswith(str(today)):
-                start_value = sum(float(p["qty"]) * float(p["price"]) for p in prev.get("claude_positions", []))
+                # 2 Dec 2026 fix: the last status of 1 Dec was written just BEFORE the 15:35 close-out, so AMD
+                # (already sold) counted as carried in and today's P&L read -$6,539 -> false halt. Only count
+                # positions that are really still held now.
+                held_now = {p.symbol for p in claude_positions()}
+                start_value = sum(float(p["qty"]) * float(p["price"]) for p in prev.get("claude_positions", [])
+                                  if p.get("symbol") in held_now)
         except Exception:
             pass
         sv = {"date": str(today), "start_value": round(start_value, 2)}
