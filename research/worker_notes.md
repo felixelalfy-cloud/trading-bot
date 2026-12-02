@@ -397,8 +397,23 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
   Paper ORB (his rule, 6 MNQ): 3 stops in a row since 20 Nov (-$1,482); 30 Nov break was against the gap. Regime agent effect $0 over 9 days.
 - Coach stores EMPTY (12 days after the buy).
 
-## 2. Open paths (ranked, 1 Dec; cron fallback added)
-00. GitHub cron: confirm schedules fire again; confirm chained swing trades ~15:54 NY and eval_signal starts ~10:00 NY via workflow_run. If cron stays dead 2+ days: also chain eval_forward/ledger/audit/hq_data (or ask Felix for a Claude task that dispatches them).
+2 Dec 2026 night (Wed 01:17) - SLOT SPLIT + SELECTION CHECK (research/worker/slot_split.py; ~12 cells; total own+inherited ~742):
+- CHAT 1 Dec (other session) changed: weak_S/rs shorts OFF (shadow-logged, env TAG_OFF to undo); swing judgment event overlay OFF (shadow);
+  eval signals all PAPER + UNPROVEN line. Do not revert without 20+ new trades of evidence.
+- CRON still dead (day 4: 0 schedule runs since 28 Nov 02:57 UTC; actor felixelalfy-cloud, repo active). Backups worked Tue 1 Dec: swing chained
+  14:56 NY run waited to 15:54, covered QQQ+SPY shorts, bought 28 SPY (0.63x; QQQ below MA200 -> 0); close-out fallback dispatched Claude bot at
+  15:08 NY -> AMD closed 15:35 (+$77). Evening jobs (eval_forward, nq_log, ledger, audit, hq_data) did NOT run -> dispatched by night worker 00:19 UTC, all green.
+  STANDING STEP while cron is dead: night worker dispatches those 5 every night (cost-free vs a 65-min waiting runner).
+- Live+shadow ideas by slot (same scorer): news family 09:5x +0.11R n41, 11:5x +0.04R n34, 14:5x +0.06R n9. TAKEN news ideas +0.28R (n21) vs SKIPPED +0.01R (n63)
+  => Claude's selection adds ~0.25R/idea (keep cap + selection). Family decays: 1st half of days +0.30R, 2nd half ~0R. rs/weak_S shorts 09:5x +0.43R n8,
+  11:5x +0.06 n16, 14:5x +0.08 n11 (too small to reverse the OFF decision). No change.
+- Scorecard 44 trades +5.44R / -$750 planned: news 6 +3.86R | newsreact 13 +2.53R | weak_S 13 -0.40R (OFF) | TREND-A 4 +0.49R. No tag at 20.
+  Real Claude last 20d -$1,091 (1 Dec +$77). Shadow 101 scored +8.54R. trend_a_last_60d 23 / -2.35R (updated by eval_forward 00:20 UTC). Regime effect $0 over 10 days.
+  Paper ORB (his rule, 6 MNQ): 4 stops in a row since 20 Nov (-$1,976), 1 Dec long stopped then NQ +1.5%. 0.6^4 = 13% -> normal.
+- Coach stores EMPTY (13 days after the buy). Next FOMC Wed 9 Dec 14:00 NY (TREND-A off rule; it is shadow-only anyway).
+
+## 2. Open paths (ranked, 2 Dec)
+00. GitHub cron DEAD day 4 (2 Dec): night worker dispatches eval_forward/nq_log/ledger/audit/hq_data nightly; check chained swing + close-out each day. Ask Felix to check GitHub Settings > Billing/Actions if still dead by Fri. Old: confirm schedules fire again; confirm chained swing trades ~15:54 NY and eval_signal starts ~10:00 NY via workflow_run. If cron stays dead 2+ days: also chain eval_forward/ledger/audit/hq_data (or ask Felix for a Claude task that dispatches them).
 0. Half-day: 27 Nov verified (no positions; swing 12:46 run). 28 Nov: runs wait up to 60 min for the 12:35 close-out. Re-check on 24 Dec.
 0b. MOVER rule (new 27 Nov): first live [mover] rows in logs/trades.csv; judge at 20 trades vs backtest +0.087R.
 1. Live scorecard nightly (python3 tools/live_scorecard.py): first size decision when weak_S reaches 20 live trades (~2 weeks at current pace).
@@ -419,6 +434,7 @@ Claude bot: total -$428 (6 Nov -$85: ABNB gapfade_S -$78, ISRG weak_S ~-$7). Swi
 event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. 9 Nov 0.25 (CPI) -> CPI hot but NQ range normal (574 pts) -> OK. 10 Nov 0.35 (CoreWeave AMC, NVDA probe) -> NQ +~1% overnight -> too cautious (swing at x0.65). Running 2/3 (judge after 10+ days). X calls: 0.25 all day 6 Nov (no score yet; need rule for scoring X).
 
 ## 4. Usefulness log
+- 2026-12-02 (Wed): cron still dead (day 4) -> backups verified on real logs (swing traded, close-out flattened AMD); dispatched the 5 missing evening jobs, all green. ACTIONABLE (small): selection check = taken news ideas +0.28R vs skipped +0.01R -> keep selection/cap; no slot rule. No tag at 20. Coach + news brief (Buffett died; Huang week; FOMC 9 Dec added). Changed approach: tested Claude's choice skill (taken vs skipped) instead of rule filters.
 - 2026-12-01 (Tue): FOUND + FIXED: GitHub cron dead since 28 Nov (Mon: swing missed its close = still short QQQ+SPY instead of 0.44x long SPY; no eval phone signal). Re-registered schedules + backup trigger chain (swing/eval signal start after each Claude-bot run), verified + 12/12 tests. Scorecard: no tag at 20 -> no size change. Changed approach: checked WHICH runs happened, not only that runs were green.
 - 2026-11-30 (Mon): systems green (weekend). ACTIONABLE (small): jobs-Friday ORB check 10 yrs = no skip/size cut -> Friday plan row; sympathy skips ~0R -> news cap stays. Coach + news brief (gap up ~+0.7%: only upside break) + events (JOLTS added, jobs date confirmed). No bot change (no tag at 20; weekend = no new trades).
 - 2026-11-29 (Sun): systems green (weekend). ACTIONABLE (stop a dead path): ORB 30 range-width and early-break filters tested 10 yrs + 60 days = no stable gain -> no filter; whole ORB filter family closed. Coach row + Monday plan (Huang hearings Tue-Wed, jobs Fri). No bot change (no tag at 20). Changed approach vs 27-28 Nov (systems fixes): research cell on his real rule.
