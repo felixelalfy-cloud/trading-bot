@@ -1,8 +1,188 @@
 {
- "updated_utc": "2026-12-02 12:30",
- "hours": "06:30",
- "n": 35,
+ "updated_utc": "2026-12-02 12:44",
+ "hours": "06:44",
+ "n": 55,
  "news": [
+  {
+   "time_utc": "2026-12-02 12:32",
+   "symbols": [
+    "CELH"
+   ],
+   "headline": "Celsius Holdings Increases Share Buyback Program by $300 Million",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/celsius-approves-300-million-increase-to-share-buyback-program-ce7851dcdd89f424"
+  },
+  {
+   "time_utc": "2026-12-02 12:32",
+   "symbols": [
+    "EBAY"
+   ],
+   "headline": "eBay Releases 2027 Automotive Parts Cross-Border Strategy Guide",
+   "source": "fiscal.ai",
+   "url": "https://moneycompass.com.my/cn/ebay%E5%8F%91%E5%B8%832027%E6%B1%BD%E6%91%A9%E9%85%8D%E5%87%BA%E6%B5%B7%E6%88%98%E7%95%A5%E5%93%81%E7%B1%BB%EF%BC%8C%E6%8A%A2%E6%8A%93%E8%B7%A8%E5%A2%83%E6%96%B0%E5%A2%9E%E9%87%8F/"
+  },
+  {
+   "time_utc": "2026-12-02 12:32",
+   "symbols": [
+    "MRVL"
+   ],
+   "headline": "Multiple Analysts Adjust Price Targets on Marvell Technology",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/td-cowen-adjusts-price-target-on-marvell-technology-to-145-from-175-ce7851dcdd8bf220"
+  },
+  {
+   "time_utc": "2026-12-02 12:32",
+   "symbols": [
+    "GS"
+   ],
+   "headline": "Goldman Sachs Adjusts Okta Price Target",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/goldman-sachs-adjusts-price-target-on-okta-to-220-from-203-ce7851dcdd8df523"
+  },
+  {
+   "time_utc": "2026-12-02 12:32",
+   "symbols": [
+    "GS"
+   ],
+   "headline": "Goldman Sachs Adjusts Vonovia SE Price Target",
+   "source": "fiscal.ai",
+   "url": "https://www.finanzen.ch/nachrichten/aktien/vonovia-se-aktie-goldman-sachs-group-inc-vergibt-neutral-1036816577"
+  },
+  {
+   "time_utc": "2026-12-02 12:32",
+   "symbols": [
+    "GS"
+   ],
+   "headline": "Goldman Sachs Upgrades Phillips 66 to Buy",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/goldman-sachs-upgrades-phillips-66-to-buy-from-neutral-price-target-is-305-ce7851dcda8ff224"
+  },
+  {
+   "time_utc": "2026-12-02 12:32",
+   "symbols": [
+    "PFE"
+   ],
+   "headline": "Pfizer Receives FDA Approval for Supplemental Application of Litfulo for Nonsegmental Vitiligo",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/pfizer-says-fda-approves-supplemental-application-for-litfulo-to-treat-nonsegmental-vitiligo-ce7851dcdd8ef622"
+  },
+  {
+   "time_utc": "2026-12-02 12:31",
+   "symbols": [
+    "F"
+   ],
+   "headline": "Ford Puma Gen-E Receives Top Green NCAP Environmental Rating",
+   "source": "fiscal.ai",
+   "url": "https://www.euro2day.gr/news/highlights/article-news/2382948/ford-puma-gene-pente-asteria-apo-to-green-ncap.html"
+  },
+  {
+   "time_utc": "2026-12-02 12:31",
+   "symbols": [
+    "DELL"
+   ],
+   "headline": "Dell Technologies Launches PowerEdge R9825 and R9815 Servers in India",
+   "source": "fiscal.ai",
+   "url": "https://www.varindia.com/news/dell-launches-poweredge-r9825-and-r9815-servers-in-india"
+  },
+  {
+   "time_utc": "2026-12-02 12:31",
+   "symbols": [
+    "ABBV"
+   ],
+   "headline": "AbbVie Joins New TRANSFORM Public-Private Research Consortium",
+   "source": "fiscal.ai",
+   "url": "https://www.globenewswire.com/news-release/2026/12/02/3413699/0/en/new-transform-consortium-launches-to-open-doors-to-improved-treatment-across-obesity-mental-health-and-neurodegenerative-conditions.html"
+  },
+  {
+   "time_utc": "2026-12-02 12:31",
+   "symbols": [
+    "MS"
+   ],
+   "headline": "Morgan Stanley Adjusts Price Target for Marvell Technology",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/morgan-stanley-adjusts-price-target-on-marvell-technology-to-210-from-196-ce7851dcdd8bf022"
+  },
+  {
+   "time_utc": "2026-12-02 12:31",
+   "symbols": [
+    "JPM"
+   ],
+   "headline": "JPMorgan Chase Downgrades Moog Inc. to Neutral",
+   "source": "fiscal.ai",
+   "url": "https://de.marketscreener.com/boerse-nachrichten/moog-inc-jpmorgan-chase-senkt-seine-meinung-und-wechselt-zu-neutral-ce7851dcdd8cf42c"
+  },
+  {
+   "time_utc": "2026-12-02 12:31",
+   "symbols": [
+    "HAL"
+   ],
+   "headline": "Halliburton Announces Planned CEO Succession",
+   "source": "fiscal.ai",
+   "url": "https://www.businesswire.com/newsroom/industry/energy"
+  },
+  {
+   "time_utc": "2026-12-02 12:31",
+   "symbols": [
+    "MRK"
+   ],
+   "headline": "Merck to Present New Hematology Research at ASH 2026 Annual Meeting",
+   "source": "fiscal.ai",
+   "url": "https://www.businesswire.com/newsroom/industry/health/oncology"
+  },
+  {
+   "time_utc": "2026-12-02 12:31",
+   "symbols": [
+    "LLY"
+   ],
+   "headline": "Lilly Presents New Hematology Data at 2026 ASH Annual Meeting",
+   "source": "fiscal.ai",
+   "url": "https://www.prnewswire.com/news-releases/health-latest-news/biotechnology-list/"
+  },
+  {
+   "time_utc": "2026-12-02 12:31",
+   "symbols": [
+    "T"
+   ],
+   "headline": "TELUS Announces Agreement to Sell TELUS Health's Retirement and Benefits Solutions Business to Birch Hill",
+   "source": "fiscal.ai",
+   "url": "https://www.prnewswire.com/news-releases/telus-announces-agreement-to-sell-telus-healths-retirement-and-benefits-solutions-business-to-birch-hill-302955284.html"
+  },
+  {
+   "time_utc": "2026-12-02 12:31",
+   "symbols": [
+    "VZ"
+   ],
+   "headline": "Verizon to Provide 5G Connectivity for Meta's New Muse Charm AI Wearable",
+   "source": "fiscal.ai",
+   "url": "https://wjno.iheart.com/content/2026-12-02-meta-launches-muse-charm-ai-device-for-299/"
+  },
+  {
+   "time_utc": "2026-12-02 12:31",
+   "symbols": [
+    "PANW"
+   ],
+   "headline": "Investor Michael Burry Announces Short Position in Palo Alto Networks",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/hans/news/post/1006415892/rumors-of-encryption-breakthroughs-ignite-cybersecurity-stocks-michael-burry-the"
+  },
+  {
+   "time_utc": "2026-12-02 12:31",
+   "symbols": [
+    "PANW"
+   ],
+   "headline": "Palo Alto Networks Named to IFI S&P 100 Patent Index",
+   "source": "fiscal.ai",
+   "url": "https://www.prnewswire.com/news-releases/ifi-ranks-sp-100-companies-by-global-patent-holdings-302954716.html"
+  },
+  {
+   "time_utc": "2026-12-02 12:31",
+   "symbols": [
+    "V"
+   ],
+   "headline": "barq and Visa Expand Collaboration to Advance Digital Payments in Saudi Arabia",
+   "source": "fiscal.ai",
+   "url": "https://www.finanznachrichten.de/nachrichten-2026-12/70284811-barq-company-barq-and-visa-expand-their-collaboration-to-advance-digital-payments-in-saudi-arabia-200.htm"
+  },
   {
    "time_utc": "2026-12-02 11:32",
    "symbols": [
