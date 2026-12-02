@@ -1,6 +1,6 @@
 # Agent regime scorecard (paper)
 
-_Updated 2026-12-02 00:20 UTC. Counting from 2026-11-16._
+_Updated 2026-12-02 17:00 UTC. Counting from 2026-11-16._
 
 Does the agent's event check beat the fixed rule alone?
 
@@ -12,7 +12,7 @@ Does the agent's event check beat the fixed rule alone?
 | **Agent effect** | **+$0** |
 | Verdict | too early (<20 days) |
 
-Context: TREND-A on QQQ, last 60 days: 23 trades, -2.35R in total.
+Context: TREND-A on QQQ, last 60 days: 22 trades, -1.35R in total.
 
 ## Claude bot real paper P&L by regime mode
 | Mode | Days | Total | Per day |
@@ -23,7 +23,7 @@ Context: TREND-A on QQQ, last 60 days: 23 trades, -2.35R in total.
 ## Day by day
 | Day | Regime | Size | TREND-A | Signal | Rule alone | With agent | Effect | Why |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-01 | normal | x1.00 | on | none (3 VWAP crosses) | +$0 | +$0 | +$0 | 10:07 check: no Fed decision or intraday decision. QQQ +0.8%, NVDA +3.6%, SMH +2 |
+| 2026-12-01 | normal | x1.00 | on | none (move +0.08% too small / wrong side of VWAP) | +$0 | +$0 | +$0 | 10:07 check: no Fed decision or intraday decision. QQQ +0.8%, NVDA +3.6%, SMH +2 |
 | 2026-11-30 | normal | x1.00 | on | none (3 VWAP crosses) | +$0 | +$0 | +$0 | 10:07 check: no Fed decision or intraday event. QQQ ~+0.5%, chips SMH +1.5% (Met |
 | 2026-11-25 | normal | x1.00 | on | SHORT (stop) | -$750 | -$750 | +$0 | 10:07 check: no Fed decision or intraday event. Nasdaq ~-3.3%, VIX ~31, NVDA ~-8 |
 | 2026-11-24 | normal | x1.00 | on | none (5 VWAP crosses) | +$0 | +$0 | +$0 | 10:07 check: no Fed decision or intraday event. Nasdaq opens lower, NVDA ~-5% an |

@@ -1,5 +1,5 @@
 # Plan forward test: v4p = BOLD pre-class: 1 trade/day 09:45 NY (15:45 Berlin) with the morning move, risk min($1,500, room-150), target = rest of the +$3,000, Top One 50K rules (paper, no money)
-Updated 2026-12-02 00:20 UTC. Started 2026-11-16.
+Updated 2026-12-02 17:00 UTC. Started 2026-11-16.
 
 Finished attempts: 0 | passed 0 | breached 0 | timed out 0
 Current attempt #1 (since 2026-11-16): day 10/21, profit $-1,765, max-loss line $48,000

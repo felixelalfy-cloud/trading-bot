@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-02 00:20",
+ "updated_utc": "2026-12-02 17:00",
  "first": "2026-11-16",
  "days": 10,
  "days_with_call": 10,
@@ -21,8 +21,8 @@
   }
  },
  "trend_a_last_60d": {
-  "trades": 23,
-  "total_R": -2.35
+  "trades": 22,
+  "total_R": -1.35
  },
  "rows": [
   {
@@ -158,7 +158,7 @@
    "plan_on": true,
    "reason": "10:07 check: no Fed decision or intraday decision. QQQ +0.8%, NVDA +3.6%, SMH +2%, VIX ~20 (down 8%). ISM 10:00 out. Huang closed-door House interview = headlines, not a decision. X 1.05.",
    "signal": "none",
-   "note": "3 VWAP crosses",
+   "note": "move +0.08% too small / wrong side of VWAP",
    "base_usd": 0,
    "agent_usd": 0,
    "effect_usd": 0,
