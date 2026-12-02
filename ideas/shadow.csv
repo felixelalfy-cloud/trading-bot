@@ -114,3 +114,4 @@ date,time_ny,symbol,side,entry,stop,target,tag,why_skipped
 2026-12-02,09:52,MDB,sell,285.8,,,newsreact,earnings -15%; in mover list (scans 9:55) - left to mover rule
 2026-12-02,09:52,GTLB,buy,53.8,,,newsreact,earnings +13% but fading under VWAP from 58.35 open; in mover list
 2026-12-02,09:52,CRDO,sell,111.6,,,newsreact,margin guide miss but back above VWAP (110.6) - not holding its side
+2026-12-02,11:52,NQ,,,,,orb,chop at VWAP inside OR; room_to_floor $891

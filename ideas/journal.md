@@ -479,3 +479,10 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - NQ: sell-stop 27,280 under OR low ~27,290, stop 27,400, tgt 27,040, $200 [orb] with the -0.7% gap; small because room_to_floor $891.
 - Context: QQQ -0.2% but back above VWAP, IWM +0.6%, AMD/MRVL bought; data near-live (yfinance 09:55).
 - PROBLEM: bot HALTED all day by a fake -$6,539 "loss". state/claude_daystart.json subtracts AMD ($6,539) as a carried-in position, but AMD was closed at 15:08 Tue (status was written before the close-out). Equity is flat ($95,975). NVDA idea + mover rule blocked today. Fix (needs Felix's OK, I did not touch bot code/state): set start_value from real broker positions at the first run (claude_bot.py ~line 562) and reset today's claude_daystart.json to 0.
+
+### 2026-12-02 11:52 NY
+- X ~1.0 (news 1.0: Huang public testimony on China chip diversion; NVDA -4% near day low, QQQ flat, NQ at VWAP). event_risk 0.35 down (testimony, jobs Fri). No event mode. No Felix ideas.
+- F sell market ~11.78, stop 12.01 (over VWAP 11.94), tgt 11.32 (2R), $300 [newsreact]: 700k-vehicle recall after CO deaths, -4.4%, under VWAP.
+- Hold NVDA short (filled 150.16 from 09:52 sell-stop, ~150.3 at 10:32), bot manages; tgt 143.4.
+- NQ: no new idea - chop at VWAP inside the range, room_to_floor only $891. 09:52 sell-stop 27,280 likely filled (low 27,239), now ~27,381 near its stop 27,400.
+- Context: Claude bot cron dead again since 10:32 (last scheduled run); this push re-triggers it. Data ~15 min delayed.

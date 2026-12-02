@@ -1,20 +1,20 @@
 {
  "date": "2026-12-02",
- "updated_utc": "2026-12-02 14:55",
- "X": 1.04,
- "X_data": 1.04,
- "S": -0.12,
+ "updated_utc": "2026-12-02 16:54",
+ "X": 1.02,
+ "X_data": 1.02,
+ "S": -0.06,
  "news_mult": 1.0,
- "news_note": "NVDA -3% after Huang House interview; public testimony today; QQQ bouncing off gap-down",
+ "news_note": "Huang public testimony on China chip diversion; QQQ flat, NVDA -4%",
  "event_risk": 0.35,
  "event_dir": "down",
- "event_note": "Huang public testimony today (China chip diversion), jobs Fri",
+ "event_note": "Huang testimony today, jobs Fri",
  "swing_mult": 0.65,
  "swing_inverse": false,
  "components": {
   "vxn_lvl": 0.6,
-  "semi_rel": -0.66,
-  "gap": -0.3
+  "semi_rel": -0.42,
+  "gap": -0.36
  },
  "meaning": "size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction"
 }
