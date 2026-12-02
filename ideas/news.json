@@ -1,7 +1,7 @@
 {
- "updated_utc": "2026-12-02 15:09",
- "hours": "09:09",
- "n": 92,
+ "updated_utc": "2026-12-02 15:32",
+ "hours": "09:32",
+ "n": 91,
  "news": [
   {
    "time_utc": "2026-12-02 14:32",
@@ -821,15 +821,6 @@
    "headline": "Alibaba Acquires Stake in Hubei Xingchen Technology",
    "source": "fiscal.ai",
    "url": "https://www.moomoo.com/news/post/1006403233/alibaba-meituan-and-others-acquire-stakes-in-xingchen-technology"
-  },
-  {
-   "time_utc": "2026-12-02 09:32",
-   "symbols": [
-    "BABA"
-   ],
-   "headline": "Alibaba Plans to Shift 2027 Nvidia Chip Budget to Domestic Alternatives",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/alibaba-tencent-bytedance-plan-to-shift-2027-nvidia-budgets-to-domestic-chip-options-ce7851dcdb80f626"
   }
  ]
 }
