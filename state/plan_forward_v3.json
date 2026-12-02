@@ -13,13 +13,14 @@
   "2026-11-23",
   "2026-11-24",
   "2026-11-25",
-  "2026-11-30"
+  "2026-11-30",
+  "2026-12-01"
  ],
  "attempts": [],
  "cur": {
   "no": 1,
   "start": "2026-11-09",
-  "days": 14,
+  "days": 15,
   "bal": 48170.69999999998,
   "hic": 50052.95,
   "floor": 48000,
@@ -47,7 +48,8 @@
    "2026-11-24 TREND11 skipped (chop filter: >4 VWAP crosses)",
    "2026-11-25 TREND-A skipped (chop filter: ER 0.25 < 0.36)",
    "2026-11-25 TREND11 SHORT skipped (stop 185 pts too wide for size rule)",
-   "2026-11-30 TREND11 LONG skipped (stop 200 pts too wide for size rule)"
+   "2026-11-30 TREND11 LONG skipped (stop 200 pts too wide for size rule)",
+   "2026-12-01 TREND11 LONG skipped (stop 194 pts too wide for size rule)"
   ]
  }
 }

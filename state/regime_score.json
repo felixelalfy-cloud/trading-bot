@@ -1,8 +1,8 @@
 {
- "updated_utc": "2026-12-01 00:23",
+ "updated_utc": "2026-12-02 00:20",
  "first": "2026-11-16",
- "days": 9,
- "days_with_call": 9,
+ "days": 10,
+ "days_with_call": 10,
  "days_agent_changed_result": 0,
  "baseline_usd": 0,
  "agent_usd": 0,
@@ -10,9 +10,9 @@
  "verdict": "too early (<20 days)",
  "claude_bot_by_mode": {
   "normal": {
-   "days": 8,
-   "usd": -175,
-   "avg": -22
+   "days": 9,
+   "usd": -98,
+   "avg": -11
   },
   "event": {
    "days": 1,
@@ -21,8 +21,8 @@
   }
  },
  "trend_a_last_60d": {
-  "trades": 22,
-  "total_R": -1.43
+  "trades": 23,
+  "total_R": -2.35
  },
  "rows": [
   {
@@ -144,12 +144,26 @@
    "plan_on": true,
    "reason": "10:07 check: no Fed decision or intraday event. QQQ ~+0.5%, chips SMH +1.5% (Meta capex view), NVDA ~-1.5%, VIX ~23 (down from 27). X 0.58 already sets size.",
    "signal": "none",
-   "note": "5 VWAP crosses",
+   "note": "3 VWAP crosses",
    "base_usd": 0,
    "agent_usd": 0,
    "effect_usd": 0,
    "day_mode": "normal",
    "claude_bot_usd": 0.0
+  },
+  {
+   "day": "2026-12-01",
+   "mode": "normal",
+   "size": 1.0,
+   "plan_on": true,
+   "reason": "10:07 check: no Fed decision or intraday decision. QQQ +0.8%, NVDA +3.6%, SMH +2%, VIX ~20 (down 8%). ISM 10:00 out. Huang closed-door House interview = headlines, not a decision. X 1.05.",
+   "signal": "none",
+   "note": "3 VWAP crosses",
+   "base_usd": 0,
+   "agent_usd": 0,
+   "effect_usd": 0,
+   "day_mode": "normal",
+   "claude_bot_usd": 77.49
   }
  ]
 }
