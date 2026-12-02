@@ -1,8 +1,152 @@
 {
- "updated_utc": "2026-12-02 15:32",
- "hours": "09:32",
- "n": 91,
+ "updated_utc": "2026-12-02 16:55",
+ "hours": "10:55",
+ "n": 107,
  "news": [
+  {
+   "time_utc": "2026-12-02 16:02",
+   "symbols": [
+    "AMZN"
+   ],
+   "headline": "Amazon Unveils Trainium3SR AI Inference Chip",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/stock/AMZN-US/news?chain_id=Name1K9-3FXPhg.1lfsf00&global_content=%7B%22promote_id%22%3A13764,%22sub_promote_id%22%3A57,%22f%22%3A%22www.moomoo.com%2Fhant%2Fstock%2F01081-HK%2Fcompany%22%7D"
+  },
+  {
+   "time_utc": "2026-12-02 16:02",
+   "symbols": [
+    "BA"
+   ],
+   "headline": "Boeing Successfully Conducts MQ-28 Air-to-Ground Weapon Test",
+   "source": "fiscal.ai",
+   "url": "https://www.newswire.ca/news-releases/autonomous-aircraft-and-undersea-drones-lead-a-busy-week-in-defense-833075628.html"
+  },
+  {
+   "time_utc": "2026-12-02 16:02",
+   "symbols": [
+    "DELL"
+   ],
+   "headline": "Dell Technologies Named Among Top 10 Patent Holders in IFI S&P 100 Index",
+   "source": "fiscal.ai",
+   "url": "https://www.prnewswire.com/news-releases/ifi-ranks-sp-100-companies-by-global-patent-holdings-302954716.html"
+  },
+  {
+   "time_utc": "2026-12-02 16:02",
+   "symbols": [
+    "DIS"
+   ],
+   "headline": "Disney Advertising Secures Ethos as Title Sponsor for Citrus Bowl",
+   "source": "fiscal.ai",
+   "url": "https://www.globenewswire.com/news-release/2026/12/02/3413978/0/en/ethos-named-title-sponsor-of-the-citrus-bowl.html"
+  },
+  {
+   "time_utc": "2026-12-02 16:02",
+   "symbols": [
+    "MCD"
+   ],
+   "headline": "Tigress Financial Adjusts McDonald's Price Target",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/tigress-financial-cuts-mcdonald-s-price-target-to-360-from-390-maintains-buy-rating-ce7851dcdf8ef221"
+  },
+  {
+   "time_utc": "2026-12-02 16:02",
+   "symbols": [
+    "MA"
+   ],
+   "headline": "HSBC India Launches Apple Pay for Mastercard Credit Cards",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/hsbc-india-launches-apple-pay-for-visa-and-mastercard-credit-cards-ce7851dcdf8ef527"
+  },
+  {
+   "time_utc": "2026-12-02 16:02",
+   "symbols": [
+    "MS"
+   ],
+   "headline": "Morgan Stanley Adjusts Box, Inc. Price Target",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/morgan-stanley-adjusts-box-price-target-to-49-from-36-maintains-equal-weight-rating-ce7851dcdc8cf22c"
+  },
+  {
+   "time_utc": "2026-12-02 16:02",
+   "symbols": [
+    "MRNA"
+   ],
+   "headline": "Moderna CEO St\u00e9phane Bancel Discusses Strategic Outlook and mRNA Innovation",
+   "source": "fiscal.ai",
+   "url": "https://www.prnewswire.com/news-releases/t-rowe-price-explores-what-investors-can-learn-from-moderna-ceos-long-term-bet-on-mrna-and-the-next-frontier-in-cancer-treatment-302954837.html"
+  },
+  {
+   "time_utc": "2026-12-02 16:02",
+   "symbols": [
+    "TSLA"
+   ],
+   "headline": "SpaceX-Tesla Joint Venture Delays Chipmaking Equipment Delivery",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/spacex-tesla-jv-delays-delivery-of-chipmaking-machine-from-asml-to-2027-ce7851dcdf8cf325"
+  },
+  {
+   "time_utc": "2026-12-02 16:02",
+   "symbols": [
+    "PLTR"
+   ],
+   "headline": "Palantir Commits \u00a31.34 Million to Apprenticeship Levy Funding in England",
+   "source": "fiscal.ai",
+   "url": "https://www.businesswire.com/newsroom/subject/funding"
+  },
+  {
+   "time_utc": "2026-12-02 16:01",
+   "symbols": [
+    "AMD"
+   ],
+   "headline": "AMD CTO Discusses Supply Chain and 2027 Outlook",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/news/post/1006439638/memory-shortage-to-persist-until-2030-amd-says-it-has"
+  },
+  {
+   "time_utc": "2026-12-02 16:01",
+   "symbols": [
+    "LLY"
+   ],
+   "headline": "FDA Approves Illumina's TruSight Oncology Comprehensive Kit for Retevmo",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/illumina-gets-fda-approval-of-kit-for-eli-lilly-treatment-ce7851dcde89f520"
+  },
+  {
+   "time_utc": "2026-12-02 16:01",
+   "symbols": [
+    "MSFT"
+   ],
+   "headline": "Lunit Showcases FMS Integration with Microsoft Dragon Copilot",
+   "source": "fiscal.ai",
+   "url": "https://www.prnewswire.com/news-releases/lunit-fms-now-available-in-the-microsoft-marketplace-302955168.html"
+  },
+  {
+   "time_utc": "2026-12-02 16:01",
+   "symbols": [
+    "QCOM"
+   ],
+   "headline": "Qualcomm CDR (CAD Hedged) Declares Ex-Dividend Date",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/news/post/1006342336/qualcomm-cdr-cad-hedged-to-go-ex-dividend-on-december"
+  },
+  {
+   "time_utc": "2026-12-02 16:01",
+   "symbols": [
+    "UNH"
+   ],
+   "headline": "United Health Foundation Announces $500,000 Contribution to Georgia Healthcare Workforce Initiatives",
+   "source": "fiscal.ai",
+   "url": "https://middlegeorgiaceo.com/news/2026/12/unitedhealth-group-expands-commitment-continue-build-georgias-healthcare-workforce/"
+  },
+  {
+   "time_utc": "2026-12-02 15:32",
+   "symbols": [
+    "ASML"
+   ],
+   "headline": "SpaceX-Tesla Joint Venture Delays ASML Chipmaking Machine Delivery",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/spacex-tesla-jv-delays-delivery-of-chipmaking-machine-from-asml-to-2027-ce7851dcdf8cf325"
+  },
   {
    "time_utc": "2026-12-02 14:32",
    "symbols": [

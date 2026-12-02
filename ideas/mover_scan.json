@@ -1,43 +1,6 @@
 {
- "updated_ny": "2026-12-02 10:09",
- "slot": "09:55",
+ "updated_ny": "2026-12-02 11:55",
+ "slot": "11:55",
  "live": false,
- "ideas": [
-  {
-   "id": "mvmdb",
-   "symbol": "MDB",
-   "side": "sell",
-   "entry_type": "market",
-   "stop": 291.1,
-   "target": 271.9,
-   "risk_usd": 383.69688,
-   "auto": true,
-   "valid_until": "15:15",
-   "reason": "[mover] -15.3% rvol 20.3x, below VWAP 287.3 | news: Analysts Adjust Price Targets for MongoDB Following Q3 Earnings"
-  },
-  {
-   "id": "mvmrna",
-   "symbol": "MRNA",
-   "side": "buy",
-   "entry_type": "market",
-   "stop": 246.14,
-   "target": 281.62,
-   "risk_usd": 383.69688,
-   "auto": true,
-   "valid_until": "15:15",
-   "reason": "[mover] +8.1% rvol 2.6x, above VWAP 249.23 | news: Moderna's Combination Vaccine for COVID-19 and Influenza Administered for the First Time"
-  },
-  {
-   "id": "mvclsk",
-   "symbol": "CLSK",
-   "side": "buy",
-   "entry_type": "market",
-   "stop": 5.37,
-   "target": 6.45,
-   "risk_usd": 383.69688,
-   "auto": true,
-   "valid_until": "15:15",
-   "reason": "[mover] +6.3% rvol 2.5x, above VWAP 5.51 | no headline found"
-  }
- ]
+ "ideas": []
 }
