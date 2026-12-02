@@ -34,3 +34,4 @@ day,symbol,id,side,qty,entry,stop0,target,exit,exit_type,t_in,t_out,pnl,risk,R,p
 20261124,MU,mu1152,short,5.0,626.73,655.0,560.0,625.44,close,11:57,15:40,6.45,141.35,0.05,2.36,"[newsreact] Micron dives with AI-chip selloff, below VWAP"
 20261124,NVDA,nvda1152,short,12.0,150.96,155.0,141.5,152.67,close,11:57,15:40,-20.53,48.49,-0.42,2.34,"[event] Huang return fails to calm, NVDA -8%, below VWAP"
 20261125,TQQQ,plana,short,23.0,40.28,41.01,38.54,41.03,stop,10:30,10:36,-17.36,16.9,-1.03,2.36,"rule TREND-A: move -1.07%, below VWAP, 2 crosses"
+20261201,AMD,amd1152,long,14.0,461.55,441.6,503.5,467.02,close,11:56,15:35,76.65,279.23,0.27,2.1,"[newsreact] Waymo self-driving deal, chips lead, at highs"
