@@ -1,30 +1,30 @@
 {
- "updated_ny": "2026-12-02 07:44",
- "market_open": false,
- "halted_today": false,
+ "updated_ny": "2026-12-02 09:56",
+ "market_open": true,
+ "halted_today": true,
  "kill_switch": false,
- "equity": 95928.98,
- "claude_pnl_today": 0.0,
- "claude_pnl_total": -873.42,
- "swing_pnl_total": -3197.6,
+ "equity": 95973.79,
+ "claude_pnl_today": -6539.12,
+ "claude_pnl_total": -7412.54,
+ "swing_pnl_total": 3386.33,
  "claude_positions": [],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 504.0,
-   "value": 46065.6,
-   "pnl": -102.910248
+   "value": 46065.5496,
+   "pnl": -102.960648
   },
   {
    "symbol": "SPY",
    "qty": 28.0,
-   "value": 20708.1756,
-   "pnl": 3.275608
+   "value": 20753.04,
+   "pnl": 48.140008
   }
  ],
  "claude_open_orders": [],
  "this_run": [],
- "risk_x": 0.75,
+ "risk_x": 1.04,
  "regime": {
   "mode": "normal",
   "size_mult": 1.0,
@@ -33,10 +33,10 @@
   "reason": "no regime file for today -> normal day",
   "halted_by_regime": false
  },
- "losers_today": null,
+ "losers_today": 0,
  "goal_10d": {
   "block_days": 10,
-  "pnl": 456.15,
+  "pnl": -6457.36,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
