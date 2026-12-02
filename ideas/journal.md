@@ -486,3 +486,11 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - Hold NVDA short (filled 150.16 from 09:52 sell-stop, ~150.3 at 10:32), bot manages; tgt 143.4.
 - NQ: no new idea - chop at VWAP inside the range, room_to_floor only $891. 09:52 sell-stop 27,280 likely filled (low 27,239), now ~27,381 near its stop 27,400.
 - Context: Claude bot cron dead again since 10:32 (last scheduled run); this push re-triggers it. Data ~15 min delayed.
+
+### 2026-12-02 14:52 NY
+- X 1.08 (bot floor 0.75; news 1.0: Huang testimony done, NVDA -2% off its 149.2 low, QQQ +0.1%, Dow up, Buffett died at 96). event_risk 0.25 down (jobs Fri, more China-diversion probe headlines possible). No event mode. No Felix ideas.
+- No new stock trade: 14:52 too late with ~15 min delayed data; no fresh news mover.
+- Open: NVDA short 150.16 (~152.76, -$237, stop 153.6), F short 11.78 (~11.635, +$197). Bot flattens 15:35.
+- NQ: no idea (< 25 min to 15:15). 09:52 sell-stop 27,280 filled (low 27,239) then NQ rallied to ~27,480 -> stop 27,400 likely hit, ~-$200; room_to_floor ~$691.
+- Alerts: no new ones (no fresh movers). Scheduled bot runs dead after 11:55 again; dispatched Claude bot 14:54 by hand (ran OK; chained swing run in progress).
+- DAY SUMMARY: Claude bot ~-$39 open (NVDA -237, F +197), total ~-$913 vs swing ~-$3,186. Alerts 3/4 (MDB, GTLB, F right; NVDA wrong); running 60/125. goal_10d +$42 vs +$2,500 (BEHIND, no size-up). Tue event_risk 0.25 down: about right (NQ -0.3%, NVDA hit, but dip bought). NQ CLAUDE eval day 8: ORB short likely stopped ~-$200. Lesson: NVDA news short after a big gap-down got squeezed back toward the stop.
