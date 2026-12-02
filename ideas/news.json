@@ -1,700 +1,322 @@
 {
- "updated_utc": "2026-12-01 20:08",
- "hours": "14:08",
- "n": 77,
+ "updated_utc": "2026-12-02 12:30",
+ "hours": "06:30",
+ "n": 35,
  "news": [
   {
-   "time_utc": "2026-12-01 20:02",
+   "time_utc": "2026-12-02 11:32",
    "symbols": [
-    "MS"
+    "AMGN"
    ],
-   "headline": "Morgan Stanley Adjusts Price Target on Dyne Therapeutics",
+   "headline": "Wells Fargo Upgrades Amgen to Overweight",
    "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/morgan-stanley-adjusts-price-target-on-dyne-therapeutics-to-40-from-36-maintains-overweight-ratin-ce7851dfdd80f72c"
+   "url": "https://www.marketscreener.com/news/wells-fargo-upgrades-amgen-to-overweight-from-equalweight-price-target-is-550-ce7851dcda8ff622"
   },
   {
-   "time_utc": "2026-12-01 20:02",
+   "time_utc": "2026-12-02 11:32",
    "symbols": [
-    "SCHW"
+    "CSCO"
    ],
-   "headline": "Charles Schwab Foundation and Boys & Girls Clubs of America Extend Partnership",
+   "headline": "Thales Alenia Space and Cisco Announce Orbit AI Partnership",
    "source": "fiscal.ai",
-   "url": "https://ceo.ca/newsroom?id=eff033666ddd"
+   "url": "https://www.fidelity.com/news/article/technology/202612020400PR_NEWS_USPR_____CN10402"
   },
   {
-   "time_utc": "2026-12-01 20:01",
-   "symbols": [
-    "AMZN"
-   ],
-   "headline": "OptiSigns Collaborates with Amazon for New Signage Display",
-   "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/optisigns-and-amazon-signage-announce-hardware-and-software-partnership-302954333.html"
-  },
-  {
-   "time_utc": "2026-12-01 20:01",
-   "symbols": [
-    "NFLX"
-   ],
-   "headline": "Pakistan Telecommunication Authority Requests Netflix to Block Indian Content",
-   "source": "fiscal.ai",
-   "url": "https://www.newswire.lk/category/international/"
-  },
-  {
-   "time_utc": "2026-12-01 20:01",
+   "time_utc": "2026-12-02 11:32",
    "symbols": [
     "MRVL"
    ],
-   "headline": "Marvell Technology Scheduled to Report Quarterly Earnings",
+   "headline": "Summit Insights Downgrades Marvell Technology to Hold",
    "source": "fiscal.ai",
-   "url": "https://www.barchart.com/story/news/9072911/u-s-futures-climb-as-ai-rebound-continues-jolts-report-and-marvell-earnings-on-tap"
+   "url": "https://www.marketscreener.com/news/summit-insights-downgrades-marvell-technology-to-hold-from-buy-ce7851dcda8af32d"
   },
   {
-   "time_utc": "2026-12-01 20:01",
-   "symbols": [
-    "MRK"
-   ],
-   "headline": "Merck Announces Continued Support for (RED) and $1.5 Million Contribution to Community Health",
-   "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/red-marks-20-years-in-the-fight-against-aids-on-world-aids-day-the-end-starts-now-302954257.html"
-  },
-  {
-   "time_utc": "2026-12-01 20:01",
-   "symbols": [
-    "MU"
-   ],
-   "headline": "Micron CEO Provides Market Outlook and Updates on Long-Term Supply Agreements",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/micron-ceo-still-sees-memory-crunch-lasting-through-2028-ce7851dfd18af527"
-  },
-  {
-   "time_utc": "2026-12-01 20:01",
-   "symbols": [
-    "JPM"
-   ],
-   "headline": "J.P. Morgan Asset Management Launches AI-Powered 'Insights IQ' Tool",
-   "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/jp-morgan-asset-management-debuts-insights-iq-an-ai-powered-tool-for-financial-advisors-302953537.html"
-  },
-  {
-   "time_utc": "2026-12-01 19:03",
-   "symbols": [
-    "PYPL"
-   ],
-   "headline": "Guggenheim Initiates Coverage of PayPal with Hold Rating",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/stock/PYPL-US?chain_id=Name1K9-3FXPhg.1lgtro0&global_content=%7B%22promote_id%22%3A13764%2C%22sub_promote_id%22%3A59%2C%22f%22%3A%22www.moomoo.com%2Foptions%2FFAZ261120P40000-US%22%7D"
-  },
-  {
-   "time_utc": "2026-12-01 19:02",
-   "symbols": [
-    "BA"
-   ],
-   "headline": "FedEx Agrees to Acquire 16 Boeing 777 Freighters",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/fedex-agrees-to-acquire-16-boeing-777-freighters-ce7851dfde8cf626"
-  },
-  {
-   "time_utc": "2026-12-01 19:02",
-   "symbols": [
-    "ADBE"
-   ],
-   "headline": "Adobe Data Shows Strong Cyber Monday Spending Exceeding Expectations",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/strong-cyber-monday-spending-drives-cyber-week-sales-beyond-expectations-adobe-data-show-ce7851dfd18af726"
-  },
-  {
-   "time_utc": "2026-12-01 19:02",
-   "symbols": [
-    "NKE"
-   ],
-   "headline": "Nike to Open Expanded Store at Desert Hills Premium Outlets",
-   "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/simon-announces-expansion-of-desert-hills-premium-outlets-unifying-californias-iconic-collection-of-luxury-outlet-stores-302954178.html"
-  },
-  {
-   "time_utc": "2026-12-01 19:02",
+   "time_utc": "2026-12-02 11:32",
    "symbols": [
     "META"
    ],
-   "headline": "Meta Announces Upcoming Launch of Social Event App 'IRL'",
+   "headline": "India Sets December 31 Deadline for WhatsApp SIM-Binding Compliance",
    "source": "fiscal.ai",
-   "url": "https://newsfilter.io/articles/metas-next-social-app-irl-is-designed-to-get-people-offline-ba3a0a97f49c59fab29253d8973cf780"
+   "url": "https://www.marketscreener.com/news/india-gives-whatsapp-dec-31-deadline-to-comply-with-sim-binding-rules-ce7851dcdd89f525"
   },
   {
-   "time_utc": "2026-12-01 19:02",
-   "symbols": [
-    "META"
-   ],
-   "headline": "Meta and Mercedes-Benz Announce Strategic Partnership for AI Glasses Integration",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/stock/META-US?chain_id=Name1K9-3FXPhg.1lgtro0&global_content=%7B%22promote_id%22%3A13764%2C%22sub_promote_id%22%3A107%2C%22f%22%3A%22www.moomoo.com%2Fetfs%2FNVDY-US%2Fcommunity%22%7D"
-  },
-  {
-   "time_utc": "2026-12-01 19:02",
-   "symbols": [
-    "MA"
-   ],
-   "headline": "Mastercard and Visa Face New UK Financial Reporting Requirements",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/mastercard-visa-face-new-uk-financial-reporting-rules-on-card-operations-ce7851dfde81fe20"
-  },
-  {
-   "time_utc": "2026-12-01 19:02",
-   "symbols": [
-    "MA"
-   ],
-   "headline": "Mastercard Announces Collaboration to Enable AI-Led Commerce in Thailand",
-   "source": "fiscal.ai",
-   "url": "https://www.pymnts.com/partnerships/2026/mastercard-gives-bank-accounts-a-bigger-role-in-ai-shopping/"
-  },
-  {
-   "time_utc": "2026-12-01 19:02",
-   "symbols": [
-    "T"
-   ],
-   "headline": "RBC Capital Markets Issues Positive Outlook on TELUS's Medium-Term Growth",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/telus-future-looks-friendlier-medium-term-growth-outlook-appears-positive-rbc-says-ce7851dfde8cf221"
-  },
-  {
-   "time_utc": "2026-12-01 19:02",
-   "symbols": [
-    "SNOW"
-   ],
-   "headline": "Concurrence Launches Data and AI Platform on Snowflake Marketplace",
-   "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/concurrence-launches-data-and-ai-platform-on-snowflake-marketplace-to-turn-healthcare-data-into-better-patient-outcomes-302954202.html"
-  },
-  {
-   "time_utc": "2026-12-01 19:02",
-   "symbols": [
-    "SNOW"
-   ],
-   "headline": "Resemble AI Launches Real-Time Audio Deepfake Detection on Snowflake AI Data Cloud",
-   "source": "fiscal.ai",
-   "url": "https://www.einpresswire.com/article/959953541/resemble-ai-launches-real-time-audio-deepfake-detection-on-snowflake-ai-data-cloud"
-  },
-  {
-   "time_utc": "2026-12-01 19:02",
-   "symbols": [
-    "SBUX"
-   ],
-   "headline": "Tigress Financial Raises Price Target on Starbucks to $127",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/tigress-financial-raisess-price-target-on-starbucks-to-127-from-122-maintains-buy-rating-ce7851dfde81f225"
-  },
-  {
-   "time_utc": "2026-12-01 19:02",
-   "symbols": [
-    "TTD"
-   ],
-   "headline": "The Trade Desk Launches Open Measurement Tool",
-   "source": "fiscal.ai",
-   "url": "https://www.barchart.com/press-releases/9077833/the-trade-desk-launches-open-measurement-offering-free-independent-measurement-for-every-ad-impression"
-  },
-  {
-   "time_utc": "2026-12-01 19:02",
-   "symbols": [
-    "XOM"
-   ],
-   "headline": "ExxonMobil Seeking Expansion Deal With Iraq",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/exxonmobil-seeking-expansion-deal-with-iraq-ce7851dfd18bff21"
-  },
-  {
-   "time_utc": "2026-12-01 19:01",
-   "symbols": [
-    "DE"
-   ],
-   "headline": "John Deere Foundation Increases Community Commitment by $100 Million",
-   "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/john-deere-foundation-adds-100-million-expanding-10-year-community-commitment-to-300-million-302954334.html"
-  },
-  {
-   "time_utc": "2026-12-01 19:01",
-   "symbols": [
-    "CVS"
-   ],
-   "headline": "CVS Pharmacy to Acquire Prescription Files from 35 Bashas' Locations in Arizona",
-   "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/bashas-and-cvs-pharmacy-announce-prescription-transfer-agreement-to-support-continued-care-for-arizona-patients-302953252.html"
-  },
-  {
-   "time_utc": "2026-12-01 19:01",
-   "symbols": [
-    "CMCSA"
-   ],
-   "headline": "Comcast Business Releases Small Business Readiness Report on Holiday Risks",
-   "source": "fiscal.ai",
-   "url": "https://www.businesswire.com/newsroom/industry/technology/telecommunications"
-  },
-  {
-   "time_utc": "2026-12-01 19:01",
-   "symbols": [
-    "AMD"
-   ],
-   "headline": "Waymo Selects AMD Chips to Power Autonomous Ride-Hailing Fleet",
-   "source": "fiscal.ai",
-   "url": "https://www.morningstar.com/news/dow-jones/202612016199/waymo-picks-amd-chips-to-power-autonomous-ride-hailing-fleet"
-  },
-  {
-   "time_utc": "2026-12-01 19:01",
-   "symbols": [
-    "AAPL"
-   ],
-   "headline": "Apple Launches (RED) Donation Campaign for World AIDS Day",
-   "source": "fiscal.ai",
-   "url": "https://www.morningstar.com/news/pr-newswire/20261201dc09380/red-marks-20-years-in-the-fight-against-aids-on-world-aids-day-the-end-starts-now"
-  },
-  {
-   "time_utc": "2026-12-01 19:01",
-   "symbols": [
-    "AMZN"
-   ],
-   "headline": "Amazon Unveils New AI-Powered Bugfinder Service",
-   "source": "fiscal.ai",
-   "url": "https://www.manilatimes.net/2026/12/02/business/foreign-business/amazon-unveils-software-bugfinder-service/2481430"
-  },
-  {
-   "time_utc": "2026-12-01 19:01",
-   "symbols": [
-    "GD"
-   ],
-   "headline": "Gulfstream Updates Certification Timeline for G400 and G300 Aircraft",
-   "source": "fiscal.ai",
-   "url": "https://avi-go.com/news/articles/f700cdf8fb23bddfc654dbed1372d786"
-  },
-  {
-   "time_utc": "2026-12-01 19:01",
-   "symbols": [
-    "GS"
-   ],
-   "headline": "CIRO Sanctions Goldman Sachs Canada Inc.",
-   "source": "fiscal.ai",
-   "url": "https://www.newswire.ca/news-releases/decision-notice-ciro-sanctions-goldman-sachs-canada-inc--866108247.html"
-  },
-  {
-   "time_utc": "2026-12-01 19:01",
-   "symbols": [
-    "SPOT"
-   ],
-   "headline": "Spotify to Open First Permanent 'Casa Spotify' in the United States in Miami",
-   "source": "fiscal.ai",
-   "url": "https://www.negociosmagazine.com/spotify-abrira-en-miami-su-primera-casa-permanente-en-estados-unidos-y-apuesta-por-la-industria-musical-latina/"
-  },
-  {
-   "time_utc": "2026-12-01 19:01",
-   "symbols": [
-    "TGT"
-   ],
-   "headline": "Nixie Beverage Company to Launch in Target Stores",
-   "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/nixie-beverage-company-announces-national-target-launch-and-four-new-distribution-partners-302953079.html"
-  },
-  {
-   "time_utc": "2026-12-01 19:01",
-   "symbols": [
-    "PG"
-   ],
-   "headline": "P&G Launches 'Downy Balance' Fabric Softener Line in Mexico",
-   "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/mx/comunicados-de-prensa/como-tener-la-ropa-perfumada-en-las-fiestas-conoce-downy-balance-y-su-experiencia-de-floreria-302953053.html"
-  },
-  {
-   "time_utc": "2026-12-01 16:02",
-   "symbols": [
-    "DELL"
-   ],
-   "headline": "Analyst Price Target Adjustments for Dell Technologies",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/stock/DELL-US?chain_id=Name1K9-3FXPhg.1lgta5g&global_content=%7B%22promote_id%22%3A13764%2C%22sub_promote_id%22%3A57%2C%22f%22%3A%22www.moomoo.com%2Fstock%2FLI-US%2Fcommunity%22%7D"
-  },
-  {
-   "time_utc": "2026-12-01 16:02",
-   "symbols": [
-    "FDX"
-   ],
-   "headline": "FedEx Agrees to Acquire 16 Boeing 777 Freighters",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/fedex-agrees-to-acquire-16-boeing-777-freighters-ce7851dfde8cf626"
-  },
-  {
-   "time_utc": "2026-12-01 16:02",
-   "symbols": [
-    "MS"
-   ],
-   "headline": "Morgan Stanley Downgrades Zillow Group to Underweight",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/morgan-stanley-downgrades-zillow-to-underweight-from-equalweight-adjusts-price-target-to-26-from--ce7851dfdf8ef72d"
-  },
-  {
-   "time_utc": "2026-12-01 16:02",
-   "symbols": [
-    "MSFT"
-   ],
-   "headline": "Expensify Launches Direct Integration with Microsoft Dynamics 365 Business Central",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/stock/MSFT-US?chain_id=Name1K9-3FXPhg.1lgrhtg&global_content=%7B%22promote_id%22%3A13764%2C%22sub_promote_id%22%3A107%2C%22f%22%3A%22www.moomoo.com%2Fetfs%2FSMCZ-US%22%7D"
-  },
-  {
-   "time_utc": "2026-12-01 16:02",
-   "symbols": [
-    "TSLA"
-   ],
-   "headline": "Tesla November 2026 Vehicle Registrations Show Mixed Results in Europe",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/tesla-november-registrations-increase-in-france-sweden-denmark-fall-in-norway-ce7851dfda8df221"
-  },
-  {
-   "time_utc": "2026-12-01 16:01",
-   "symbols": [
-    "CRM"
-   ],
-   "headline": "Salesforce Launches Missionforce Foundry Platform for Government AI",
-   "source": "fiscal.ai",
-   "url": "https://finviz.com/news/428549/salesforce-launches-missionforce-foundry-for-government-ai-development-and-expands-nvidia-collaboration"
-  },
-  {
-   "time_utc": "2026-12-01 16:01",
-   "symbols": [
-    "C"
-   ],
-   "headline": "Citi Structures Senior Secured Warehouse Facility for Stratos Aircraft Leasing Joint Venture",
-   "source": "fiscal.ai",
-   "url": "https://www.newswire.ca/news-releases/whitehorse-capital-and-stratos-announce-aircraft-leasing-venture-846051229.html"
-  },
-  {
-   "time_utc": "2026-12-01 16:01",
-   "symbols": [
-    "BAC"
-   ],
-   "headline": "Bank of America Announces $15 Million Commitment to (RED)",
-   "source": "fiscal.ai",
-   "url": "https://investingnews.com/bank-of-america-announces-15-million-commitment-to-bringing-total-partnership-to-50-million/"
-  },
-  {
-   "time_utc": "2026-12-01 16:01",
-   "symbols": [
-    "AXP"
-   ],
-   "headline": "American Express Reaches $12 Million Settlement in TCPA Class Action Lawsuit",
-   "source": "fiscal.ai",
-   "url": "https://www.classaction.org/news/american-express-settlement-12m-deal-ends-class-action-lawsuit-over-alleged-prerecorded-phone-calls"
-  },
-  {
-   "time_utc": "2026-12-01 16:01",
-   "symbols": [
-    "ABBV"
-   ],
-   "headline": "AbbVie Announces Positive Phase 2 Results for Bretisilocin in Major Depressive Disorder",
-   "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/abbvie-plans-to-advance-bretisilocin-to-phase-3-development-in-major-depressive-disorder-following-results-from-phase-2-study-302953408.html"
-  },
-  {
-   "time_utc": "2026-12-01 16:01",
-   "symbols": [
-    "LRCX"
-   ],
-   "headline": "Bernstein Maintains Buy Rating for Lam Research",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/hans/news/post/1006271267/bernstein-maintains-lam-research-lrcxus-with-buy-rating-maintains-target"
-  },
-  {
-   "time_utc": "2026-12-01 16:01",
-   "symbols": [
-    "LLY"
-   ],
-   "headline": "Lilly's Foundayo\u00ae Approved in Canada for Weight Loss",
-   "source": "fiscal.ai",
-   "url": "https://www.newswire.ca/news-releases/lilly-s-foundayo-r-orforglipron-approved-as-canada-s-first-and-only-once-daily-glp-1-pill-for-weight-loss-819355194.html"
-  },
-  {
-   "time_utc": "2026-12-01 16:01",
-   "symbols": [
-    "INTC"
-   ],
-   "headline": "GIGAIPC Launches New Industrial Computing Solutions Powered by Intel Core Ultra Series 3",
-   "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/gigaipc-introduces-new-industrial-computing-products-powered-by-intel-core-ultra-series-3-processors-302953906.html"
-  },
-  {
-   "time_utc": "2026-12-01 16:01",
-   "symbols": [
-    "PLTR"
-   ],
-   "headline": "Palantir Signs Five-Year Enterprise Partnership with Italy's FIS",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/palantir-expands-european-footprint-with-five-year-deal-at-italy-s-fis-ce7851dfde8cf420"
-  },
-  {
-   "time_utc": "2026-12-01 16:01",
-   "symbols": [
-    "PG"
-   ],
-   "headline": "Old Spice Launches 'Smell Like a Legend' Campaign in Canada",
-   "source": "fiscal.ai",
-   "url": "https://www.newswire.ca/news-releases/old-spice-brings-the-best-smell-in-the-nhl-to-hockey-fans-across-canada-860872695.html"
-  },
-  {
-   "time_utc": "2026-12-01 16:01",
-   "symbols": [
-    "WMT"
-   ],
-   "headline": "Walmart Canada Launches Holiday Fundraising Campaign for Children's Miracle Network",
-   "source": "fiscal.ai",
-   "url": "https://www.globenewswire.com/news-release/2026/12/01/3413114/0/en/walmart-canada-launches-annual-spark-a-miracle-campaign-for-children-s-miracle-network.html"
-  },
-  {
-   "time_utc": "2026-12-01 14:32",
-   "symbols": [
-    "ENPH"
-   ],
-   "headline": "Enphase Energy Partners with Vistra to Expand Residential Battery Access in Texas",
-   "source": "fiscal.ai",
-   "url": "https://www.globenewswire.com/news-release/2026/12/01/3412827/20176/en/enphase-energy-and-vistra-partner-to-expand-whole-home-battery-access-in-texas.html"
-  },
-  {
-   "time_utc": "2026-12-01 14:32",
-   "symbols": [
-    "ESTC"
-   ],
-   "headline": "Elastic CTO Shay Banon Reports Sale of 400,000 Shares",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/news/post/1006251271/elastic-insider-sold-shares-worth-33430428-according-to-a-recent"
-  },
-  {
-   "time_utc": "2026-12-01 14:32",
-   "symbols": [
-    "LULU"
-   ],
-   "headline": "UBS Lowers Price Target on lululemon athletica inc.",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/ubs-cuts-price-target-on-lululemon-athletica-to-101-from-106-keeps-neutral-rating-ce7851dfdf8cf622"
-  },
-  {
-   "time_utc": "2026-12-01 14:32",
-   "symbols": [
-    "GS"
-   ],
-   "headline": "Goldman Sachs Announces $5 Dividend Per Share",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/stock/GS-US?chain_id=Name1K9-3FXPhg.1lgt6l0&global_content=%7B%22promote_id%22%3A13764%2C%22sub_promote_id%22%3A57%2C%22f%22%3A%22www.moomoo.com%2Fstock%2FWFC-US%2Fcommunity%22%7D"
-  },
-  {
-   "time_utc": "2026-12-01 14:32",
-   "symbols": [
-    "MDB"
-   ],
-   "headline": "MongoDB, Inc. Announces Participation in Upcoming Investor Conferences",
-   "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/business-technology-latest-news/computer-software-list/"
-  },
-  {
-   "time_utc": "2026-12-01 14:32",
+   "time_utc": "2026-12-02 11:32",
    "symbols": [
     "GILD"
    ],
-   "headline": "Gilead Sciences Obtains US FDA Priority Review for Biktarvy Applications in Infants and Children with HIV",
+   "headline": "Wells Fargo Downgrades Gilead Sciences to Equalweight",
    "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/gilead-sciences-obtains-us-fda-priority-review-for-biktarvy-applications-in-infants-children-with-h-ce7851dfdf8cff25"
+   "url": "https://www.marketscreener.com/news/wells-fargo-downgrades-gilead-sciences-to-equalweight-from-overweight-price-target-is-190-ce7851dcdd88f720"
   },
   {
-   "time_utc": "2026-12-01 14:32",
+   "time_utc": "2026-12-02 11:32",
    "symbols": [
-    "W"
+    "NVDA"
    ],
-   "headline": "Stifel Maintains Wayfair Hold Rating, Lowers Price Target",
+   "headline": "NVIDIA Officials Subpoenaed by US Department of Justice in Chip Smuggling Probe",
    "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/news/post/1006278328/stifel-maintains-wayfair-wus-with-hold-rating-cuts-target-price"
+   "url": "https://www.marketscreener.com/news/nvidia-officials-subpoenaed-by-us-justice-department-for-help-in-chip-smuggling-investigations-ce7851dcdb81ff21"
   },
   {
-   "time_utc": "2026-12-01 14:31",
+   "time_utc": "2026-12-02 11:32",
    "symbols": [
-    "CHWY"
+    "NVDA"
    ],
-   "headline": "CatCrazy Launches Flagship Product on Chewy",
+   "headline": "SEW.AI and NVIDIA Announce Strategic Partnership for Vertical Agentic AI",
    "source": "fiscal.ai",
-   "url": "https://www.finanznachrichten.de/nachrichten-aktien/chewy-inc.htm"
+   "url": "https://natlawreview.com/press-releases/sewai-and-nvidia-enter-strategic-partnership-accelerate-vertical-agentic-ai"
   },
   {
-   "time_utc": "2026-12-01 14:31",
+   "time_utc": "2026-12-02 11:31",
    "symbols": [
-    "CMG"
+    "AAPL"
    ],
-   "headline": "Chipotle Recognized as a Top In-Kind Donor in ShareWay's 2026 Report",
+   "headline": "Apple Wins Appeal Against $502 Million Patent Fee in Optis Dispute",
    "source": "fiscal.ai",
-   "url": "https://www.morningstar.com/news/pr-newswire/20261201sf06798/nonprofits-get-a-yes-on-1-in-7-product-donation-requests-new-shareway-report-finds"
+   "url": "https://www.marketscreener.com/news/apple-wins-appeal-against-502-million-patent-fee-in-optis-dispute-ce7851dcda81f520"
   },
   {
-   "time_utc": "2026-12-01 14:31",
+   "time_utc": "2026-12-02 11:31",
    "symbols": [
-    "CRWD"
+    "AAPL"
    ],
-   "headline": "CrowdStrike and Amazon Expand Strategic Partnership",
+   "headline": "Apple Explores Enabling Hardware Purchases Through AI Agents",
    "source": "fiscal.ai",
-   "url": "https://www.morningstar.com/news/dow-jones/202612014377/crowdstrike-amazon-grow-collaboration-with-expanded-investments-joint-cybersecurity-sales-efforts"
+   "url": "https://www.marketscreener.com/news/apple-explores-enabling-hardware-purchases-through-ai-chats-ce7851dcdb80f52d"
   },
   {
-   "time_utc": "2026-12-01 14:31",
+   "time_utc": "2026-12-02 11:31",
    "symbols": [
-    "DIS"
+    "C"
    ],
-   "headline": "Disney Vacation Club Announces 2027 Annual Dues Increases",
+   "headline": "Tesco PLC Extends Share Buyback Programme with Citigroup",
    "source": "fiscal.ai",
-   "url": "https://www.einpresswire.com/article/960039470/timeshare-owners-face-2027-fee-increases-as-free-developer-exit-programs-start-charging-thousands"
+   "url": "https://www.investegate.co.uk/announcement/rns/tesco--tsco/continuation-of-share-buyback-programme/9903797"
   },
   {
-   "time_utc": "2026-12-01 14:31",
-   "symbols": [
-    "DE"
-   ],
-   "headline": "Deere & Company Appoints Chad Doellinger as Senior Vice President and Chief Legal Officer",
-   "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/chad-doellinger-joins-deere--company-as-senior-vice-president-and-chief-legal-officer-302953523.html"
-  },
-  {
-   "time_utc": "2026-12-01 14:31",
-   "symbols": [
-    "ABBV"
-   ],
-   "headline": "AbbVie to Advance Bretisilocin to Phase 3 for Major Depressive Disorder",
-   "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/abbvie-plans-to-advance-bretisilocin-to-phase-3-development-in-major-depressive-disorder-following-results-from-phase-2-study-302953408.html"
-  },
-  {
-   "time_utc": "2026-12-01 14:31",
-   "symbols": [
-    "ABBV"
-   ],
-   "headline": "AbbVie Announces Positive Phase 3 Results for UBRELVY\u00ae in Menstrual Migraine",
-   "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/abbvie-announces-positive-phase-3-ubrelvy-ubrogepant-results-addressing-an-important-unmet-need-in-menstrual-migraine-302953239.html"
-  },
-  {
-   "time_utc": "2026-12-01 14:31",
+   "time_utc": "2026-12-02 11:31",
    "symbols": [
     "AMZN"
    ],
-   "headline": "iVisa Partners with Amazon to Offer Travel Document Services",
+   "headline": "Allegiant Travel Selects Amazon Leo for In-Flight Wi-Fi",
    "source": "fiscal.ai",
-   "url": "https://www.globenewswire.com/news-release/2026/12/01/3413001/0/en/ivisa-collaborates-with-amazon-to-bring-visas-and-travel-documents-to-amazon-s-online-store.html"
+   "url": "https://mlq.ai/news/allegiant-picks-amazon-leo-for-free-wi-fi-on-nearly-200-jets-from-2028/"
   },
   {
-   "time_utc": "2026-12-01 14:31",
+   "time_utc": "2026-12-02 11:31",
    "symbols": [
-    "NOW"
+    "AMZN"
    ],
-   "headline": "TTEC Digital Achieves ServiceNow Elite Partner Status",
+   "headline": "AWS and Mitsubishi UFJ Financial Group (MUFG) Expand Strategic Partnership",
    "source": "fiscal.ai",
-   "url": "https://www.morningstar.com/news/globe-newswire/9887327/ttec-digital-achieves-servicenow-elite-partner-status"
+   "url": "https://money.udn.com/money/story/12987/9915902"
   },
   {
-   "time_utc": "2026-12-01 14:31",
+   "time_utc": "2026-12-02 11:31",
    "symbols": [
-    "HAL"
+    "BA"
    ],
-   "headline": "Halliburton and Aramco Deploy Industry-First Advanced Look-Ahead Drilling Technology",
+   "headline": "Centrum Holding in negotiations to acquire Boeing 777 freighters",
    "source": "fiscal.ai",
-   "url": "https://www.businesswire.com/newsroom/industry/energy"
+   "url": "https://www.uzdaily.uz/en/centrum-holding-in-talks-to-buy-up-to-15-boeing-777-freighters/"
   },
   {
-   "time_utc": "2026-12-01 14:31",
+   "time_utc": "2026-12-02 11:31",
    "symbols": [
-    "HUM"
+    "AMD"
    ],
-   "headline": "Accompany Health Expands Partnership with Humana in Michigan",
+   "headline": "AMD and HPE Expand AI Infrastructure Collaboration",
    "source": "fiscal.ai",
-   "url": "https://www.globenewswire.com/news-release/2026/12/01/3412929/0/en/accompany-health-expands-in-michigan-to-provide-care-for-approximately-20-000-medicare-advantage-members-with-complex-needs.html"
+   "url": "https://www.globenewswire.com/news-release/2026/12/02/3413693/0/en/amd-and-hpe-accelerate-ai-deployment-and-enterprise-modernization-for-customers.html"
   },
   {
-   "time_utc": "2026-12-01 14:31",
+   "time_utc": "2026-12-02 11:31",
    "symbols": [
-    "MA"
+    "NKE"
    ],
-   "headline": "Zwipe Launches Branded Mastercard Payment Cards",
+   "headline": "RBC Capital Markets Adjusts Nike Price Target",
    "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/zwipe-launches-branded-mastercard-payment-cards-to-turn-restaurant-payments-into-repeat-business-302946716.html"
+   "url": "https://www.moomoo.com/ja/news/post/1006395279/rbc-capital-maintains-nike-nkeus-with-hold-rating-raises-target"
   },
   {
-   "time_utc": "2026-12-01 14:31",
+   "time_utc": "2026-12-02 11:31",
    "symbols": [
-    "GM"
+    "NFLX"
    ],
-   "headline": "General Motors Announces Recall for Chevrolet Captiva EV Due to Battery Fire Risk",
+   "headline": "Netflix Launches Dedicated Anime Hub",
    "source": "fiscal.ai",
-   "url": "https://carros.ig.com.br/veiculos-eletricos/2026-12-01/chevrolet-captiva-ev-tem-recall-por-risco-de-incendio.html"
+   "url": "https://www.varindia.com/news/netflix-rolls-out-dedicated-home-of-anime-hub-worldwide"
   },
   {
-   "time_utc": "2026-12-01 14:31",
+   "time_utc": "2026-12-02 11:31",
    "symbols": [
-    "VZ"
+    "IBM"
    ],
-   "headline": "Verizon CEO Dan Schulman to Speak at UBS Telecom and Media Conference",
+   "headline": "IFI CLAIMS Patent Services Releases 2026 S&P 100 Patent Rankings",
    "source": "fiscal.ai",
-   "url": "https://www.globenewswire.com/news-release/2026/12/01/3412900/0/en/verizon-to-speak-at-upcoming-ubs-investor-conference.html"
+   "url": "https://www.prnewswire.com/news-releases/ifi-ranks-sp-100-companies-by-global-patent-holdings-302954716.html"
   },
   {
-   "time_utc": "2026-12-01 14:31",
+   "time_utc": "2026-12-02 11:31",
    "symbols": [
-    "SHOP"
+    "MS"
    ],
-   "headline": "Shopify Merchants Achieve $18.1 Billion in Sales During Black Friday-Cyber Monday Weekend",
+   "headline": "Morgan Stanley lowers year-end 2027 Kospi target",
    "source": "fiscal.ai",
-   "url": "https://www.newsfilecorp.com/release/326631/Entrepreneurship-in-Action-Shopify-Merchants-Power-18.1-Billion-in-Sales-over-Black-Friday-Cyber-Monday"
+   "url": "https://www.koreaherald.com/article/10957191"
   },
   {
-   "time_utc": "2026-12-01 14:31",
+   "time_utc": "2026-12-02 11:31",
    "symbols": [
-    "PANW"
+    "MS"
    ],
-   "headline": "Palo Alto Networks Joins Consortium for Sovereign Cloud Infrastructure",
+   "headline": "Morgan Stanley upgrades Buzzi to overweight",
    "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/cognizant-government-solutions-to-lead-consortium-designated-for-us-department-of-commerce-american-si-exports-program-302953158.html"
+   "url": "https://www.milanofinanza.it/news/buzzi-promossa-da-morgan-stanley-ecco-quanto-vale-il-fattore-germania-202612021119293973"
   },
   {
-   "time_utc": "2026-12-01 14:31",
+   "time_utc": "2026-12-02 11:31",
    "symbols": [
-    "PLTR"
+    "LLY"
    ],
-   "headline": "Surf Air Mobility Expands OperatorOS Agreement Powered by Palantir",
+   "headline": "Eli Lilly's Japanese Unit Warns of Supply Limits for Mounjaro Used for Weight Loss",
    "source": "fiscal.ai",
-   "url": "https://newsfilter.io/articles/surf-air-mobility-signs-operatoros-contract-with-quikcharter-0fde189aed5a50e7b40fe0ee80ec6f1a"
+   "url": "https://www.moomoo.com/stock/LLY-US?chain_id=Name1K9-3FXPhg.1lgvr10&global_content=%7B%22promote_id%22%3A13764%2C%22sub_promote_id%22%3A57%2C%22f%22%3A%22www.moomoo.com%2Fstock%2FLLY-US%2Fcommunity%22%7D"
   },
   {
-   "time_utc": "2026-12-01 14:31",
+   "time_utc": "2026-12-02 11:31",
+   "symbols": [
+    "HPE"
+   ],
+   "headline": "Hewlett Packard Enterprise Expands Cloud and IT Operations Offerings",
+   "source": "fiscal.ai",
+   "url": "https://news.futunn.com/post/1006236093/hewlett-packard-enterprise-expands-cloud-offerings-through-new-rollouts"
+  },
+  {
+   "time_utc": "2026-12-02 11:31",
+   "symbols": [
+    "HPE"
+   ],
+   "headline": "HPE and AMD Expand Collaboration on AI Infrastructure and Rack-Scale Solutions",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/news/post/1006402331/amd-and-hpe-accelerate-ai-deployment-and-enterprise-modernization-for"
+  },
+  {
+   "time_utc": "2026-12-02 11:31",
+   "symbols": [
+    "HOOD"
+   ],
+   "headline": "Kommunitas Migrates to Robinhood Chain",
+   "source": "fiscal.ai",
+   "url": "https://www.globenewswire.com/news-release/2026/12/02/3413695/0/en/kommunitas-moves-to-robinhood-chain-to-power-its-next-generation.html"
+  },
+  {
+   "time_utc": "2026-12-02 11:31",
+   "symbols": [
+    "MRNA"
+   ],
+   "headline": "Moderna's Combination Vaccine for COVID-19 and Influenza Administered for the First Time",
+   "source": "fiscal.ai",
+   "url": "https://www.finanzen.ch/nachrichten/aktien/gegen-grippe-und-covid-moderna-kombi-impfstoff-erstmals-verabreicht-1036816346"
+  },
+  {
+   "time_utc": "2026-12-02 11:31",
+   "symbols": [
+    "JPM"
+   ],
+   "headline": "JPMorgan Chase Analyst Releases 2027 European Banking Industry Outlook",
+   "source": "fiscal.ai",
+   "url": "https://www.finanzen.ch/nachrichten/aktien/jp-morgan-chase-co-gibt-deutsche-bank-aktie-overweight-1036816047"
+  },
+  {
+   "time_utc": "2026-12-02 11:31",
+   "symbols": [
+    "GE"
+   ],
+   "headline": "GE Aerospace Renews and Expands TrueChoice Agreement with ITP Aero",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/hant/news/flash/1006391462/ge-aerospace-renews-and-expands-truechoice-agreement-with-itp-aero"
+  },
+  {
+   "time_utc": "2026-12-02 11:31",
+   "symbols": [
+    "SLB"
+   ],
+   "headline": "SLB Engaged for Early Production Facility in Kenya",
+   "source": "fiscal.ai",
+   "url": "https://www.einpresswire.com/article/960230816/history-made-as-president-ruto-turns-on-kenya-s-us-6-billion-commercial-oil-production-tap-in-turkana-county"
+  },
+  {
+   "time_utc": "2026-12-02 11:31",
+   "symbols": [
+    "QCOM"
+   ],
+   "headline": "Qualcomm Ranks Second in 2026 S&P 100 Patent Portfolio Rankings",
+   "source": "fiscal.ai",
+   "url": "https://news.futunn.com/post/1006243471/ifi-ranks-s-p-100-companies-by-global-patent-holdings"
+  },
+  {
+   "time_utc": "2026-12-02 11:31",
    "symbols": [
     "UBER"
    ],
-   "headline": "Sally Beauty Partners with Uber Advertising for Holiday Campaign",
+   "headline": "Uber Eats and Liberis Launch Merchant Financing Program in Spain and Poland",
    "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/sally-beauty-makes-holiday-shopping-more-accessible-with-uber-campaign-302953249.html"
+   "url": "https://www.pap.pl/mediaroom/liberis-i-uber-eats-uruchamiaja-merchant-financing-wspierajac-rozwoj-restauracji-w"
   },
   {
-   "time_utc": "2026-12-01 14:31",
+   "time_utc": "2026-12-02 11:31",
    "symbols": [
-    "V"
+    "RTX"
    ],
-   "headline": "Visa Completes Acquisition of BioCatch",
+   "headline": "RTX Corp. Ranked Among Top 10 S&P 100 Companies by Global Patent Holdings",
    "source": "fiscal.ai",
-   "url": "https://www.businesswire.com/newsroom/subject/merger-acquisition"
+   "url": "https://www.moomoo.com/news/post/1006416417/ifi-ranks-s-p-100-companies-by-global-patent-holdings"
   },
   {
-   "time_utc": "2026-12-01 14:31",
+   "time_utc": "2026-12-02 11:31",
    "symbols": [
-    "ZS"
+    "ORCL"
    ],
-   "headline": "Zscaler Extends AI Guard to Audio Workflows Using NVIDIA Nemotron Speech",
+   "headline": "Celonis Announces Strategic Partnership with Oracle for Cloud Infrastructure",
    "source": "fiscal.ai",
-   "url": "https://www.globenewswire.com/news-release/2026/12/01/3412866/0/en/zscaler-extends-ai-guard-to-audio-workflows-using-nvidia-nemotron-speech.html"
+   "url": "https://newsfilter.io/articles/celonis-unveils-enterprise-ai-platform-for-reinventing-business-operations-de27ac06ccc45a9d9a06dbe13d2552fe"
   },
   {
-   "time_utc": "2026-12-01 14:31",
+   "time_utc": "2026-12-02 11:01",
    "symbols": [
-    "WMT"
+    "BABA"
    ],
-   "headline": "Walmart Launches Kotomi Harry Potter-Inspired Collection",
+   "headline": "Alibaba Acquires Stake in Hubei Xingchen Technology",
    "source": "fiscal.ai",
-   "url": "https://www.globenewswire.com/news-release/2026/12/01/3412936/0/en/wow-stuff-introduces-fresh-new-blind-box-collectibles-with-kotomi.html"
+   "url": "https://www.moomoo.com/news/post/1006403233/alibaba-meituan-and-others-acquire-stakes-in-xingchen-technology"
+  },
+  {
+   "time_utc": "2026-12-02 09:32",
+   "symbols": [
+    "BABA"
+   ],
+   "headline": "Alibaba Plans to Shift 2027 Nvidia Chip Budget to Domestic Alternatives",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/alibaba-tencent-bytedance-plan-to-shift-2027-nvidia-budgets-to-domestic-chip-options-ce7851dcdb80f626"
+  },
+  {
+   "time_utc": "2026-12-02 08:02",
+   "symbols": [
+    "RTX"
+   ],
+   "headline": "RTX A/S Performance and Market Position Update",
+   "source": "fiscal.ai",
+   "url": "https://www.barchart.com/story/news/9079129/how-is-rtx-corporation-s-stock-performance-compared-to-other-aerospace-defense-stocks"
+  },
+  {
+   "time_utc": "2026-12-02 08:01",
+   "symbols": [
+    "PEP"
+   ],
+   "headline": "Polenergia Subsidiary Wins Court Case Against Jeronimo Martins Polska",
+   "source": "fiscal.ai",
+   "url": "https://pap-mediaroom.pl/biznes-i-finanse/polenergia-sa-362026-nieprawomocny-wyrok-zasadzajacy-obowiazek-zaplaty-przez"
   }
  ]
 }

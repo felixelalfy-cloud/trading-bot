@@ -1,63 +1,39 @@
 {
- "updated_ny": "2026-12-01 15:35",
- "market_open": true,
+ "updated_ny": "2026-12-02 07:30",
+ "market_open": false,
  "halted_today": false,
  "kill_switch": false,
- "equity": 95924.95,
- "claude_pnl_today": 77.49,
+ "equity": 95920.06,
+ "claude_pnl_today": 0.0,
  "claude_pnl_total": -873.42,
- "swing_pnl_total": -3201.63,
- "claude_positions": [
-  {
-   "symbol": "AMD",
-   "qty": 14.0,
-   "avg": 461.545,
-   "price": 467.08,
-   "pnl": 77.49
-  }
- ],
+ "swing_pnl_total": -3206.52,
+ "claude_positions": [],
  "swing_positions": [
   {
    "symbol": "BIL",
-   "qty": 736.0,
-   "value": 67261.4208,
-   "pnl": -148.939168
-  },
-  {
-   "symbol": "QQQ",
-   "qty": -20.0,
-   "value": -13409.84,
-   "pnl": -465.04
+   "qty": 504.0,
+   "value": 46065.2976,
+   "pnl": -103.212648
   },
   {
    "symbol": "SPY",
-   "qty": -18.0,
-   "value": -13310.64,
-   "pnl": -228.250008
+   "qty": 28.0,
+   "value": 20699.56,
+   "pnl": -5.339992
   }
  ],
- "claude_open_orders": [
-  {
-   "symbol": "AMD",
-   "side": "sell",
-   "type": "market",
-   "qty": 14.0,
-   "limit": 0.0,
-   "stop": 0.0,
-   "client_id": "5c031520-d948-4d6c-9753-a520c9c96ad4"
-  }
- ],
+ "claude_open_orders": [],
  "this_run": [],
- "risk_x": 0.96,
+ "risk_x": 0.75,
  "regime": {
   "mode": "normal",
   "size_mult": 1.0,
   "plan_ok": true,
   "flatten": false,
-  "reason": "10:07 check: no Fed decision or intraday decision. QQQ +0.8%, NVDA +3.6%, SMH +2%, VIX ~20 (down 8%). ISM 10:00 out. Huang closed-door House interview = headlines, not a decision. X 1.05.",
+  "reason": "no regime file for today -> normal day",
   "halted_by_regime": false
  },
- "losers_today": 0,
+ "losers_today": null,
  "goal_10d": {
   "block_days": 10,
   "pnl": 456.15,
