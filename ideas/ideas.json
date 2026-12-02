@@ -1,17 +1,17 @@
 {
-  "written_at": "2026-12-01T11:58:00-05:00",
+  "written_at": "2026-12-02T09:58:00-05:00",
   "ideas": [
     {
-      "id": "amd1152",
-      "symbol": "AMD",
-      "side": "buy",
-      "entry_type": "market",
-      "entry_price": 0,
-      "stop": 441.6,
-      "target": 503.5,
+      "id": "nvda0952",
+      "symbol": "NVDA",
+      "side": "sell",
+      "entry_type": "stop",
+      "entry_price": 150.2,
+      "stop": 153.6,
+      "target": 143.4,
       "risk_usd": 300,
-      "valid_until": "13:30",
-      "reason": "[newsreact] Waymo self-driving deal, chips lead, at highs"
+      "valid_until": "12:00",
+      "reason": "[news] Huang China-diversion hearing; short only below day low"
     }
   ],
   "cancel": []

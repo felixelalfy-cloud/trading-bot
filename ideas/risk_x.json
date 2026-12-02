@@ -1,20 +1,20 @@
 {
- "date": "2026-12-01",
- "updated_utc": "2026-12-01 19:55",
- "X": 0.96,
- "X_data": 0.96,
- "S": 0.11,
+ "date": "2026-12-02",
+ "updated_utc": "2026-12-02 14:55",
+ "X": 1.04,
+ "X_data": 1.04,
+ "S": -0.12,
  "news_mult": 1.0,
- "news_note": "AI/chip rebound day 3: AMD +8% Waymo, AVGO +6.5%, PLTR +8%, QQQ +1.8%",
- "event_risk": 0.25,
+ "news_note": "NVDA -3% after Huang House interview; public testimony today; QQQ bouncing off gap-down",
+ "event_risk": 0.35,
  "event_dir": "down",
- "event_note": "Huang House testimony Wed, jobs report Fri",
- "swing_mult": 0.75,
+ "event_note": "Huang public testimony today (China chip diversion), jobs Fri",
+ "swing_mult": 0.65,
  "swing_inverse": false,
  "components": {
-  "vxn_lvl": 1.35,
-  "semi_rel": -1.73,
-  "gap": 0.7
+  "vxn_lvl": 0.6,
+  "semi_rel": -0.66,
+  "gap": -0.3
  },
  "meaning": "size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction"
 }

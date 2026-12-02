@@ -471,3 +471,10 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - Alerts: AVGO, ANET hour-momentum long.
 - GitHub crons still dead: dispatched Claude bot 14:55 by hand; its chained swing run schedules the 15:08 close-out dispatch (fallback in bot.yml).
 - DAY SUMMARY: Claude bot ~+$32 (AMD open), total ~-$919 vs swing ~-$3,185. Alerts 2/3 (PLTR, AMD right; COIN wrong); running 57/121. goal_10d +$410 vs +$2,500 (BEHIND, no size-up). Mon event_risk 0.30 down was WRONG (Tue QQQ +1.8%). NQ CLAUDE eval day 7: 09:52 ORB long likely hit target 27,465; 11:52 trend long open into close - result tonight (room_to_floor was $1,358).
+
+### 2026-12-02 09:52 NY
+- X 1.04 (news 1.0: NVDA -3% after Huang closed-door interview, lawmakers say 'willful blindness', some chips diverted to China; public testimony today). event_risk 0.35 down (Huang testimony, jobs Fri). No event mode. No Felix ideas.
+- NVDA sell-stop 150.2 (under day low 150.31), stop 153.6 (over day high), tgt 143.4 (2R), $300 [news]: only if the hearing pressure breaks the low.
+- Skipped MDB (-15% earnings, mover rule's list), GTLB (+13% but fading under VWAP), CRDO (back above VWAP) -> shadow.csv.
+- NQ: sell-stop 27,280 under OR low ~27,290, stop 27,400, tgt 27,040, $200 [orb] with the -0.7% gap; small because room_to_floor $891.
+- Context: QQQ -0.2% but back above VWAP, IWM +0.6%, AMD/MRVL bought; data near-live (yfinance 09:55).

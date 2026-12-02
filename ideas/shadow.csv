@@ -111,3 +111,6 @@ date,time_ny,symbol,side,entry,stop,target,tag,why_skipped
 2026-12-01,14:52,AVGO,buy,345.4,,,newsreact,chip sympathy no clear own news; 14:52 too late with delayed data
 2026-12-01,14:52,ANET,buy,197.0,,,newsreact,sector move no own news; too late
 2026-12-01,14:52,MRVL,buy,155.0,,,newsreact,sympathy to AMD/chips; too late; news cap
+2026-12-02,09:52,MDB,sell,285.8,,,newsreact,earnings -15%; in mover list (scans 9:55) - left to mover rule
+2026-12-02,09:52,GTLB,buy,53.8,,,newsreact,earnings +13% but fading under VWAP from 58.35 open; in mover list
+2026-12-02,09:52,CRDO,sell,111.6,,,newsreact,margin guide miss but back above VWAP (110.6) - not holding its side
