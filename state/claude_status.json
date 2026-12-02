@@ -1,42 +1,82 @@
 {
- "updated_ny": "2026-12-02 09:56",
+ "updated_ny": "2026-12-02 10:09",
  "market_open": true,
- "halted_today": true,
+ "halted_today": false,
  "kill_switch": false,
- "equity": 95973.79,
- "claude_pnl_today": -6539.12,
- "claude_pnl_total": -7412.54,
- "swing_pnl_total": 3386.33,
+ "equity": 95921.48,
+ "claude_pnl_today": 0.0,
+ "claude_pnl_total": -873.42,
+ "swing_pnl_total": -3205.1,
  "claude_positions": [],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 504.0,
-   "value": 46065.5496,
-   "pnl": -102.960648
+   "value": 46060.56,
+   "pnl": -107.950248
   },
   {
    "symbol": "SPY",
    "qty": 28.0,
-   "value": 20753.04,
-   "pnl": 48.140008
+   "value": 20705.72,
+   "pnl": 0.820008
   }
  ],
- "claude_open_orders": [],
- "this_run": [],
+ "claude_open_orders": [
+  {
+   "symbol": "NVDA",
+   "side": "sell",
+   "type": "stop",
+   "qty": 91.0,
+   "limit": 0.0,
+   "stop": 150.2,
+   "client_id": "claude-20261202-nvda0952-s153.60-t143.40"
+  }
+ ],
+ "this_run": [
+  {
+   "id": "mvmdb",
+   "symbol": "MDB",
+   "status": "shadow",
+   "why": "[mover] -15.3% rvol 20.3x, below VWAP 287.3 | news: Analysts Adjust Price Targets for MongoDB Following Q3 Earnings"
+  },
+  {
+   "id": "mvmrna",
+   "symbol": "MRNA",
+   "status": "shadow",
+   "why": "[mover] +8.1% rvol 2.6x, above VWAP 249.23 | news: Moderna's Combination Vaccine for COVID-19 and Influenza Administered"
+  },
+  {
+   "id": "mvclsk",
+   "symbol": "CLSK",
+   "status": "shadow",
+   "why": "[mover] +6.3% rvol 2.5x, above VWAP 5.51 | no headline found"
+  },
+  {
+   "id": "nvda0952",
+   "symbol": "NVDA",
+   "status": "placed",
+   "qty": 91,
+   "side": "sell",
+   "entry": 150.2,
+   "stop": 153.6,
+   "target": 143.4,
+   "risk": 309
+  }
+ ],
  "risk_x": 1.04,
  "regime": {
   "mode": "normal",
   "size_mult": 1.0,
   "plan_ok": true,
   "flatten": false,
-  "reason": "no regime file for today -> normal day",
+  "reason": "10:07 check: no Fed decision or intraday decision. QQQ -0.5%, NVDA -3.9%, SMH -2.1%, VIX ~19. Buffett death + Huang remarks known pre-open; Nvidia lawyer closed-door House talks = headlines. X 1.04.",
   "halted_by_regime": false
  },
  "losers_today": 0,
  "goal_10d": {
   "block_days": 10,
-  "pnl": -6457.36,
+  "pnl": 81.76,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
