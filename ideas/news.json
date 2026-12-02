@@ -1,8 +1,80 @@
 {
- "updated_utc": "2026-12-02 19:55",
- "hours": "13:55",
- "n": 72,
+ "updated_utc": "2026-12-02 20:08",
+ "hours": "14:08",
+ "n": 78,
  "news": [
+  {
+   "time_utc": "2026-12-02 20:02",
+   "symbols": [
+    "AMZN"
+   ],
+   "headline": "Amazon Implements Workforce Reductions",
+   "source": "fiscal.ai",
+   "url": "https://www.manilatimes.net/2026/12/03/business/foreign-business/amazon-cuts-more-jobs-as-it-hosts-weeklong-show/2482325"
+  },
+  {
+   "time_utc": "2026-12-02 20:02",
+   "symbols": [
+    "AMZN"
+   ],
+   "headline": "Amazon Web Services and OpenAI Expand Strategic Partnership",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/stock/AMZN-US/news?chain_id=Name1K9-3FXPhg.1lfsf00&global_content=%7B%22promote_id%22%3A13764,%22sub_promote_id%22%3A57,%22f%22%3A%22www.moomoo.com%2Fhant%2Fstock%2F01081-HK%2Fcompany%22%7D"
+  },
+  {
+   "time_utc": "2026-12-02 20:01",
+   "symbols": [
+    "META"
+   ],
+   "headline": "Meta Nearing Deal to Rent AI Chips from Google-Blackstone Venture",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/meta-nearing-deal-to-rent-ai-chips-from-google-blackstone-venture-ce7851dcd189f52d"
+  },
+  {
+   "time_utc": "2026-12-02 20:01",
+   "symbols": [
+    "MRVL"
+   ],
+   "headline": "BofA Securities Lowers Price Target on Marvell Technology Following Q3 Results",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/news/post/1006454847/marvell-s-lumentum-acquisition-adds-dilution-integration-risks-bofa-says"
+  },
+  {
+   "time_utc": "2026-12-02 20:01",
+   "symbols": [
+    "MRVL"
+   ],
+   "headline": "Tradr ETFs Launches 2X Short Marvell Daily ETF",
+   "source": "fiscal.ai",
+   "url": "https://www.prnewswire.com/news-releases/tradr-launches-new-triple-threat-and-single-stock-leveraged-etfs-302954139.html"
+  },
+  {
+   "time_utc": "2026-12-02 20:01",
+   "symbols": [
+    "MSFT"
+   ],
+   "headline": "Lunit FMS Now Available on Microsoft Marketplace",
+   "source": "fiscal.ai",
+   "url": "https://en.prnasia.com/releases/global/lunit-fms-now-available-in-the-microsoft-marketplace-558987.shtml"
+  },
+  {
+   "time_utc": "2026-12-02 20:01",
+   "symbols": [
+    "UNH"
+   ],
+   "headline": "UnitedHealth Group Announces $3.5 Million Investment in Georgia Healthcare Workforce",
+   "source": "fiscal.ai",
+   "url": "https://savannahceo.com/news/2026/12/unitedhealth-group-expands-commitment-continue-build-georgias-healthcare-workforce/"
+  },
+  {
+   "time_utc": "2026-12-02 20:01",
+   "symbols": [
+    "NVDA"
+   ],
+   "headline": "ALICE Collaborates With NVIDIA to Release Seven Open Evaluation Datasets for Frontier Safety",
+   "source": "fiscal.ai",
+   "url": "https://www.globenewswire.com/news-release/2026/12/02/3413857/0/en/alice-collaborates-with-nvidia-to-release-seven-open-evaluation-datasets-for-frontier-safety.html"
+  },
   {
    "time_utc": "2026-12-02 19:03",
    "symbols": [
@@ -632,24 +704,6 @@
    "headline": "Wells Fargo Adjusts Price Target on Marvell Technology",
    "source": "fiscal.ai",
    "url": "https://www.marketscreener.com/news/wells-fargo-adjusts-price-target-on-marvell-technology-to-220-from-285-ce7851dcdd8bf32c"
-  },
-  {
-   "time_utc": "2026-12-02 14:03",
-   "symbols": [
-    "NOW"
-   ],
-   "headline": "NowVertical Group Inc. Announces 2026 Annual General Meeting Results and Management Changes",
-   "source": "fiscal.ai",
-   "url": "https://www.globenewswire.com/news-release/2026/12/01/3413456/0/en/nowvertical-group-announces-results-of-2026-annual-general-meeting-and-strategic-leadership-changes.html"
-  },
-  {
-   "time_utc": "2026-12-02 14:01",
-   "symbols": [
-    "LCID"
-   ],
-   "headline": "Lucid Gravity Sets New GUINNESS WORLD RECORDS\u2122 Title with 1,002 Kilometers on a Single Charge",
-   "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/lucid-gravity-sets-new-guinness-world-records-title-with-1-002-kilometers-on-a-single-charge-302954519.html"
   }
  ]
 }
