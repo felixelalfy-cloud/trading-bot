@@ -35,3 +35,5 @@ day,symbol,id,side,qty,entry,stop0,target,exit,exit_type,t_in,t_out,pnl,risk,R,p
 20261124,NVDA,nvda1152,short,12.0,150.96,155.0,141.5,152.67,close,11:57,15:40,-20.53,48.49,-0.42,2.34,"[event] Huang return fails to calm, NVDA -8%, below VWAP"
 20261125,TQQQ,plana,short,23.0,40.28,41.01,38.54,41.03,stop,10:30,10:36,-17.36,16.9,-1.03,2.36,"rule TREND-A: move -1.07%, below VWAP, 2 crosses"
 20261201,AMD,amd1152,long,14.0,461.55,441.6,503.5,467.02,close,11:56,15:35,76.65,279.23,0.27,2.1,"[newsreact] Waymo self-driving deal, chips lead, at highs"
+20261202,F,f1152,short,1360.0,11.78,12.01,11.32,0,open?,11:55,,16020.8,312.8,51.22,2.0,"[newsreact] 700k-car recall after CO deaths, under VWAP"
+20261202,NVDA,nvda0952,short,91.0,150.16,153.6,143.4,0,open?,10:19,,13664.56,313.04,43.65,1.97,[news] Huang China-diversion hearing; short only below day low
