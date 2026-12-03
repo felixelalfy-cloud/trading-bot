@@ -239,14 +239,36 @@
     "trades": [],
     "day_R": 0
    }
+  },
+  "2026-12-02": {
+   "status": "ok",
+   "v0": {
+    "trades": [
+     {
+      "time": "10:50",
+      "dir": "SHORT",
+      "entry": 27332.75,
+      "stop": 27364.0,
+      "exit": "stop",
+      "R": -1.0,
+      "R_net": -1.03,
+      "usd_1MNQ": -64
+     }
+    ],
+    "day_R": -1.03
+   },
+   "v1": {
+    "trades": [],
+    "day_R": 0
+   }
   }
  },
  "summary": {
   "v0": {
-   "trades": 0,
-   "win_rate": null,
-   "total_R": 0,
-   "total_usd_1MNQ": 0
+   "trades": 1,
+   "win_rate": 0.0,
+   "total_R": -1.03,
+   "total_usd_1MNQ": -64
   },
   "v1": {
    "trades": 0,
@@ -255,5 +277,5 @@
    "total_usd_1MNQ": 0
   }
  },
- "updated_ny": "2026-12-02 09:36"
+ "updated_ny": "2026-12-02 19:20"
 }
