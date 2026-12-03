@@ -1,36 +1,45 @@
 {
- "updated_ny": "2026-12-03 11:38",
+ "updated_ny": "2026-12-03 11:56",
  "market_open": true,
  "halted_today": false,
  "kill_switch": false,
- "equity": 95942.7,
- "claude_pnl_today": 55.84,
- "claude_pnl_total": -846.26,
- "swing_pnl_total": -3211.04,
+ "equity": 96091.74,
+ "claude_pnl_today": 192.87,
+ "claude_pnl_total": -709.23,
+ "swing_pnl_total": -3199.03,
  "claude_positions": [
   {
    "symbol": "PANW",
    "qty": 29.0,
    "avg": 466.66931,
-   "price": 468.5949,
-   "pnl": 55.84211
+   "price": 473.32,
+   "pnl": 192.87001
   }
  ],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 504.0,
-   "value": 46070.388,
-   "pnl": -98.122248
+   "value": 46068.12,
+   "pnl": -100.390248
   },
   {
    "symbol": "SPY",
    "qty": 28.0,
-   "value": 20688.08,
-   "pnl": -16.819992
+   "value": 20702.36,
+   "pnl": -2.539992
   }
  ],
  "claude_open_orders": [
+  {
+   "symbol": "IBM",
+   "side": "buy",
+   "type": "stop",
+   "qty": 27.0,
+   "limit": 0.0,
+   "stop": 274.6,
+   "client_id": "claude-20261203-ibm1152-s267.00-t289.80"
+  },
   {
    "symbol": "PANW",
    "side": "sell",
@@ -39,19 +48,22 @@
    "limit": 488.3,
    "stop": 0.0,
    "client_id": "02ca9fef-6ee0-473f-920a-d35cfc8fb397"
-  },
-  {
-   "symbol": "MSTR",
-   "side": "sell",
-   "type": "stop",
-   "qty": 112.0,
-   "limit": 0.0,
-   "stop": 70.1,
-   "client_id": "claude-20261203-mstr0952-s73.00-t64.30"
   }
  ],
- "this_run": [],
- "risk_x": 1.09,
+ "this_run": [
+  {
+   "id": "ibm1152",
+   "symbol": "IBM",
+   "status": "placed",
+   "qty": 27,
+   "side": "buy",
+   "entry": 274.6,
+   "stop": 267.0,
+   "target": 289.8,
+   "risk": 205
+  }
+ ],
+ "risk_x": 1.05,
  "regime": {
   "mode": "normal",
   "size_mult": 1.0,
@@ -63,7 +75,7 @@
  "losers_today": 0,
  "goal_10d": {
   "block_days": 10,
-  "pnl": 8.06,
+  "pnl": 145.09,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },

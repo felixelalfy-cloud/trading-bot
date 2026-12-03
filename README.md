@@ -1,33 +1,33 @@
 # 📊 Trading bot scoreboard (PAPER)
 
-_Last update: 2026-12-03 11:38 New York · market OPEN_
+_Last update: 2026-12-03 11:56 New York · market OPEN_
 
 | | P&L since start |
 |---|---|
-| **Whole account** ($95,943) | **-$4,057.30** |
-| 🤖 Swing bot (50%) | -$3,211.04 |
-| 🧠 Claude bot (50%) | -$846.26 |
-| Claude today | +$55.84 |
+| **Whole account** ($96,092) | **-$3,908.26** |
+| 🤖 Swing bot (50%) | -$3,199.03 |
+| 🧠 Claude bot (50%) | -$709.23 |
+| Claude today | +$192.87 |
 | Kill switch | off |
 | Regime today (agent) | normal · size x1.00 · TREND-A on |
 
 ## 🧠 Claude bot: open trades
 | Stock | Shares (− = short) | Entry | Now | P&L |
 |---|---|---|---|---|
-| PANW | 29 | 466.67 | 468.59 | +$55.84 |
+| PANW | 29 | 466.67 | 473.32 | +$192.87 |
 
 Waiting orders: 2
 
 ## 🤖 Swing bot: holdings
 | ETF | Shares | Value | P&L |
 |---|---|---|---|
-| BIL | 504.00 | $46,070 | -$98.12 |
-| SPY | 28.00 | $20,688 | -$16.82 |
+| BIL | 504.00 | $46,068 | -$100.39 |
+| SPY | 28.00 | $20,702 | -$2.54 |
 
 ## 🧠 Claude bot: day by day
 | Day | P&L |
 |---|---|
-| 2026-12-03 | +$55.84 |
+| 2026-12-03 | +$192.87 |
 | 2026-12-02 | -$28.68 |
 | 2026-12-01 | +$77.49 |
 | 2026-11-30 | +$0.00 |
