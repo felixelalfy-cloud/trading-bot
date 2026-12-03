@@ -1,8 +1,71 @@
 {
- "updated_utc": "2026-12-03 19:56",
- "hours": "13:56",
- "n": 62,
+ "updated_utc": "2026-12-03 20:07",
+ "hours": "14:07",
+ "n": 66,
  "news": [
+  {
+   "time_utc": "2026-12-03 20:02",
+   "symbols": [
+    "CRM"
+   ],
+   "headline": "Oppenheimer Adjusts Salesforce Price Target to $225",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/oppenheimer-adjusts-price-target-on-salesforce-to-225-from-275-maintains-outperform-rating-ce7851dddc88fe2c"
+  },
+  {
+   "time_utc": "2026-12-03 20:01",
+   "symbols": [
+    "BA"
+   ],
+   "headline": "First B-52 Bomber Arrives at Boeing for CERP Modification",
+   "source": "fiscal.ai",
+   "url": "https://www.dvidshub.net/news/580663/first-b-52-arrives-boeing-san-antonio-cerp-modification"
+  },
+  {
+   "time_utc": "2026-12-03 20:01",
+   "symbols": [
+    "JPM"
+   ],
+   "headline": "AlphaSense Secures $700 Million Funding Led by JPMorgan Chase",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/stock/JPM-US?chain_id=Name1K9-3FXPhg.1lh380g&global_content=%7B%22promote_id%22%3A13764%2C%22sub_promote_id%22%3A59%2C%22f%22%3A%22www.moomoo.com%2Foptions%2FFAZ261120P40000-US%22%7D"
+  },
+  {
+   "time_utc": "2026-12-03 20:01",
+   "symbols": [
+    "JPM"
+   ],
+   "headline": "JPMorgan Chase Reports AI Fraud Detection Model Performance",
+   "source": "fiscal.ai",
+   "url": "https://www.pymnts.com/news/artificial-intelligence/2026/banks-put-ai-fraud-detection-dollar-test/"
+  },
+  {
+   "time_utc": "2026-12-03 20:01",
+   "symbols": [
+    "IBM"
+   ],
+   "headline": "IBM CEO Calls for Immediate Action on Post-Quantum Security",
+   "source": "fiscal.ai",
+   "url": "https://www.prnewswire.com/news-releases/ibm-ceo-urges-immediate-action-on-post-quantum-security-points-to-technology-and-expertise-available-today-302957248.html"
+  },
+  {
+   "time_utc": "2026-12-03 20:01",
+   "symbols": [
+    "META"
+   ],
+   "headline": "Zocdoc Integrates Healthcare Appointment Booking with Meta's Muse AI",
+   "source": "fiscal.ai",
+   "url": "https://www.prnewswire.com/news-releases/zocdoc-brings-seamless-reliable-appointment-booking-to-muse-from-meta-302957024.html"
+  },
+  {
+   "time_utc": "2026-12-03 20:01",
+   "symbols": [
+    "VZ"
+   ],
+   "headline": "Verizon Declares Quarterly Dividend",
+   "source": "fiscal.ai",
+   "url": "https://www.globenewswire.com/news-release/2026/12/03/3415226/0/en/verizon-declares-quarterly-dividend-on-december-3-2026.html"
+  },
   {
    "time_utc": "2026-12-03 19:02",
    "symbols": [
@@ -533,33 +596,6 @@
    "headline": "Mentra, Qualcomm, and NVIDIA Collaborate on AI Smart Glasses",
    "source": "fiscal.ai",
    "url": "https://www.prnewswire.com/news-releases/mentra-qualcomm-and-nvidia-take-the-keynote-stage-in-windsor-with-ai-smart-glasses-that-keep-expert-knowledge-from-walking-out-the-door-302956357.html"
-  },
-  {
-   "time_utc": "2026-12-03 14:03",
-   "symbols": [
-    "ARM"
-   ],
-   "headline": "Arm CEO Rene Haas Negotiates Compensation Package to Remain at Helm",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/arm-ceo-haas-negotiates-salary-package-to-remain-at-helm-reject-nvidia-move-ce7851ddda88f324"
-  },
-  {
-   "time_utc": "2026-12-03 14:03",
-   "symbols": [
-    "S"
-   ],
-   "headline": "Seymour Schulich and The Schulich Foundation File Early Warning Reports Regarding Sherritt International Corporation",
-   "source": "fiscal.ai",
-   "url": "https://www.newsfilecorp.com/release/326982/Seymour-Schulich-Files-Early-Warning-Reports"
-  },
-  {
-   "time_utc": "2026-12-03 14:02",
-   "symbols": [
-    "AI"
-   ],
-   "headline": "BofA Securities Lowers C3.ai Price Target to $7",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/bofa-securities-adjusts-price-target-on-c3-ai-to-7-from-8-maintains-underperform-rating-ce7851dddd80f727"
   }
  ]
 }
