@@ -1,18 +1,18 @@
 {
- "updated_utc": "2026-12-03 00:20",
+ "updated_utc": "2026-12-03 21:10",
  "first": "2026-11-16",
- "days": 11,
- "days_with_call": 11,
+ "days": 12,
+ "days_with_call": 12,
  "days_agent_changed_result": 0,
- "baseline_usd": 0,
- "agent_usd": 0,
+ "baseline_usd": 442,
+ "agent_usd": 442,
  "agent_effect_usd": 0,
  "verdict": "too early (<20 days)",
  "claude_bot_by_mode": {
   "normal": {
-   "days": 10,
-   "usd": -126,
-   "avg": -13
+   "days": 11,
+   "usd": -152,
+   "avg": -14
   },
   "event": {
    "days": 1,
@@ -21,8 +21,8 @@
   }
  },
  "trend_a_last_60d": {
-  "trades": 21,
-  "total_R": -0.43
+  "trades": 23,
+  "total_R": -0.76
  },
  "rows": [
   {
@@ -178,6 +178,20 @@
    "effect_usd": 0,
    "day_mode": "normal",
    "claude_bot_usd": -28.68
+  },
+  {
+   "day": "2026-12-03",
+   "mode": "normal",
+   "size": 1.0,
+   "plan_on": true,
+   "reason": "10:07 check: no Fed decision or intraday decision. Nasdaq -0.6%, NVDA -3.3%, VIX ~20, BTC -11% on NSA encryption warning (known pre-open, officials: no immediate threat). Huang hearing = headlines. X 1.09.",
+   "signal": "LONG",
+   "note": "15:35 close",
+   "base_usd": 442,
+   "agent_usd": 442,
+   "effect_usd": 0,
+   "day_mode": "normal",
+   "claude_bot_usd": -25.51
   }
  ]
 }

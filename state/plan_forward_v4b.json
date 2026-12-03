@@ -10,7 +10,8 @@
   "2026-11-25",
   "2026-11-30",
   "2026-12-01",
-  "2026-12-02"
+  "2026-12-02",
+  "2026-12-03"
  ],
  "attempts": [
   {
@@ -34,7 +35,7 @@
  "cur": {
   "no": 2,
   "start": "2026-11-23",
-  "days": 6,
+  "days": 7,
   "bal": 48480.56250000001,
   "hic": 50000,
   "floor": 48000,
@@ -44,7 +45,8 @@
    "2026-11-25 BOLD skipped (room too small)",
    "2026-11-30 BOLD skipped (room too small)",
    "2026-12-01 BOLD skipped (room too small)",
-   "2026-12-02 BOLD skipped (room too small)"
+   "2026-12-02 BOLD skipped (room too small)",
+   "2026-12-03 BOLD skipped (room too small)"
   ]
  }
 }

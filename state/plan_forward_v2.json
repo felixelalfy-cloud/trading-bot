@@ -17,7 +17,8 @@
   "2026-11-25",
   "2026-11-30",
   "2026-12-01",
-  "2026-12-02"
+  "2026-12-02",
+  "2026-12-03"
  ],
  "attempts": [
   {
@@ -79,7 +80,7 @@
  "cur": {
   "no": 4,
   "start": "2026-11-23",
-  "days": 6,
+  "days": 7,
   "bal": 48496.299999999996,
   "hic": 50000,
   "floor": 48000,
@@ -91,7 +92,9 @@
    "2026-11-30 TREND11 LONG skipped (stop 200 pts too wide for size rule)",
    "2026-12-01 TREND11 LONG skipped (stop 194 pts too wide for size rule)",
    "2026-12-02 TREND-A SHORT skipped (stop 188 pts too wide for size rule)",
-   "2026-12-02 TREND11 LONG skipped (stop 188 pts too wide for size rule)"
+   "2026-12-02 TREND11 LONG skipped (stop 188 pts too wide for size rule)",
+   "2026-12-03 TREND-A LONG skipped (stop 184 pts too wide for size rule)",
+   "2026-12-03 TREND11 LONG skipped (stop 184 pts too wide for size rule)"
   ]
  }
 }
