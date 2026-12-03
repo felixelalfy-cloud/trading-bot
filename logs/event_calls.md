@@ -4,3 +4,4 @@
 2026-11-30 10:10 NY | NONE | stop 273.50 tgt 683.75 | quiet Monday, no unpriced news or catalyst today, VIX easing to ~23 | n/a
 2026-12-01 10:09 NY | NONE | stop 259.25 tgt 648.25 | relief bounce and Huang interview headlines already in price; ISM out; no unpriced catalyst left today | n/a
 2026-12-02 10:09 NY | NONE | stop 250.75 tgt 626.75 | Huang remarks, Buffett death, chip drop priced pre-open; no catalyst left today (Huang public testimony is Thu) | n/a
+2026-12-03 10:08 NY | NONE | stop 248.50 tgt 621.25 | encryption warning, crypto drop, Huang hearing priced pre-open; no unpriced catalyst today (jobs Fri) | n/a
