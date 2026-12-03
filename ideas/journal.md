@@ -511,3 +511,11 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - Skipped CRWD (same theme), CSCO (no own news), DELL -> shadow.csv.
 - NQ: no idea - room_to_floor $649, long is against the gap, already +1.5% from open.
 - Context: QQQ +1.1% above VWAP, NQ ~27,720 vs VWAP 27,525; data ~15 min delayed. Mover rule live=false.
+
+### 2026-12-03 14:52 NY
+- X 1.06 (bot floor 0.75; news 1.0: chips rebound held (AMD +6%, MU +5%), cyber/quantum bid on NSA encryption warning (PANW +15%, IBM +10%), Bitcoin -11%/MSTR -17%; Huang hearing no shock). event_risk 0.25 down (jobs Fri, China chip headlines). No event mode. No Felix ideas.
+- No new stock trade: 14:52 too late with ~15 min delayed data (CRWD skipped -> shadow).
+- Open: PANW long 466.67 (~466.45, ~-$6), IBM buy-stop 274.6 likely filled (high 277.1, now ~277.1, ~+$68). Bot flattens 15:35.
+- NQ: no idea (< 25 min to 15:15; room_to_floor $649). NQ ~27,600, just above VWAP 27,574 after fading from 27,793.
+- Context: QQQ +0.7% but under VWAP; Claude bot cron dead after 11:56 again - this push should re-trigger it, dispatched by hand if not.
+- DAY SUMMARY: Claude bot ~+$62 open (PANW ~-6, IBM ~+68), total ~-$840 vs swing ~-$3,199. Alerts 3/4 (PANW, IBM, MSTR right; CRM short wrong, bounced to -5.8%); running 63/129. goal_10d ~+$14 vs +$2,500 (BEHIND, no size-up). Wed event_risk 0.25 down was WRONG-ish (QQQ +0.7%, dip bought hard). NQ CLAUDE eval day 9: no ideas (room too small, longs against the gap). Lesson: news-theme longs (cyber/quantum) gave back gains after midday; a 2R target from a mid-day buy-stop is hard to reach.

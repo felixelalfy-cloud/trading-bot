@@ -1,20 +1,20 @@
 {
  "date": "2026-12-03",
- "updated_utc": "2026-12-03 16:55",
- "X": 1.05,
- "X_data": 1.05,
- "S": -0.14,
+ "updated_utc": "2026-12-03 19:54",
+ "X": 1.06,
+ "X_data": 1.06,
+ "S": -0.16,
  "news_mult": 1.0,
- "news_note": "AI/chip rebound, QQQ +1.1%; NSA encryption warning lifts cyber; BTC weak",
+ "news_note": "AI/chip rebound, cyber bid on NSA encryption warning, Bitcoin weak",
  "event_risk": 0.25,
  "event_dir": "down",
- "event_note": "jobs Fri, China chip-diversion probe headlines",
+ "event_note": "jobs report Fri, China chip-diversion headlines",
  "swing_mult": 0.75,
  "swing_inverse": false,
  "components": {
   "vxn_lvl": 0.41,
-  "semi_rel": -0.86,
-  "gap": 0.05
+  "semi_rel": -0.55,
+  "gap": -0.35
  },
  "meaning": "size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction"
 }

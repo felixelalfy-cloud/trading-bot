@@ -126,3 +126,4 @@ date,time_ny,symbol,side,entry,stop,target,tag,why_skipped
 2026-12-03,11:52,DELL,buy,386.35,371.6,415.85,newsreact,partner headline weak; wide ATR
 2026-12-03,11:52,MSTR,sell,70.1,73.0,64.3,newsreact,cancelled: back above VWAP 72.6
 2026-12-03,11:52,NQ,buy,27720,27520,28120,trend,room_to_floor $649; long is against -0.4% gap; +1.5% extended
+2026-12-03,14:52,CRWD,buy,273.5,265.9,288.6,newsreact,14:52 too late with ~15 min delayed data; same theme as PANW/IBM
