@@ -1,33 +1,33 @@
 {
- "updated_ny": "2026-12-03 10:09",
+ "updated_ny": "2026-12-03 10:48",
  "market_open": true,
  "halted_today": false,
  "kill_switch": false,
- "equity": 95697.43,
- "claude_pnl_today": -105.68,
- "claude_pnl_total": -1007.78,
- "swing_pnl_total": -3294.79,
+ "equity": 95898.84,
+ "claude_pnl_today": 96.01,
+ "claude_pnl_total": -806.09,
+ "swing_pnl_total": -3295.07,
  "claude_positions": [
   {
    "symbol": "PANW",
    "qty": 29.0,
    "avg": 466.66931,
-   "price": 463.025,
-   "pnl": -105.68499
+   "price": 469.98,
+   "pnl": 96.01001
   }
  ],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 504.0,
-   "value": 46070.64,
-   "pnl": -97.870248
+   "value": 46068.12,
+   "pnl": -100.390248
   },
   {
    "symbol": "SPY",
    "qty": 28.0,
-   "value": 20604.08,
-   "pnl": -100.819992
+   "value": 20606.32,
+   "pnl": -98.579992
   }
  ],
  "claude_open_orders": [
@@ -50,7 +50,14 @@
    "client_id": "claude-20261203-mstr0952-s73.00-t64.30"
   }
  ],
- "this_run": [],
+ "this_run": [
+  {
+   "id": "plana",
+   "symbol": "TQQQ",
+   "status": "shadow",
+   "why": "would buy"
+  }
+ ],
  "risk_x": 1.09,
  "regime": {
   "mode": "normal",
@@ -63,7 +70,7 @@
  "losers_today": 0,
  "goal_10d": {
   "block_days": 10,
-  "pnl": -153.46,
+  "pnl": 48.23,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
