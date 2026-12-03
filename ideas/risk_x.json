@@ -1,20 +1,20 @@
 {
- "date": "2026-12-02",
- "updated_utc": "2026-12-02 19:55",
- "X": 1.08,
- "X_data": 1.08,
- "S": -0.21,
+ "date": "2026-12-03",
+ "updated_utc": "2026-12-03 14:54",
+ "X": 1.09,
+ "X_data": 1.09,
+ "S": -0.26,
  "news_mult": 1.0,
- "news_note": "Huang testimony done; NVDA -2% but off lows, QQQ flat, Dow up on Buffett tribute",
+ "news_note": "NSA encryption warning: cyber up, crypto down; jobs Fri",
  "event_risk": 0.25,
  "event_dir": "down",
- "event_note": "jobs report Fri, NVDA China-diversion probe headlines",
+ "event_note": "jobs report Fri, chip China probe headlines",
  "swing_mult": 0.75,
  "swing_inverse": false,
  "components": {
-  "vxn_lvl": 0.6,
-  "semi_rel": -0.54,
-  "gap": -0.71
+  "vxn_lvl": 0.41,
+  "semi_rel": -0.32,
+  "gap": -0.88
  },
  "meaning": "size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction"
 }

@@ -115,3 +115,9 @@ date,time_ny,symbol,side,entry,stop,target,tag,why_skipped
 2026-12-02,09:52,GTLB,buy,53.8,,,newsreact,earnings +13% but fading under VWAP from 58.35 open; in mover list
 2026-12-02,09:52,CRDO,sell,111.6,,,newsreact,margin guide miss but back above VWAP (110.6) - not holding its side
 2026-12-02,11:52,NQ,,,,,orb,chop at VWAP inside OR; room_to_floor $891
+2026-12-03,09:52,CRWD,buy,273.7,265,291.1,newsreact,same NSA theme as PANW; one per theme
+2026-12-03,09:52,CRM,sell,167.8,173.4,156.6,newsreact,-10% earnings gap already big and above VWAP 171
+2026-12-03,09:52,COIN,buy,98.2,95.2,104.19,gapfade_L,against fresh crypto selloff news
+2026-12-03,09:52,HOOD,buy,71.9,69.91,75.89,gapfade_L,against fresh crypto selloff news
+2026-12-03,09:52,CSCO,buy,108.88,106.03,114.58,newsreact,no clear own headline
+2026-12-03,09:52,NQ,buy,27490,27380,27710,orb,room_to_floor $649 and break up is against -0.4% gap

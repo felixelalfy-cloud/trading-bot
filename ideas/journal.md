@@ -494,3 +494,11 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - NQ: no idea (< 25 min to 15:15). 09:52 sell-stop 27,280 filled (low 27,239) then NQ rallied to ~27,480 -> stop 27,400 likely hit, ~-$200; room_to_floor ~$691.
 - Alerts: no new ones (no fresh movers). Scheduled bot runs dead after 11:55 again; dispatched Claude bot 14:54 by hand (ran OK; chained swing run in progress).
 - DAY SUMMARY: Claude bot ~-$39 open (NVDA -237, F +197), total ~-$913 vs swing ~-$3,186. Alerts 3/4 (MDB, GTLB, F right; NVDA wrong); running 60/125. goal_10d +$42 vs +$2,500 (BEHIND, no size-up). Tue event_risk 0.25 down: about right (NQ -0.3%, NVDA hit, but dip bought). NQ CLAUDE eval day 8: ORB short likely stopped ~-$200. Lesson: NVDA news short after a big gap-down got squeezed back toward the stop.
+
+### 2026-12-03 09:52 NY
+- X 1.09 (bot floor 0.75; news 1.0: NSA encryption/quantum warning -> cyber rally PANW +14%, CRWD +12%; Bitcoin -11% to ~52.5k, MSTR -15%; CRM -10% on guidance; NVDA -2% before Huang Senate hearing). event_risk 0.25 down (Huang hearing, jobs Fri). No event mode. No Felix ideas.
+- PANW buy-stop 466.1 (over day high 465.95), stop 455, tgt 488.3 (2R), $300 [newsreact]: NSA encryption warning, above VWAP 458.
+- MSTR sell-stop 70.1 (under day low 70.2), stop 73.0 (over VWAP 72.56), tgt 64.3 (2R), $300 [newsreact]: Bitcoin two-year low on quantum fears.
+- Skipped CRWD (same theme as PANW, keep 1 per theme), CRM (-10% earnings: short after gap of 10% chasing, above VWAP), COIN/HOOD (gap-fade longs against crypto news), CSCO (no clear own news) -> shadow.csv.
+- NQ: no idea. room_to_floor only $649; NQ gapped -0.4% but is above VWAP (break up = against gap, weaker stats); OR not complete.
+- Context: QQQ +0.1%, SMH +1%, data ~15 min delayed. Mover rule live=false in mover_scan.json.

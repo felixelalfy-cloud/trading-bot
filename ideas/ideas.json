@@ -1,29 +1,29 @@
 {
-  "written_at": "2026-12-02T11:58:00-05:00",
+  "written_at": "2026-12-03T09:58:00-05:00",
   "ideas": [
     {
-      "id": "nvda0952",
-      "symbol": "NVDA",
-      "side": "sell",
+      "id": "panw0952",
+      "symbol": "PANW",
+      "side": "buy",
       "entry_type": "stop",
-      "entry_price": 150.2,
-      "stop": 153.6,
-      "target": 143.4,
+      "entry_price": 466.1,
+      "stop": 455.0,
+      "target": 488.3,
       "risk_usd": 300,
       "valid_until": "12:00",
-      "reason": "[news] Huang China-diversion hearing; short only below day low"
+      "reason": "[newsreact] NSA encryption warning, +14% above VWAP; buy new high"
     },
     {
-      "id": "f1152",
-      "symbol": "F",
+      "id": "mstr0952",
+      "symbol": "MSTR",
       "side": "sell",
-      "entry_type": "market",
-      "entry_price": 0,
-      "stop": 12.01,
-      "target": 11.32,
+      "entry_type": "stop",
+      "entry_price": 70.1,
+      "stop": 73.0,
+      "target": 64.3,
       "risk_usd": 300,
-      "valid_until": "14:30",
-      "reason": "[newsreact] 700k-car recall after CO deaths, under VWAP"
+      "valid_until": "12:00",
+      "reason": "[newsreact] Bitcoin -11% two-year low on quantum fears; short under day low"
     }
   ],
   "cancel": []
