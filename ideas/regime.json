@@ -1,15 +1,14 @@
 {
- "date": "2026-12-02",
- "written_ny": "2026-12-02 10:09",
+ "date": "2026-12-03",
+ "written_ny": "2026-12-03 10:08",
  "mode": "normal",
  "size_mult": 1.0,
  "plan_ok": true,
  "flatten": false,
- "reason": "10:07 check: no Fed decision or intraday decision. QQQ -0.5%, NVDA -3.9%, SMH -2.1%, VIX ~19. Buffett death + Huang remarks known pre-open; Nvidia lawyer closed-door House talks = headlines. X 1.04.",
+ "reason": "10:07 check: no Fed decision or intraday decision. Nasdaq -0.6%, NVDA -3.3%, VIX ~20, BTC -11% on NSA encryption warning (known pre-open, officials: no immediate threat). Huang hearing = headlines. X 1.09.",
  "events": [
-  "no data release today",
-  "Nvidia counsel closed-door House interviews (no set time)",
-  "Huang public Senate testimony Thu 3 Dec",
+  "ISM services 10:00 NY (released)",
+  "Huang Senate Banking testimony today (morning)",
   "jobs Fri 4 Dec pre-open",
   "no FOMC decision (next 9 Dec)"
  ],
