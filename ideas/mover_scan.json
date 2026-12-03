@@ -1,6 +1,79 @@
 {
- "updated_ny": "2026-12-02 11:55",
- "slot": "11:55",
+ "updated_ny": "2026-12-03 09:55",
+ "slot": "09:55",
  "live": false,
- "ideas": []
+ "ideas": [
+  {
+   "id": "mvai",
+   "symbol": "AI",
+   "side": "sell",
+   "entry_type": "market",
+   "stop": 8.4,
+   "target": 7.21,
+   "risk_usd": 383.20012,
+   "auto": true,
+   "valid_until": "15:15",
+   "reason": "[mover] -27.1% rvol 22.4x, below VWAP 8.26 | news: BofA Securities Lowers C3.ai Price Target to $7"
+  },
+  {
+   "id": "mvmstr",
+   "symbol": "MSTR",
+   "side": "sell",
+   "entry_type": "market",
+   "stop": 74.03,
+   "target": 65.91,
+   "risk_usd": 383.20012,
+   "auto": true,
+   "valid_until": "15:15",
+   "reason": "[mover] -15.1% rvol 21.1x, below VWAP 72.43 | no headline found"
+  },
+  {
+   "id": "mvionq",
+   "symbol": "IONQ",
+   "side": "buy",
+   "entry_type": "market",
+   "stop": 30.92,
+   "target": 33.27,
+   "risk_usd": 383.20012,
+   "auto": true,
+   "valid_until": "15:15",
+   "reason": "[mover] +10.1% rvol 13.2x, above VWAP 31.44 | news: IonQ and C-DAC Sign Memorandum of Understanding to Advance Quantum Technologies in India"
+  },
+  {
+   "id": "mvpanw",
+   "symbol": "PANW",
+   "side": "buy",
+   "entry_type": "market",
+   "stop": 452.45,
+   "target": 477.66,
+   "risk_usd": 383.20012,
+   "auto": true,
+   "valid_until": "15:15",
+   "reason": "[mover] +13.9% rvol 8.4x, above VWAP 457.04 | no headline found"
+  },
+  {
+   "id": "mvcrwd",
+   "symbol": "CRWD",
+   "side": "buy",
+   "entry_type": "market",
+   "stop": 263.75,
+   "target": 278.25,
+   "risk_usd": 383.20012,
+   "auto": true,
+   "valid_until": "15:15",
+   "reason": "[mover] +12.3% rvol 7.5x, above VWAP 266.83 | news: Cybersecurity Stocks Surge Following Industry-Wide Call for Post-Quantum Encryption Upgrades"
+  },
+  {
+   "id": "mvnet",
+   "symbol": "NET",
+   "side": "buy",
+   "entry_type": "market",
+   "stop": 366.35,
+   "target": 380.71,
+   "risk_usd": 383.20012,
+   "auto": true,
+   "valid_until": "15:15",
+   "reason": "[mover] +12.5% rvol 7.3x, above VWAP 370.6 | news: Cloudflare and Major Tech Companies Issue Joint Call for Post-Quantum Cryptography Migration"
+  }
+ ]
 }

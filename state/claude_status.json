@@ -1,76 +1,120 @@
 {
- "updated_ny": "2026-12-02 15:35",
+ "updated_ny": "2026-12-03 09:55",
  "market_open": true,
  "halted_today": false,
  "kill_switch": false,
- "equity": 95921.14,
- "claude_pnl_today": -28.68,
+ "equity": 95794.1,
+ "claude_pnl_today": 0.0,
  "claude_pnl_total": -902.1,
- "swing_pnl_total": -3176.76,
- "claude_positions": [
-  {
-   "symbol": "F",
-   "qty": -1360.0,
-   "avg": 11.78,
-   "price": 11.635,
-   "pnl": 197.2
-  },
-  {
-   "symbol": "NVDA",
-   "qty": -91.0,
-   "avg": 150.16,
-   "price": 152.56,
-   "pnl": -218.4
-  }
- ],
+ "swing_pnl_total": -3303.8,
+ "claude_positions": [],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 504.0,
-   "value": 46061.82,
-   "pnl": -106.690248
+   "value": 46066.8096,
+   "pnl": -101.700648
   },
   {
    "symbol": "SPY",
    "qty": 28.0,
-   "value": 20724.76,
-   "pnl": 19.860008
+   "value": 20598.9,
+   "pnl": -105.999992
   }
  ],
  "claude_open_orders": [
   {
-   "symbol": "NVDA",
-   "side": "buy",
-   "type": "market",
-   "qty": 91.0,
+   "symbol": "MSTR",
+   "side": "sell",
+   "type": "stop",
+   "qty": 112.0,
    "limit": 0.0,
-   "stop": 0.0,
-   "client_id": "77886773-0644-40c5-ba72-fbef64882bc5"
+   "stop": 70.1,
+   "client_id": "claude-20261203-mstr0952-s73.00-t64.30"
   },
   {
-   "symbol": "F",
+   "symbol": "PANW",
    "side": "buy",
-   "type": "market",
-   "qty": 1360.0,
+   "type": "stop",
+   "qty": 29.0,
    "limit": 0.0,
-   "stop": 0.0,
-   "client_id": "6b8ac4f7-11db-4d48-9182-665c543e2b55"
+   "stop": 466.1,
+   "client_id": "claude-20261203-panw0952-s455.00-t488.30"
   }
  ],
- "this_run": [],
- "risk_x": 1.08,
+ "this_run": [
+  {
+   "id": "mvai",
+   "symbol": "AI",
+   "status": "shadow",
+   "why": "[mover] -27.1% rvol 22.4x, below VWAP 8.26 | news: BofA Securities Lowers C3.ai Price Target to $7"
+  },
+  {
+   "id": "mvmstr",
+   "symbol": "MSTR",
+   "status": "shadow",
+   "why": "[mover] -15.1% rvol 21.1x, below VWAP 72.43 | no headline found"
+  },
+  {
+   "id": "mvionq",
+   "symbol": "IONQ",
+   "status": "shadow",
+   "why": "[mover] +10.1% rvol 13.2x, above VWAP 31.44 | news: IonQ and C-DAC Sign Memorandum of Understanding to Advance Quantum T"
+  },
+  {
+   "id": "mvpanw",
+   "symbol": "PANW",
+   "status": "shadow",
+   "why": "[mover] +13.9% rvol 8.4x, above VWAP 457.04 | no headline found"
+  },
+  {
+   "id": "mvcrwd",
+   "symbol": "CRWD",
+   "status": "shadow",
+   "why": "[mover] +12.3% rvol 7.5x, above VWAP 266.83 | news: Cybersecurity Stocks Surge Following Industry-Wide Call for Post-Qua"
+  },
+  {
+   "id": "mvnet",
+   "symbol": "NET",
+   "status": "shadow",
+   "why": "[mover] +12.5% rvol 7.3x, above VWAP 370.6 | news: Cloudflare and Major Tech Companies Issue Joint Call for Post-Quantum"
+  },
+  {
+   "id": "panw0952",
+   "symbol": "PANW",
+   "status": "placed",
+   "qty": 29,
+   "side": "buy",
+   "entry": 466.1,
+   "stop": 455.0,
+   "target": 488.3,
+   "risk": 322
+  },
+  {
+   "id": "mstr0952",
+   "symbol": "MSTR",
+   "status": "placed",
+   "qty": 112,
+   "side": "sell",
+   "entry": 70.1,
+   "stop": 73.0,
+   "target": 64.3,
+   "risk": 325
+  }
+ ],
+ "risk_x": 1.09,
  "regime": {
   "mode": "normal",
   "size_mult": 1.0,
   "plan_ok": true,
   "flatten": false,
-  "reason": "10:07 check: no Fed decision or intraday decision. QQQ -0.5%, NVDA -3.9%, SMH -2.1%, VIX ~19. Buffett death + Huang remarks known pre-open; Nvidia lawyer closed-door House talks = headlines. X 1.04.",
+  "reason": "no regime file for today -> normal day",
   "halted_by_regime": false
  },
  "losers_today": 0,
  "goal_10d": {
   "block_days": 10,
-  "pnl": 53.08,
+  "pnl": -47.78,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
