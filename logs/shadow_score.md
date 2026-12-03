@@ -1,8 +1,8 @@
 # Shadow score (skipped ideas, paper)
 
-_Updated 2026-12-02 00:20 UTC by tools/live_scorecard.py. Positive R = skipping COST money; negative = skipping SAVED money._
+_Updated 2026-12-03 00:21 UTC by tools/live_scorecard.py. Positive R = skipping COST money; negative = skipping SAVED money._
 
-Ideas: 112, scored 101, total +8.54R -> skipping cost 8.54R.
+Ideas: 116, scored 101, total +8.54R -> skipping cost 8.54R.
 
 | Day | Time | Symbol | Side | Tag | R | Exit | Why skipped |
 |---|---|---|---|---|---|---|---|
@@ -118,3 +118,7 @@ Ideas: 112, scored 101, total +8.54R -> skipping cost 8.54R.
 | 2026-12-01 | 14:52 | AVGO | buy | newsreact | - | no levels | chip sympathy no clear own news; 14:52 too late with delayed data |
 | 2026-12-01 | 14:52 | ANET | buy | newsreact | - | no levels | sector move no own news; too late |
 | 2026-12-01 | 14:52 | MRVL | buy | newsreact | - | no levels | sympathy to AMD/chips; too late; news cap |
+| 2026-12-02 | 09:52 | MDB | sell | newsreact | - | no levels | earnings -15%; in mover list (scans 9:55) - left to mover rule |
+| 2026-12-02 | 09:52 | GTLB | buy | newsreact | - | no levels | earnings +13% but fading under VWAP from 58.35 open; in mover list |
+| 2026-12-02 | 09:52 | CRDO | sell | newsreact | - | no levels | margin guide miss but back above VWAP (110.6) - not holding its side |
+| 2026-12-02 | 11:52 | NQ |  | orb | - | no levels | chop at VWAP inside OR; room_to_floor $891 |

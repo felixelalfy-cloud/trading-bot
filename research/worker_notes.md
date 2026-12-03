@@ -412,8 +412,27 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
   Paper ORB (his rule, 6 MNQ): 4 stops in a row since 20 Nov (-$1,976), 1 Dec long stopped then NQ +1.5%. 0.6^4 = 13% -> normal.
 - Coach stores EMPTY (13 days after the buy). Next FOMC Wed 9 Dec 14:00 NY (TREND-A off rule; it is shadow-only anyway).
 
+3 Dec 2026 night (Thu 01:17) - ORB 30 ON FED DAYS + CARRY-IN TEST (research/worker/orb_fomc.py; ~7 cells; total own+inherited ~749):
+- CRON is BACK but ~16-22 h LATE: on 2 Dec GitHub fired the 1 Dec schedules (swing 10:22-11:00 NY -> "too early, skip"; eval_forward 12:00 NY,
+  ledger 12:53, audit 13:14 NY = before the close). Harmless (swing/eval_signal check the clock) but evening jobs score half days ->
+  night worker dispatched eval_forward/nq_log/ledger/audit/hq_data again at 00:20 UTC (all green). Chained swing 14:55 NY run: HOLD (QQQ 0, SPY 0.63x).
+- 2 Dec false halt: bot read -$6,539 at 09:56 (stale carried-in AMD) and flattened; day session fixed claude_bot.py at 10:09 (commit 0f85ae3) but no test.
+  ADDED tests/test_carry_in.py (3 cases: sold-at-close not carried / really held counted + closed at ~0 P&L / nothing) + CI. 13/13 test files pass.
+  Small open race: a carried-in position closed at the start of a run counts 0 cash until Alpaca reports the fill -> could read as a loss in that run.
+- ORB 30 on FED DAYS (10-yr NQ, orb_width engine, 40-pt cap, 3R): FOMC day -0.513R n73 (halves -0.57/-0.44, t-2.8 vs 0) vs other days -0.261R;
+  day before -0.09R n68, day after -0.23R n70; high-vol FOMC n17 -0.13R vs hv all +0.00R. Morning (9:30-11:30) range/ATR 0.53 vs 0.66.
+  Diff vs other days ~-0.25R (t ~-1.4) -> weak, same sign as TREND-A Fed rule. => coach: skip or half size on Wed 9 Dec. No code change (his rule).
+- Scorecard 46 trades +5.27R / -$805 planned: news 7 +3.17R | newsreact 14 +3.04R | weak_S 13 -0.40R (OFF) | TREND-A 4 +0.49R. No tag at 20 -> no size change.
+  2 Dec: NVDA news short -0.69R, F newsreact short +0.51R. Real Claude last 20d -$559. Swing last 20 trading days -$2,732 (to 1 Dec).
+  Shadow 101 scored +8.54R. Skips "left to mover rule" (MOVER is shadow-only!) n6 = -0.90R (saved money; idea agent's habit, outside repo).
+  X logged 14 days (decision at 20). trend_a_last_60d updated by eval_forward (dispatched).
+- Paper ORB (his rule): 5 stops in a row 20 Nov-2 Dec = -$2,388 at 5-6 MNQ -> at that size his real eval would be BREACHED; at 3 MNQ ~$806 room.
+  He logged NOTHING (14 days after the buy) -> coach row + message: check balance, size from room.
+
 ## 2. Open paths (ranked, 2 Dec)
-00. GitHub cron DEAD day 4 (2 Dec): night worker dispatches eval_forward/nq_log/ledger/audit/hq_data nightly; check chained swing + close-out each day. Ask Felix to check GitHub Settings > Billing/Actions if still dead by Fri. Old: confirm schedules fire again; confirm chained swing trades ~15:54 NY and eval_signal starts ~10:00 NY via workflow_run. If cron stays dead 2+ days: also chain eval_forward/ledger/audit/hq_data (or ask Felix for a Claude task that dispatches them).
+00. GitHub cron back since 2 Dec but fires ~16-22 h late (stale schedules): keep dispatching eval_forward/nq_log/ledger/audit/hq_data nightly until schedule runs fire on time again (check created_at vs cron).
+00b. Wed 9 Dec FOMC: coach says skip/half his ORB (orb_fomc.py); score the paper ORB that day.
+00-old. GitHub cron DEAD day 4 (2 Dec): night worker dispatches eval_forward/nq_log/ledger/audit/hq_data nightly; check chained swing + close-out each day. Ask Felix to check GitHub Settings > Billing/Actions if still dead by Fri. Old: confirm schedules fire again; confirm chained swing trades ~15:54 NY and eval_signal starts ~10:00 NY via workflow_run. If cron stays dead 2+ days: also chain eval_forward/ledger/audit/hq_data (or ask Felix for a Claude task that dispatches them).
 0. Half-day: 27 Nov verified (no positions; swing 12:46 run). 28 Nov: runs wait up to 60 min for the 12:35 close-out. Re-check on 24 Dec.
 0b. MOVER rule (new 27 Nov): first live [mover] rows in logs/trades.csv; judge at 20 trades vs backtest +0.087R.
 1. Live scorecard nightly (python3 tools/live_scorecard.py): first size decision when weak_S reaches 20 live trades (~2 weeks at current pace).
@@ -434,6 +453,7 @@ Claude bot: total -$428 (6 Nov -$85: ABNB gapfade_S -$78, ISRG weak_S ~-$7). Swi
 event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. 9 Nov 0.25 (CPI) -> CPI hot but NQ range normal (574 pts) -> OK. 10 Nov 0.35 (CoreWeave AMC, NVDA probe) -> NQ +~1% overnight -> too cautious (swing at x0.65). Running 2/3 (judge after 10+ days). X calls: 0.25 all day 6 Nov (no score yet; need rule for scoring X).
 
 ## 4. Usefulness log
+- 2026-12-03 (Thu): cron back but ~19 h late (stale fires) -> evening jobs re-dispatched, all green. ACTIONABLE: (1) test for the 2 Dec false-halt fix (13/13 pass); (2) Fed-day ORB check 10 yrs = -0.51R vs -0.26R -> skip/half on 9 Dec; (3) room alarm: his rule lost 5 in a row = -$2,388 at 6 MNQ (breach) -> message to check balance. No tag at 20 -> no size change. Changed approach vs 1-2 Dec (systems): research cell on his next event + eval-room math.
 - 2026-12-02 (Wed): cron still dead (day 4) -> backups verified on real logs (swing traded, close-out flattened AMD); dispatched the 5 missing evening jobs, all green. ACTIONABLE (small): selection check = taken news ideas +0.28R vs skipped +0.01R -> keep selection/cap; no slot rule. No tag at 20. Coach + news brief (Buffett died; Huang week; FOMC 9 Dec added). Changed approach: tested Claude's choice skill (taken vs skipped) instead of rule filters.
 - 2026-12-01 (Tue): FOUND + FIXED: GitHub cron dead since 28 Nov (Mon: swing missed its close = still short QQQ+SPY instead of 0.44x long SPY; no eval phone signal). Re-registered schedules + backup trigger chain (swing/eval signal start after each Claude-bot run), verified + 12/12 tests. Scorecard: no tag at 20 -> no size change. Changed approach: checked WHICH runs happened, not only that runs were green.
 - 2026-11-30 (Mon): systems green (weekend). ACTIONABLE (small): jobs-Friday ORB check 10 yrs = no skip/size cut -> Friday plan row; sympathy skips ~0R -> news cap stays. Coach + news brief (gap up ~+0.7%: only upside break) + events (JOLTS added, jobs date confirmed). No bot change (no tag at 20; weekend = no new trades).
