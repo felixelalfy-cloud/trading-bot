@@ -16,7 +16,8 @@
   "2026-11-24",
   "2026-11-25",
   "2026-11-30",
-  "2026-12-01"
+  "2026-12-01",
+  "2026-12-02"
  ],
  "attempts": [
   {
@@ -66,7 +67,7 @@
  "cur": {
   "no": 3,
   "start": "2026-11-20",
-  "days": 6,
+  "days": 7,
   "bal": 50423.61249999999,
   "hic": 52827.65,
   "floor": 50100,
@@ -79,7 +80,9 @@
    "2026-11-25 TREND11 SHORT 2 MNQ 11:00-12:00 NY $-744",
    "2026-11-30 ORB30 SHORT 1 MNQ 10:15-10:20 NY $-185",
    "2026-12-01 TREND11 LONG skipped (stop 194 pts too wide for size rule)",
-   "2026-12-01 ORB30 LONG skipped (stop 156 pts too wide for size rule)"
+   "2026-12-01 ORB30 LONG skipped (stop 156 pts too wide for size rule)",
+   "2026-12-02 ORB30 SHORT skipped (stop 170 pts too wide for size rule)",
+   "2026-12-02 TREND11 LONG skipped (stop 188 pts too wide for size rule)"
   ]
  }
 }
