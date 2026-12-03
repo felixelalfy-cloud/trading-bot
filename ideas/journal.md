@@ -502,3 +502,12 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - Skipped CRWD (same theme as PANW, keep 1 per theme), CRM (-10% earnings: short after gap of 10% chasing, above VWAP), COIN/HOOD (gap-fade longs against crypto news), CSCO (no clear own news) -> shadow.csv.
 - NQ: no idea. room_to_floor only $649; NQ gapped -0.4% but is above VWAP (break up = against gap, weaker stats); OR not complete.
 - Context: QQQ +0.1%, SMH +1%, data ~15 min delayed. Mover rule live=false in mover_scan.json.
+
+### 2026-12-03 11:52 NY
+- X 1.05 (bot floor 0.75; news 1.0: AI/chip rebound - AMD +7%, MU +7%; NSA encryption warning keeps cyber/quantum bid PANW +17%, CRWD +15%, IBM +8%; Bitcoin weak, MSTR -12%). event_risk 0.25 down (jobs Fri, China chip-diversion headlines). No event mode. No Felix ideas.
+- Hold PANW long (filled 466.67, ~473.6, +$56 at 11:38), tgt 488.3, bot manages.
+- CANCEL mstr0952 sell-stop 70.1: never filled (low 70.2), MSTR now 73.6 above VWAP 72.6 -> thesis broken.
+- IBM buy-stop 274.6 (over day high 274.5), stop 267 (under VWAP 268.2), tgt 289.8 (2R), $200 [newsreact]: quantum/encryption warning, own headline, above VWAP. 2nd news slot (MSTR never filled).
+- Skipped CRWD (same theme), CSCO (no own news), DELL -> shadow.csv.
+- NQ: no idea - room_to_floor $649, long is against the gap, already +1.5% from open.
+- Context: QQQ +1.1% above VWAP, NQ ~27,720 vs VWAP 27,525; data ~15 min delayed. Mover rule live=false.

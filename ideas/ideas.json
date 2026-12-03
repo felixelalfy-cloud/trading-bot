@@ -1,5 +1,5 @@
 {
-  "written_at": "2026-12-03T09:58:00-05:00",
+  "written_at": "2026-12-03T11:58:00-05:00",
   "ideas": [
     {
       "id": "panw0952",
@@ -24,7 +24,21 @@
       "risk_usd": 300,
       "valid_until": "12:00",
       "reason": "[newsreact] Bitcoin -11% two-year low on quantum fears; short under day low"
+    },
+    {
+      "id": "ibm1152",
+      "symbol": "IBM",
+      "side": "buy",
+      "entry_type": "stop",
+      "entry_price": 274.6,
+      "stop": 267.0,
+      "target": 289.8,
+      "risk_usd": 200,
+      "valid_until": "14:30",
+      "reason": "[newsreact] quantum/encryption warning, +7.8% above VWAP; buy new high"
     }
   ],
-  "cancel": []
+  "cancel": [
+    "mstr0952"
+  ]
 }

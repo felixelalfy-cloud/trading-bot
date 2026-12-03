@@ -121,3 +121,8 @@ date,time_ny,symbol,side,entry,stop,target,tag,why_skipped
 2026-12-03,09:52,HOOD,buy,71.9,69.91,75.89,gapfade_L,against fresh crypto selloff news
 2026-12-03,09:52,CSCO,buy,108.88,106.03,114.58,newsreact,no clear own headline
 2026-12-03,09:52,NQ,buy,27490,27380,27710,orb,room_to_floor $649 and break up is against -0.4% gap
+2026-12-03,11:52,CRWD,buy,274.9,265.95,290.78,newsreact,same NSA theme as open PANW long
+2026-12-03,11:52,CSCO,buy,111.4,107.4,118.23,newsreact,no clear own headline (sympathy/network)
+2026-12-03,11:52,DELL,buy,386.35,371.6,415.85,newsreact,partner headline weak; wide ATR
+2026-12-03,11:52,MSTR,sell,70.1,73.0,64.3,newsreact,cancelled: back above VWAP 72.6
+2026-12-03,11:52,NQ,buy,27720,27520,28120,trend,room_to_floor $649; long is against -0.4% gap; +1.5% extended
