@@ -1,8 +1,197 @@
 {
- "updated_utc": "2026-12-03 15:48",
- "hours": "09:48",
- "n": 89,
+ "updated_utc": "2026-12-03 16:38",
+ "hours": "10:38",
+ "n": 110,
  "news": [
+  {
+   "time_utc": "2026-12-03 16:31",
+   "symbols": [
+    "CVX"
+   ],
+   "headline": "Carvolix Successfully Raises \u20ac20 Million in Private Placement",
+   "source": "fiscal.ai",
+   "url": "https://www.placera.se/pressmeddelanden/carvolix-successfully-raises-20-million-in-private-placement-backed-by-its-strategic-shareholders-and-new-institutional-investors-20261203"
+  },
+  {
+   "time_utc": "2026-12-03 16:02",
+   "symbols": [
+    "ADI"
+   ],
+   "headline": "Analog Devices Announces New Analog Converter and First Optical Computing Device",
+   "source": "fiscal.ai",
+   "url": "https://www.streetinsider.com/Globe+Newswire//27432809.html"
+  },
+  {
+   "time_utc": "2026-12-03 16:02",
+   "symbols": [
+    "HPE"
+   ],
+   "headline": "HPE Announces Major Networking and AI Infrastructure Portfolio Expansions at Discover Barcelona 2026",
+   "source": "fiscal.ai",
+   "url": "https://www.barchart.com/press-releases/9114515/hpe-accelerates-secure-self-driving-networking-with-new-agentic-ai-and-security-innovations"
+  },
+  {
+   "time_utc": "2026-12-03 16:02",
+   "symbols": [
+    "T"
+   ],
+   "headline": "AT&T Launches '12 Days of Connection' Customer Sweepstakes",
+   "source": "fiscal.ai",
+   "url": "https://www.quantisnow.com/insight/att-celebrates-its-customers-with-12-days-of-surprises-and-6814877"
+  },
+  {
+   "time_utc": "2026-12-03 16:01",
+   "symbols": [
+    "COP"
+   ],
+   "headline": "Raymond James Adjusts Price Target on ConocoPhillips",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/raymond-james-adjusts-price-target-on-conocophillips-to-160-from-170-ce7851ddda81f327"
+  },
+  {
+   "time_utc": "2026-12-03 16:01",
+   "symbols": [
+    "CVS"
+   ],
+   "headline": "CVS Health and Washington Spirit Unveil Revitalized Court at Garfield Park",
+   "source": "fiscal.ai",
+   "url": "https://www.morningstar.com/news/accesswire/1548756msn/cvs-health-and-the-washington-spirit-unveil-revitalized-court-at-garfield-park-in-washington-dc"
+  },
+  {
+   "time_utc": "2026-12-03 16:01",
+   "symbols": [
+    "CRWD"
+   ],
+   "headline": "CrowdStrike Named Visionary Leader in Frost Radar: Endpoint Security 2026",
+   "source": "fiscal.ai",
+   "url": "https://natlawreview.com/press-releases/crowdstrike-named-frost-radartm-visionary-leader-endpoint-security"
+  },
+  {
+   "time_utc": "2026-12-03 16:01",
+   "symbols": [
+    "BMY"
+   ],
+   "headline": "ZS and Bristol Myers Squibb Collaborate on AI-Enabled Commercialization Solutions",
+   "source": "fiscal.ai",
+   "url": "https://www.prnewswire.com/news-releases/zs-and-bristol-myers-squibb-accelerate-ai-enabled-commercialization-in-2026-302956147.html"
+  },
+  {
+   "time_utc": "2026-12-03 16:01",
+   "symbols": [
+    "BAC"
+   ],
+   "headline": "Bank of America CDR (CAD Hedged) Declares Dividend",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/news/post/1006487860/bank-of-america-cdr-cad-hedged-to-go-ex-dividend"
+  },
+  {
+   "time_utc": "2026-12-03 16:01",
+   "symbols": [
+    "INTU"
+   ],
+   "headline": "Intuit Announces TurboTax Intelligence and Expanded Full Service Filing for Tax Year 2026",
+   "source": "fiscal.ai",
+   "url": "https://www.barchart.com/press-releases/9121072/intuit-advances-ai-human-intelligence-leadership-for-tax-year-2026-with-turbotax-intelligence-and-expansion-of-full-service-filing-locations"
+  },
+  {
+   "time_utc": "2026-12-03 16:01",
+   "symbols": [
+    "GS"
+   ],
+   "headline": "Goldman Sachs Leads $700 Million Credit Facility for AlphaSense",
+   "source": "fiscal.ai",
+   "url": "https://www.globenewswire.com/news-release/2026/12/03/3414658/0/en/alphasense-announces-700m-revolving-credit-facility-from-leading-global-investment-banks.html"
+  },
+  {
+   "time_utc": "2026-12-03 16:01",
+   "symbols": [
+    "MS"
+   ],
+   "headline": "Morgan Stanley Strategists Reduce Data-Center Debt Issuance Forecast",
+   "source": "fiscal.ai",
+   "url": "https://www.morningstar.com/news/marketwatch/20261203140/stocks-are-shrugging-off-novembers-ai-scare-but-bonds-are-still-stressed-out"
+  },
+  {
+   "time_utc": "2026-12-03 16:01",
+   "symbols": [
+    "KO"
+   ],
+   "headline": "Coca-Cola Expands 'Joy Heroes' Marketing Campaign in China",
+   "source": "fiscal.ai",
+   "url": "https://news.marketersmedia.com/coca-cola-invites-fans-in-china-to-become-joy-heroes/89211811"
+  },
+  {
+   "time_utc": "2026-12-03 16:01",
+   "symbols": [
+    "VZ"
+   ],
+   "headline": "Verizon Prepaid Launches New Unlimited Value Plan",
+   "source": "fiscal.ai",
+   "url": "https://www.businesswire.com/newsroom/industry/technology/telecommunications"
+  },
+  {
+   "time_utc": "2026-12-03 16:01",
+   "symbols": [
+    "TGT"
+   ],
+   "headline": "PopSips Doubles Spiked Soda Lineup at Target and H-E-B",
+   "source": "fiscal.ai",
+   "url": "https://www.prnewswire.com/news-releases/popsips-doubles-its-spiked-soda-lineup-at-target-and-h-e-b-302956767.html"
+  },
+  {
+   "time_utc": "2026-12-03 16:01",
+   "symbols": [
+    "TGT"
+   ],
+   "headline": "Lavazza Expands U.S. Retail Presence with Tabl\u00ec Launch at Target",
+   "source": "fiscal.ai",
+   "url": "https://www.prnewswire.com/news-releases/lavazzas-tabli-expands-us-retail-presence-with-target-launch-302957036.html"
+  },
+  {
+   "time_utc": "2026-12-03 16:01",
+   "symbols": [
+    "SHOP"
+   ],
+   "headline": "Shopify and Break The Web Named Finalist in 2026 Search Engine Land Awards",
+   "source": "fiscal.ai",
+   "url": "https://www.newswire.com/newsroom"
+  },
+  {
+   "time_utc": "2026-12-03 16:01",
+   "symbols": [
+    "OXY"
+   ],
+   "headline": "Occidental Announces Early Tender Results and Upsize in Cash Tender Offers",
+   "source": "fiscal.ai",
+   "url": "https://www.globenewswire.com/news-release/2026/12/03/3414634/0/en/occidental-announces-early-tender-results-and-upsize-in-cash-tender-offers-and-consent-solicitations-for-certain-of-its-senior-notes-and-debentures.html"
+  },
+  {
+   "time_utc": "2026-12-03 16:01",
+   "symbols": [
+    "TXN"
+   ],
+   "headline": "MontaVista Software Adds Support for TI Jacinto 7 Processors",
+   "source": "fiscal.ai",
+   "url": "https://www.einpresswire.com/article/960275747/montavista-linux-adds-nxp-i-mx-95-and-ti-jacinto-7-bsps-bringing-secure-long-lifecycle-linux-to-intelligent-edge-ai"
+  },
+  {
+   "time_utc": "2026-12-03 16:01",
+   "symbols": [
+    "V"
+   ],
+   "headline": "Visa and Everli Announce Partnership for Marketplace Payments",
+   "source": "fiscal.ai",
+   "url": "https://www.globenewswire.com/news-release/2026/12/03/3414625/0/en/everli-and-visa-announce-exclusive-partnership-to-power-every-order-as-visa-showcases-everli-as-its-model-for-marketplace-payments.html"
+  },
+  {
+   "time_utc": "2026-12-03 16:01",
+   "symbols": [
+    "WFC"
+   ],
+   "headline": "Wells Fargo Hosts 10th Annual TMT Summit",
+   "source": "fiscal.ai",
+   "url": "https://www.globenewswire.com/news-release/2026/12/03/3414705/0/en/liquidity-services-to-participate-in-wells-fargo-10th-annual-tmt-summit.html"
+  },
   {
    "time_utc": "2026-12-03 14:32",
    "symbols": [
