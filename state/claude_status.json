@@ -1,28 +1,45 @@
 {
- "updated_ny": "2026-12-03 09:55",
+ "updated_ny": "2026-12-03 10:09",
  "market_open": true,
  "halted_today": false,
  "kill_switch": false,
- "equity": 95794.1,
- "claude_pnl_today": 0.0,
- "claude_pnl_total": -902.1,
- "swing_pnl_total": -3303.8,
- "claude_positions": [],
+ "equity": 95697.43,
+ "claude_pnl_today": -105.68,
+ "claude_pnl_total": -1007.78,
+ "swing_pnl_total": -3294.79,
+ "claude_positions": [
+  {
+   "symbol": "PANW",
+   "qty": 29.0,
+   "avg": 466.66931,
+   "price": 463.025,
+   "pnl": -105.68499
+  }
+ ],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 504.0,
-   "value": 46066.8096,
-   "pnl": -101.700648
+   "value": 46070.64,
+   "pnl": -97.870248
   },
   {
    "symbol": "SPY",
    "qty": 28.0,
-   "value": 20598.9,
-   "pnl": -105.999992
+   "value": 20604.08,
+   "pnl": -100.819992
   }
  ],
  "claude_open_orders": [
+  {
+   "symbol": "PANW",
+   "side": "sell",
+   "type": "limit",
+   "qty": 29.0,
+   "limit": 488.3,
+   "stop": 0.0,
+   "client_id": "02ca9fef-6ee0-473f-920a-d35cfc8fb397"
+  },
   {
    "symbol": "MSTR",
    "side": "sell",
@@ -31,90 +48,22 @@
    "limit": 0.0,
    "stop": 70.1,
    "client_id": "claude-20261203-mstr0952-s73.00-t64.30"
-  },
-  {
-   "symbol": "PANW",
-   "side": "buy",
-   "type": "stop",
-   "qty": 29.0,
-   "limit": 0.0,
-   "stop": 466.1,
-   "client_id": "claude-20261203-panw0952-s455.00-t488.30"
   }
  ],
- "this_run": [
-  {
-   "id": "mvai",
-   "symbol": "AI",
-   "status": "shadow",
-   "why": "[mover] -27.1% rvol 22.4x, below VWAP 8.26 | news: BofA Securities Lowers C3.ai Price Target to $7"
-  },
-  {
-   "id": "mvmstr",
-   "symbol": "MSTR",
-   "status": "shadow",
-   "why": "[mover] -15.1% rvol 21.1x, below VWAP 72.43 | no headline found"
-  },
-  {
-   "id": "mvionq",
-   "symbol": "IONQ",
-   "status": "shadow",
-   "why": "[mover] +10.1% rvol 13.2x, above VWAP 31.44 | news: IonQ and C-DAC Sign Memorandum of Understanding to Advance Quantum T"
-  },
-  {
-   "id": "mvpanw",
-   "symbol": "PANW",
-   "status": "shadow",
-   "why": "[mover] +13.9% rvol 8.4x, above VWAP 457.04 | no headline found"
-  },
-  {
-   "id": "mvcrwd",
-   "symbol": "CRWD",
-   "status": "shadow",
-   "why": "[mover] +12.3% rvol 7.5x, above VWAP 266.83 | news: Cybersecurity Stocks Surge Following Industry-Wide Call for Post-Qua"
-  },
-  {
-   "id": "mvnet",
-   "symbol": "NET",
-   "status": "shadow",
-   "why": "[mover] +12.5% rvol 7.3x, above VWAP 370.6 | news: Cloudflare and Major Tech Companies Issue Joint Call for Post-Quantum"
-  },
-  {
-   "id": "panw0952",
-   "symbol": "PANW",
-   "status": "placed",
-   "qty": 29,
-   "side": "buy",
-   "entry": 466.1,
-   "stop": 455.0,
-   "target": 488.3,
-   "risk": 322
-  },
-  {
-   "id": "mstr0952",
-   "symbol": "MSTR",
-   "status": "placed",
-   "qty": 112,
-   "side": "sell",
-   "entry": 70.1,
-   "stop": 73.0,
-   "target": 64.3,
-   "risk": 325
-  }
- ],
+ "this_run": [],
  "risk_x": 1.09,
  "regime": {
   "mode": "normal",
   "size_mult": 1.0,
   "plan_ok": true,
   "flatten": false,
-  "reason": "no regime file for today -> normal day",
+  "reason": "10:07 check: no Fed decision or intraday decision. Nasdaq -0.6%, NVDA -3.3%, VIX ~20, BTC -11% on NSA encryption warning (known pre-open, officials: no immediate threat). Huang hearing = headlines. X 1.09.",
   "halted_by_regime": false
  },
  "losers_today": 0,
  "goal_10d": {
   "block_days": 10,
-  "pnl": -47.78,
+  "pnl": -153.46,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },
