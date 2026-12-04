@@ -1,8 +1,53 @@
 {
- "updated_utc": "2026-12-04 19:21",
- "hours": "13:21",
- "n": 60,
+ "updated_utc": "2026-12-04 20:39",
+ "hours": "14:39",
+ "n": 44,
  "news": [
+  {
+   "time_utc": "2026-12-04 20:02",
+   "symbols": [
+    "ORCL"
+   ],
+   "headline": "Oracle Credit Risk Reaches Record High",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/oracle-credit-risk-hits-record-high-ce7851d2dc8bf72c"
+  },
+  {
+   "time_utc": "2026-12-04 20:02",
+   "symbols": [
+    "WMT"
+   ],
+   "headline": "Walmart of Mexico and Central America Reopens Stores in Nuevo Le\u00f3n",
+   "source": "fiscal.ai",
+   "url": "https://supplychaindigital.com/logistics/articles/walmarts-growth-strategy-supply-chain-modernisation"
+  },
+  {
+   "time_utc": "2026-12-04 20:02",
+   "symbols": [
+    "WMT"
+   ],
+   "headline": "Walmart Initiates Buyback of Flipkart Employee Shares",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/stock/WMT-CA?chain_id=Name1K9-3FXPhg.1lfo5sg&global_content=%7B%22promote_id%22%3A%22%22,%22sub_promote_id%22%3A64,%22subpromote_id%22%3A%22%22,%22f%22%3A%22www.moomoo.com%2Fcommunity%2Fprofile%2Fmichael-mccarthy-ceo-151064678%22%7D"
+  },
+  {
+   "time_utc": "2026-12-04 20:01",
+   "symbols": [
+    "AAPL"
+   ],
+   "headline": "Apple Reportedly Delays iPhone 18 Production Amid Rising Costs",
+   "source": "fiscal.ai",
+   "url": "https://www.finanzen.at/nachrichten/aktien/apple-iphone-18-18e-rumored-to-share-a20-chipset-and-9gb-ram-1036826056"
+  },
+  {
+   "time_utc": "2026-12-04 20:01",
+   "symbols": [
+    "GS"
+   ],
+   "headline": "Goldman Sachs Updates Global Semiconductor Equipment Spending Forecasts",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/news/post/1006704518/global-research-selection-goldman-sachs-2027-semiconductor-outlook-ai-investment"
+  },
   {
    "time_utc": "2026-12-04 19:03",
    "symbols": [
@@ -353,195 +398,6 @@
    "headline": "NXP Semiconductors Registers Senior Notes on Nasdaq",
    "source": "fiscal.ai",
    "url": "https://kalkinemedia.com/us/news/announcements/nxp-semiconductors-registers-4625-and-4875-senior-notes-on-nasdaq-global-market"
-  },
-  {
-   "time_utc": "2026-12-04 14:32",
-   "symbols": [
-    "DOCU"
-   ],
-   "headline": "Morgan Stanley Raises Price Target on DocuSign to $84",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/morgan-stanley-raises-adjusts-price-target-on-docusign-to-84-from-75-keeps-equalweight-rating-ce7851d2da81f023"
-  },
-  {
-   "time_utc": "2026-12-04 14:32",
-   "symbols": [
-    "COIN"
-   ],
-   "headline": "Monness Crespi & Hardt Adjusts Coinbase Global Price Target to $90 From $100",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/monness-crespi-hardt-adjusts-coinbase-global-price-target-to-90-from-100-ce7851d2da8ff125"
-  },
-  {
-   "time_utc": "2026-12-04 14:32",
-   "symbols": [
-    "MU"
-   ],
-   "headline": "New Street Research Adjusts Micron Technology Price Target",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/new-street-research-adjusts-micron-technology-pt-to-1-360-from-1-350-ce7851d2dd8afe2c"
-  },
-  {
-   "time_utc": "2026-12-04 14:32",
-   "symbols": [
-    "NOW"
-   ],
-   "headline": "ServiceNow Stock Declines Amid Legal Probe and Analyst Price Target Cut",
-   "source": "fiscal.ai",
-   "url": "https://www.streetinsider.com/Press+Releases?before_id=26161942"
-  },
-  {
-   "time_utc": "2026-12-04 14:32",
-   "symbols": [
-    "HUM"
-   ],
-   "headline": "Argus Upgrades Humana to Buy From Hold",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/argus-upgrades-humana-to-buy-from-hold-485-price-target-ce7851d2da81f522"
-  },
-  {
-   "time_utc": "2026-12-04 14:32",
-   "symbols": [
-    "S"
-   ],
-   "headline": "Analysts Adjust Price Targets for SentinelOne Following Earnings",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/morgan-stanley-raises-price-target-on-sentinelone-to-29-from-23-keeps-equalweight-rating-ce7851d2da81f327"
-  },
-  {
-   "time_utc": "2026-12-04 14:32",
-   "symbols": [
-    "PATH"
-   ],
-   "headline": "Multiple Financial Institutions Adjust Price Targets on UiPath Following Q3 Earnings",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/bofa-securities-adjusts-price-target-on-uipath-to-10-from-12-maintains-underperform-rating-ce7851d2da80f42d"
-  },
-  {
-   "time_utc": "2026-12-04 14:32",
-   "symbols": [
-    "T"
-   ],
-   "headline": "HSBC Adjusts AT&T Price Target to $24.50 From $27",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/hsbc-adjusts-at-t-price-target-to-24-50-from-27-ce7851d2dd8cf326"
-  },
-  {
-   "time_utc": "2026-12-04 14:32",
-   "symbols": [
-    "VZ"
-   ],
-   "headline": "HSBC Adjusts Price Target on Verizon Communications to $49 From $46.30",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/hsbc-adjusts-price-target-on-verizon-communications-to-49-from-46-30-ce7851d2dd8cf327"
-  },
-  {
-   "time_utc": "2026-12-04 14:32",
-   "symbols": [
-    "TTD"
-   ],
-   "headline": "YouTube Considers Allowing The Trade Desk to Sell Its Ads",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/youtube-considers-allowing-yahoo-trade-desk-sell-its-ads-ce7851d2dd8cf724"
-  },
-  {
-   "time_utc": "2026-12-04 14:31",
-   "symbols": [
-    "AXP"
-   ],
-   "headline": "American Express Expands ChatGPT Wallet Access to More Card Members",
-   "source": "fiscal.ai",
-   "url": "https://glenbrook.com/payments-news/all-payments-news/"
-  },
-  {
-   "time_utc": "2026-12-04 14:31",
-   "symbols": [
-    "GE"
-   ],
-   "headline": "GE Aerospace Announces \u00a330 Million Investment in Prestwick Facility",
-   "source": "fiscal.ai",
-   "url": "https://avi-go.com/news/articles/ffb895e1968e7143138a7bef2d835ab9"
-  },
-  {
-   "time_utc": "2026-12-04 14:31",
-   "symbols": [
-    "NET"
-   ],
-   "headline": "Gemini Announces Plan to Migrate Infrastructure Away from Cloudflare",
-   "source": "fiscal.ai",
-   "url": "https://cryptonews.net/news/security/33849295/"
-  },
-  {
-   "time_utc": "2026-12-04 14:31",
-   "symbols": [
-    "TGT"
-   ],
-   "headline": "Lemme Launches Lemme Depuff Drink Mix Exclusively at Target",
-   "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/lemme-launches-lemme-depuff-the-brands-first-ever-drink-mix-exclusively-at-target-302957420.html"
-  },
-  {
-   "time_utc": "2026-12-04 14:31",
-   "symbols": [
-    "ORCL"
-   ],
-   "headline": "Cerdivo Announces Strategic Alliance with Asure to Integrate U.S. Payroll Tax Services with Oracle Cloud",
-   "source": "fiscal.ai",
-   "url": "https://www.globenewswire.com/news-release/2026/12/04/3415536/13760/en/asure-software-and-cerdivo-announce-enterprise-payroll-tax-management-alliance.html"
-  },
-  {
-   "time_utc": "2026-12-04 14:31",
-   "symbols": [
-    "TSLA"
-   ],
-   "headline": "Tesla UK Car Registrations Increase 37.5% in November 2026",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/news/post/1006700028/tesla-s-uk-car-registrations-surge-37-5-while-ford"
-  },
-  {
-   "time_utc": "2026-12-04 14:31",
-   "symbols": [
-    "ZS"
-   ],
-   "headline": "Zscaler CEO Discusses Post-Quantum Cryptography Readiness",
-   "source": "fiscal.ai",
-   "url": "https://finance.biggo.com/news/7ae130d9c1014c09"
-  },
-  {
-   "time_utc": "2026-12-04 14:31",
-   "symbols": [
-    "WMT"
-   ],
-   "headline": "Walmart Named Corporate Inductee for 2027 Advertising Hall of Fame",
-   "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/aaf-announces-the-advertising-hall-of-fame-class-of-2027-302957399.html"
-  },
-  {
-   "time_utc": "2026-12-04 14:02",
-   "symbols": [
-    "ASML"
-   ],
-   "headline": "Deutsche Bank Research Adjusts ASML Price Target",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/deutsche-bank-research-cuts-asml-pt-keeps-buy-rating-ce7851d2dd89f42c"
-  },
-  {
-   "time_utc": "2026-12-04 14:02",
-   "symbols": [
-    "AI"
-   ],
-   "headline": "Levi & Korsinsky Announces Investigation into C3.ai, Inc.",
-   "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/c3ai-inc-investigation-notice-levi--korsinsky-notifies-investors-of-pending-investigation-into-c3ai-inc-ai-302957406.html"
-  },
-  {
-   "time_utc": "2026-12-04 14:01",
-   "symbols": [
-    "UPST"
-   ],
-   "headline": "Upstart Publishes November 2026 Origination Volume and Latest Upstart Macro Index",
-   "source": "fiscal.ai",
-   "url": "https://www.businesswire.com/news/home/20261203499222/en/Upstart-Publishes-November-2026-Originations-and-Latest-UMI"
   }
  ]
 }
