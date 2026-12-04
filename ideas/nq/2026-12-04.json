@@ -1,0 +1,16 @@
+{
+  "ideas": [
+    {
+      "id": "nq0952a",
+      "written_at": "2026-12-04T09:58:00-05:00",
+      "side": "sell",
+      "entry_type": "stop",
+      "entry_price": 27130,
+      "stop": 27310,
+      "target": 26770,
+      "risk_usd": 250,
+      "valid_until": "11:30",
+      "reason": "[orb] break under opening range low WITH -1.7% gap; chips leading down"
+    }
+  ]
+}

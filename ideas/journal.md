@@ -519,3 +519,11 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - NQ: no idea (< 25 min to 15:15; room_to_floor $649). NQ ~27,600, just above VWAP 27,574 after fading from 27,793.
 - Context: QQQ +0.7% but under VWAP; Claude bot cron dead after 11:56 again - this push should re-trigger it, dispatched by hand if not.
 - DAY SUMMARY: Claude bot ~+$62 open (PANW ~-6, IBM ~+68), total ~-$840 vs swing ~-$3,199. Alerts 3/4 (PANW, IBM, MSTR right; CRM short wrong, bounced to -5.8%); running 63/129. goal_10d ~+$14 vs +$2,500 (BEHIND, no size-up). Wed event_risk 0.25 down was WRONG-ish (QQQ +0.7%, dip bought hard). NQ CLAUDE eval day 9: no ideas (room too small, longs against the gap). Lesson: news-theme longs (cyber/quantum) gave back gains after midday; a 2R target from a mid-day buy-stop is hard to reach.
+
+### 2026-12-04 09:52 NY
+- X ~0.75 floor (news 0.75: OpenAI revenue miss revives AI-spend fears -> AMD -9%, NVDA -7%, ORCL/AVGO -7%, MU -6%, SMH -5%; jobs report much weaker than expected, yields down, Dow green). event_risk 0.5 down (chip selloff may extend). EVENT MODE: only with-the-move trades. No Felix ideas.
+- AMD sell-stop 443.0 (under day low 443.3), stop 458 (over VWAP 454), tgt 405.5 (2.5R), $400 [newsreact].
+- AVGO sell-stop 318.9 (under day low 319.15), stop 325.5 (over VWAP 323.5), tgt 302.4 (2.5R), $300 [newsreact].
+- Skipped NVDA (chops at VWAP 140 after gap; Wed lesson: gap-down short squeezed), ORCL/MU/SMCI/KLAC (keep 2 news slots), ON gapfade long (against event) -> shadow.csv.
+- NQ: sell-stop 27,130 under OR low 27,140, stop 27,310 (over OR high), tgt 26,770 (2R), $250 (room_to_floor only $649). Break WITH the gap.
+- Context: QQQ -1.9% vs prev close, -0.3% from open; data ~15 min delayed. Mover rule runs 9:55 (may also pick chips).

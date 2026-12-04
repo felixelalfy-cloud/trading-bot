@@ -127,3 +127,7 @@ date,time_ny,symbol,side,entry,stop,target,tag,why_skipped
 2026-12-03,11:52,MSTR,sell,70.1,73.0,64.3,newsreact,cancelled: back above VWAP 72.6
 2026-12-03,11:52,NQ,buy,27720,27520,28120,trend,room_to_floor $649; long is against -0.4% gap; +1.5% extended
 2026-12-03,14:52,CRWD,buy,273.5,265.9,288.6,newsreact,14:52 too late with ~15 min delayed data; same theme as PANW/IBM
+2026-12-04,09:52,NVDA,sell,138.3,144.4,130.5,newsreact,chops at VWAP after -7% gap; gap-down short squeezed Wed
+2026-12-04,09:52,ORCL,sell,100.0,103.0,94.6,newsreact,same AI theme; max 2 news slots
+2026-12-04,09:52,MU,sell,716,741.5,666.8,newsreact,at VWAP; same theme; max 2 slots
+2026-12-04,09:52,ON,buy,67.93,66.12,71.55,gapfade_L,against event direction (event mode down)

@@ -1,44 +1,30 @@
 {
-  "written_at": "2026-12-03T14:58:00-05:00",
+  "written_at": "2026-12-04T09:58:00-05:00",
   "ideas": [
     {
-      "id": "panw0952",
-      "symbol": "PANW",
-      "side": "buy",
-      "entry_type": "stop",
-      "entry_price": 466.1,
-      "stop": 455.0,
-      "target": 488.3,
-      "risk_usd": 300,
-      "valid_until": "12:00",
-      "reason": "[newsreact] NSA encryption warning, +14% above VWAP; buy new high"
-    },
-    {
-      "id": "mstr0952",
-      "symbol": "MSTR",
+      "id": "amd0952",
+      "symbol": "AMD",
       "side": "sell",
       "entry_type": "stop",
-      "entry_price": 70.1,
-      "stop": 73.0,
-      "target": 64.3,
-      "risk_usd": 300,
+      "entry_price": 443.0,
+      "stop": 458.0,
+      "target": 405.5,
+      "risk_usd": 400,
       "valid_until": "12:00",
-      "reason": "[newsreact] Bitcoin -11% two-year low on quantum fears; short under day low"
+      "reason": "[newsreact] OpenAI revenue miss hits AI chips; short under day low"
     },
     {
-      "id": "ibm1152",
-      "symbol": "IBM",
-      "side": "buy",
+      "id": "avgo0952",
+      "symbol": "AVGO",
+      "side": "sell",
       "entry_type": "stop",
-      "entry_price": 274.6,
-      "stop": 267.0,
-      "target": 289.8,
-      "risk_usd": 200,
-      "valid_until": "14:30",
-      "reason": "[newsreact] quantum/encryption warning, +7.8% above VWAP; buy new high"
+      "entry_price": 318.9,
+      "stop": 325.5,
+      "target": 302.4,
+      "risk_usd": 300,
+      "valid_until": "12:00",
+      "reason": "[newsreact] OpenAI revenue miss hits AI chips; short under day low"
     }
   ],
-  "cancel": [
-    "mstr0952"
-  ]
+  "cancel": []
 }
