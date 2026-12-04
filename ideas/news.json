@@ -1,8 +1,44 @@
 {
- "updated_utc": "2026-12-04 08:55",
- "hours": "02:55",
- "n": 8,
+ "updated_utc": "2026-12-04 10:16",
+ "hours": "04:16",
+ "n": 6,
  "news": [
+  {
+   "time_utc": "2026-12-04 10:02",
+   "symbols": [
+    "BIDU"
+   ],
+   "headline": "ECARX Integrates Baidu AI Agents into Flyme AI Assistant",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/ecarx-adds-tencent-alibaba-baidu-ai-agents-to-flyme-ce7851d2d88ef027"
+  },
+  {
+   "time_utc": "2026-12-04 10:01",
+   "symbols": [
+    "NIO"
+   ],
+   "headline": "Macquarie Analysts Cut NIO Price Target",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/news/post/1006688439/nio-s-reliance-on-two-premium-models-poses-4q-risk"
+  },
+  {
+   "time_utc": "2026-12-04 09:31",
+   "symbols": [
+    "BABA"
+   ],
+   "headline": "ECARX Integrates Alibaba AI Agents into Flyme AI Assistant",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/ecarx-adds-tencent-alibaba-baidu-ai-agents-to-flyme-ce7851d2d88ef027"
+  },
+  {
+   "time_utc": "2026-12-04 09:01",
+   "symbols": [
+    "NET"
+   ],
+   "headline": "BGF Investment Management Notifies Change in Shareholding in Netcall plc",
+   "source": "fiscal.ai",
+   "url": "https://www.investegate.co.uk/announcement/rns/netcall--net/holding-s-in-company/9908412"
+  },
   {
    "time_utc": "2026-12-04 08:31",
    "symbols": [
@@ -20,60 +56,6 @@
    "headline": "Carvolix Receives \u20ac1.98 Million in Government Funding for ARTEDRONE",
    "source": "fiscal.ai",
    "url": "https://dealroom.co/news/178668-carvolix-lands-1-98-million-france-2030-grant-for-stroke-robot/"
-  },
-  {
-   "time_utc": "2026-12-04 03:01",
-   "symbols": [
-    "DASH"
-   ],
-   "headline": "U.S. Senators Urge DOJ Review of DoorDash-Instacart Merger",
-   "source": "fiscal.ai",
-   "url": "https://www.pymnts.com/news/delivery/2026/senators-urge-justice-department-to-review-doordash-acquisition-of-instacart/"
-  },
-  {
-   "time_utc": "2026-12-04 03:01",
-   "symbols": [
-    "BAC"
-   ],
-   "headline": "Bank of America Securities Upgrades H. Lundbeck",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/bank-of-america-securities-upgrades-h-lundbeck-to-buy-boosts-pt-ce7851dddc88f327"
-  },
-  {
-   "time_utc": "2026-12-04 03:01",
-   "symbols": [
-    "CRM"
-   ],
-   "headline": "Salesforce Declares Quarterly Cash Dividend",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/hans/news/post/1006614344/press-release-salesforce-announces-quarterly-dividend"
-  },
-  {
-   "time_utc": "2026-12-04 03:01",
-   "symbols": [
-    "MA"
-   ],
-   "headline": "Analysts Adjust Price Targets for Mastercard",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/keefe-bruyette-woods-adjusts-price-target-on-mastercard-to-780-from-750-ce7851ddda8cff24"
-  },
-  {
-   "time_utc": "2026-12-04 03:01",
-   "symbols": [
-    "META"
-   ],
-   "headline": "Meta CTO Discusses Hardware Strategy and AI Integration",
-   "source": "fiscal.ai",
-   "url": "https://www.pymnts.com/news/artificial-intelligence/2026/meta-rethinks-shelved-hardware-devices-thanks-to-muse/"
-  },
-  {
-   "time_utc": "2026-12-04 03:01",
-   "symbols": [
-    "MRNA"
-   ],
-   "headline": "Moderna Officer Files Notice of Intent to Sell Shares",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/news/flash/1006607626/form-144-moderna-mrnaus-officer-proposes-to-sell-220-16"
   }
  ]
 }
