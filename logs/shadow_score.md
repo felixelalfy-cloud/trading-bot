@@ -1,8 +1,8 @@
 # Shadow score (skipped ideas, paper)
 
-_Updated 2026-12-03 00:21 UTC by tools/live_scorecard.py. Positive R = skipping COST money; negative = skipping SAVED money._
+_Updated 2026-12-04 00:18 UTC by tools/live_scorecard.py. Positive R = skipping COST money; negative = skipping SAVED money._
 
-Ideas: 116, scored 101, total +8.54R -> skipping cost 8.54R.
+Ideas: 128, scored 113, total +9.60R -> skipping cost 9.60R.
 
 | Day | Time | Symbol | Side | Tag | R | Exit | Why skipped |
 |---|---|---|---|---|---|---|---|
@@ -122,3 +122,15 @@ Ideas: 116, scored 101, total +8.54R -> skipping cost 8.54R.
 | 2026-12-02 | 09:52 | GTLB | buy | newsreact | - | no levels | earnings +13% but fading under VWAP from 58.35 open; in mover list |
 | 2026-12-02 | 09:52 | CRDO | sell | newsreact | - | no levels | margin guide miss but back above VWAP (110.6) - not holding its side |
 | 2026-12-02 | 11:52 | NQ |  | orb | - | no levels | chop at VWAP inside OR; room_to_floor $891 |
+| 2026-12-03 | 09:52 | CRWD | buy | newsreact | -0.40 | stop | same NSA theme as PANW; one per theme |
+| 2026-12-03 | 09:52 | CRM | sell | newsreact | -0.14 | stop | -10% earnings gap already big and above VWAP 171 |
+| 2026-12-03 | 09:52 | COIN | buy | gapfade_L | -0.43 | 15:35 | against fresh crypto selloff news |
+| 2026-12-03 | 09:52 | HOOD | buy | gapfade_L | +0.77 | 15:35 | against fresh crypto selloff news |
+| 2026-12-03 | 09:52 | CSCO | buy | newsreact | +0.32 | 15:35 | no clear own headline |
+| 2026-12-03 | 09:52 | NQ | buy | orb | +2.00 | target | room_to_floor $649 and break up is against -0.4% gap |
+| 2026-12-03 | 11:52 | CRWD | buy | newsreact | -0.06 | 15:35 | same NSA theme as open PANW long |
+| 2026-12-03 | 11:52 | CSCO | buy | newsreact | -0.33 | 15:35 | no clear own headline (sympathy/network) |
+| 2026-12-03 | 11:52 | DELL | buy | newsreact | -0.60 | 15:35 | partner headline weak; wide ATR |
+| 2026-12-03 | 11:52 | MSTR | sell | newsreact | +0.20 | stop | cancelled: back above VWAP 72.6 |
+| 2026-12-03 | 11:52 | NQ | buy | trend | -0.38 | 15:35 | room_to_floor $649; long is against -0.4% gap; +1.5% extended |
+| 2026-12-03 | 14:52 | CRWD | buy | newsreact | +0.11 | 15:35 | 14:52 too late with ~15 min delayed data; same theme as PANW/IBM |

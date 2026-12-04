@@ -429,8 +429,17 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
 - Paper ORB (his rule): 5 stops in a row 20 Nov-2 Dec = -$2,388 at 5-6 MNQ -> at that size his real eval would be BREACHED; at 3 MNQ ~$806 room.
   He logged NOTHING (14 days after the buy) -> coach row + message: check balance, size from room.
 
+4 Dec 2026 night (Fri 01:17) - SCORECARD + ORB STOP WIDTH
+- Systems 3 Dec: all runs green (1 eval_signal cancelled = superseded); scheduled evening jobs on time. Claude bot flattened IBM/PANW 15:35, no positions; no winner reached +1R (no stop moves). Day -$26.
+- Scorecard 49 trades +5.05R / -$905 planned: news 7 +3.17R | newsreact 17 +2.82R | weak_S 13 -0.40R (off) | TREND-A 4 +0.49R (shadow) | gapfade/event/rs small.
+  Real Claude last 20d -$499. Swing live last 20 rows -$3,184 (rules much better; gap = known bugs 4/20/23 Nov, 1 Dec cron). trend_a_last_60d 23 trades -0.76R (current, by regime_score.py).
+- Shadow 113 scored +9.60R; news-family skips 71 ~0.00R (early +0.06, late -0.03) vs taken 26 +0.21R -> selection still adds; cap stays. rs skips early +0.56R n8 (old, before weak_S off).
+- Regime agent 12 days, effect $0. TREND-A rule 3 Dec LONG +$442 (shadow only).
+- ORB stop width (his rule, NQ=F 5m 24 Sep-3 Dec, 50 days): see usefulness log. Paper ORB account: 6 stops in a row (20 Nov-3 Dec), consistent with 35% win rate.
+- Coach stores (eval days/check/journal/replay/notes) EMPTY. News brief + events refreshed (jobs 4 Dec forecast ~80-90k/4.1%, Fed hike ~94% priced, CPI Thu 10 Dec per calendars).
+
 ## 2. Open paths (ranked, 2 Dec)
-00. GitHub cron back since 2 Dec but fires ~16-22 h late (stale schedules): keep dispatching eval_forward/nq_log/ledger/audit/hq_data nightly until schedule runs fire on time again (check created_at vs cron).
+00. DONE 4 Dec: cron fires on time again (3 Dec evening jobs ran by schedule). Old: GitHub cron back since 2 Dec but fired ~16-22 h late (stale schedules): keep dispatching eval_forward/nq_log/ledger/audit/hq_data nightly until schedule runs fire on time again (check created_at vs cron).
 00b. Wed 9 Dec FOMC: coach says skip/half his ORB (orb_fomc.py); score the paper ORB that day.
 00-old. GitHub cron DEAD day 4 (2 Dec): night worker dispatches eval_forward/nq_log/ledger/audit/hq_data nightly; check chained swing + close-out each day. Ask Felix to check GitHub Settings > Billing/Actions if still dead by Fri. Old: confirm schedules fire again; confirm chained swing trades ~15:54 NY and eval_signal starts ~10:00 NY via workflow_run. If cron stays dead 2+ days: also chain eval_forward/ledger/audit/hq_data (or ask Felix for a Claude task that dispatches them).
 0. Half-day: 27 Nov verified (no positions; swing 12:46 run). 28 Nov: runs wait up to 60 min for the 12:35 close-out. Re-check on 24 Dec.
@@ -453,6 +462,7 @@ Claude bot: total -$428 (6 Nov -$85: ABNB gapfade_S -$78, ISRG weak_S ~-$7). Swi
 event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. 9 Nov 0.25 (CPI) -> CPI hot but NQ range normal (574 pts) -> OK. 10 Nov 0.35 (CoreWeave AMC, NVDA probe) -> NQ +~1% overnight -> too cautious (swing at x0.65). Running 2/3 (judge after 10+ days). X calls: 0.25 all day 6 Nov (no score yet; need rule for scoring X).
 
 ## 4. Usefulness log
+- 2026-12-04 (Fri): systems green; cron fires ON TIME again (eval_forward 21:10, ledger 21:51, audit 22:06 UTC) -> no manual dispatch needed; path 00 closed. ACTIONABLE (stop a dead path): ORB stop-width test last 50 days (orb_stopw_recent.py): cap40 +0.36R n40 | cap80 +0.47R | cap120 +0.20R | mid +0.17R | full +0.08R; cap80 failed 10-yr (0/11 yrs) -> keep 40-pt; 6-loss streak = normal. Scorecard 49 trades +5.05R, newsreact 17 (no tag at 20) -> no size change. Coach stores still empty -> room alarm repeated (3 MNQ ~$510 room). Changed approach: none needed (last 2 runs actionable).
 - 2026-12-03 (Thu): cron back but ~19 h late (stale fires) -> evening jobs re-dispatched, all green. ACTIONABLE: (1) test for the 2 Dec false-halt fix (13/13 pass); (2) Fed-day ORB check 10 yrs = -0.51R vs -0.26R -> skip/half on 9 Dec; (3) room alarm: his rule lost 5 in a row = -$2,388 at 6 MNQ (breach) -> message to check balance. No tag at 20 -> no size change. Changed approach vs 1-2 Dec (systems): research cell on his next event + eval-room math.
 - 2026-12-02 (Wed): cron still dead (day 4) -> backups verified on real logs (swing traded, close-out flattened AMD); dispatched the 5 missing evening jobs, all green. ACTIONABLE (small): selection check = taken news ideas +0.28R vs skipped +0.01R -> keep selection/cap; no slot rule. No tag at 20. Coach + news brief (Buffett died; Huang week; FOMC 9 Dec added). Changed approach: tested Claude's choice skill (taken vs skipped) instead of rule filters.
 - 2026-12-01 (Tue): FOUND + FIXED: GitHub cron dead since 28 Nov (Mon: swing missed its close = still short QQQ+SPY instead of 0.44x long SPY; no eval phone signal). Re-registered schedules + backup trigger chain (swing/eval signal start after each Claude-bot run), verified + 12/12 tests. Scorecard: no tag at 20 -> no size change. Changed approach: checked WHICH runs happened, not only that runs were green.
