@@ -134,3 +134,4 @@ date,time_ny,symbol,side,entry,stop,target,tag,why_skipped
 2026-12-04,11:52,ORCL,sell,98.45,101.25,92.85,newsreact,3rd newsreact today (max 2); at day low after -8.6%
 2026-12-04,11:52,SNOW,buy,299.35,290.89,316.27,newsreact,headline is analyst opinion not fresh news; tech tape weak
 2026-12-04,11:52,INTU,buy,287.51,280.74,301.06,newsreact,no real own news (old TurboTax/Mailchimp headlines)
+2026-12-04,14:52,COIN,sell,92.3,95.48,86.41,newsreact,14:52 too late with ~15 min delayed data; 2 newsreact slots used

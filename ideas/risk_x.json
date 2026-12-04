@@ -1,20 +1,20 @@
 {
  "date": "2026-12-04",
- "updated_utc": "2026-12-04 16:55",
+ "updated_utc": "2026-12-04 19:54",
  "X": 0.53,
- "X_data": 0.7,
- "S": 0.85,
+ "X_data": 0.71,
+ "S": 0.84,
  "news_mult": 0.75,
- "news_note": "OpenAI revenue miss hit chips; chips bouncing midday, weak jobs",
+ "news_note": "OpenAI revenue miss hits AI chips, QQQ -2.3% at lows into weekend",
  "event_risk": 0.35,
  "event_dir": "down",
- "event_note": "chip selloff may resume, but SMH back above VWAP",
+ "event_note": "AI-spend scare may spill into Asia Mon; no IBS dip-buy",
  "swing_mult": 0.65,
  "swing_inverse": false,
  "components": {
   "vxn_lvl": 0.4,
-  "semi_rel": 1.13,
-  "gap": 1.02
+  "semi_rel": 1.06,
+  "gap": 1.07
  },
  "meaning": "size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction"
 }
