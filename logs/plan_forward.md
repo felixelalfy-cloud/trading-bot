@@ -1,5 +1,5 @@
 # Plan forward test: ORB30 + TREND11, Top One 50K rules (paper, no money)
-Updated 2026-12-03 21:10 UTC. Started 2026-11-05.
+Updated 2026-12-04 10:48 UTC. Started 2026-11-05.
 
 Finished attempts: 2 | passed 1 | breached 0 | timed out 1
 Current attempt #3 (since 2026-11-20): day 8/10, profit $+424, max-loss line $50,100
