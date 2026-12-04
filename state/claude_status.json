@@ -1,36 +1,52 @@
 {
- "updated_ny": "2026-12-04 10:09",
+ "updated_ny": "2026-12-04 11:56",
  "market_open": true,
  "halted_today": false,
  "kill_switch": false,
- "equity": 95725.8,
- "claude_pnl_today": 122.62,
- "claude_pnl_total": -804.99,
- "swing_pnl_total": -3469.21,
+ "equity": 95447.49,
+ "claude_pnl_today": -229.47,
+ "claude_pnl_total": -1157.08,
+ "swing_pnl_total": -3395.43,
  "claude_positions": [
+  {
+   "symbol": "AMD",
+   "qty": -20.0,
+   "avg": 442.8735,
+   "price": 453.78,
+   "pnl": -218.13
+  },
   {
    "symbol": "AVGO",
    "qty": -34.0,
    "avg": 318.781471,
-   "price": 315.175,
-   "pnl": 122.620014
+   "price": 319.115,
+   "pnl": -11.339986
   }
  ],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 504.0,
-   "value": 46083.24,
-   "pnl": -85.270248
+   "value": 46080.72,
+   "pnl": -87.790248
   },
   {
    "symbol": "SPY",
    "qty": 28.0,
-   "value": 20425.44,
-   "pnl": -279.459992
+   "value": 20501.74,
+   "pnl": -203.159992
   }
  ],
  "claude_open_orders": [
+  {
+   "symbol": "AMD",
+   "side": "buy",
+   "type": "limit",
+   "qty": 20.0,
+   "limit": 405.5,
+   "stop": 0.0,
+   "client_id": "50ace36e-c292-46f6-9e19-9a890294e832"
+  },
   {
    "symbol": "AVGO",
    "side": "buy",
@@ -39,15 +55,6 @@
    "limit": 302.4,
    "stop": 0.0,
    "client_id": "106f430c-79f1-4984-bd8c-d70ea70b2696"
-  },
-  {
-   "symbol": "AMD",
-   "side": "sell",
-   "type": "stop",
-   "qty": 20.0,
-   "limit": 0.0,
-   "stop": 443.0,
-   "client_id": "claude-20261204-amd0952-s458.00-t405.50"
   }
  ],
  "this_run": [],
@@ -63,7 +70,7 @@
  "losers_today": 0,
  "goal_10d": {
   "block_days": 10,
-  "pnl": 206.5,
+  "pnl": -145.59,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },

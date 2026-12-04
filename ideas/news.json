@@ -1,8 +1,98 @@
 {
- "updated_utc": "2026-12-04 15:09",
- "hours": "09:09",
- "n": 65,
+ "updated_utc": "2026-12-04 16:56",
+ "hours": "10:56",
+ "n": 72,
  "news": [
+  {
+   "time_utc": "2026-12-04 16:31",
+   "symbols": [
+    "PEP"
+   ],
+   "headline": "Polenergia Plans Capital Increase to Fund Romanian Wind Projects",
+   "source": "fiscal.ai",
+   "url": "https://biznes.pap.pl/wiadomosci/firmy/polenergia-res-aims-raise-eur-800-mln-share-issue-2027-2030"
+  },
+  {
+   "time_utc": "2026-12-04 16:02",
+   "symbols": [
+    "LMT"
+   ],
+   "headline": "4C Strategies Signs Letter of Intent with Lockheed Martin",
+   "source": "fiscal.ai",
+   "url": "https://www.avanza.se/nyheter-bevaka-app.html?a=%2Fnyheter%2Fdollarn-faller-kraftigt-efter-amerikansk-jobbrapport-2026-12-04"
+  },
+  {
+   "time_utc": "2026-12-04 16:02",
+   "symbols": [
+    "NFLX"
+   ],
+   "headline": "U.S. Government Criticizes UK Proposal to Tax Streaming Services for BBC Funding",
+   "source": "fiscal.ai",
+   "url": "https://www.barchart.com/story/news/9140815/the-us-opposes-a-proposal-to-change-the-way-the-bbc-is-funded-in-the-uk-here-s-what-to-know"
+  },
+  {
+   "time_utc": "2026-12-04 16:01",
+   "symbols": [
+    "HOOD"
+   ],
+   "headline": "Robinhood Addresses Cybersecurity and Encryption Standards",
+   "source": "fiscal.ai",
+   "url": "https://www.morningstar.com/news/marketwatch/20261204138/should-you-worry-about-ai-cracking-the-encryption-on-your-bank-account-heres-what-to-know"
+  },
+  {
+   "time_utc": "2026-12-04 16:01",
+   "symbols": [
+    "IBM"
+   ],
+   "headline": "IBM Joins Industry Statement Supporting U.S. Government Post-Quantum Cryptography Guidance",
+   "source": "fiscal.ai",
+   "url": "https://www.prnewswire.com/news-releases/eight-tech-giants-back-post-quantum-encryption-as-security-shares-rally-302958011.html"
+  },
+  {
+   "time_utc": "2026-12-04 16:01",
+   "symbols": [
+    "GM"
+   ],
+   "headline": "General Motors CEO Mary Barra Honored with Ad Council's Annual Public Service Award",
+   "source": "fiscal.ai",
+   "url": "https://www.prnewswire.com/news-releases/the-ad-councils-72nd-annual-public-service-award-dinner-hosted-by-tamron-hall-robin-roberts-will-reeve-and-lara-spencer-raised-over-10-million-to-drive-nationwide-social-impact-302957467.html"
+  },
+  {
+   "time_utc": "2026-12-04 16:01",
+   "symbols": [
+    "MA"
+   ],
+   "headline": "Paywint Adds Push-to-Card Functionality via Mastercard Send",
+   "source": "fiscal.ai",
+   "url": "https://www.einpresswire.com/article/960683513/paywint-adds-push-to-card-bringing-more-flexibility-to-business-payouts"
+  },
+  {
+   "time_utc": "2026-12-04 16:01",
+   "symbols": [
+    "V"
+   ],
+   "headline": "Visa Economic Empowerment Institute Launches Financial Connectivity Indicator",
+   "source": "fiscal.ai",
+   "url": "https://natlawreview.com/press-releases/new-visa-data-tool-measures-financial-connectivity-across-42-economies"
+  },
+  {
+   "time_utc": "2026-12-04 16:01",
+   "symbols": [
+    "XOM"
+   ],
+   "headline": "ExxonMobil Joins EcoDesignBlade Project for Sustainable Wind Turbine Blades",
+   "source": "fiscal.ai",
+   "url": "https://news.europawire.eu/rwe-and-nordex-launch-four-year-trial-to-make-wind-turbine-blades-recyclable-at-industrial-scale/2026/12/04/16/30/06/191780/"
+  },
+  {
+   "time_utc": "2026-12-04 15:31",
+   "symbols": [
+    "NXPI"
+   ],
+   "headline": "NXP Semiconductors Registers Senior Notes on Nasdaq",
+   "source": "fiscal.ai",
+   "url": "https://kalkinemedia.com/us/news/announcements/nxp-semiconductors-registers-4625-and-4875-senior-notes-on-nasdaq-global-market"
+  },
   {
    "time_utc": "2026-12-04 14:32",
    "symbols": [
@@ -560,33 +650,6 @@
    "headline": "TSMC to Reassess Taiwan Expansion Sites Following Longtan Park Approval",
    "source": "fiscal.ai",
    "url": "https://www.marketscreener.com/news/taiwan-semiconductor-manufacturing-to-reassess-taiwan-expansion-sites-following-longtan-park-approva-ce7851d2d881fe26"
-  },
-  {
-   "time_utc": "2026-12-04 10:02",
-   "symbols": [
-    "BIDU"
-   ],
-   "headline": "ECARX Integrates Baidu AI Agents into Flyme AI Assistant",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/ecarx-adds-tencent-alibaba-baidu-ai-agents-to-flyme-ce7851d2d88ef027"
-  },
-  {
-   "time_utc": "2026-12-04 10:01",
-   "symbols": [
-    "NIO"
-   ],
-   "headline": "Macquarie Analysts Cut NIO Price Target",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/news/post/1006688439/nio-s-reliance-on-two-premium-models-poses-4q-risk"
-  },
-  {
-   "time_utc": "2026-12-04 09:31",
-   "symbols": [
-    "BABA"
-   ],
-   "headline": "ECARX Integrates Alibaba AI Agents into Flyme AI Assistant",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/ecarx-adds-tencent-alibaba-baidu-ai-agents-to-flyme-ce7851d2d88ef027"
   }
  ]
 }
