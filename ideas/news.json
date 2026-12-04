@@ -1,8 +1,125 @@
 {
- "updated_utc": "2026-12-04 21:27",
- "hours": "15:27",
- "n": 44,
+ "updated_utc": "2026-12-04 22:01",
+ "hours": "16:01",
+ "n": 50,
  "news": [
+  {
+   "time_utc": "2026-12-04 21:33",
+   "symbols": [
+    "MS"
+   ],
+   "headline": "Morgan Stanley Adjusts Price Target on Goldman Sachs",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/morgan-stanley-adjusts-price-target-on-goldman-sachs-to-966-from-1-145-ce7851d2db8efe2c"
+  },
+  {
+   "time_utc": "2026-12-04 21:33",
+   "symbols": [
+    "MS"
+   ],
+   "headline": "Morgan Stanley Adjusts Price Target on JPMorgan Chase",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/news/post/1006699756/morgan-stanley-adjusts-price-target-on-jpmorgan-chase-to-367"
+  },
+  {
+   "time_utc": "2026-12-04 21:33",
+   "symbols": [
+    "MS"
+   ],
+   "headline": "Morgan Stanley Adjusts Price Target on U.S. Bancorp",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/morgan-stanley-adjusts-price-target-on-u-s-bancorp-to-70-from-68-ce7851d2da88f42d"
+  },
+  {
+   "time_utc": "2026-12-04 21:33",
+   "symbols": [
+    "MS"
+   ],
+   "headline": "Morgan Stanley Updates U.S. Auto Sector Coverage",
+   "source": "fiscal.ai",
+   "url": "https://eletric-vehicles.com/general/rivian-ford-win-morgan-stanley-upgrades-lucid-target-cut-to-2/"
+  },
+  {
+   "time_utc": "2026-12-04 21:32",
+   "symbols": [
+    "HOOD"
+   ],
+   "headline": "Needham and Goldman Sachs Adjust Price Targets for Robinhood Markets",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/needham-adjusts-price-target-on-robinhood-markets-to-105-from-116-ce7851d2da8af626"
+  },
+  {
+   "time_utc": "2026-12-04 21:32",
+   "symbols": [
+    "LLY"
+   ],
+   "headline": "Eli Lilly Launches Oral GLP-1 Weight-Loss Drug Orforglipron in China",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/stock/LLY-US?chain_id=Name1K9-3FXPhg.1lh5hr0&global_content=%7B%22promote_id%22%3A13764%2C%22sub_promote_id%22%3A57%2C%22f%22%3A%22www.moomoo.com%2Fstock%2F02423-HK%22%7D"
+  },
+  {
+   "time_utc": "2026-12-04 21:31",
+   "symbols": [
+    "CRM"
+   ],
+   "headline": "Salesforce Announces Investor Relations Webinar on Customer Success & Monetization",
+   "source": "fiscal.ai",
+   "url": "https://www.businesswire.com/news/home/20261204341214/en/Salesforce-Announces-Investor-Relations-Webinar"
+  },
+  {
+   "time_utc": "2026-12-04 21:31",
+   "symbols": [
+    "DE"
+   ],
+   "headline": "John Deere Recalls Employees and Announces Midwest Hiring Plan",
+   "source": "fiscal.ai",
+   "url": "https://www.wqad.com/article/money/business/john-deere/john-deere-recalls-100-workers/526-e4cc713e-909e-4212-9ee4-13961091cf19"
+  },
+  {
+   "time_utc": "2026-12-04 21:31",
+   "symbols": [
+    "AMGN"
+   ],
+   "headline": "U.S. FDA Approves Alvotech's Biosimilars to Amgen's Prolia and Xgeva",
+   "source": "fiscal.ai",
+   "url": "https://www.globenewswire.com/news-release/2026/12/04/3415839/0/en/u-s-fda-approves-alvotech-s-avt03-biosimilars-to-prolia-and-xgeva.html"
+  },
+  {
+   "time_utc": "2026-12-04 21:31",
+   "symbols": [
+    "GM"
+   ],
+   "headline": "General Motors Announces 'Drive Mode' Campaign to Combat Distracted Driving",
+   "source": "fiscal.ai",
+   "url": "https://wjno.iheart.com/content/2026-12-04-gm-launches-100m-campaign-against-distracted-driving/"
+  },
+  {
+   "time_utc": "2026-12-04 21:31",
+   "symbols": [
+    "GM"
+   ],
+   "headline": "Morgan Stanley Raises General Motors Price Target to $112",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/news/post/1006706626/morgan-stanley-maintains-general-motors-gmus-with-buy-rating-raises"
+  },
+  {
+   "time_utc": "2026-12-04 21:31",
+   "symbols": [
+    "HD"
+   ],
+   "headline": "The Home Depot Enhances Material List Builder AI Tool",
+   "source": "fiscal.ai",
+   "url": "https://www.pymnts.com/news/retail/2026/home-depot-expands-ai-planning-tool-to-lock-in-pro-loyalty/"
+  },
+  {
+   "time_utc": "2026-12-04 21:31",
+   "symbols": [
+    "V"
+   ],
+   "headline": "Thredd Partners with Visa to Expand Agentic Commerce Capabilities",
+   "source": "fiscal.ai",
+   "url": "https://af.net/realtime/thredd-brings-visa-agentic-commerce-tools-to-apac-issuers/"
+  },
   {
    "time_utc": "2026-12-04 20:02",
    "symbols": [
@@ -335,69 +452,6 @@
    "headline": "U.S. Government Criticizes UK Proposal to Tax Streaming Services for BBC Funding",
    "source": "fiscal.ai",
    "url": "https://www.barchart.com/story/news/9140815/the-us-opposes-a-proposal-to-change-the-way-the-bbc-is-funded-in-the-uk-here-s-what-to-know"
-  },
-  {
-   "time_utc": "2026-12-04 16:01",
-   "symbols": [
-    "HOOD"
-   ],
-   "headline": "Robinhood Addresses Cybersecurity and Encryption Standards",
-   "source": "fiscal.ai",
-   "url": "https://www.morningstar.com/news/marketwatch/20261204138/should-you-worry-about-ai-cracking-the-encryption-on-your-bank-account-heres-what-to-know"
-  },
-  {
-   "time_utc": "2026-12-04 16:01",
-   "symbols": [
-    "IBM"
-   ],
-   "headline": "IBM Joins Industry Statement Supporting U.S. Government Post-Quantum Cryptography Guidance",
-   "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/eight-tech-giants-back-post-quantum-encryption-as-security-shares-rally-302958011.html"
-  },
-  {
-   "time_utc": "2026-12-04 16:01",
-   "symbols": [
-    "GM"
-   ],
-   "headline": "General Motors CEO Mary Barra Honored with Ad Council's Annual Public Service Award",
-   "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/the-ad-councils-72nd-annual-public-service-award-dinner-hosted-by-tamron-hall-robin-roberts-will-reeve-and-lara-spencer-raised-over-10-million-to-drive-nationwide-social-impact-302957467.html"
-  },
-  {
-   "time_utc": "2026-12-04 16:01",
-   "symbols": [
-    "MA"
-   ],
-   "headline": "Paywint Adds Push-to-Card Functionality via Mastercard Send",
-   "source": "fiscal.ai",
-   "url": "https://www.einpresswire.com/article/960683513/paywint-adds-push-to-card-bringing-more-flexibility-to-business-payouts"
-  },
-  {
-   "time_utc": "2026-12-04 16:01",
-   "symbols": [
-    "V"
-   ],
-   "headline": "Visa Economic Empowerment Institute Launches Financial Connectivity Indicator",
-   "source": "fiscal.ai",
-   "url": "https://natlawreview.com/press-releases/new-visa-data-tool-measures-financial-connectivity-across-42-economies"
-  },
-  {
-   "time_utc": "2026-12-04 16:01",
-   "symbols": [
-    "XOM"
-   ],
-   "headline": "ExxonMobil Joins EcoDesignBlade Project for Sustainable Wind Turbine Blades",
-   "source": "fiscal.ai",
-   "url": "https://news.europawire.eu/rwe-and-nordex-launch-four-year-trial-to-make-wind-turbine-blades-recyclable-at-industrial-scale/2026/12/04/16/30/06/191780/"
-  },
-  {
-   "time_utc": "2026-12-04 15:31",
-   "symbols": [
-    "NXPI"
-   ],
-   "headline": "NXP Semiconductors Registers Senior Notes on Nasdaq",
-   "source": "fiscal.ai",
-   "url": "https://kalkinemedia.com/us/news/announcements/nxp-semiconductors-registers-4625-and-4875-senior-notes-on-nasdaq-global-market"
   }
  ]
 }
