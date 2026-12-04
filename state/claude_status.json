@@ -1,73 +1,39 @@
 {
- "updated_ny": "2026-12-03 15:35",
- "market_open": true,
+ "updated_ny": "2026-12-04 03:55",
+ "market_open": false,
  "halted_today": false,
  "kill_switch": false,
- "equity": 95854.32,
- "claude_pnl_today": -25.51,
+ "equity": 95660.47,
+ "claude_pnl_today": 0.0,
  "claude_pnl_total": -927.61,
- "swing_pnl_total": -3218.07,
- "claude_positions": [
-  {
-   "symbol": "IBM",
-   "qty": 27.0,
-   "avg": 274.742963,
-   "price": 276.3429,
-   "pnl": 43.198299
-  },
-  {
-   "symbol": "PANW",
-   "qty": 29.0,
-   "avg": 466.66931,
-   "price": 464.3506,
-   "pnl": -67.24259
-  }
- ],
+ "swing_pnl_total": -3411.92,
+ "claude_positions": [],
  "swing_positions": [
   {
    "symbol": "BIL",
    "qty": 504.0,
-   "value": 46070.64,
-   "pnl": -97.870248
+   "value": 46080.72,
+   "pnl": -87.790248
   },
   {
    "symbol": "SPY",
    "qty": 28.0,
-   "value": 20680.8,
-   "pnl": -24.099992
+   "value": 20484.8,
+   "pnl": -220.099992
   }
  ],
- "claude_open_orders": [
-  {
-   "symbol": "PANW",
-   "side": "sell",
-   "type": "market",
-   "qty": 29.0,
-   "limit": 0.0,
-   "stop": 0.0,
-   "client_id": "80af7df2-aa87-41e6-97a4-598c199a2788"
-  },
-  {
-   "symbol": "IBM",
-   "side": "sell",
-   "type": "market",
-   "qty": 27.0,
-   "limit": 0.0,
-   "stop": 0.0,
-   "client_id": "2baa8857-d00a-4ac5-8e8c-c95d056c42b2"
-  }
- ],
+ "claude_open_orders": [],
  "this_run": [],
- "risk_x": 1.06,
+ "risk_x": 0.75,
  "regime": {
   "mode": "normal",
   "size_mult": 1.0,
   "plan_ok": true,
   "flatten": false,
-  "reason": "10:07 check: no Fed decision or intraday decision. Nasdaq -0.6%, NVDA -3.3%, VIX ~20, BTC -11% on NSA encryption warning (known pre-open, officials: no immediate threat). Huang hearing = headlines. X 1.09.",
+  "reason": "no regime file for today -> normal day",
   "halted_by_regime": false
  },
- "losers_today": 0,
+ "losers_today": null,
  "goal_10d": {
   "block_days": 10,
   "pnl": -73.29,
