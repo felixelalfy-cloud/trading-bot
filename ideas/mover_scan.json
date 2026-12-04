@@ -1,6 +1,79 @@
 {
- "updated_ny": "2026-12-03 11:56",
- "slot": "11:55",
+ "updated_ny": "2026-12-04 09:56",
+ "slot": "09:55",
  "live": false,
- "ideas": []
+ "ideas": [
+  {
+   "id": "mvdocu",
+   "symbol": "DOCU",
+   "side": "buy",
+   "entry_type": "market",
+   "stop": 90.34,
+   "target": 97.79,
+   "risk_usd": 382.85735999999997,
+   "auto": true,
+   "valid_until": "15:15",
+   "reason": "[mover] +21.0% rvol 16.7x, above VWAP 91.04 | news: Morgan Stanley Raises Price Target on DocuSign to $84"
+  },
+  {
+   "id": "mvai",
+   "symbol": "AI",
+   "side": "sell",
+   "entry_type": "market",
+   "stop": 7.11,
+   "target": 5.93,
+   "risk_usd": 382.85735999999997,
+   "auto": true,
+   "valid_until": "15:15",
+   "reason": "[mover] -6.5% rvol 10.3x, below VWAP 6.93 | news: Levi & Korsinsky Announces Investigation into C3.ai, Inc."
+  },
+  {
+   "id": "mvnvda",
+   "symbol": "NVDA",
+   "side": "sell",
+   "entry_type": "market",
+   "stop": 142.25,
+   "target": 134.3,
+   "risk_usd": 382.85735999999997,
+   "auto": true,
+   "valid_until": "15:15",
+   "reason": "[mover] -7.3% rvol 6.7x, below VWAP 139.68 | news: US Senator Elizabeth Warren Initiates Process for Criminal Referral of NVIDIA CEO Jensen Huang"
+  },
+  {
+   "id": "mvorcl",
+   "symbol": "ORCL",
+   "side": "sell",
+   "entry_type": "market",
+   "stop": 102.08,
+   "target": 96.77,
+   "risk_usd": 382.85735999999997,
+   "auto": true,
+   "valid_until": "15:15",
+   "reason": "[mover] -6.9% rvol 5.8x, below VWAP 100.65 | news: Cerdivo Announces Strategic Alliance with Asure to Integrate U.S. Payroll Tax Services with Oracle Cloud"
+  },
+  {
+   "id": "mvpath",
+   "symbol": "PATH",
+   "side": "sell",
+   "entry_type": "market",
+   "stop": 10.91,
+   "target": 10.37,
+   "risk_usd": 382.85735999999997,
+   "auto": true,
+   "valid_until": "15:15",
+   "reason": "[mover] -5.9% rvol 6.1x, below VWAP 10.78 | news: Multiple Financial Institutions Adjust Price Targets on UiPath Following Q3 Earnings"
+  },
+  {
+   "id": "mvavgo",
+   "symbol": "AVGO",
+   "side": "sell",
+   "entry_type": "market",
+   "stop": 327.32,
+   "target": 307.99,
+   "risk_usd": 382.85735999999997,
+   "auto": true,
+   "valid_until": "15:15",
+   "reason": "[mover] -6.7% rvol 3.8x, below VWAP 323.41 | news: Fubon Securities Adjusts Price Target on Broadcom to $450 From $600"
+  }
+ ]
 }

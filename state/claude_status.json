@@ -1,12 +1,12 @@
 {
- "updated_ny": "2026-12-04 05:16",
- "market_open": false,
+ "updated_ny": "2026-12-04 09:56",
+ "market_open": true,
  "halted_today": false,
  "kill_switch": false,
- "equity": 95727.22,
+ "equity": 95715.46,
  "claude_pnl_today": 0.0,
  "claude_pnl_total": -927.61,
- "swing_pnl_total": -3345.17,
+ "swing_pnl_total": -3356.93,
  "claude_positions": [],
  "swing_positions": [
   {
@@ -18,12 +18,90 @@
   {
    "symbol": "SPY",
    "qty": 28.0,
-   "value": 20546.96,
-   "pnl": -157.939992
+   "value": 20535.2,
+   "pnl": -169.699992
   }
  ],
- "claude_open_orders": [],
- "this_run": [],
+ "claude_open_orders": [
+  {
+   "symbol": "AVGO",
+   "side": "sell",
+   "type": "stop",
+   "qty": 34.0,
+   "limit": 0.0,
+   "stop": 318.9,
+   "client_id": "claude-20261204-avgo0952-s325.50-t302.40"
+  },
+  {
+   "symbol": "AMD",
+   "side": "sell",
+   "type": "stop",
+   "qty": 20.0,
+   "limit": 0.0,
+   "stop": 443.0,
+   "client_id": "claude-20261204-amd0952-s458.00-t405.50"
+  }
+ ],
+ "this_run": [
+  {
+   "id": "mvdocu",
+   "symbol": "DOCU",
+   "status": "shadow",
+   "why": "[mover] +21.0% rvol 16.7x, above VWAP 91.04 | news: Morgan Stanley Raises Price Target on DocuSign to $84"
+  },
+  {
+   "id": "mvai",
+   "symbol": "AI",
+   "status": "shadow",
+   "why": "[mover] -6.5% rvol 10.3x, below VWAP 6.93 | news: Levi & Korsinsky Announces Investigation into C3.ai, Inc."
+  },
+  {
+   "id": "mvnvda",
+   "symbol": "NVDA",
+   "status": "shadow",
+   "why": "[mover] -7.3% rvol 6.7x, below VWAP 139.68 | news: US Senator Elizabeth Warren Initiates Process for Criminal Referral o"
+  },
+  {
+   "id": "mvorcl",
+   "symbol": "ORCL",
+   "status": "shadow",
+   "why": "[mover] -6.9% rvol 5.8x, below VWAP 100.65 | news: Cerdivo Announces Strategic Alliance with Asure to Integrate U.S. Pay"
+  },
+  {
+   "id": "mvpath",
+   "symbol": "PATH",
+   "status": "shadow",
+   "why": "[mover] -5.9% rvol 6.1x, below VWAP 10.78 | news: Multiple Financial Institutions Adjust Price Targets on UiPath Followi"
+  },
+  {
+   "id": "mvavgo",
+   "symbol": "AVGO",
+   "status": "shadow",
+   "why": "[mover] -6.7% rvol 3.8x, below VWAP 323.41 | news: Fubon Securities Adjusts Price Target on Broadcom to $450 From $600"
+  },
+  {
+   "id": "amd0952",
+   "symbol": "AMD",
+   "status": "placed",
+   "qty": 20,
+   "side": "sell",
+   "entry": 443.0,
+   "stop": 458.0,
+   "target": 405.5,
+   "risk": 300
+  },
+  {
+   "id": "avgo0952",
+   "symbol": "AVGO",
+   "status": "placed",
+   "qty": 34,
+   "side": "sell",
+   "entry": 318.9,
+   "stop": 325.5,
+   "target": 302.4,
+   "risk": 224
+  }
+ ],
  "risk_x": 0.75,
  "regime": {
   "mode": "normal",
@@ -33,10 +111,10 @@
   "reason": "no regime file for today -> normal day",
   "halted_by_regime": false
  },
- "losers_today": null,
+ "losers_today": 0,
  "goal_10d": {
   "block_days": 10,
-  "pnl": -73.29,
+  "pnl": 83.88,
   "target": 2500.0,
   "status": "BEHIND (do not size up to catch up)"
  },

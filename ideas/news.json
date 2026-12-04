@@ -1,8 +1,566 @@
 {
- "updated_utc": "2026-12-04 10:16",
- "hours": "04:16",
- "n": 6,
+ "updated_utc": "2026-12-04 14:56",
+ "hours": "08:56",
+ "n": 66,
  "news": [
+  {
+   "time_utc": "2026-12-04 14:32",
+   "symbols": [
+    "DOCU"
+   ],
+   "headline": "Morgan Stanley Raises Price Target on DocuSign to $84",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/morgan-stanley-raises-adjusts-price-target-on-docusign-to-84-from-75-keeps-equalweight-rating-ce7851d2da81f023"
+  },
+  {
+   "time_utc": "2026-12-04 14:32",
+   "symbols": [
+    "COIN"
+   ],
+   "headline": "Monness Crespi & Hardt Adjusts Coinbase Global Price Target to $90 From $100",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/monness-crespi-hardt-adjusts-coinbase-global-price-target-to-90-from-100-ce7851d2da8ff125"
+  },
+  {
+   "time_utc": "2026-12-04 14:32",
+   "symbols": [
+    "MU"
+   ],
+   "headline": "New Street Research Adjusts Micron Technology Price Target",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/new-street-research-adjusts-micron-technology-pt-to-1-360-from-1-350-ce7851d2dd8afe2c"
+  },
+  {
+   "time_utc": "2026-12-04 14:32",
+   "symbols": [
+    "NOW"
+   ],
+   "headline": "ServiceNow Stock Declines Amid Legal Probe and Analyst Price Target Cut",
+   "source": "fiscal.ai",
+   "url": "https://www.streetinsider.com/Press+Releases?before_id=26161942"
+  },
+  {
+   "time_utc": "2026-12-04 14:32",
+   "symbols": [
+    "HUM"
+   ],
+   "headline": "Argus Upgrades Humana to Buy From Hold",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/argus-upgrades-humana-to-buy-from-hold-485-price-target-ce7851d2da81f522"
+  },
+  {
+   "time_utc": "2026-12-04 14:32",
+   "symbols": [
+    "S"
+   ],
+   "headline": "Analysts Adjust Price Targets for SentinelOne Following Earnings",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/morgan-stanley-raises-price-target-on-sentinelone-to-29-from-23-keeps-equalweight-rating-ce7851d2da81f327"
+  },
+  {
+   "time_utc": "2026-12-04 14:32",
+   "symbols": [
+    "PATH"
+   ],
+   "headline": "Multiple Financial Institutions Adjust Price Targets on UiPath Following Q3 Earnings",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/bofa-securities-adjusts-price-target-on-uipath-to-10-from-12-maintains-underperform-rating-ce7851d2da80f42d"
+  },
+  {
+   "time_utc": "2026-12-04 14:32",
+   "symbols": [
+    "T"
+   ],
+   "headline": "HSBC Adjusts AT&T Price Target to $24.50 From $27",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/hsbc-adjusts-at-t-price-target-to-24-50-from-27-ce7851d2dd8cf326"
+  },
+  {
+   "time_utc": "2026-12-04 14:32",
+   "symbols": [
+    "VZ"
+   ],
+   "headline": "HSBC Adjusts Price Target on Verizon Communications to $49 From $46.30",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/hsbc-adjusts-price-target-on-verizon-communications-to-49-from-46-30-ce7851d2dd8cf327"
+  },
+  {
+   "time_utc": "2026-12-04 14:32",
+   "symbols": [
+    "TTD"
+   ],
+   "headline": "YouTube Considers Allowing The Trade Desk to Sell Its Ads",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/youtube-considers-allowing-yahoo-trade-desk-sell-its-ads-ce7851d2dd8cf724"
+  },
+  {
+   "time_utc": "2026-12-04 14:31",
+   "symbols": [
+    "AXP"
+   ],
+   "headline": "American Express Expands ChatGPT Wallet Access to More Card Members",
+   "source": "fiscal.ai",
+   "url": "https://glenbrook.com/payments-news/all-payments-news/"
+  },
+  {
+   "time_utc": "2026-12-04 14:31",
+   "symbols": [
+    "GE"
+   ],
+   "headline": "GE Aerospace Announces \u00a330 Million Investment in Prestwick Facility",
+   "source": "fiscal.ai",
+   "url": "https://avi-go.com/news/articles/ffb895e1968e7143138a7bef2d835ab9"
+  },
+  {
+   "time_utc": "2026-12-04 14:31",
+   "symbols": [
+    "NET"
+   ],
+   "headline": "Gemini Announces Plan to Migrate Infrastructure Away from Cloudflare",
+   "source": "fiscal.ai",
+   "url": "https://cryptonews.net/news/security/33849295/"
+  },
+  {
+   "time_utc": "2026-12-04 14:31",
+   "symbols": [
+    "TGT"
+   ],
+   "headline": "Lemme Launches Lemme Depuff Drink Mix Exclusively at Target",
+   "source": "fiscal.ai",
+   "url": "https://www.prnewswire.com/news-releases/lemme-launches-lemme-depuff-the-brands-first-ever-drink-mix-exclusively-at-target-302957420.html"
+  },
+  {
+   "time_utc": "2026-12-04 14:31",
+   "symbols": [
+    "ORCL"
+   ],
+   "headline": "Cerdivo Announces Strategic Alliance with Asure to Integrate U.S. Payroll Tax Services with Oracle Cloud",
+   "source": "fiscal.ai",
+   "url": "https://www.globenewswire.com/news-release/2026/12/04/3415536/13760/en/asure-software-and-cerdivo-announce-enterprise-payroll-tax-management-alliance.html"
+  },
+  {
+   "time_utc": "2026-12-04 14:31",
+   "symbols": [
+    "TSLA"
+   ],
+   "headline": "Tesla UK Car Registrations Increase 37.5% in November 2026",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/news/post/1006700028/tesla-s-uk-car-registrations-surge-37-5-while-ford"
+  },
+  {
+   "time_utc": "2026-12-04 14:31",
+   "symbols": [
+    "ZS"
+   ],
+   "headline": "Zscaler CEO Discusses Post-Quantum Cryptography Readiness",
+   "source": "fiscal.ai",
+   "url": "https://finance.biggo.com/news/7ae130d9c1014c09"
+  },
+  {
+   "time_utc": "2026-12-04 14:31",
+   "symbols": [
+    "WMT"
+   ],
+   "headline": "Walmart Named Corporate Inductee for 2027 Advertising Hall of Fame",
+   "source": "fiscal.ai",
+   "url": "https://www.prnewswire.com/news-releases/aaf-announces-the-advertising-hall-of-fame-class-of-2027-302957399.html"
+  },
+  {
+   "time_utc": "2026-12-04 14:02",
+   "symbols": [
+    "ASML"
+   ],
+   "headline": "Deutsche Bank Research Adjusts ASML Price Target",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/deutsche-bank-research-cuts-asml-pt-keeps-buy-rating-ce7851d2dd89f42c"
+  },
+  {
+   "time_utc": "2026-12-04 14:02",
+   "symbols": [
+    "AI"
+   ],
+   "headline": "Levi & Korsinsky Announces Investigation into C3.ai, Inc.",
+   "source": "fiscal.ai",
+   "url": "https://www.prnewswire.com/news-releases/c3ai-inc-investigation-notice-levi--korsinsky-notifies-investors-of-pending-investigation-into-c3ai-inc-ai-302957406.html"
+  },
+  {
+   "time_utc": "2026-12-04 14:01",
+   "symbols": [
+    "UPST"
+   ],
+   "headline": "Upstart Publishes November 2026 Origination Volume and Latest Upstart Macro Index",
+   "source": "fiscal.ai",
+   "url": "https://www.businesswire.com/news/home/20261203499222/en/Upstart-Publishes-November-2026-Originations-and-Latest-UMI"
+  },
+  {
+   "time_utc": "2026-12-04 13:02",
+   "symbols": [
+    "CRM"
+   ],
+   "headline": "HSBC Adjusts Price Target on Salesforce",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/hsbc-adjusts-price-target-on-salesforce-to-287-from-325-ce7851d2da8af720"
+  },
+  {
+   "time_utc": "2026-12-04 13:02",
+   "symbols": [
+    "HOOD"
+   ],
+   "headline": "Needham Adjusts Price Target on Robinhood Markets to $105 From $116",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/needham-adjusts-price-target-on-robinhood-markets-to-105-from-116-ce7851d2da8af626"
+  },
+  {
+   "time_utc": "2026-12-04 13:01",
+   "symbols": [
+    "JPM"
+   ],
+   "headline": "JPMorgan Chase Analysts Update Price Target for Roche",
+   "source": "fiscal.ai",
+   "url": "https://www.finanzen.ch/nachrichten/aktien/analyse-jp-morgan-chase-co-bewertet-roche-aktie-mit-neutral-in-neuer-analyse-1036820731"
+  },
+  {
+   "time_utc": "2026-12-04 13:01",
+   "symbols": [
+    "TM"
+   ],
+   "headline": "Toyota Chairman Akio Toyoda Delivers Lecture to High School Students",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/hans/news/post/1006706701/yomiuri-toyota-chairman-urges-high-schoolers-to-embrace-risk-try"
+  },
+  {
+   "time_utc": "2026-12-04 13:01",
+   "symbols": [
+    "SPOT"
+   ],
+   "headline": "Spotify India Partners with Ministry of Culture to Promote Traditional Music",
+   "source": "fiscal.ai",
+   "url": "https://www.newswire.lk/2026/12/04/india-partners-with-spotify-to-take-classical-and-folk-music-to-global-audiences/"
+  },
+  {
+   "time_utc": "2026-12-04 13:01",
+   "symbols": [
+    "ORCL"
+   ],
+   "headline": "Oracle Shares Decline Amid Market Concerns Over OpenAI Performance",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/hans/news/post/1006706331/nvidia-oracle-and-other-ai-stocks-fall-as-new-questions"
+  },
+  {
+   "time_utc": "2026-12-04 12:33",
+   "symbols": [
+    "PATH"
+   ],
+   "headline": "Truist Securities Adjusts Price Target on UiPath to $10 From $14",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/truist-securities-adjusts-price-target-on-uipath-to-10-from-14-keeps-hold-rating-ce7851d2db8bf120"
+  },
+  {
+   "time_utc": "2026-12-04 12:33",
+   "symbols": [
+    "T"
+   ],
+   "headline": "Morgan Stanley Upgrades TELUS to Equalweight",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/morgan-stanley-upgrades-telus-to-equalweight-from-underweight-price-target-is-ca-16-ce7851d2db8af726"
+  },
+  {
+   "time_utc": "2026-12-04 12:32",
+   "symbols": [
+    "ETSY"
+   ],
+   "headline": "Etsy Enables Guest Checkout for AI Shopping Assistant Users",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/ja/news/post/1006692386"
+  },
+  {
+   "time_utc": "2026-12-04 12:32",
+   "symbols": [
+    "CMG"
+   ],
+   "headline": "Mizuho Adjusts Price Target on Chipotle Mexican Grill to $43 From $35",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/mizuho-adjusts-price-target-on-chipotle-mexican-grill-to-43-from-35-ce7851d2da88f32c"
+  },
+  {
+   "time_utc": "2026-12-04 12:32",
+   "symbols": [
+    "HAL"
+   ],
+   "headline": "Hindustan Aeronautics Limited Announces Senior Management Reassignments",
+   "source": "fiscal.ai",
+   "url": "https://businessupturn.com/business/management-change-announced-at-hindustan-aeronautics/"
+  },
+  {
+   "time_utc": "2026-12-04 12:32",
+   "symbols": [
+    "MDB"
+   ],
+   "headline": "Canaccord Genuity and Bernstein Update Analyst Ratings for MongoDB",
+   "source": "fiscal.ai",
+   "url": "https://www.newsbreak.com/tipranks-336537182/5045482172846-mongodb-strong-execution-and-ai-upside-support-buy-despite-price-target-cut-to-425"
+  },
+  {
+   "time_utc": "2026-12-04 12:32",
+   "symbols": [
+    "LLY"
+   ],
+   "headline": "Guggenheim Adjusts Price Target on Eli Lilly",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/guggenheim-adjusts-price-target-on-eli-lilly-to-1-553-from-1-284-ce7851d2da88f621"
+  },
+  {
+   "time_utc": "2026-12-04 12:32",
+   "symbols": [
+    "HD"
+   ],
+   "headline": "TD Cowen Adjusts Price Target on Home Depot to $420 From $410",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/td-cowen-adjusts-price-target-on-home-depot-to-420-from-410-ce7851d2db80f627"
+  },
+  {
+   "time_utc": "2026-12-04 12:32",
+   "symbols": [
+    "S"
+   ],
+   "headline": "Wedbush Raises Price Target on SentinelOne to $36 From $27",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/wedbush-raises-price-target-on-sentinelone-to-36-from-27-keeps-outperform-rating-ce7851d2da8af327"
+  },
+  {
+   "time_utc": "2026-12-04 12:32",
+   "symbols": [
+    "WFC"
+   ],
+   "headline": "Morgan Stanley Adjusts Price Target on Wells Fargo",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/morgan-stanley-adjusts-price-target-on-wells-fargo-to-105-from-101-ce7851d2da89f727"
+  },
+  {
+   "time_utc": "2026-12-04 12:31",
+   "symbols": [
+    "COST"
+   ],
+   "headline": "RBC Capital Markets Adjusts Costco Wholesale Price Target",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/rbc-lifts-price-target-on-costco-wholesale-to-1-003-from-1-000-keeps-sector-perform-rating-ce7851d2da88f224"
+  },
+  {
+   "time_utc": "2026-12-04 12:31",
+   "symbols": [
+    "EBAY"
+   ],
+   "headline": "Organizations Urge eBay and Amazon to Suspend Sales of AI Chatbot Toys",
+   "source": "fiscal.ai",
+   "url": "https://www.varindia.com/news/amazon-removes-ai-chatbot-toys-over-child-safety-concerns"
+  },
+  {
+   "time_utc": "2026-12-04 12:31",
+   "symbols": [
+    "CVX"
+   ],
+   "headline": "Mizuho Raises Chevron Price Target",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/hans/news/flash/1006701693/chevron-corporation-mizuho-raises-target-price-to-256-from-234"
+  },
+  {
+   "time_utc": "2026-12-04 12:31",
+   "symbols": [
+    "AMZN"
+   ],
+   "headline": "Amazon UK Country Manager John Boumphrey to Step Down",
+   "source": "fiscal.ai",
+   "url": "https://www.retailtechinnovationhub.com/home/2026/12/4/amazon-uk-head-honcho-john-boumphrey-to-step-down-and-leave-online-giant-in-january"
+  },
+  {
+   "time_utc": "2026-12-04 12:31",
+   "symbols": [
+    "AMZN"
+   ],
+   "headline": "Amazon Signs 120-Launch Contract with Blue Origin",
+   "source": "fiscal.ai",
+   "url": "https://www.aboutamazon.com/news/company-news/amazon-news-today-top-stories-company"
+  },
+  {
+   "time_utc": "2026-12-04 12:31",
+   "symbols": [
+    "RIVN"
+   ],
+   "headline": "Morgan Stanley Upgrades Rivian Automotive to Equalweight",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/morgan-stanley-upgrades-rivian-automotive-to-equalweight-from-underweight-price-target-is-14-ce7851d2db8af725"
+  },
+  {
+   "time_utc": "2026-12-04 12:31",
+   "symbols": [
+    "ORCL"
+   ],
+   "headline": "Oracle NetSuite Recognized as a Leader in Gartner Magic Quadrant Reports",
+   "source": "fiscal.ai",
+   "url": "https://www.prnewswire.com/news-releases/business-technology-latest-news/data-analytics-list/"
+  },
+  {
+   "time_utc": "2026-12-04 12:31",
+   "symbols": [
+    "TSLA"
+   ],
+   "headline": "Elon Musk Targets Global Autonomous Driving Availability by 2027",
+   "source": "fiscal.ai",
+   "url": "https://www.finanzen.ch/nachrichten/aktien/tesla-aktie-gibt-nach-musk-stellt-weltweites-autonomes-fahren-bis-ende-2027-in-aussicht-1036823760"
+  },
+  {
+   "time_utc": "2026-12-04 11:32",
+   "symbols": [
+    "AMZN"
+   ],
+   "headline": "Amazon Removes AI Chatbot Toys Over Child Safety Concerns",
+   "source": "fiscal.ai",
+   "url": "https://www.varindia.com/news/amazon-removes-ai-chatbot-toys-over-child-safety-concerns"
+  },
+  {
+   "time_utc": "2026-12-04 11:32",
+   "symbols": [
+    "HOOD"
+   ],
+   "headline": "Robinhood CIO Stephanie Guild Discusses Bitcoin Cybersecurity and Market Outlook",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/stock/LINK-CC?chain_id=Name1K9-3FXPhg.1lh508g&global_content=%7B%22promote_id%22%3A13764%2C%22sub_promote_id%22%3A108%2C%22f%22%3A%22www.moomoo.com%2Fcrypto%2FDOGE-CC%22%7D"
+  },
+  {
+   "time_utc": "2026-12-04 11:32",
+   "symbols": [
+    "GS"
+   ],
+   "headline": "Morgan Stanley Adjusts Price Target on Goldman Sachs",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/morgan-stanley-adjusts-price-target-on-goldman-sachs-to-966-from-1-145-ce7851d2db8efe2c"
+  },
+  {
+   "time_utc": "2026-12-04 11:32",
+   "symbols": [
+    "JPM"
+   ],
+   "headline": "Morgan Stanley Adjusts Price Target on JPMorgan Chase",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/morgan-stanley-adjusts-price-target-on-jpmorgan-chase-to-367-from-377-ce7851d2db8ef023"
+  },
+  {
+   "time_utc": "2026-12-04 11:32",
+   "symbols": [
+    "NKE"
+   ],
+   "headline": "Moody's Downgrades Nike to A3 from A2, Maintains Negative Outlook",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/nike-downgraded-by-moody-s-to-a3-from-a2-maintains-negative-outlook-ce7851d2db8bf324"
+  },
+  {
+   "time_utc": "2026-12-04 11:31",
+   "symbols": [
+    "BAC"
+   ],
+   "headline": "Morgan Stanley Downgrades Bank of America to Equalweight",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/morgan-stanley-downgrades-bank-of-america-to-equalweight-from-overweight-price-target-is-58-ce7851d2db8df52d"
+  },
+  {
+   "time_utc": "2026-12-04 11:31",
+   "symbols": [
+    "AVGO"
+   ],
+   "headline": "Fubon Securities Adjusts Price Target on Broadcom to $450 From $600",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/fubon-securities-adjusts-price-target-on-broadcom-to-450-from-600-ce7851d2db81f222"
+  },
+  {
+   "time_utc": "2026-12-04 11:31",
+   "symbols": [
+    "CVNA"
+   ],
+   "headline": "Carvana CFO Mark W. Jenkins Sells Shares",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/ja/news/post/1006685478/carvana-insider-sold-shares-worth-4663254-according-to-a-recent"
+  },
+  {
+   "time_utc": "2026-12-04 11:31",
+   "symbols": [
+    "CRWD"
+   ],
+   "headline": "KeyBanc Analyst Adjusts CrowdStrike Price Target",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/hans/news/post/1006696016/keybanc-maintains-crowdstrike-crwdus-with-buy-rating-raises-target-price"
+  },
+  {
+   "time_utc": "2026-12-04 11:31",
+   "symbols": [
+    "KO"
+   ],
+   "headline": "Deutsche Bank Downgrades Coca-Cola to Hold From Buy",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/deutsche-bank-downgrades-coca-cola-to-hold-from-buy-price-target-is-99-ce7851d2db8aff25"
+  },
+  {
+   "time_utc": "2026-12-04 11:31",
+   "symbols": [
+    "GILD"
+   ],
+   "headline": "Gilead Sciences Awards Liver Research Scholarship to Medical University of Vienna Researchers",
+   "source": "fiscal.ai",
+   "url": "https://www.myscience.at/de/news/wire/benedikt_hofer_und_michael_trauner_erhalten_gilead_sciences_liver_research_scholars_program_award-2026-meduniwien"
+  },
+  {
+   "time_utc": "2026-12-04 11:31",
+   "symbols": [
+    "META"
+   ],
+   "headline": "Barclays Maintains Overweight Rating on Meta Platforms with $880 Price Target",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/hant/news/post/1006686075"
+  },
+  {
+   "time_utc": "2026-12-04 11:31",
+   "symbols": [
+    "SNOW"
+   ],
+   "headline": "Snowflake and Invest Seoul Conclude AI Startup Launchpad Program",
+   "source": "fiscal.ai",
+   "url": "https://www.prnewswire.com/news-releases/latest-news-topics/artificial-intelligence/"
+  },
+  {
+   "time_utc": "2026-12-04 11:31",
+   "symbols": [
+    "PLTR"
+   ],
+   "headline": "Palantir Technologies CTO Shyam Sankar Sells Shares Worth Over $20 Million",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/palantir-technologies-insider-sold-shares-worth-20-182-937-according-to-a-recent-sec-filing-ce7851d2d881fe2d"
+  },
+  {
+   "time_utc": "2026-12-04 11:31",
+   "symbols": [
+    "TSLA"
+   ],
+   "headline": "Tesla Updates Driver Assistance Options on China Website, Signaling Imminent FSD Roll-out",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/hant/news/post/1006693823/tesla-updates-driver-assistance-options-on-china-website-signaling-imminent"
+  },
+  {
+   "time_utc": "2026-12-04 11:31",
+   "symbols": [
+    "NVDA"
+   ],
+   "headline": "US Senator Elizabeth Warren Initiates Process for Criminal Referral of NVIDIA CEO Jensen Huang",
+   "source": "fiscal.ai",
+   "url": "https://www.moomoo.com/news/post/1006691289/nvidia-ceo-huang-may-be-referred-to-department-of-justice"
+  },
+  {
+   "time_utc": "2026-12-04 11:02",
+   "symbols": [
+    "TSM"
+   ],
+   "headline": "TSMC to Reassess Taiwan Expansion Sites Following Longtan Park Approval",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/taiwan-semiconductor-manufacturing-to-reassess-taiwan-expansion-sites-following-longtan-park-approva-ce7851d2d881fe26"
+  },
   {
    "time_utc": "2026-12-04 10:02",
    "symbols": [
@@ -38,24 +596,6 @@
    "headline": "BGF Investment Management Notifies Change in Shareholding in Netcall plc",
    "source": "fiscal.ai",
    "url": "https://www.investegate.co.uk/announcement/rns/netcall--net/holding-s-in-company/9908412"
-  },
-  {
-   "time_utc": "2026-12-04 08:31",
-   "symbols": [
-    "BABA"
-   ],
-   "headline": "Desay SV and Alibaba Cloud Sign Strategic AI Framework Cooperation Agreement",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/desay-sv-and-alibaba-cloud-sign-strategic-ai-framework-cooperation-agreement-ce7851d2d88af325"
-  },
-  {
-   "time_utc": "2026-12-04 08:01",
-   "symbols": [
-    "CVX"
-   ],
-   "headline": "Carvolix Receives \u20ac1.98 Million in Government Funding for ARTEDRONE",
-   "source": "fiscal.ai",
-   "url": "https://dealroom.co/news/178668-carvolix-lands-1-98-million-france-2030-grant-for-stroke-robot/"
   }
  ]
 }
