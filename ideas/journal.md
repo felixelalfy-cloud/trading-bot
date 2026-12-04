@@ -527,3 +527,11 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - Skipped NVDA (chops at VWAP 140 after gap; Wed lesson: gap-down short squeezed), ORCL/MU/SMCI/KLAC (keep 2 news slots), ON gapfade long (against event) -> shadow.csv.
 - NQ: sell-stop 27,130 under OR low 27,140, stop 27,310 (over OR high), tgt 26,770 (2R), $250 (room_to_floor only $649). Break WITH the gap.
 - Context: QQQ -1.9% vs prev close, -0.3% from open; data ~15 min delayed. Mover rule runs 9:55 (may also pick chips).
+
+### 2026-12-04 11:52 NY
+- X ~0.75 floor (news 0.75: OpenAI revenue miss hit chips; midday bounce, SMH back above VWAP 441, weak jobs = lower yields). event_risk 0.35 down (cut from 0.5: selling paused). Event mode off. No Felix ideas.
+- AMD sell-stop filled ~443 at 11:00 (low 441.35), now ~452.9 above VWAP 449 = in loss, stop 458. AVGO short 318.78 now ~318.6 at VWAP, flat. Bot manages.
+- No new stock trade: both [newsreact] slots used (AMD, AVGO), chips bouncing. Skipped ORCL short (-8.6%, at lows, own AI-funding news; 3rd newsreact slot, mover rule shadow has it), SNOW/INTU longs (analyst/old headlines, not real news) -> shadow.csv.
+- NQ: no new idea. nq0952a sell-stop 27,130 filled ~10:05, low 26,883, now ~27,050 at VWAP (stop 27,310 still alive). room_to_floor $649, chop.
+- Problem: Claude paper bot last ran 10:09 NY (cron dead again) - AMD filled after that without bot stop management. This push + manual dispatch to restart it.
+- Context: QQQ -0.2% from open, ~-1.9% vs close; data partly delayed.
