@@ -1,25 +1,19 @@
 {
- "updated_ny": "2026-12-04 15:51",
- "market_open": true,
+ "updated_ny": "2026-12-04 16:27",
+ "market_open": false,
  "halted_today": false,
  "kill_switch": false,
- "equity": 95512.06,
+ "equity": 95508.0,
  "claude_pnl_today": -61.2,
  "claude_pnl_total": -988.81,
- "swing_pnl_total": -3499.13,
+ "swing_pnl_total": -3503.19,
  "claude_positions": [],
  "swing_positions": [
   {
    "symbol": "BIL",
-   "qty": 504.0,
-   "value": 46081.8792,
-   "pnl": -86.631048
-  },
-  {
-   "symbol": "SPY",
-   "qty": 28.0,
-   "value": 20396.88,
-   "pnl": -308.019992
+   "qty": 731.0,
+   "value": 66836.9382,
+   "pnl": -88.451731
   }
  ],
  "claude_open_orders": [],
@@ -33,7 +27,7 @@
   "reason": "10:07 check: no Fed decision or intraday decision. QQQ -2.7%, NVDA -8%, SMH -6.5%, VIX ~21 on OpenAI revenue report + soft jobs, all known pre-open. Data days = best for rule. X 0.55.",
   "halted_by_regime": false
  },
- "losers_today": 0,
+ "losers_today": null,
  "goal_10d": {
   "block_days": 10,
   "pnl": 22.68,
