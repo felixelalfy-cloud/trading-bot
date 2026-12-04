@@ -1,8 +1,17 @@
 {
- "updated_utc": "2026-12-04 17:35",
- "hours": "11:35",
- "n": 58,
+ "updated_utc": "2026-12-04 18:31",
+ "hours": "12:31",
+ "n": 59,
  "news": [
+  {
+   "time_utc": "2026-12-04 18:02",
+   "symbols": [
+    "ASML"
+   ],
+   "headline": "Netherlands Rejects Washington's Latest Export-Curb Concessions Regarding ASML",
+   "source": "fiscal.ai",
+   "url": "https://www.marketscreener.com/news/asml-s-china-business-in-focus-as-netherlands-rejects-washington-s-latest-export-curb-concessions-ce7851d2dc8afe27"
+  },
   {
    "time_utc": "2026-12-04 17:32",
    "symbols": [
