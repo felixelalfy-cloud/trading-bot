@@ -1,8 +1,35 @@
 {
- "updated_utc": "2026-12-04 16:56",
- "hours": "10:56",
- "n": 72,
+ "updated_utc": "2026-12-04 17:35",
+ "hours": "11:35",
+ "n": 58,
  "news": [
+  {
+   "time_utc": "2026-12-04 17:32",
+   "symbols": [
+    "NET"
+   ],
+   "headline": "Peel Hunt Upgrades Netcall plc to Buy",
+   "source": "fiscal.ai",
+   "url": "https://de.marketscreener.com/boerse-nachrichten/netcall-plc-von-peel-hunt-zum-kaufen-aufgeruestet-ce7851d2dd8af421"
+  },
+  {
+   "time_utc": "2026-12-04 17:31",
+   "symbols": [
+    "COST"
+   ],
+   "headline": "Costain Group CFO Helen Willis Appointed as Non-Executive Director at Travis Perkins",
+   "source": "fiscal.ai",
+   "url": "https://www.investegate.co.uk/announcement/rns/travis-perkins--tpk/directorate-and-committee-changes/9910248"
+  },
+  {
+   "time_utc": "2026-12-04 17:31",
+   "symbols": [
+    "ARM"
+   ],
+   "headline": "Hunterbrook Capital Discloses Short Position in Arm Holdings",
+   "source": "fiscal.ai",
+   "url": "https://tradersunion.com/news/stocks/show/4548830-arm-holdings-slides-10-17percent-to/"
+  },
   {
    "time_utc": "2026-12-04 16:31",
    "symbols": [
@@ -497,159 +524,6 @@
    "headline": "Elon Musk Targets Global Autonomous Driving Availability by 2027",
    "source": "fiscal.ai",
    "url": "https://www.finanzen.ch/nachrichten/aktien/tesla-aktie-gibt-nach-musk-stellt-weltweites-autonomes-fahren-bis-ende-2027-in-aussicht-1036823760"
-  },
-  {
-   "time_utc": "2026-12-04 11:32",
-   "symbols": [
-    "AMZN"
-   ],
-   "headline": "Amazon Removes AI Chatbot Toys Over Child Safety Concerns",
-   "source": "fiscal.ai",
-   "url": "https://www.varindia.com/news/amazon-removes-ai-chatbot-toys-over-child-safety-concerns"
-  },
-  {
-   "time_utc": "2026-12-04 11:32",
-   "symbols": [
-    "HOOD"
-   ],
-   "headline": "Robinhood CIO Stephanie Guild Discusses Bitcoin Cybersecurity and Market Outlook",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/stock/LINK-CC?chain_id=Name1K9-3FXPhg.1lh508g&global_content=%7B%22promote_id%22%3A13764%2C%22sub_promote_id%22%3A108%2C%22f%22%3A%22www.moomoo.com%2Fcrypto%2FDOGE-CC%22%7D"
-  },
-  {
-   "time_utc": "2026-12-04 11:32",
-   "symbols": [
-    "GS"
-   ],
-   "headline": "Morgan Stanley Adjusts Price Target on Goldman Sachs",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/morgan-stanley-adjusts-price-target-on-goldman-sachs-to-966-from-1-145-ce7851d2db8efe2c"
-  },
-  {
-   "time_utc": "2026-12-04 11:32",
-   "symbols": [
-    "JPM"
-   ],
-   "headline": "Morgan Stanley Adjusts Price Target on JPMorgan Chase",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/morgan-stanley-adjusts-price-target-on-jpmorgan-chase-to-367-from-377-ce7851d2db8ef023"
-  },
-  {
-   "time_utc": "2026-12-04 11:32",
-   "symbols": [
-    "NKE"
-   ],
-   "headline": "Moody's Downgrades Nike to A3 from A2, Maintains Negative Outlook",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/nike-downgraded-by-moody-s-to-a3-from-a2-maintains-negative-outlook-ce7851d2db8bf324"
-  },
-  {
-   "time_utc": "2026-12-04 11:31",
-   "symbols": [
-    "BAC"
-   ],
-   "headline": "Morgan Stanley Downgrades Bank of America to Equalweight",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/morgan-stanley-downgrades-bank-of-america-to-equalweight-from-overweight-price-target-is-58-ce7851d2db8df52d"
-  },
-  {
-   "time_utc": "2026-12-04 11:31",
-   "symbols": [
-    "AVGO"
-   ],
-   "headline": "Fubon Securities Adjusts Price Target on Broadcom to $450 From $600",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/fubon-securities-adjusts-price-target-on-broadcom-to-450-from-600-ce7851d2db81f222"
-  },
-  {
-   "time_utc": "2026-12-04 11:31",
-   "symbols": [
-    "CVNA"
-   ],
-   "headline": "Carvana CFO Mark W. Jenkins Sells Shares",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/ja/news/post/1006685478/carvana-insider-sold-shares-worth-4663254-according-to-a-recent"
-  },
-  {
-   "time_utc": "2026-12-04 11:31",
-   "symbols": [
-    "CRWD"
-   ],
-   "headline": "KeyBanc Analyst Adjusts CrowdStrike Price Target",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/hans/news/post/1006696016/keybanc-maintains-crowdstrike-crwdus-with-buy-rating-raises-target-price"
-  },
-  {
-   "time_utc": "2026-12-04 11:31",
-   "symbols": [
-    "KO"
-   ],
-   "headline": "Deutsche Bank Downgrades Coca-Cola to Hold From Buy",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/deutsche-bank-downgrades-coca-cola-to-hold-from-buy-price-target-is-99-ce7851d2db8aff25"
-  },
-  {
-   "time_utc": "2026-12-04 11:31",
-   "symbols": [
-    "GILD"
-   ],
-   "headline": "Gilead Sciences Awards Liver Research Scholarship to Medical University of Vienna Researchers",
-   "source": "fiscal.ai",
-   "url": "https://www.myscience.at/de/news/wire/benedikt_hofer_und_michael_trauner_erhalten_gilead_sciences_liver_research_scholars_program_award-2026-meduniwien"
-  },
-  {
-   "time_utc": "2026-12-04 11:31",
-   "symbols": [
-    "META"
-   ],
-   "headline": "Barclays Maintains Overweight Rating on Meta Platforms with $880 Price Target",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/hant/news/post/1006686075"
-  },
-  {
-   "time_utc": "2026-12-04 11:31",
-   "symbols": [
-    "SNOW"
-   ],
-   "headline": "Snowflake and Invest Seoul Conclude AI Startup Launchpad Program",
-   "source": "fiscal.ai",
-   "url": "https://www.prnewswire.com/news-releases/latest-news-topics/artificial-intelligence/"
-  },
-  {
-   "time_utc": "2026-12-04 11:31",
-   "symbols": [
-    "PLTR"
-   ],
-   "headline": "Palantir Technologies CTO Shyam Sankar Sells Shares Worth Over $20 Million",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/palantir-technologies-insider-sold-shares-worth-20-182-937-according-to-a-recent-sec-filing-ce7851d2d881fe2d"
-  },
-  {
-   "time_utc": "2026-12-04 11:31",
-   "symbols": [
-    "TSLA"
-   ],
-   "headline": "Tesla Updates Driver Assistance Options on China Website, Signaling Imminent FSD Roll-out",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/hant/news/post/1006693823/tesla-updates-driver-assistance-options-on-china-website-signaling-imminent"
-  },
-  {
-   "time_utc": "2026-12-04 11:31",
-   "symbols": [
-    "NVDA"
-   ],
-   "headline": "US Senator Elizabeth Warren Initiates Process for Criminal Referral of NVIDIA CEO Jensen Huang",
-   "source": "fiscal.ai",
-   "url": "https://www.moomoo.com/news/post/1006691289/nvidia-ceo-huang-may-be-referred-to-department-of-justice"
-  },
-  {
-   "time_utc": "2026-12-04 11:02",
-   "symbols": [
-    "TSM"
-   ],
-   "headline": "TSMC to Reassess Taiwan Expansion Sites Following Longtan Park Approval",
-   "source": "fiscal.ai",
-   "url": "https://www.marketscreener.com/news/taiwan-semiconductor-manufacturing-to-reassess-taiwan-expansion-sites-following-longtan-park-approva-ce7851d2d881fe26"
   }
  ]
 }
