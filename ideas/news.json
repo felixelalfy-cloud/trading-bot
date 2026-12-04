@@ -1,7 +1,7 @@
 {
- "updated_utc": "2026-12-04 14:56",
- "hours": "08:56",
- "n": 66,
+ "updated_utc": "2026-12-04 15:09",
+ "hours": "09:09",
+ "n": 65,
  "news": [
   {
    "time_utc": "2026-12-04 14:32",
@@ -587,15 +587,6 @@
    "headline": "ECARX Integrates Alibaba AI Agents into Flyme AI Assistant",
    "source": "fiscal.ai",
    "url": "https://www.marketscreener.com/news/ecarx-adds-tencent-alibaba-baidu-ai-agents-to-flyme-ce7851d2d88ef027"
-  },
-  {
-   "time_utc": "2026-12-04 09:01",
-   "symbols": [
-    "NET"
-   ],
-   "headline": "BGF Investment Management Notifies Change in Shareholding in Netcall plc",
-   "source": "fiscal.ai",
-   "url": "https://www.investegate.co.uk/announcement/rns/netcall--net/holding-s-in-company/9908412"
   }
  ]
 }
