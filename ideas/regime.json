@@ -1,16 +1,15 @@
 {
- "date": "2026-12-03",
- "written_ny": "2026-12-03 10:08",
+ "date": "2026-12-04",
+ "written_ny": "2026-12-04 10:09",
  "mode": "normal",
  "size_mult": 1.0,
  "plan_ok": true,
  "flatten": false,
- "reason": "10:07 check: no Fed decision or intraday decision. Nasdaq -0.6%, NVDA -3.3%, VIX ~20, BTC -11% on NSA encryption warning (known pre-open, officials: no immediate threat). Huang hearing = headlines. X 1.09.",
+ "reason": "10:07 check: no Fed decision or intraday decision. QQQ -2.7%, NVDA -8%, SMH -6.5%, VIX ~21 on OpenAI revenue report + soft jobs, all known pre-open. Data days = best for rule. X 0.55.",
  "events": [
-  "ISM services 10:00 NY (released)",
-  "Huang Senate Banking testimony today (morning)",
-  "jobs Fri 4 Dec pre-open",
-  "no FOMC decision (next 9 Dec)"
+  "jobs report 08:30 NY (released)",
+  "UMich sentiment 10:00 NY (released)",
+  "no FOMC decision (next 9 Dec, Fed blackout)"
  ],
  "meaning": "agent's event check: can only shrink size / switch TREND-A off / flatten; hard limits stay in claude_bot.py"
 }
