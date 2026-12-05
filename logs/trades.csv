@@ -39,3 +39,5 @@ day,symbol,id,side,qty,entry,stop0,target,exit,exit_type,t_in,t_out,pnl,risk,R,p
 20261202,NVDA,nvda0952,short,91.0,150.16,153.6,143.4,152.54,close,10:19,15:35,-216.58,313.04,-0.69,1.97,[news] Huang China-diversion hearing; short only below day low
 20261203,IBM,ibm1152,long,27.0,274.74,267.0,289.8,276.35,close,13:57,15:35,43.39,209.06,0.21,1.94,"[newsreact] quantum/encryption warning, +7.8% above VWAP; buy new high"
 20261203,PANW,panw0952,long,29.0,466.67,455.0,488.3,464.02,close,09:58,15:35,-76.83,338.41,-0.23,1.85,"[newsreact] NSA encryption warning, +14% above VWAP; buy new high"
+20261204,AMD,amd0952,short,20.0,442.87,458.0,405.5,451.75,close,10:47,15:39,-177.53,302.53,-0.59,2.47,[newsreact] OpenAI revenue miss hits AI chips; short under day low
+20261204,AVGO,avgo0952,short,34.0,318.78,325.5,302.4,315.36,close,10:02,15:39,116.33,228.43,0.51,2.44,[newsreact] OpenAI revenue miss hits AI chips; short under day low
