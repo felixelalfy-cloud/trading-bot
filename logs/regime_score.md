@@ -1,28 +1,29 @@
 # Agent regime scorecard (paper)
 
-_Updated 2026-12-04 10:48 UTC. Counting from 2026-11-16._
+_Updated 2026-12-05 00:18 UTC. Counting from 2026-11-16._
 
 Does the agent's event check beat the fixed rule alone?
 
 | | Result |
 |---|---|
-| Days scored | 12 (12 with an agent call) |
-| Fixed TREND-A rule alone | +$442 |
-| Same rule with the agent's size / veto | +$442 |
+| Days scored | 13 (13 with an agent call) |
+| Fixed TREND-A rule alone | -$308 |
+| Same rule with the agent's size / veto | -$308 |
 | **Agent effect** | **+$0** |
 | Verdict | too early (<20 days) |
 
-Context: TREND-A on QQQ, last 60 days: 22 trades, +0.16R in total.
+Context: TREND-A on QQQ, last 60 days: 23 trades, -0.76R in total.
 
 ## Claude bot real paper P&L by regime mode
 | Mode | Days | Total | Per day |
 |---|---|---|---|
-| normal | 11 | -$152 | -$14 |
+| normal | 12 | -$213 | -$18 |
 | event | 1 | -$157 | -$157 |
 
 ## Day by day
 | Day | Regime | Size | TREND-A | Signal | Rule alone | With agent | Effect | Why |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-04 | normal | x1.00 | on | SHORT (stop) | -$750 | -$750 | +$0 | 10:07 check: no Fed decision or intraday decision. QQQ -2.7%, NVDA -8%, SMH -6.5 |
 | 2026-12-03 | normal | x1.00 | on | LONG (15:35 close) | +$442 | +$442 | +$0 | 10:07 check: no Fed decision or intraday decision. Nasdaq -0.6%, NVDA -3.3%, VIX |
 | 2026-12-02 | normal | x1.00 | on | none (move -0.39% too small / wrong side of VWAP) | +$0 | +$0 | +$0 | 10:07 check: no Fed decision or intraday decision. QQQ -0.5%, NVDA -3.9%, SMH -2 |
 | 2026-12-01 | normal | x1.00 | on | none (move +0.08% too small / wrong side of VWAP) | +$0 | +$0 | +$0 | 10:07 check: no Fed decision or intraday decision. QQQ +0.8%, NVDA +3.6%, SMH +2 |

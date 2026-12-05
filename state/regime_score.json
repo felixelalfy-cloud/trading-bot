@@ -1,18 +1,18 @@
 {
- "updated_utc": "2026-12-04 10:48",
+ "updated_utc": "2026-12-05 00:18",
  "first": "2026-11-16",
- "days": 12,
- "days_with_call": 12,
+ "days": 13,
+ "days_with_call": 13,
  "days_agent_changed_result": 0,
- "baseline_usd": 442,
- "agent_usd": 442,
+ "baseline_usd": -308,
+ "agent_usd": -308,
  "agent_effect_usd": 0,
  "verdict": "too early (<20 days)",
  "claude_bot_by_mode": {
   "normal": {
-   "days": 11,
-   "usd": -152,
-   "avg": -14
+   "days": 12,
+   "usd": -213,
+   "avg": -18
   },
   "event": {
    "days": 1,
@@ -21,8 +21,8 @@
   }
  },
  "trend_a_last_60d": {
-  "trades": 22,
-  "total_R": 0.16
+  "trades": 23,
+  "total_R": -0.76
  },
  "rows": [
   {
@@ -192,6 +192,20 @@
    "effect_usd": 0,
    "day_mode": "normal",
    "claude_bot_usd": -25.51
+  },
+  {
+   "day": "2026-12-04",
+   "mode": "normal",
+   "size": 1.0,
+   "plan_on": true,
+   "reason": "10:07 check: no Fed decision or intraday decision. QQQ -2.7%, NVDA -8%, SMH -6.5%, VIX ~21 on OpenAI revenue report + soft jobs, all known pre-open. Data days = best for rule. X 0.55.",
+   "signal": "SHORT",
+   "note": "stop",
+   "base_usd": -750,
+   "agent_usd": -750,
+   "effect_usd": 0,
+   "day_mode": "normal",
+   "claude_bot_usd": -61.2
   }
  ]
 }

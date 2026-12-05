@@ -1,8 +1,8 @@
 # Plan forward test: TREND-A 10:30 + TREND11 (v2: ORB30 dropped, no edge over 10 years), Top One 50K rules (paper, no money)
-Updated 2026-12-04 10:48 UTC. Started 2026-11-05.
+Updated 2026-12-05 00:18 UTC. Started 2026-11-05.
 
 Finished attempts: 3 | passed 2 | breached 0 | timed out 1
-Current attempt #4 (since 2026-11-23): day 7/10, profit $-1,504, max-loss line $48,000
+Current attempt #4 (since 2026-11-23): day 8/10, profit $-1,504, max-loss line $48,000
 
 ## Attempt #3 PASS
 - 2026-11-20 TREND-A SHORT 2 MNQ 10:30-11:30 NY $+1,293
@@ -40,3 +40,5 @@ Current attempt #4 (since 2026-11-23): day 7/10, profit $-1,504, max-loss line $
 - 2026-12-02 TREND11 LONG skipped (stop 188 pts too wide for size rule)
 - 2026-12-03 TREND-A LONG skipped (stop 184 pts too wide for size rule)
 - 2026-12-03 TREND11 LONG skipped (stop 184 pts too wide for size rule)
+- 2026-12-04 TREND-A SHORT skipped (stop 179 pts too wide for size rule)
+- 2026-12-04 TREND11 SHORT skipped (stop 179 pts too wide for size rule)
