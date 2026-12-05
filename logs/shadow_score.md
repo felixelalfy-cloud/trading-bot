@@ -1,8 +1,8 @@
 # Shadow score (skipped ideas, paper)
 
-_Updated 2026-12-04 00:18 UTC by tools/live_scorecard.py. Positive R = skipping COST money; negative = skipping SAVED money._
+_Updated 2026-12-05 00:19 UTC by tools/live_scorecard.py. Positive R = skipping COST money; negative = skipping SAVED money._
 
-Ideas: 128, scored 113, total +9.60R -> skipping cost 9.60R.
+Ideas: 136, scored 121, total +8.24R -> skipping cost 8.24R.
 
 | Day | Time | Symbol | Side | Tag | R | Exit | Why skipped |
 |---|---|---|---|---|---|---|---|
@@ -134,3 +134,11 @@ Ideas: 128, scored 113, total +9.60R -> skipping cost 9.60R.
 | 2026-12-03 | 11:52 | MSTR | sell | newsreact | +0.20 | stop | cancelled: back above VWAP 72.6 |
 | 2026-12-03 | 11:52 | NQ | buy | trend | -0.38 | 15:35 | room_to_floor $649; long is against -0.4% gap; +1.5% extended |
 | 2026-12-03 | 14:52 | CRWD | buy | newsreact | +0.11 | 15:35 | 14:52 too late with ~15 min delayed data; same theme as PANW/IBM |
+| 2026-12-04 | 09:52 | NVDA | sell | newsreact | +0.31 | 15:35 | chops at VWAP after -7% gap; gap-down short squeezed Wed |
+| 2026-12-04 | 09:52 | ORCL | sell | newsreact | +1.06 | 15:35 | same AI theme; max 2 news slots |
+| 2026-12-04 | 09:52 | MU | sell | newsreact | -0.99 | stop | at VWAP; same theme; max 2 slots |
+| 2026-12-04 | 09:52 | ON | buy | gapfade_L | -0.64 | 15:35 | against event direction (event mode down) |
+| 2026-12-04 | 11:52 | ORCL | sell | newsreact | +0.61 | 15:35 | 3rd newsreact today (max 2); at day low after -8.6% |
+| 2026-12-04 | 11:52 | SNOW | buy | newsreact | -0.98 | stop | headline is analyst opinion not fresh news; tech tape weak |
+| 2026-12-04 | 11:52 | INTU | buy | newsreact | -1.00 | stop | no real own news (old TurboTax/Mailchimp headlines) |
+| 2026-12-04 | 14:52 | COIN | sell | newsreact | +0.27 | 15:35 | 14:52 too late with ~15 min delayed data; 2 newsreact slots used |
