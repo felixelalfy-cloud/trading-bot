@@ -451,10 +451,22 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
   758: 3 MNQ pass 6.6% / breach 0.9% (no-edge 2.2/5.0) | 4: 16.8/4.3 (7.7/13.7) | 6: 37.4/13.6 (23.1/29.2) | 8: 50/23 (33/42) | 10: 54/34 (38/46) | 12: 60/35 (37/58).
   757: 1 MNQ pass 0%. => with a time limit, 2-3 MNQ cannot pass; coach says 6 MNQ on 758, leave 757. (Fail by time = same as breach.)
 
+6 Dec 2026 night (Sun 01:17) - SIZE POLICY FOR 758 (research/worker/eval_plan_758.py; ~10 cells; total own+inherited ~785):
+- Systems: no runs Sat (weekend). Fri 4 Dec evening jobs fired by schedule ~6 h late (03:02-04:21 UTC) but done. equity_daily.csv lacked 4 Dec:
+  Alpaca daily bar not ready at ledger time; re-dispatched ledger 00:19 UTC -> 4 Dec row present (-$349 acct). Re-dispatched audit. Small: ledger may miss
+  Friday rows until the next run; harmless (next run rewrites the whole file).
+- Swing Fri 4 Dec: sold 28 SPY at close, bought 227 BIL (flat to cash). No Claude positions (flattened 15:39 Fri).
+- Scorecard unchanged (no new trades): 51 trades +5.07R / -$942 planned; newsreact 19 (1 to the 20 check); real Claude last 20d -$561. Shadow 121 +8.24R.
+  Regime 13 days, effect $0. trend_a_last_60d 23 / -0.76R (from 5 Dec; no new day).
+- Eval data: unchanged since 5 Dec (757 $48,138 room $138; 758 $50,192 room $2,192). No coach notes/journal/replay.
+- SIM 758 (ORB rule last 50 days +0.36R, 10 days, Fed day R-0.25): fixed 6 MNQ pass 36.2% / breach 16.8% (no-edge 20.4/35.6) | skip Fed 32.9/12.4 |
+  half on Fed 36.3/15.2 | fixed 8: 46.6/26.1 (33.0/45.5) | room-capped adaptive (k 0.35-0.5): ~8%/0-5% | size from need (2 or 3 wins): 8.4% / 1.2% |
+  fixed 6 then need-based last 4 days 21.9%. => with a time limit: FIXED size, never shrink mid-run; half (not skip) on Fed day. Coach updated.
+
 ## 2. Open paths (ranked, 2 Dec)
 00. DONE 4 Dec: cron fires on time again (3 Dec evening jobs ran by schedule). Old: GitHub cron back since 2 Dec but fired ~16-22 h late (stale schedules): keep dispatching eval_forward/nq_log/ledger/audit/hq_data nightly until schedule runs fire on time again (check created_at vs cron).
 00a. HIS REAL EVAL now logged (2 accounts): each night read eval/days, compute room + days left; re-run eval_size_now.py with new balances. Confirm window end date (assumed ~19 Dec).
-00b. Wed 9 Dec FOMC: coach says skip/half his ORB (orb_fomc.py); score the paper ORB that day.
+00b. Wed 9 Dec FOMC: coach now says HALF size (3 MNQ), not skip (eval_plan_758.py: skip costs ~3 pts pass). Score the paper ORB that day. Thu 10 CPI, Fri 11 shutdown deadline.
 00-old. GitHub cron DEAD day 4 (2 Dec): night worker dispatches eval_forward/nq_log/ledger/audit/hq_data nightly; check chained swing + close-out each day. Ask Felix to check GitHub Settings > Billing/Actions if still dead by Fri. Old: confirm schedules fire again; confirm chained swing trades ~15:54 NY and eval_signal starts ~10:00 NY via workflow_run. If cron stays dead 2+ days: also chain eval_forward/ledger/audit/hq_data (or ask Felix for a Claude task that dispatches them).
 0. Half-day: 27 Nov verified (no positions; swing 12:46 run). 28 Nov: runs wait up to 60 min for the 12:35 close-out. Re-check on 24 Dec.
 0b. MOVER rule (new 27 Nov): first live [mover] rows in logs/trades.csv; judge at 20 trades vs backtest +0.087R.
@@ -476,6 +488,7 @@ Claude bot: total -$428 (6 Nov -$85: ABNB gapfade_S -$78, ISRG weak_S ~-$7). Swi
 event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. 9 Nov 0.25 (CPI) -> CPI hot but NQ range normal (574 pts) -> OK. 10 Nov 0.35 (CoreWeave AMC, NVDA probe) -> NQ +~1% overnight -> too cautious (swing at x0.65). Running 2/3 (judge after 10+ days). X calls: 0.25 all day 6 Nov (no score yet; need rule for scoring X).
 
 ## 4. Usefulness log
+- 2026-12-06 (Sun): weekend, systems OK (late Fri crons done; fixed missing 4 Dec equity row by re-dispatch). ACTIONABLE: size-policy sim for 758 -> keep a FIXED size (6, or 8 for more pass/more breach); shrinking after losses/wins cuts pass 36% -> ~8%; Fed day half size instead of skip (36% vs 33%). Coach + Monday news brief (Fed/CPI/Broadcom/shutdown week). No bot change (no new trades). Changed approach: none needed.
 - 2026-12-05 (Sat): ACTIONABLE: first real eval data -> 757 room $138 (effectively lost, rule breaks: 25 MNQ, early hours, adding to loser); 758 +$192: time-limited sim says 2-3 MNQ passes only ~2-7% -> coach 6 MNQ (pass 23-37%, breach 14-28%). Evening crons late again -> 3 jobs dispatched. No tag at 20. Changed approach: none needed.
 - 2026-12-04 (Fri): systems green; cron fires ON TIME again (eval_forward 21:10, ledger 21:51, audit 22:06 UTC) -> no manual dispatch needed; path 00 closed. ACTIONABLE (stop a dead path): ORB stop-width test last 50 days (orb_stopw_recent.py): cap40 +0.36R n40 | cap80 +0.47R | cap120 +0.20R | mid +0.17R | full +0.08R; cap80 failed 10-yr (0/11 yrs) -> keep 40-pt; 6-loss streak = normal. Scorecard 49 trades +5.05R, newsreact 17 (no tag at 20) -> no size change. Coach stores still empty -> room alarm repeated (3 MNQ ~$510 room). Changed approach: none needed (last 2 runs actionable).
 - 2026-12-03 (Thu): cron back but ~19 h late (stale fires) -> evening jobs re-dispatched, all green. ACTIONABLE: (1) test for the 2 Dec false-halt fix (13/13 pass); (2) Fed-day ORB check 10 yrs = -0.51R vs -0.26R -> skip/half on 9 Dec; (3) room alarm: his rule lost 5 in a row = -$2,388 at 6 MNQ (breach) -> message to check balance. No tag at 20 -> no size change. Changed approach vs 1-2 Dec (systems): research cell on his next event + eval-room math.
