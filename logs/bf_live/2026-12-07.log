@@ -160,3 +160,7 @@
 12:05:23 ENTER r5 GS LONG 9 @~803.19 stop=None tgt=None exit=12:20 RSI2=0
 12:05:23 ENTER r5 MS LONG 45 @~167.28 stop=None tgt=None exit=12:20 RSI2=0
 12:05:24 ENTER r5 C LONG 65 @~115.64 stop=None tgt=None exit=12:20 RSI2=0
+12:15:14 ENTER r5 CVX LONG 35 @~213.44 stop=None tgt=None exit=12:30 RSI2=0
+12:15:16 CLOSE SBUX 69 time exit 12:15
+12:15:17 CLOSE PFE 263 time exit 12:15
+12:15:18 CLOSE KO 79 time exit 12:15
