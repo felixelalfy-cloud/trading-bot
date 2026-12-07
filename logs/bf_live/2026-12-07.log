@@ -53,3 +53,26 @@
 10:15:08 ENTER r5 CVX LONG 35 @~213.48 stop=None tgt=None exit=10:30 RSI2=0
 10:20:10 ENTER o15b NVDA LONG 58 @~130.34 stop=126.56 tgt=138.14 exit=15:50 ORB15 hi=130.29 lo=126.56
 10:20:10 ENTER r5 KO LONG 78 @~96.50 stop=None tgt=None exit=10:35 RSI2=0
+10:25:15 CLOSE NKE 220 time exit 10:25
+10:25:16 CLOSE SBUX 69 time exit 10:25
+10:25:18 CLOSE GS 9 time exit 10:25
+10:25:19 CLOSE MS 45 time exit 10:25
+10:25:20 CLOSE PFE 263 time exit 10:25
+10:30:07 ENTER vwt CRM SHORT 41 @~183.79 stop=None tgt=None exit=15:55 vwap 184.91
+10:30:07 ENTER vwt ADBE SHORT 34 @~221.03 stop=None tgt=None exit=15:55 vwap 224.32
+10:30:07 ENTER vwt UBER SHORT 117 @~64.73 stop=None tgt=None exit=15:55 vwap 64.97
+10:30:08 ENTER vwr SHOP SHORT 49 @~154.16 stop=None tgt=None exit=15:55 vwap 153.51
+10:30:08 ENTER vwr HOOD SHORT 111 @~68.31 stop=None tgt=None exit=15:55 vwap 68.25
+10:30:08 ENTER vwr JPM LONG 24 @~315.99 stop=None tgt=None exit=15:55 vwap 316.20
+10:30:09 ENTER xm XOM LONG 46 @~164.03 stop=None tgt=None exit=15:55 xsec r=+0.32%
+10:30:09 ENTER xm PYPL LONG 129 @~58.72 stop=None tgt=None exit=15:55 xsec r=+1.21%
+10:30:09 ENTER xm WMT SHORT 60 @~126.52 stop=None tgt=None exit=15:55 xsec r=-1.11%
+10:30:09 ENTER xm UNH SHORT 21 @~359.15 stop=None tgt=None exit=15:55 xsec r=-0.92%
+10:30:10 ENTER r5 NKE LONG 220 @~34.56 stop=None tgt=None exit=10:45 RSI2=0
+10:30:10 ENTER r5 SBUX SHORT 68 @~110.67 stop=None tgt=None exit=10:45 RSI2=100
+10:30:12 CLOSE AMGN 15 time exit 10:30
+10:30:13 CLOSE HON 32 time exit 10:30
+10:30:14 CLOSE C 65 time exit 10:30
+10:30:15 CLOSE CVX 35 time exit 10:30
+10:35:03 CLOSE CAT 13 time exit 10:35
+10:35:04 CLOSE KO 78 time exit 10:35
