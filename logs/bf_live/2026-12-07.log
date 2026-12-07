@@ -343,3 +343,4 @@
 15:20:21 ENTER r5 MS SHORT 45 @~167.10 stop=None tgt=None exit=15:35 RSI2=100
 15:20:21 ENTER r5 C SHORT 65 @~115.22 stop=None tgt=None exit=15:35 RSI2=100
 15:20:22 ENTER r5b AMGN SHORT 15 @~480.71 stop=None tgt=None exit=15:50 RSI3=100
+15:24:25 job time limit -> hand over
