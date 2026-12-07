@@ -392,3 +392,18 @@
 15:52:12 CLOSE HON 1 safety flatten
 15:52:13 CLOSE NVDA 58 safety flatten
 15:52:14 CLOSE SPY 10 safety flatten
+16:02:02 session over
+16:02:02 DAY P&L $-787.80 over 33 round trips
+16:02:02 
+     sid  trades         pnl  wins
+9    vwt       3  429.379999     3
+8    vwr       3  195.689940     1
+3   im10       1    1.050000     1
+7    r5b       3  -31.810012     2
+1    gf1       1  -60.359964     0
+0    f15       2 -137.750009     0
+10    xm       4 -143.889957     2
+5    o5b       2 -164.700004     0
+6     r5       8 -188.020444     2
+4   im14       2 -236.240097     0
+2    gg1       4 -451.150081     0
