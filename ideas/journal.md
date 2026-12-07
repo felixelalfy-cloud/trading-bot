@@ -551,3 +551,4 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - Skipped MU (slots), SHOP long (unclear news), RBLX gap fade, AMD (sympathy) -> shadow.csv. valid_until 10:45 = Friday lesson (no late breakdown fills).
 - NQ (new CLAUDE attempt, $2k room): sell-stop 26,400 under OR low, stop 26,560, tgt 26,080 (2R), $350. Break WITH the gap.
 - Context: QQQ -1.3%, flat vs open/VWAP; data ~15 min delayed. Mover rule 9:55 may take the same names (bot rejects dupes).
+- NOTE: 'Claude paper bot' + swing workflows are disabled_manually since the weekend; today the paper account runs the brute-force engine (bf_live). TSLA/NVDA ideas stay in ideas.json but will NOT be placed (paper-tracked only). Did not re-enable (deliberate switch).
