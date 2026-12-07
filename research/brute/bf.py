@@ -384,7 +384,7 @@ def port():
         from alpaca.data.enums import DataFeed, Adjustment
         dc = StockHistoricalDataClient(os.environ["ALPACA_KEY"], os.environ["ALPACA_SECRET"]); os.makedirs(DATA, exist_ok=True)
         df = dc.get_stock_bars(StockBarsRequest(symbol_or_symbols=DAILY_UNIV, timeframe=TimeFrame.Day, start=pd.Timestamp("2016-01-01", tz="UTC"),
-                                                end=pd.Timestamp.utcnow(), feed=DataFeed.SIP, adjustment=Adjustment.ALL)).df
+                                                end=pd.Timestamp.utcnow().normalize(), feed=DataFeed.SIP, adjustment=Adjustment.ALL)).df
         for s in df.index.get_level_values(0).unique():
             x = df.xs(s, level=0)[["open", "high", "low", "close", "volume"]].copy(); x.index = x.index.tz_convert(NY).date
             x.to_parquet(os.path.join(DATA, f"{s}_1d.parquet"))

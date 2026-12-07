@@ -48,7 +48,7 @@ class Engine:
         self.done = set()          # (sid, sym) entries already made today
         self.open = {}             # sym -> dict(sid, side, qty, exit_tm, entry_t, daily)
         self.bars = {}; self.last_fetch_slot = None
-        self.prev_close = {}
+        self.prev_close = {}; self.daily_close = {}
         self.n_orders = 0
         self.ledger = self.load_ledger()
 
@@ -58,16 +58,22 @@ class Engine:
         except Exception: return {"start_equity": self.cfg.get("virtual_equity"), "realized": 0.0, "days": {}, "open_daily": {}}
 
     def equity(self):
+        """Virtual account: start 50,000 + (real paper equity now - real equity when the virtual account started).
+        Works because nothing else trades this paper account (other bots disabled 7 Dec)."""
+        eq = float(self.tc.get_account().equity)
         if self.cfg.get("virtual_equity"):
-            return float(self.ledger.get("start_equity") or self.cfg["virtual_equity"]) + float(self.ledger.get("realized", 0))
-        return float(self.tc.get_account().equity)
+            if not self.ledger.get("baseline_equity"):
+                self.ledger["baseline_equity"] = eq; self.ledger["start_equity"] = float(self.cfg["virtual_equity"])
+                self.ledger["start_date"] = str(self.today); log(f"virtual account starts: 50,000 = real {eq:,.2f}")
+            return float(self.ledger["start_equity"]) + eq - float(self.ledger["baseline_equity"])
+        return eq
 
     # ------------------------------------------------------------ data
     def fetch_daily(self):
         from alpaca.data.requests import StockBarsRequest
         from alpaca.data.timeframe import TimeFrame
         from alpaca.data.enums import DataFeed
-        start = datetime.combine(self.today - timedelta(days=12), dtime(0, 0), NY)
+        start = datetime.combine(self.today - timedelta(days=430), dtime(0, 0), NY)
         end = datetime.combine(self.today, dtime(0, 0), NY)
         for feed in (DataFeed.SIP, DataFeed.IEX):
             try:
@@ -75,7 +81,7 @@ class Engine:
                 for s in df.index.get_level_values(0).unique():
                     x = df.xs(s, level=0)
                     x = x[x.index.tz_convert(NY).date < self.today]
-                    if len(x): self.prev_close[s] = float(x.close.iloc[-1])
+                    if len(x): self.prev_close[s] = float(x.close.iloc[-1]); self.daily_close[s] = x.close.astype(float).values
                 log("prev closes", len(self.prev_close), "via", feed); return
             except Exception as e:
                 log("daily fetch failed", feed, e)
@@ -259,6 +265,50 @@ class Engine:
         self.enter(st, sym, 1 if r < p["lo"] else -1, exit_tm=f"{ex // 60}:{ex % 60:02d}", why=f"RSI{p['n']}={r:.0f}")
         self.done.discard((st["id"], sym))          # repeatable
 
+    def mr_state(self, sym, g):
+        """today's IBS and RSI2 (Wilder alpha 1/2) using the last price as today's close; SMA200 of daily closes."""
+        hist = self.daily_close.get(sym)
+        if hist is None or len(hist) < 210 or not len(g): return None
+        hi, lo, c = float(g.high.max()), float(g.low.min()), float(self.price(sym) or g.close.iloc[-1])
+        ibs = (c - lo) / (hi - lo) if hi > lo else 0.5
+        cl = pd.Series(np.r_[hist, c]); d = cl.diff(); up = d.clip(lower=0).ewm(alpha=0.5).mean(); dn = (-d.clip(upper=0)).ewm(alpha=0.5).mean()
+        rsi = float(100 - 100 / (1 + up.iloc[-1] / dn.iloc[-1])) if dn.iloc[-1] > 0 else 100.0
+        return dict(ibs=ibs, rsi=rsi, sma200=float(cl.iloc[-200:].mean()), c=c)
+
+    def s_mrd(self, st, sym, g, nowm, p):
+        """DAILY mean reversion (the family that survived the brute force): at ~15:50 NY buy if IBS < ibs or
+        (RSI2 < rsi and above SMA200). Exit at ~15:50 on a later day when IBS > exit_ibs or RSI2 > 70 or held > max_hold days.
+        Slot size = equity / number of symbols * lev."""
+        at = hm(p.get("at", "15:50"))
+        if not (at <= nowm <= at + 6): return
+        m = self.mr_state(sym, g)
+        if not m: return
+        sig = m["ibs"] < p["ibs"] or (m["rsi"] < p["rsi"] and m["c"] > m["sma200"])
+        log(f"MRD {sym}: IBS {m['ibs']:.2f} RSI2 {m['rsi']:.0f} {'>' if m['c'] > m['sma200'] else '<'}SMA200 -> {'BUY' if sig else 'no'}")
+        if sig:
+            st2 = dict(st); st2["frac"] = float(p.get("lev", 1.0)) / len(st["symbols"])
+            self.enter(st2, sym, 1, exit_tm=None, daily=True, why=f"IBS {m['ibs']:.2f} RSI2 {m['rsi']:.0f}")
+            if sym in self.open: self.ledger.setdefault("open_daily", {})[sym] = {"sid": st["id"], "since": str(self.today), "days": 0}
+        self.done.add((st["id"], sym))
+
+    def mrd_exits(self, nowm):
+        cfg_by = {s["id"]: s for s in self.cfg["strategies"]}
+        for sym, rec in list(self.ledger.get("open_daily", {}).items()):
+            st = cfg_by.get(rec["sid"])
+            if not st or st["kind"] != "mrd" or rec.get("since") == str(self.today) or rec.get("checked") == str(self.today): continue
+            at = hm(st["p"].get("at", "15:50"))
+            if not (at <= nowm <= at + 6): continue
+            g = self.bars.get(sym); m = self.mr_state(sym, g) if g is not None else None
+            if not m: continue
+            rec["checked"] = str(self.today); rec["days"] = rec.get("days", 0) + 1
+            if m["ibs"] > st["p"]["exit_ibs"] or m["rsi"] > 70 or rec["days"] >= st["p"]["max_hold"]:
+                if sym not in self.open: self.open[sym] = dict(sid=rec["sid"], side=1, qty=0, exit_tm=None, daily=True)
+                self.close(sym, f"MRD exit: IBS {m['ibs']:.2f} RSI2 {m['rsi']:.0f} day {rec['days']}"); self.ledger["open_daily"].pop(sym, None)
+                self.done.add((rec["sid"], sym))          # no same-day re-entry after an exit
+            else:
+                log(f"MRD hold {sym}: IBS {m['ibs']:.2f} RSI2 {m['rsi']:.0f} day {rec['days']}")
+                self.done.add((rec["sid"], sym))
+
     def s_ibs(self, st, sym, g, nowm, p):
         """daily: buy near the close if today's IBS < thr; exit next day near the close."""
         if not (hm(p.get("at", "15:50")) <= nowm <= hm(p.get("at", "15:50")) + 6): return
@@ -294,7 +344,7 @@ class Engine:
         for pos in self.tc.get_all_positions():
             s = pos.symbol; sid = sid_of.get(s) or self.ledger.get("open_daily", {}).get(s, {}).get("sid")
             if not sid: continue
-            st = cfg_by.get(sid, {}); daily = st.get("kind") == "ibs"
+            st = cfg_by.get(sid, {}); daily = st.get("kind") in ("ibs", "mrd")
             self.open[s] = dict(sid=sid, side=1 if float(pos.qty) > 0 else -1, qty=abs(int(float(pos.qty))),
                                 exit_tm=None if daily else st.get("p", {}).get("exit", "15:50"), daily=daily)
         log("adopted open", self.open)
@@ -302,6 +352,7 @@ class Engine:
     def time_exits(self, nowm):
         for sym, o in list(self.open.items()):
             if o.get("daily"):
+                if {x["id"]: x["kind"] for x in self.cfg["strategies"]}.get(o["sid"]) == "mrd": continue
                 since = self.ledger.get("open_daily", {}).get(sym, {}).get("since")
                 if since and since != str(self.today) and nowm >= hm("15:50"):
                     self.close(sym, "daily exit (next day close)"); self.ledger["open_daily"].pop(sym, None)
@@ -353,6 +404,7 @@ class Engine:
             if slot != self.last_fetch_slot and now.second >= 4:
                 if self.fetch_bars():
                     self.last_fetch_slot = slot
+                    self.mrd_exits(nowm)
                     if nowm < hm(self.cfg.get("last_entry", "15:52")):
                         for st in self.cfg["strategies"]: self.run_strategy(st, nowm)
             self.sync_closed(); self.time_exits(nowm)
@@ -375,7 +427,10 @@ class Engine:
             for f in fills(od):
                 rows.append(dict(sid=sid, sym=f[0], side=f[1], qty=f[2], px=f[3], cid=f[4]))
         df = pd.DataFrame(rows)
-        if not len(df): log("no fills today"); return
+        if not len(df):
+            log("no fills today")
+            if self.cfg.get("virtual_equity"): self.ledger.setdefault("equity_close", {})[str(self.today)] = round(self.equity(), 2)
+            return
         df["sid"] = df.groupby("sym")["sid"].transform(lambda s: s.ffill().bfill())
         df["cash"] = np.where(df.side == "buy", -1, 1) * df.qty * df.px
         df["sq"] = np.where(df.side == "buy", 1, -1) * df.qty
@@ -392,6 +447,9 @@ class Engine:
             self.ledger["realized"] = float(self.ledger.get("realized", 0)) + day_pnl
             self.ledger.setdefault("days", {})[str(self.today)] = round(day_pnl, 2)
         log(f"DAY P&L ${day_pnl:,.2f} over {len(g)} round trips"); log("\n" + by.to_string())
+        if self.cfg.get("virtual_equity"):
+            ve = self.equity(); self.ledger.setdefault("equity_close", {})[str(self.today)] = round(ve, 2)
+            log(f"VIRTUAL ACCOUNT at close: ${ve:,.2f} (start 50,000)")
 
 
 def main():
