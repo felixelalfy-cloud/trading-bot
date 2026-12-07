@@ -325,3 +325,8 @@
 15:00:10 CLOSE CVX 35 time exit 15:00
 15:00:12 CLOSE PFE 265 time exit 15:00
 15:00:13 CLOSE KO 79 time exit 15:00
+15:05:17 ENTER r5 C SHORT 66 @~115.15 stop=None tgt=None exit=15:20 RSI2=100
+15:05:17 ENTER r5 KO SHORT 79 @~96.45 stop=None tgt=None exit=15:20 RSI2=100
+15:10:05 ENTER r5 NKE LONG 220 @~34.48 stop=None tgt=None exit=15:25 RSI2=0
+15:10:05 ENTER r5 GS SHORT 9 @~802.27 stop=None tgt=None exit=15:25 RSI2=100
+15:10:06 CLOSE SBUX 69 time exit 15:10
