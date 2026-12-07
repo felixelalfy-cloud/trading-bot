@@ -88,3 +88,11 @@
 10:45:13 ENTER r5 CVX SHORT 35 @~214.28 stop=None tgt=None exit=11:00 RSI2=100
 10:45:14 CLOSE NKE 220 time exit 10:45
 10:45:16 CLOSE SBUX 68 time exit 10:45
+10:49:19 CLOSED by stop/target AAPL o5b
+10:50:04 ENTER r5 NKE LONG 220 @~34.46 stop=None tgt=None exit=11:05 RSI2=0
+10:50:06 CLOSE PFE 263 time exit 10:50
+10:55:08 ENTER r5 PFE SHORT 262 @~28.94 stop=None tgt=None exit=11:10 RSI2=100
+10:55:09 CLOSE GS 9 time exit 10:55
+10:55:10 CLOSE MS 45 time exit 10:55
+10:55:11 CLOSE C 65 time exit 10:55
+10:55:12 CLOSE KO 78 time exit 10:55
