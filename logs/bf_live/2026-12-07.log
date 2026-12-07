@@ -2,3 +2,17 @@
 09:13:03 liquidated BIL 731
 09:13:04 prev closes 58 via DataFeed.SIP
 09:13:04 adopted open {}
+09:35:08 ENTER f5 SPY SHORT 10 @~724.71 stop=727.43 tgt=692.89 exit=15:50 first5m
+09:35:09 ENTER gf1 PLTR LONG 42 @~178.33 stop=None tgt=None exit=15:50 gap -1.19%
+09:35:09 ENTER gg1 SMCI SHORT 329 @~23.16 stop=None tgt=None exit=15:50 gap -4.24%
+09:35:09 ENTER gg1 MU SHORT 11 @~662.23 stop=None tgt=None exit=15:50 gap -6.21%
+09:35:09 ENTER gg1 INTC SHORT 138 @~55.10 stop=None tgt=None exit=15:50 gap -4.29%
+09:35:09 ENTER gg1 ORCL SHORT 81 @~93.29 stop=None tgt=None exit=15:50 gap -3.28%
+09:35:10 CLOSED by stop/target SPY f5
+09:35:10 CLOSED by stop/target PLTR gf1
+09:35:10 CLOSED by stop/target SMCI gg1
+09:35:10 CLOSED by stop/target MU gg1
+09:35:10 CLOSED by stop/target INTC gg1
+09:35:10 CLOSED by stop/target ORCL gg1
+09:40:10 ENTER o5b MSFT LONG 16 @~458.09 stop=452.38 tgt=572.61 exit=15:50 ORB5 hi=457.70 lo=452.38
+09:40:11 CLOSED by stop/target MSFT o5b
