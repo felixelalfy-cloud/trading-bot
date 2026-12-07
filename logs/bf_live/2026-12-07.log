@@ -1,9 +1,0 @@
-02:52:27 === bf_live today-7dec-anything-goes | 16 strategies, 58 symbols | market open=False | equity used 95,513 ===
-02:52:27 prev closes 58 via DataFeed.SIP
-02:52:28 adopted open {}
-02:53:08 job time limit -> hand over
-03:26:04 virtual account starts: 50,000 = real 95,512.86
-03:26:04 === bf_live from-8dec-virtual-50k | 1 strategies, 3 symbols | market open=False | equity used 50,000 ===
-03:26:04 prev closes 3 via DataFeed.SIP
-03:26:04 adopted open {}
-03:26:44 job time limit -> hand over

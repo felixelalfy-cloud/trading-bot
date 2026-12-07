@@ -377,7 +377,7 @@ class Engine:
         for sym in self.open: self.open[sym].setdefault("t", time.time())
 
     def commit(self, msg):
-        if os.environ.get("GITHUB_ACTIONS") != "true": return
+        if os.environ.get("GITHUB_ACTIONS") != "true" or DRY: return
         try:
             json.dump(self.ledger, open(LEDGER, "w"), indent=1)
             subprocess.run("git add logs/bf_live state/bf_ledger.json && git commit -qm \"%s\" && "
