@@ -130,3 +130,9 @@
 11:35:13 ENTER r5 MS LONG 45 @~167.25 stop=None tgt=None exit=11:50 RSI2=0
 11:35:14 ENTER r5 KO LONG 79 @~96.11 stop=None tgt=None exit=11:50 RSI2=0
 11:35:15 CLOSE PFE 262 time exit 11:35
+11:40:05 CLOSE AMGN 15 time exit 11:40
+11:40:06 CLOSE NKE 220 time exit 11:40
+11:40:08 CLOSE CVX 35 time exit 11:40
+11:45:10 ENTER r5 NKE SHORT 220 @~34.59 stop=None tgt=None exit=12:00 RSI2=100
+11:45:11 CLOSE GILD 43 time exit 11:45
+11:45:12 CLOSE GS 9 time exit 11:45
