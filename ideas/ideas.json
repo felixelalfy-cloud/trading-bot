@@ -1,29 +1,29 @@
 {
-  "written_at": "2026-12-04T11:58:00-05:00",
+  "written_at": "2026-12-07T09:58:00-05:00",
   "ideas": [
     {
-      "id": "amd0952",
-      "symbol": "AMD",
+      "id": "tsla0952",
+      "symbol": "TSLA",
       "side": "sell",
       "entry_type": "stop",
-      "entry_price": 443.0,
-      "stop": 458.0,
-      "target": 405.5,
+      "entry_price": 357.4,
+      "stop": 367.5,
+      "target": 332.2,
       "risk_usd": 400,
-      "valid_until": "12:00",
-      "reason": "[newsreact] OpenAI revenue miss hits AI chips; short under day low"
+      "valid_until": "10:45",
+      "reason": "[newsreact] Musk calls off Tesla-SpaceX merger; short under day low"
     },
     {
-      "id": "avgo0952",
-      "symbol": "AVGO",
+      "id": "nvda0952",
+      "symbol": "NVDA",
       "side": "sell",
       "entry_type": "stop",
-      "entry_price": 318.9,
-      "stop": 325.5,
-      "target": 302.4,
-      "risk_usd": 300,
-      "valid_until": "12:00",
-      "reason": "[newsreact] OpenAI revenue miss hits AI chips; short under day low"
+      "entry_price": 126.3,
+      "stop": 130.6,
+      "target": 115.6,
+      "risk_usd": 400,
+      "valid_until": "10:45",
+      "reason": "[newsreact] 10-Q delay + material weakness; short under day low"
     }
   ],
   "cancel": []

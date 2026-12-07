@@ -543,3 +543,11 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - NQ: no idea (room_to_floor $649; NQ sits on VWAP 27,036). nq0952a short from 27,130 ~+90 pts open, stop 27,310.
 - Context: QQQ -2.3% vs close, -1% from open, near lows. Claude bot cron OK this afternoon (last run 14:20).
 - DAY SUMMARY: Claude bot day ~-$175 (AMD short stuck: filled 11:00 on the low, chips bounced); total ~-$1,100 vs swing ~-$3,460. Alerts 3/5 (AVGO, NVDA, ORCL right; AMD, SNOW wrong); running 66/134. goal_10d ~-$90 vs +$2,500 (BEHIND, no size-up). Thu event_risk 0.25 down was right in direction (QQQ -2.3% Fri, but from news not known Thu). NQ CLAUDE eval day 9: short ORB-break idea filled, ~+$180 open on paper. Lesson: a sell-stop under the day low that fills 1h late (11:00) caught the low; on gap days set valid_until ~10:45 for breakdown entries.
+
+### 2026-12-07 09:52 NY
+- X 0.46 -> bot floor 0.75 (news 0.75: NVDA delayed 10-Q + material weakness in controls tied to Huang probe, -7%; MU -9% on Bernstein downgrade; TSLA -11.6% as Musk calls off SpaceX merger talks; chips -5-9% 2nd day). event_risk 0.5 down (Fed Wed hike expected, Broadcom Wed, CPI Thu). EVENT MODE: only with-the-move. No Felix ideas.
+- TSLA sell-stop 357.4 (under day low 357.7), stop 367.5 (over VWAP 363), tgt 332.2 (2.5R), $400, valid 10:45 [newsreact].
+- NVDA sell-stop 126.3 (under day low 126.54), stop 130.6 (over day high), tgt 115.6 (2.5R), $400, valid 10:45 [newsreact].
+- Skipped MU (slots), SHOP long (unclear news), RBLX gap fade, AMD (sympathy) -> shadow.csv. valid_until 10:45 = Friday lesson (no late breakdown fills).
+- NQ (new CLAUDE attempt, $2k room): sell-stop 26,400 under OR low, stop 26,560, tgt 26,080 (2R), $350. Break WITH the gap.
+- Context: QQQ -1.3%, flat vs open/VWAP; data ~15 min delayed. Mover rule 9:55 may take the same names (bot rejects dupes).
