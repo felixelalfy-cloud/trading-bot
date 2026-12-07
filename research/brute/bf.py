@@ -368,5 +368,78 @@ def test():
     print(open(os.path.join(HERE, "results.md")).read()[:6000])
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and sys.argv[1] in ("fetch", "test"):
     {"fetch": fetch, "test": test}[sys.argv[1]]()
+
+
+# ------------------------------------------------------------------ 7 Dec: portfolio of the robust DAILY family
+def port():
+    """Daily mean-reversion portfolio on the ETFs that passed. Each ETF = one slot of equity/len(ETFS) * LEV.
+    Signal at the close (IBS < ibs_thr  OR  RSI2 < rsi_thr while above SMA200); exit at the close when IBS > exit_ibs
+    or RSI2 > 70 or after max_hold days. Costs 0.03%/side. Prints yearly returns, max drawdown, win months, last 60 days."""
+    if not os.path.exists(os.path.join(DATA, "QQQ_1d.parquet")):
+        from alpaca.data.historical import StockHistoricalDataClient
+        from alpaca.data.requests import StockBarsRequest
+        from alpaca.data.timeframe import TimeFrame
+        from alpaca.data.enums import DataFeed, Adjustment
+        dc = StockHistoricalDataClient(os.environ["ALPACA_KEY"], os.environ["ALPACA_SECRET"]); os.makedirs(DATA, exist_ok=True)
+        df = dc.get_stock_bars(StockBarsRequest(symbol_or_symbols=DAILY_UNIV, timeframe=TimeFrame.Day, start=pd.Timestamp("2016-01-01", tz="UTC"),
+                                                end=pd.Timestamp.utcnow(), feed=DataFeed.SIP, adjustment=Adjustment.ALL)).df
+        for s in df.index.get_level_values(0).unique():
+            x = df.xs(s, level=0)[["open", "high", "low", "close", "volume"]].copy(); x.index = x.index.tz_convert(NY).date
+            x.to_parquet(os.path.join(DATA, f"{s}_1d.parquet"))
+    out = []
+    def sim(etfs, ibs_thr, rsi_thr, exit_ibs, max_hold, lev, use_rsi=True, use_ibs=True):
+        X = {s: load1(s) for s in etfs}
+        idx = sorted(set.intersection(*[set(x.index) for x in X.values()]))
+        rets = pd.DataFrame(index=idx)
+        for s, x in X.items():
+            x = x.loc[idx]; c, h, l = x.close, x.high, x.low
+            ibs = ((c - l) / (h - l).replace(0, np.nan)).fillna(0.5)
+            d = c.diff(); up = d.clip(lower=0).ewm(alpha=0.5).mean(); dn = (-d.clip(upper=0)).ewm(alpha=0.5).mean()
+            rsi = 100 - 100 / (1 + up / dn.replace(0, np.nan)); sma = c.rolling(200).mean()
+            pos = np.zeros(len(c)); held = 0
+            for i in range(len(c)):
+                if held:
+                    held += 1
+                    if ibs.iloc[i] > exit_ibs or rsi.iloc[i] > 70 or held > max_hold: held = 0
+                if not held:
+                    sig = (use_ibs and ibs.iloc[i] < ibs_thr) or (use_rsi and rsi.iloc[i] < rsi_thr and c.iloc[i] > sma.iloc[i])
+                    if sig: held = 1
+                pos[i] = 1.0 if held else 0.0
+            p = pd.Series(pos, index=c.index)
+            r = c.pct_change().fillna(0) * p.shift(1).fillna(0) - p.diff().abs().fillna(0) * SLIP
+            rets[s] = r
+        port = rets.mean(axis=1) * lev
+        return port
+    grid = []
+    for etfs in (["QQQ", "SMH", "XLK", "SPY"], ["QQQ", "SMH", "XLK"], ["QQQ", "SMH"], ["QQQ", "SPY"], ["QQQ", "SMH", "XLK", "SPY", "XLY", "IWM"]):
+        for ibs_thr, rsi_thr, exit_ibs, mh in itertools.product([0.15, 0.2, 0.3], [10, 20], [0.5, 0.7, 1.1], [1, 5]):
+            grid.append((etfs, ibs_thr, rsi_thr, exit_ibs, mh))
+    for g in grid:
+        r = sim(*g, lev=1.0)
+        r.index = pd.to_datetime(r.index)
+        tr, te = r[r.index < pd.Timestamp(SPLIT)], r[r.index >= pd.Timestamp(SPLIT)]
+        def sh(x): return float(x.mean() / x.std() * np.sqrt(252)) if x.std() > 0 else 0
+        eq = (1 + r).cumprod(); dd = float((eq / eq.cummax() - 1).min())
+        m = (1 + r).resample("ME").prod() - 1
+        out.append(dict(etfs="+".join(g[0]), ibs=g[1], rsi=g[2], exit_ibs=g[3], maxhold=g[4], cagr=round(float(eq.iloc[-1] ** (252 / len(r)) - 1) * 100, 1),
+                        sharpe=round(sh(r), 2), sh_train=round(sh(tr), 2), sh_test=round(sh(te), 2), maxdd=round(dd * 100, 1),
+                        win_months=round(float((m > 0).mean()) * 100, 0), exposure=round(float((r != 0).mean()) * 100, 0),
+                        last60_pct=round(float((1 + r.iloc[-60:]).prod() - 1) * 100, 2), test_pct=round(float((1 + te).prod() - 1) * 100, 1)))
+    R = pd.DataFrame(out).sort_values("sh_test", ascending=False)
+    R2 = R[(R.sh_train > 0.8)]; R = (R2 if len(R2) else R).sort_values(["sharpe"], ascending=False)
+    best = R.iloc[0]
+    br = sim(best.etfs.split("+"), best.ibs, best.rsi, best.exit_ibs, best.maxhold, 1.0); br.index = pd.to_datetime(br.index)
+    yr = ((1 + br).groupby(br.index.year).prod() - 1) * 100
+    with open(os.path.join(HERE, "portfolio.md"), "w") as f:
+        f.write(f"# Daily mean-reversion portfolio {pd.Timestamp.now(tz=NY):%Y-%m-%d %H:%M} NY\n\n1x (no leverage), costs 0.03%/side, 2016..today, train < {SPLIT}.\n\n")
+        f.write("## Top 25 (Sharpe train > 0.8, sorted by whole-period Sharpe)\n\n" + R.head(25).to_markdown(index=False) + "\n\n")
+        f.write(f"## Best: {dict(best)}\n\nYearly %:\n\n" + yr.round(1).to_frame("pct").to_markdown() + "\n\n")
+        dd = br.iloc[-260:]; f.write(f"Last 260 days: {(dd != 0).sum()} days in the market, day win rate when in {(dd[dd != 0] > 0).mean()*100:.0f}%, "
+                                     f"best day {dd.max()*100:.2f}%, worst day {dd.min()*100:.2f}%\n")
+    print(open(os.path.join(HERE, "portfolio.md")).read()[:5000])
+
+
+if __name__ == "__main__" and sys.argv[1] == "port":
+    port()
