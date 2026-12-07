@@ -4,6 +4,8 @@ on:
     inputs:
       config: {default: "research/brute/live_today.json"}
       first: {default: "false"}
+      dry: {default: "false"}
+      maxmin: {default: "340"}
   schedule:
     - cron: "20 14 * * 1-5"   # 15:20 Berlin / 09:20 NY (winter) backup start; GitHub is often late
 permissions:
@@ -27,7 +29,8 @@ jobs:
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
           BF_CONFIG: ${{ inputs.config || 'research/brute/live_tomorrow.json' }}
           BF_FIRST: ${{ inputs.first || 'false' }}
-          BF_MAX_MIN: "340"
+          BF_MAX_MIN: ${{ inputs.maxmin || '340' }}
+          BF_DRY: ${{ inputs.dry || 'false' }}
         run: |
           git config user.name "trading-bot"; git config user.email "bot@users.noreply.github.com"
           [ -f "$BF_CONFIG" ] || { echo "no config $BF_CONFIG"; exit 0; }
@@ -37,6 +40,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -f .bf_handover ]; then
+          if [ -f .bf_handover ] && [ "${{ inputs.dry }}" != "true" ]; then
             gh api -X POST repos/${{ github.repository }}/actions/workflows/bf_live.yml/dispatches -f ref=main -f "inputs[config]=${{ inputs.config || 'research/brute/live_tomorrow.json' }}" -f "inputs[first]=false"
           fi
