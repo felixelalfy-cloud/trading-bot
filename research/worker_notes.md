@@ -463,6 +463,17 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
   half on Fed 36.3/15.2 | fixed 8: 46.6/26.1 (33.0/45.5) | room-capped adaptive (k 0.35-0.5): ~8%/0-5% | size from need (2 or 3 wins): 8.4% / 1.2% |
   fixed 6 then need-based last 4 days 21.9%. => with a time limit: FIXED size, never shrink mid-run; half (not skip) on Fed day. Coach updated.
 
+7 Dec 2026 night (Mon 01:17) - ORB RULE ON ITS LAST 20 DAYS (research/worker/orb_recent_window.py; ~8 cells; total own+inherited ~793):
+- Systems: weekend, no runs since Sat 00:23 UTC (all green). No Claude/swing positions (swing in BIL since Fri close). Scorecard unchanged: 51 trades +5.07R;
+  newsreact 19 (1 to the 20 check). Real last 20 trading days (6 Nov-4 Dec): Claude bot -$646, swing -$663, account -$1,309. Regime 13 days effect $0.
+  trend_a_last_60d 23 / -0.76R (5 Dec, no new day). Shadow 121 scored +8.24R.
+- Eval data unchanged since 5 Dec (757 $48,138; 758 $50,192). No coach notes/journal/replay/check. Window end NOT confirmable on the web
+  (30 days; start = purchase or first trade not stated) -> keep ~18 Dec as last day.
+- ORB 30 (his rule) NQ=F 5m 28 Sep-4 Dec: last 10d 0/7 (-7.2R) | last 20d 15 trades +0.04R (win 27%) | before n24 +0.63R | 49d +0.40R.
+  Bootstrap: 22% chance of a last-20 this bad from the 49d distribution -> not proof of a break. 758 sim (Fed half): 6 MNQ 37/14 (49d) vs 19/26 (last20) vs 20/33 (no edge);
+  4 MNQ 17/4 vs 6/9; 8 MNQ 46/23 vs 25/38. => under HIS recent view the edge is ~0; size advice unchanged (fixed, decide once), odds told honestly. Coach row.
+- News: NQ fut +0.5% Sun night 27,068, BTC +8% ~$46.5k, KOSPI -5% Fri; 23-hour US stock trading starts Sun night.
+
 ## 2. Open paths (ranked, 2 Dec)
 00. DONE 4 Dec: cron fires on time again (3 Dec evening jobs ran by schedule). Old: GitHub cron back since 2 Dec but fired ~16-22 h late (stale schedules): keep dispatching eval_forward/nq_log/ledger/audit/hq_data nightly until schedule runs fire on time again (check created_at vs cron).
 00a. HIS REAL EVAL now logged (2 accounts): each night read eval/days, compute room + days left; re-run eval_size_now.py with new balances. Confirm window end date (assumed ~19 Dec).
@@ -488,6 +499,7 @@ Claude bot: total -$428 (6 Nov -$85: ABNB gapfade_S -$78, ISRG weak_S ~-$7). Swi
 event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. 9 Nov 0.25 (CPI) -> CPI hot but NQ range normal (574 pts) -> OK. 10 Nov 0.35 (CoreWeave AMC, NVDA probe) -> NQ +~1% overnight -> too cautious (swing at x0.65). Running 2/3 (judge after 10+ days). X calls: 0.25 all day 6 Nov (no score yet; need rule for scoring X).
 
 ## 4. Usefulness log
+- 2026-12-07 (Mon): weekend, systems green. ACTIONABLE: his ORB rule on its own last 20 days = ~0R (0/7 last 10 days) -> 758 odds at 6 MNQ are ~19-37% pass / 14-26% breach, not 36/14; advice stays fixed size. Coach + Monday brief + events. No bot change (no new trades). Changed approach: none needed.
 - 2026-12-06 (Sun): weekend, systems OK (late Fri crons done; fixed missing 4 Dec equity row by re-dispatch). ACTIONABLE: size-policy sim for 758 -> keep a FIXED size (6, or 8 for more pass/more breach); shrinking after losses/wins cuts pass 36% -> ~8%; Fed day half size instead of skip (36% vs 33%). Coach + Monday news brief (Fed/CPI/Broadcom/shutdown week). No bot change (no new trades). Changed approach: none needed.
 - 2026-12-05 (Sat): ACTIONABLE: first real eval data -> 757 room $138 (effectively lost, rule breaks: 25 MNQ, early hours, adding to loser); 758 +$192: time-limited sim says 2-3 MNQ passes only ~2-7% -> coach 6 MNQ (pass 23-37%, breach 14-28%). Evening crons late again -> 3 jobs dispatched. No tag at 20. Changed approach: none needed.
 - 2026-12-04 (Fri): systems green; cron fires ON TIME again (eval_forward 21:10, ledger 21:51, audit 22:06 UTC) -> no manual dispatch needed; path 00 closed. ACTIONABLE (stop a dead path): ORB stop-width test last 50 days (orb_stopw_recent.py): cap40 +0.36R n40 | cap80 +0.47R | cap120 +0.20R | mid +0.17R | full +0.08R; cap80 failed 10-yr (0/11 yrs) -> keep 40-pt; 6-loss streak = normal. Scorecard 49 trades +5.05R, newsreact 17 (no tag at 20) -> no size change. Coach stores still empty -> room alarm repeated (3 MNQ ~$510 room). Changed approach: none needed (last 2 runs actionable).
