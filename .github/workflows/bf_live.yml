@@ -8,7 +8,7 @@ on:
       maxmin: {default: "340"}
   schedule:
     - cron: "5 14 7 12 *"     # 7 Dec 2026 only: brute-force day start 15:05 Berlin (uses live_today.json)
-    - cron: "20 14 * * 1-5"   # 15:20 Berlin / 09:20 NY (winter) backup start; GitHub is often late
+    - cron: "35 20 * * 1-5"   # 21:35 Berlin / 15:35 NY (winter): daily-MR system only needs the last 25 min (saves Actions minutes)
 permissions:
   contents: write
   actions: write
