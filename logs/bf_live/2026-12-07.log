@@ -259,3 +259,13 @@
 13:55:09 CLOSE NKE 221 time exit 13:55
 13:55:11 CLOSE CVX 35 time exit 13:55
 13:55:12 CLOSE KO 78 time exit 13:55
+14:00:03 CLOSE HON 33 time exit 14:00
+14:00:04 CLOSE MS 45 time exit 14:00
+14:00:05 CLOSE C 65 time exit 14:00
+14:00:21 ENTER r5 MS LONG 45 @~167.06 stop=None tgt=None exit=14:15 RSI2=0
+14:00:21 ENTER r5 C LONG 66 @~115.21 stop=None tgt=None exit=14:15 RSI2=0
+14:00:22 ENTER r5 KO LONG 79 @~96.19 stop=None tgt=None exit=14:15 RSI2=0
+14:00:22 ENTER r5b HON LONG 33 @~230.99 stop=None tgt=None exit=14:30 RSI3=4
+14:05:10 CLOSE AMGN 15 time exit 14:05
+14:05:11 CLOSE GILD 44 time exit 14:05
+14:05:12 CLOSE PFE 265 time exit 14:05
