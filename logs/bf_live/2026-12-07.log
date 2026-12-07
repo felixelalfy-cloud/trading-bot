@@ -251,3 +251,11 @@
 13:40:13 CLOSE PFE 264 time exit 13:40
 13:45:15 ENTER r5 MS LONG 45 @~167.45 stop=None tgt=None exit=14:00 RSI2=0
 13:45:15 ENTER r5 C LONG 65 @~115.48 stop=None tgt=None exit=14:00 RSI2=0
+13:50:04 ENTER r5 PFE LONG 265 @~28.68 stop=None tgt=None exit=14:05 RSI2=0
+13:50:06 CLOSE SBUX 68 time exit 13:50
+13:55:08 ENTER r5 SBUX LONG 69 @~110.50 stop=None tgt=None exit=14:10 RSI2=0
+13:55:08 ENTER r5 GS LONG 9 @~804.10 stop=None tgt=None exit=14:10 RSI2=0
+13:55:08 ENTER r5b CAT LONG 13 @~560.52 stop=None tgt=None exit=14:25 RSI3=0
+13:55:09 CLOSE NKE 221 time exit 13:55
+13:55:11 CLOSE CVX 35 time exit 13:55
+13:55:12 CLOSE KO 78 time exit 13:55
