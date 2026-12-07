@@ -28,3 +28,7 @@
 09:50:10 ENTER r5 CVX LONG 35 @~214.09 stop=None tgt=None exit=10:05 RSI2=0
 09:50:10 ENTER r5 PFE LONG 264 @~28.84 stop=None tgt=None exit=10:05 RSI2=0
 09:50:10 ENTER r5 KO LONG 78 @~96.56 stop=None tgt=None exit=10:05 RSI2=0
+09:55:15 ENTER r5 MS SHORT 45 @~168.28 stop=None tgt=None exit=10:10 RSI2=100
+09:55:15 ENTER r5 C SHORT 65 @~116.12 stop=None tgt=None exit=10:10 RSI2=100
+10:00:16 ENTER r5b AMGN SHORT 15 @~486.41 stop=None tgt=None exit=10:30 RSI3=94
+10:00:17 ENTER r5b HON SHORT 32 @~232.16 stop=None tgt=None exit=10:30 RSI3=91
