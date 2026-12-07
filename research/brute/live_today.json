@@ -71,7 +71,6 @@
     "stopf": 1.0
    },
    "symbols": [
-    "QQQ",
     "SPY"
    ]
   },
@@ -203,10 +202,8 @@
     "TSM",
     "QCOM",
     "MRVL",
-    "XLK",
     "XLF",
-    "XLE",
-    "SMH"
+    "XLE"
    ]
   },
   {
@@ -241,6 +238,23 @@
     "GILD",
     "CAT",
     "HON"
+   ]
+  },
+  {
+   "id": "mrd",
+   "kind": "mrd",
+   "p": {
+    "ibs": 0.3,
+    "rsi": 20,
+    "exit_ibs": 0.7,
+    "max_hold": 1,
+    "lev": 0.524,
+    "at": "15:50"
+   },
+   "symbols": [
+    "QQQ",
+    "SMH",
+    "XLK"
    ]
   }
  ]

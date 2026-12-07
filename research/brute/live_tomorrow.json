@@ -1,0 +1,29 @@
+{
+ "name": "from-8dec-virtual-50k",
+ "virtual_equity": 50000,
+ "frac": 0.1,
+ "max_open": 10,
+ "liquidate_first": false,
+ "last_entry": "15:57",
+ "flatten": "15:58",
+ "note": "Only the family that survived the 7 Dec brute force (903 variants): daily mean reversion on QQQ/SMH/XLK. 2016-2026 backtest 1x: CAGR 23.8%, Sharpe 1.39 (train 1.45 / test 1.07), max DD -19.3%, 73% winning months. Intraday families failed out of sample.",
+ "strategies": [
+  {
+   "id": "mrd",
+   "kind": "mrd",
+   "p": {
+    "ibs": 0.3,
+    "rsi": 20,
+    "exit_ibs": 0.7,
+    "max_hold": 1,
+    "lev": 1.0,
+    "at": "15:50"
+   },
+   "symbols": [
+    "QQQ",
+    "SMH",
+    "XLK"
+   ]
+  }
+ ]
+}

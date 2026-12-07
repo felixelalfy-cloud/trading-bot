@@ -301,6 +301,10 @@ class Engine:
             g = self.bars.get(sym); m = self.mr_state(sym, g) if g is not None else None
             if not m: continue
             rec["checked"] = str(self.today); rec["days"] = rec.get("days", 0) + 1
+            again = m["ibs"] < st["p"]["ibs"] or (m["rsi"] < st["p"]["rsi"] and m["c"] > m["sma200"])
+            if again:                                   # entry signal again today -> keep holding (as in the backtest)
+                rec["days"] = 0; log(f"MRD keep {sym}: signal again (IBS {m['ibs']:.2f} RSI2 {m['rsi']:.0f})")
+                self.done.add((rec["sid"], sym)); continue
             if m["ibs"] > st["p"]["exit_ibs"] or m["rsi"] > 70 or rec["days"] >= st["p"]["max_hold"]:
                 if sym not in self.open: self.open[sym] = dict(sid=rec["sid"], side=1, qty=0, exit_tm=None, daily=True)
                 self.close(sym, f"MRD exit: IBS {m['ibs']:.2f} RSI2 {m['rsi']:.0f} day {rec['days']}"); self.ledger["open_daily"].pop(sym, None)
