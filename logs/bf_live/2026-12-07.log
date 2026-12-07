@@ -203,3 +203,14 @@
 12:55:08 CLOSE GILD 44 time exit 12:55
 12:55:09 CLOSE NKE 222 time exit 12:55
 12:55:11 CLOSE SBUX 69 time exit 12:55
+13:00:15 ENTER r5 NKE LONG 223 @~34.28 stop=None tgt=None exit=13:15 RSI2=0
+13:00:15 ENTER r5 SBUX SHORT 69 @~110.54 stop=None tgt=None exit=13:15 RSI2=95
+13:00:16 ENTER r5b GILD SHORT 44 @~172.45 stop=None tgt=None exit=13:30 RSI3=100
+13:00:16 ENTER r5b CAT LONG 13 @~558.68 stop=None tgt=None exit=13:30 RSI3=0
+13:00:17 CLOSE PFE 265 time exit 13:00
+13:05:05 CLOSE AMGN 15 time exit 13:05
+13:05:06 CLOSE MS 45 time exit 13:05
+13:05:07 CLOSE C 66 time exit 13:05
+13:05:23 ENTER r5 MS SHORT 45 @~167.00 stop=None tgt=None exit=13:20 RSI2=100
+13:05:23 ENTER r5 PFE LONG 266 @~28.73 stop=None tgt=None exit=13:20 RSI2=0
+13:05:23 ENTER r5b AMGN SHORT 15 @~479.93 stop=None tgt=None exit=13:35 RSI3=100
