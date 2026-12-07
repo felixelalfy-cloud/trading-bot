@@ -139,3 +139,6 @@ date,time_ny,symbol,side,entry,stop,target,tag,why_skipped
 2026-12-07,09:52,SHOP,buy,156,150.7,163.5,newsreact,+10% on unclear headline (Walmart checkout data); not clear own news
 2026-12-07,09:52,RBLX,sell,64.9,66.8,61.1,gapfade_S,gap +10% fading below VWAP; no clear news; against nothing but low conviction
 2026-12-07,09:52,AMD,sell,424,440,387,newsreact,sympathy with NVDA/MU no own news; at VWAP
+2026-12-07,11:52,CRWD,sell,246.3,253.5,231.9,newsreact,no clear own headline; already -8% from open at lows; Claude bot disabled
+2026-12-07,11:52,COIN,buy,97.7,93.5,106.2,newsreact,crypto bounce + minor upgrade not real news; Claude bot disabled
+2026-12-07,11:52,ORCL,sell,93.5,96.3,87.9,newsreact,headlines are sector talk not own news; at VWAP

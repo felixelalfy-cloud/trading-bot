@@ -552,3 +552,10 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - NQ (new CLAUDE attempt, $2k room): sell-stop 26,400 under OR low, stop 26,560, tgt 26,080 (2R), $350. Break WITH the gap.
 - Context: QQQ -1.3%, flat vs open/VWAP; data ~15 min delayed. Mover rule 9:55 may take the same names (bot rejects dupes).
 - NOTE: 'Claude paper bot' + swing workflows are disabled_manually since the weekend; today the paper account runs the brute-force engine (bf_live). TSLA/NVDA ideas stay in ideas.json but will NOT be placed (paper-tracked only). Did not re-enable (deliberate switch).
+
+### 2026-12-07 11:52 NY
+- X floor 0.75 (news 0.75: chips 2nd down day - NVDA 10-Q delay, MU downgrade; TSLA -9% merger off; but chips bounced hard off lows, NVDA -7% -> -2%). event_risk 0.4 down (cut from 0.5: panic eased; Fed Wed, AVGO Wed, CPI Thu). Event mode off. No Felix ideas.
+- TSLA/NVDA sell-stops never filled (lows 357.7/126.54 held), expired 10:45. Both now back over VWAP = good skip.
+- No new stock idea: Claude paper bot still disabled (BF engine runs the account); CRWD/COIN/ORCL movers weak or unclear news -> shadow.csv.
+- NQ: nq0952a (sell-stop 26,400) never filled (low 26,410.25), expired 11:30. New nq1152a sell-stop 26,395 under day low, stop 26,560 over VWAP, tgt 26,065 (2R), $300, valid 13:30 [trend]. WITH the gap, price under VWAP.
+- Context: QQQ -0.7% (-0.3% from open), at VWAP; NQ ~26,460 under VWAP 26,543 (delayed ~15 min).

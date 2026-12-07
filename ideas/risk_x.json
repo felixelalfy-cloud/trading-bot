@@ -1,20 +1,20 @@
 {
  "date": "2026-12-07",
- "updated_utc": "2026-12-07 14:55",
- "X": 0.46,
- "X_data": 0.62,
- "S": 1.1,
+ "updated_utc": "2026-12-07 16:56",
+ "X": 0.45,
+ "X_data": 0.6,
+ "S": 1.15,
  "news_mult": 0.75,
- "news_note": "NVDA 10-Q delay + material weakness, MU downgrade, TSLA-SpaceX merger off; chips -5-9%",
- "event_risk": 0.5,
+ "news_note": "chips -2-5% 2nd day (NVDA 10-Q delay, MU downgrade), TSLA -9% merger off; midday rebound",
+ "event_risk": 0.4,
  "event_dir": "down",
- "event_note": "AI chip governance/spend worries 2nd day, NVDA controls issue",
- "swing_mult": 0.5,
+ "event_note": "Fed Wed (hike expected), AVGO earnings Wed, CPI Thu",
+ "swing_mult": 0.6,
  "swing_inverse": false,
  "components": {
   "vxn_lvl": 1.3,
-  "semi_rel": 1.83,
-  "gap": 0.16
+  "semi_rel": 1.5,
+  "gap": 0.64
  },
  "meaning": "size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction"
 }
