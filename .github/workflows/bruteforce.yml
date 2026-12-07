@@ -1,0 +1,30 @@
+name: Brute force research (read-only, no orders)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install alpaca-py pandas pyarrow tabulate
+      - env:
+          ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+          BF_DATA: /tmp/bfdata
+        run: |
+          python research/brute/bf.py fetch
+          ls /tmp/bfdata | wc -l
+          python research/brute/bf.py test
+          mkdir -p research/brute/trades && cp /tmp/bfdata/tr_*.parquet research/brute/trades/ 2>/dev/null || true
+      - name: Save results
+        if: always()
+        run: |
+          git config user.name "trading-bot"; git config user.email "bot@users.noreply.github.com"
+          git add research/brute/results.md research/brute/results.csv || true
+          git commit -m "brute force results" || exit 0
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 3; done
