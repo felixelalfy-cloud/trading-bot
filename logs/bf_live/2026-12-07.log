@@ -194,3 +194,12 @@
 12:45:10 CLOSE MS 45 time exit 12:45
 12:45:11 CLOSE C 66 time exit 12:45
 12:45:13 CLOSE KO 79 time exit 12:45
+12:50:03 CLOSE CAT 13 time exit 12:50
+12:50:04 CLOSE CVX 35 time exit 12:50
+12:50:20 ENTER r5 MS LONG 45 @~166.91 stop=None tgt=None exit=13:05 RSI2=2
+12:50:20 ENTER r5 C LONG 66 @~115.25 stop=None tgt=None exit=13:05 RSI2=0
+12:55:07 ENTER r5 CVX SHORT 35 @~213.06 stop=None tgt=None exit=13:10 RSI2=100
+12:55:07 ENTER r5 KO SHORT 79 @~96.38 stop=None tgt=None exit=13:10 RSI2=100
+12:55:08 CLOSE GILD 44 time exit 12:55
+12:55:09 CLOSE NKE 222 time exit 12:55
+12:55:11 CLOSE SBUX 69 time exit 12:55
