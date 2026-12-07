@@ -1,0 +1,42 @@
+name: BF live engine (paper)
+on:
+  workflow_dispatch:
+    inputs:
+      config: {default: "research/brute/live_today.json"}
+      first: {default: "false"}
+  schedule:
+    - cron: "20 14 * * 1-5"   # 15:20 Berlin / 09:20 NY (winter) backup start; GitHub is often late
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: bf-live
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install alpaca-py pandas tabulate
+      - name: Engine
+        env:
+          ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+          BF_CONFIG: ${{ inputs.config || 'research/brute/live_tomorrow.json' }}
+          BF_FIRST: ${{ inputs.first || 'false' }}
+          BF_MAX_MIN: "340"
+        run: |
+          git config user.name "trading-bot"; git config user.email "bot@users.noreply.github.com"
+          [ -f "$BF_CONFIG" ] || { echo "no config $BF_CONFIG"; exit 0; }
+          python tools/bf_live.py
+      - name: Hand over to a fresh job
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f .bf_handover ]; then
+            gh api -X POST repos/${{ github.repository }}/actions/workflows/bf_live.yml/dispatches -f ref=main -f "inputs[config]=${{ inputs.config || 'research/brute/live_tomorrow.json' }}" -f "inputs[first]=false"
+          fi

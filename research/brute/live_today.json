@@ -1,0 +1,247 @@
+{
+ "name": "today-7dec-anything-goes",
+ "virtual_equity": null,
+ "frac": 0.08,
+ "max_open": 40,
+ "liquidate_first": true,
+ "last_entry": "15:52",
+ "flatten": "15:52",
+ "strategies": [
+  {
+   "id": "o5b",
+   "kind": "orb",
+   "p": {
+    "nbars": 1,
+    "tR": 0,
+    "mode": "both",
+    "stop": "range"
+   },
+   "symbols": [
+    "AAPL",
+    "MSFT"
+   ]
+  },
+  {
+   "id": "o15b",
+   "kind": "orb",
+   "p": {
+    "nbars": 3,
+    "tR": 2,
+    "mode": "both",
+    "stop": "range"
+   },
+   "symbols": [
+    "NVDA",
+    "AMZN"
+   ]
+  },
+  {
+   "id": "o30b",
+   "kind": "orb",
+   "p": {
+    "nbars": 6,
+    "tR": 3,
+    "mode": "both",
+    "stop": "range"
+   },
+   "symbols": [
+    "META",
+    "GOOGL"
+   ]
+  },
+  {
+   "id": "o5l",
+   "kind": "orb",
+   "p": {
+    "nbars": 1,
+    "tR": 5,
+    "mode": "long",
+    "stop": "half"
+   },
+   "symbols": [
+    "TSLA"
+   ]
+  },
+  {
+   "id": "f5",
+   "kind": "firstbar",
+   "p": {
+    "nbars": 1,
+    "tR": 10,
+    "stopf": 1.0
+   },
+   "symbols": [
+    "QQQ",
+    "SPY"
+   ]
+  },
+  {
+   "id": "f15",
+   "kind": "firstbar",
+   "p": {
+    "nbars": 3,
+    "tR": 2,
+    "stopf": 0.5
+   },
+   "symbols": [
+    "AMD",
+    "AVGO"
+   ]
+  },
+  {
+   "id": "gf1",
+   "kind": "gap",
+   "p": {
+    "gmin": 0.01,
+    "dir": -1,
+    "exit": "15:50"
+   },
+   "symbols": [
+    "NFLX",
+    "PLTR",
+    "COIN",
+    "MSTR"
+   ]
+  },
+  {
+   "id": "gg1",
+   "kind": "gap",
+   "p": {
+    "gmin": 0.01,
+    "dir": 1,
+    "exit": "15:50"
+   },
+   "symbols": [
+    "SMCI",
+    "MU",
+    "INTC",
+    "ORCL"
+   ]
+  },
+  {
+   "id": "im10",
+   "kind": "imom",
+   "p": {
+    "sig_end": "10:00",
+    "hold_from": "15:30",
+    "thr": 0
+   },
+   "symbols": [
+    "IWM",
+    "DIA"
+   ]
+  },
+  {
+   "id": "im14",
+   "kind": "imom",
+   "p": {
+    "sig_end": "14:00",
+    "hold_from": "15:00",
+    "thr": 0
+   },
+   "symbols": [
+    "TQQQ",
+    "SOXL"
+   ]
+  },
+  {
+   "id": "vwt",
+   "kind": "vwap",
+   "p": {
+    "start": "10:30",
+    "mode": "trend"
+   },
+   "symbols": [
+    "CRM",
+    "ADBE",
+    "UBER"
+   ]
+  },
+  {
+   "id": "vwr",
+   "kind": "vwap",
+   "p": {
+    "start": "10:30",
+    "mode": "revert"
+   },
+   "symbols": [
+    "SHOP",
+    "HOOD",
+    "JPM"
+   ]
+  },
+  {
+   "id": "xm",
+   "kind": "xsec",
+   "p": {
+    "rank": "10:30",
+    "k": 2,
+    "mode": "mom"
+   },
+   "symbols": [
+    "BAC",
+    "XOM",
+    "LLY",
+    "UNH",
+    "WMT",
+    "COST",
+    "BA",
+    "DIS",
+    "PYPL",
+    "ARM"
+   ]
+  },
+  {
+   "id": "xr",
+   "kind": "xsec",
+   "p": {
+    "rank": "12:00",
+    "k": 2,
+    "mode": "rev"
+   },
+   "symbols": [
+    "TSM",
+    "QCOM",
+    "MRVL",
+    "XLK",
+    "XLF",
+    "XLE",
+    "SMH"
+   ]
+  },
+  {
+   "id": "r5",
+   "kind": "rsi5",
+   "p": {
+    "n": 2,
+    "lo": 10,
+    "hold": 3
+   },
+   "symbols": [
+    "NKE",
+    "SBUX",
+    "GS",
+    "MS",
+    "C",
+    "CVX",
+    "PFE",
+    "KO"
+   ]
+  },
+  {
+   "id": "r5b",
+   "kind": "rsi5",
+   "p": {
+    "n": 3,
+    "lo": 15,
+    "hold": 6
+   },
+   "symbols": [
+    "AMGN",
+    "GILD",
+    "CAT",
+    "HON"
+   ]
+  }
+ ]
+}
