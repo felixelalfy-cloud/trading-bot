@@ -146,7 +146,7 @@ class Engine:
         if DRY: self.open[sym] = dict(sid=st["id"], side=side, qty=qty, exit_tm=exit_tm, daily=daily); return
         try:
             self.tc.submit_order(MarketOrderRequest(**req))
-            self.open[sym] = dict(sid=st["id"], side=side, qty=qty, exit_tm=exit_tm, daily=daily)
+            self.open[sym] = dict(sid=st["id"], side=side, qty=qty, exit_tm=exit_tm, daily=daily, t=time.time())
         except Exception as e:
             log("order failed", st["id"], sym, e)
 
@@ -362,9 +362,17 @@ class Engine:
                     self.close(sym, "daily exit (next day close)"); self.ledger["open_daily"].pop(sym, None)
                 continue
             if o.get("exit_tm") and nowm >= hm(o["exit_tm"]): self.close(sym, f"time exit {o['exit_tm']}")
-        if nowm >= hm(self.cfg.get("flatten", "15:52")):
+        if nowm >= hm(self.cfg.get("flatten", "15:52")) and not getattr(self, "flattened", False):
+            daily = set(self.ledger.get("open_daily", {}))
             for sym, o in list(self.open.items()):
                 if not o.get("daily"): self.close(sym, "end of day flatten")
+            try:
+                for pos in self.tc.get_all_positions():          # safety net: anything left that is not a daily hold
+                    if pos.symbol not in daily and not (self.open.get(pos.symbol, {}).get("daily")):
+                        self.open.setdefault(pos.symbol, dict(sid="x", side=1, qty=0, exit_tm=None, daily=False)); self.close(pos.symbol, "safety flatten")
+                self.flattened = True
+            except Exception as e:
+                log("safety flatten failed", e)
 
     def sync_closed(self):
         """Drop symbols whose position was closed by a stop/target leg."""
@@ -372,7 +380,7 @@ class Engine:
         try: held = {p.symbol for p in self.tc.get_all_positions()}
         except Exception: return
         for sym in list(self.open):
-            if sym not in held and time.time() - self.open[sym].get("t", 0) > 20:
+            if sym not in held and time.time() - self.open[sym].setdefault("t", time.time()) > 45:
                 o = self.open.pop(sym); log("CLOSED by stop/target", sym, o["sid"])
         for sym in self.open: self.open[sym].setdefault("t", time.time())
 
