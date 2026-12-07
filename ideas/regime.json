@@ -1,15 +1,16 @@
 {
- "date": "2026-12-04",
- "written_ny": "2026-12-04 10:09",
+ "date": "2026-12-07",
+ "written_ny": "2026-12-07 10:09",
  "mode": "normal",
  "size_mult": 1.0,
  "plan_ok": true,
  "flatten": false,
- "reason": "10:07 check: no Fed decision or intraday decision. QQQ -2.7%, NVDA -8%, SMH -6.5%, VIX ~21 on OpenAI revenue report + soft jobs, all known pre-open. Data days = best for rule. X 0.55.",
+ "reason": "10:07 check: no Fed decision or intraday decision today. QQQ -1.1%, NVDA -6.1%, SMH -4.2%, TSLA -11.8%, VIX ~22.5 on NVDA 10-Q delay + Tesla-SpaceX talks off, known pre-open. X 0.46.",
  "events": [
-  "jobs report 08:30 NY (released)",
-  "UMich sentiment 10:00 NY (released)",
-  "no FOMC decision (next 9 Dec, Fed blackout)"
+  "no data release today",
+  "FOMC decision Wed 9 Dec 14:00 NY (hike priced)",
+  "CPI Thu 10 Dec 08:30 NY",
+  "Huang back in Congress this week (no set time)"
  ],
  "meaning": "agent's event check: can only shrink size / switch TREND-A off / flatten; hard limits stay in claude_bot.py"
 }
