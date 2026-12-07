@@ -16,3 +16,15 @@
 09:35:10 CLOSED by stop/target ORCL gg1
 09:40:10 ENTER o5b MSFT LONG 16 @~458.09 stop=452.38 tgt=572.61 exit=15:50 ORB5 hi=457.70 lo=452.38
 09:40:11 CLOSED by stop/target MSFT o5b
+09:44:20 === bf_live today-7dec-anything-goes | 17 strategies, 58 symbols | market open=True | equity used 95,269 ===
+09:44:21 prev closes 58 via DataFeed.SIP
+09:44:21 adopted open {'INTC': {'sid': 'gg1', 'side': -1, 'qty': 138, 'exit_tm': '15:50', 'daily': False}, 'MSFT': {'sid': 'o5b', 'side': 1, 'qty': 16, 'exit_tm': '15:50', 'daily': False}, 'MU': {'sid': 'gg1', 'side': -1, 'qty': 11, 'exit_tm': '15:50', 'daily': False}, 'ORCL': {'sid': 'gg1', 'side': -1, 'qty': 81, 'exit_tm': '15:50', 'daily': False}, 'PLTR': {'sid': 'gf1', 'side': 1, 'qty': 42, 'exit_tm': '15:50', 'daily': False}, 'SMCI': {'sid': 'gg1', 'side': -1, 'qty': 329, 'exit_tm': '15:50', 'daily': False}, 'SPY': {'sid': 'f5', 'side': -1, 'qty': 10, 'exit_tm': '15:50', 'daily': False}}
+09:45:06 ENTER o5b AAPL LONG 21 @~351.15 stop=347.49 tgt=438.94 exit=15:50 ORB5 hi=351.14 lo=347.49
+09:45:07 ENTER f15 AMD SHORT 17 @~424.24 stop=428.66 tgt=414.22 exit=15:50 first15m
+09:45:07 ENTER f15 AVGO SHORT 24 @~305.31 stop=308.98 tgt=297.62 exit=15:50 first15m
+09:50:09 ENTER r5 NKE LONG 219 @~34.69 stop=None tgt=None exit=10:05 RSI2=0
+09:50:09 ENTER r5 SBUX LONG 69 @~109.77 stop=None tgt=None exit=10:05 RSI2=0
+09:50:09 ENTER r5 GS SHORT 9 @~810.30 stop=None tgt=None exit=10:05 RSI2=100
+09:50:10 ENTER r5 CVX LONG 35 @~214.09 stop=None tgt=None exit=10:05 RSI2=0
+09:50:10 ENTER r5 PFE LONG 264 @~28.84 stop=None tgt=None exit=10:05 RSI2=0
+09:50:10 ENTER r5 KO LONG 78 @~96.56 stop=None tgt=None exit=10:05 RSI2=0
