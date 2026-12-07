@@ -6,3 +6,4 @@
 2026-12-02 10:09 NY | NONE | stop 250.75 tgt 626.75 | Huang remarks, Buffett death, chip drop priced pre-open; no catalyst left today (Huang public testimony is Thu) | n/a
 2026-12-03 10:08 NY | NONE | stop 248.50 tgt 621.25 | encryption warning, crypto drop, Huang hearing priced pre-open; no unpriced catalyst today (jobs Fri) | n/a
 2026-12-04 10:10 NY | NONE | stop 238.00 tgt 595.00 | OpenAI revenue report, soft jobs, chip drop priced pre-open; no catalyst left today (FOMC 9 Dec) | n/a
+2026-12-07 10:09 NY | NONE | stop 241.00 tgt 602.50 | NVDA 10-Q delay, Tesla-SpaceX talks off, chip drop priced pre-open; no catalyst left today (FOMC Wed 9 Dec, CPI Thu) | n/a
