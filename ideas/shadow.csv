@@ -142,3 +142,5 @@ date,time_ny,symbol,side,entry,stop,target,tag,why_skipped
 2026-12-07,11:52,CRWD,sell,246.3,253.5,231.9,newsreact,no clear own headline; already -8% from open at lows; Claude bot disabled
 2026-12-07,11:52,COIN,buy,97.7,93.5,106.2,newsreact,crypto bounce + minor upgrade not real news; Claude bot disabled
 2026-12-07,11:52,ORCL,sell,93.5,96.3,87.9,newsreact,headlines are sector talk not own news; at VWAP
+2026-12-07,14:52,TSM,sell,340.4,343.6,334.0,newsreact,too late (14:52 + 15-min delay); Claude bot disabled (BF engine runs account)
+2026-12-07,14:52,SMCI,sell,22.99,23.78,21.4,newsreact,sector sympathy, no own news; too late; Claude bot disabled

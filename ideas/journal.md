@@ -559,3 +559,10 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - No new stock idea: Claude paper bot still disabled (BF engine runs the account); CRWD/COIN/ORCL movers weak or unclear news -> shadow.csv.
 - NQ: nq0952a (sell-stop 26,400) never filled (low 26,410.25), expired 11:30. New nq1152a sell-stop 26,395 under day low, stop 26,560 over VWAP, tgt 26,065 (2R), $300, valid 13:30 [trend]. WITH the gap, price under VWAP.
 - Context: QQQ -0.7% (-0.3% from open), at VWAP; NQ ~26,460 under VWAP 26,543 (delayed ~15 min).
+
+### 2026-12-07 14:52 NY
+- X 0.43 -> bot floor 0.75 (news 0.75: chip/AI rout deepened in the afternoon - NVDA back to -7% (10-Q delay, CBS China-deal report, seeks compliance chief), SMH -4.3%, TSLA -11%, MU -8%, CRWD -8%; VIX 24). event_risk 0.5 down (raised from 0.4: closing near lows, NVDA headline risk overnight, Fed Wed hike, AVGO Wed, CPI Thu) -> no IBS dip-buy. Event mode, but no new entries this late. No Felix ideas.
+- No new stock trade: 14:52 too late with delayed data; Claude paper bot still disabled (BF engine). TSM/SMCI shorts -> shadow.csv.
+- NQ: nq1152a sell-stop 26,395 filled (low 26,373.5), now ~26,400, about flat, stop 26,560, tgt 26,065. No new idea (too late).
+- Context: QQQ -1.9% vs close, NQ -2% at the day low; the midday bounce failed. Local main had diverged from origin (50/50, bot commits); worked on a branch from origin/main, old local main kept as backup branch.
+- DAY SUMMARY: Claude bot no trades (disabled; TSLA/NVDA sell-stops never filled, both later fell back to lows - the 10:45 cut-off saved us a stop-out at the bounce but missed the afternoon leg). Alerts 2/5 so far (CRWD, COIN right; TSLA, NVDA, MU a bit above alert price = wrong); running ~68/139. Fri event_risk 0.35 down into weekend was RIGHT (QQQ -1.9% Mon). NQ CLAUDE eval: new attempt day 1, short open ~flat. Lesson: a failed midday bounce under VWAP on a news day = trend resumes; the 11:52 NQ short under the day low was the right side.
