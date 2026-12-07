@@ -352,3 +352,43 @@
 15:30:10 ENTER im10 IWM SHORT 28 @~271.17 stop=None tgt=None exit=15:55 r=-0.58%
 15:30:10 ENTER im10 DIA LONG 15 @~503.96 stop=None tgt=None exit=15:55 r=+0.12%
 15:40:15 CLOSE KO 78 time exit 15:40
+15:50:04 CLOSE ADBE 34 time exit 15:50
+15:50:06 CLOSE AMGN 15 time exit 15:50
+15:50:07 close failed AMZN {"available":"0","code":40310000,"existing_qty":"30","held_for_orders":"30","message":"insufficient qty available for order (requested: 30, available: 0)","related_orders":["4888f00d-4610-4099-857f-022d5c97e7a7"],"symbol":"AMZN"}
+15:50:08 CLOSE C 65 time exit 15:50
+15:50:09 CLOSE CAT 13 time exit 15:50
+15:50:10 CLOSE CRM 41 time exit 15:50
+15:50:11 CLOSE CVX 35 time exit 15:50
+15:50:12 CLOSE GS 9 time exit 15:50
+15:50:13 CLOSE HOOD 111 time exit 15:50
+15:50:14 CLOSE INTC 138 time exit 15:50
+15:50:15 CLOSE JPM 24 time exit 15:50
+15:50:16 CLOSE MS 45 time exit 15:50
+15:50:18 CLOSE MU 11 time exit 15:50
+15:50:19 CLOSE NKE 220 time exit 15:50
+15:50:20 close failed NVDA {"available":"0","code":40310000,"existing_qty":"58","held_for_orders":"58","message":"insufficient qty available for order (requested: 58, available: 0)","related_orders":["f734a676-5716-46af-af44-58ea1af088ec"],"symbol":"NVDA"}
+15:50:21 CLOSE ORCL 81 time exit 15:50
+15:50:22 CLOSE PFE 264 time exit 15:50
+15:50:23 CLOSE PLTR 42 time exit 15:50
+15:50:24 CLOSE PYPL 129 time exit 15:50
+15:50:25 CLOSE SBUX 69 time exit 15:50
+15:50:26 CLOSE SHOP 49 time exit 15:50
+15:50:27 CLOSE SMCI 329 time exit 15:50
+15:50:28 CLOSE SOXL 233 time exit 15:50
+15:50:29 close failed SPY {"available":"0","code":40310000,"existing_qty":"10","held_for_orders":"10","message":"insufficient qty available for order (requested: 10, available: 0)","related_orders":["1395b4ff-f02b-4be1-a97c-405905970e5b"],"symbol":"SPY"}
+15:50:30 CLOSE TQQQ 164 time exit 15:50
+15:50:32 CLOSE UBER 117 time exit 15:50
+15:50:33 CLOSE UNH 21 time exit 15:50
+15:50:34 CLOSE WMT 60 time exit 15:50
+15:50:35 CLOSE XOM 46 time exit 15:50
+15:50:50 MRD QQQ: IBS 0.33 RSI2 12 <SMA200 -> no
+15:50:50 MRD SMH: IBS 0.72 RSI2 14 <SMA200 -> no
+15:50:50 MRD XLK: IBS 0.38 RSI2 14 <SMA200 -> no
+15:52:06 CLOSE HON 33 end of day flatten
+15:52:07 CLOSE IWM 28 end of day flatten
+15:52:09 CLOSE DIA 15 end of day flatten
+15:52:10 CLOSE AMZN 30 safety flatten
+15:52:11 CLOSE DIA 10 safety flatten
+15:52:12 CLOSE HON 1 safety flatten
+15:52:13 CLOSE NVDA 58 safety flatten
+15:52:14 CLOSE SPY 10 safety flatten
