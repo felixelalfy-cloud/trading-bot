@@ -351,3 +351,4 @@
 15:25:09 ENTER r5b HON LONG 33 @~229.71 stop=None tgt=None exit=15:55 RSI3=0
 15:30:10 ENTER im10 IWM SHORT 28 @~271.17 stop=None tgt=None exit=15:55 r=-0.58%
 15:30:10 ENTER im10 DIA LONG 15 @~503.96 stop=None tgt=None exit=15:55 r=+0.12%
+15:40:15 CLOSE KO 78 time exit 15:40
