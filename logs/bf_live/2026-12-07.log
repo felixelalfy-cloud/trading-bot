@@ -49,3 +49,7 @@
 10:10:18 ENTER r5 PFE SHORT 263 @~28.88 stop=None tgt=None exit=10:25 RSI2=100
 10:10:18 ENTER r5b GILD LONG 43 @~174.44 stop=None tgt=None exit=10:40 RSI3=3
 10:11:19 CLOSED by stop/target AMD f15
+10:15:08 ENTER r5 C SHORT 65 @~115.55 stop=None tgt=None exit=10:30 RSI2=100
+10:15:08 ENTER r5 CVX LONG 35 @~213.48 stop=None tgt=None exit=10:30 RSI2=0
+10:20:10 ENTER o15b NVDA LONG 58 @~130.34 stop=126.56 tgt=138.14 exit=15:50 ORB15 hi=130.29 lo=126.56
+10:20:10 ENTER r5 KO LONG 78 @~96.50 stop=None tgt=None exit=10:35 RSI2=0
