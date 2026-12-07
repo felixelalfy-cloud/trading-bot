@@ -269,3 +269,14 @@
 14:05:10 CLOSE AMGN 15 time exit 14:05
 14:05:11 CLOSE GILD 44 time exit 14:05
 14:05:12 CLOSE PFE 265 time exit 14:05
+14:10:04 CLOSE SBUX 69 time exit 14:10
+14:10:06 CLOSE GS 9 time exit 14:10
+14:10:21 ENTER r5 NKE SHORT 222 @~34.38 stop=None tgt=None exit=14:25 RSI2=100
+14:10:21 ENTER r5 GS SHORT 9 @~804.71 stop=None tgt=None exit=14:25 RSI2=100
+14:10:22 ENTER r5 CVX SHORT 35 @~213.53 stop=None tgt=None exit=14:25 RSI2=100
+14:10:22 ENTER r5 PFE SHORT 265 @~28.71 stop=None tgt=None exit=14:25 RSI2=100
+14:15:09 ENTER r5 SBUX LONG 69 @~110.19 stop=None tgt=None exit=14:30 RSI2=0
+14:15:09 ENTER r5b AMGN SHORT 15 @~479.40 stop=None tgt=None exit=14:45 RSI3=100
+14:15:10 CLOSE MS 45 time exit 14:15
+14:15:11 CLOSE C 66 time exit 14:15
+14:15:13 CLOSE KO 79 time exit 14:15
