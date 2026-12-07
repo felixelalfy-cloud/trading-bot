@@ -136,3 +136,16 @@
 11:45:10 ENTER r5 NKE SHORT 220 @~34.59 stop=None tgt=None exit=12:00 RSI2=100
 11:45:11 CLOSE GILD 43 time exit 11:45
 11:45:12 CLOSE GS 9 time exit 11:45
+11:47:30 CLOSED by stop/target MSFT o5b
+11:50:02 CLOSE HON 32 time exit 11:50
+11:50:03 CLOSE SBUX 69 time exit 11:50
+11:50:05 CLOSE MS 45 time exit 11:50
+11:50:06 CLOSE KO 79 time exit 11:50
+11:50:21 ENTER r5 GS SHORT 9 @~803.34 stop=None tgt=None exit=12:05 RSI2=100
+11:50:22 ENTER r5 MS SHORT 45 @~167.35 stop=None tgt=None exit=12:05 RSI2=100
+11:50:22 ENTER r5 C SHORT 65 @~115.60 stop=None tgt=None exit=12:05 RSI2=100
+11:50:22 ENTER r5 CVX SHORT 35 @~213.28 stop=None tgt=None exit=12:05 RSI2=93
+11:50:22 ENTER r5b AMGN SHORT 15 @~477.42 stop=None tgt=None exit=12:20 RSI3=86
+11:50:22 ENTER r5b GILD LONG 44 @~172.66 stop=None tgt=None exit=12:20 RSI3=7
+11:55:09 ENTER r5b HON SHORT 32 @~230.93 stop=None tgt=None exit=12:25 RSI3=99
+11:55:11 CLOSE CAT 13 time exit 11:55
