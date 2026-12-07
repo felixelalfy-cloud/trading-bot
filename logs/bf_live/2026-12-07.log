@@ -224,3 +224,11 @@
 13:15:22 ENTER r5 SBUX SHORT 68 @~111.01 stop=None tgt=None exit=13:30 RSI2=100
 13:15:22 ENTER r5 CVX SHORT 35 @~213.33 stop=None tgt=None exit=13:30 RSI2=100
 13:15:22 ENTER r5 KO SHORT 79 @~96.43 stop=None tgt=None exit=13:30 RSI2=100
+13:20:12 ENTER r5 NKE LONG 221 @~34.35 stop=None tgt=None exit=13:35 RSI2=0
+13:20:13 CLOSE MS 45 time exit 13:20
+13:20:14 CLOSE PFE 266 time exit 13:20
+13:25:02 CLOSE GS 9 time exit 13:25
+13:25:03 CLOSE C 66 time exit 13:25
+13:25:18 ENTER r5 GS SHORT 9 @~805.00 stop=None tgt=None exit=13:40 RSI2=100
+13:25:19 ENTER r5 MS SHORT 45 @~167.61 stop=None tgt=None exit=13:40 RSI2=100
+13:25:19 ENTER r5 PFE LONG 264 @~28.73 stop=None tgt=None exit=13:40 RSI2=0
