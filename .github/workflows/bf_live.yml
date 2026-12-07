@@ -43,5 +43,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ -f .bf_handover ] && [ "${{ inputs.dry }}" != "true" ]; then
-            gh api -X POST repos/${{ github.repository }}/actions/workflows/bf_live.yml/dispatches -f ref=main -f "inputs[config]=${{ inputs.config || 'research/brute/live_tomorrow.json' }}" -f "inputs[first]=false"
+            gh api -X POST repos/${{ github.repository }}/actions/workflows/bf_live.yml/dispatches -f ref=main -f "inputs[config]=$(cat .bf_handover)" -f "inputs[first]=false"
           fi

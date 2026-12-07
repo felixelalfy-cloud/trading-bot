@@ -403,7 +403,7 @@ def main():
     except Exception:
         log("CRASH", traceback.format_exc()); e.commit("bf_live crash log"); raise
     if r == "handover":
-        open(os.path.join(ROOT, ".bf_handover"), "w").write("1")
+        open(os.path.join(ROOT, ".bf_handover"), "w").write(os.path.relpath(CFG_PATH, ROOT))
 
 
 if __name__ == "__main__":
