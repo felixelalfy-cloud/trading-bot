@@ -144,3 +144,7 @@ date,time_ny,symbol,side,entry,stop,target,tag,why_skipped
 2026-12-07,11:52,ORCL,sell,93.5,96.3,87.9,newsreact,headlines are sector talk not own news; at VWAP
 2026-12-07,14:52,TSM,sell,340.4,343.6,334.0,newsreact,too late (14:52 + 15-min delay); Claude bot disabled (BF engine runs account)
 2026-12-07,14:52,SMCI,sell,22.99,23.78,21.4,newsreact,sector sympathy, no own news; too late; Claude bot disabled
+2026-12-08,09:52,SNOW,buy,306.83,292.42,335.66,newsreact,analyst defense only (weak own news); +8.6% already stretched
+2026-12-08,09:52,CRWD,buy,261.62,252.32,280.23,newsreact,sector sympathy - no own news
+2026-12-08,09:52,PANW,buy,475.92,462.82,502.12,newsreact,sector sympathy - no own news
+2026-12-08,09:52,PLTR,buy,186.57,181.15,197.43,newsreact,Ukraine funding round small news; 2-slot limit, kept INTU

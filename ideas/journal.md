@@ -566,3 +566,11 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - NQ: nq1152a sell-stop 26,395 filled (low 26,373.5), now ~26,400, about flat, stop 26,560, tgt 26,065. No new idea (too late).
 - Context: QQQ -1.9% vs close, NQ -2% at the day low; the midday bounce failed. Local main had diverged from origin (50/50, bot commits); worked on a branch from origin/main, old local main kept as backup branch.
 - DAY SUMMARY: Claude bot no trades (disabled; TSLA/NVDA sell-stops never filled, both later fell back to lows - the 10:45 cut-off saved us a stop-out at the bounce but missed the afternoon leg). Alerts 2/5 so far (CRWD, COIN right; TSLA, NVDA, MU a bit above alert price = wrong); running ~68/139. Fri event_risk 0.35 down into weekend was RIGHT (QQQ -1.9% Mon). NQ CLAUDE eval: new attempt day 1, short open ~flat. Lesson: a failed midday bounce under VWAP on a news day = trend resumes; the 11:52 NQ short under the day low was the right side.
+
+### 2026-12-08 09:52 NY
+- X: news 0.75 (bot floor 0.75). event_risk 0.35 down (Fed hike Wed, AVGO+ADBE Wed, CPI Thu, NVDA 10-Q risk) -> no IBS dip-buy. No event mode. Today = chips/software relief bounce after 2-day AI rout. No Felix ideas.
+- INTU long market, stop 280 (under VWAP 282.8), tgt 302 (2R), $300, valid 10:45 [newsreact] Anthropic partnership.
+- Skipped SNOW (analyst-only news, stretched), CRWD/PANW (sympathy), PLTR (small news) -> shadow.csv.
+- NQ: nq0952a buy-stop 26,735 over OR high, stop 26,635 under VWAP, tgt 26,935 (2R), $350, valid 11:30 [orb] WITH the gap.
+- NOTE: Claude paper bot + swing still disabled_manually (BF engine runs the account) -> INTU idea paper-tracked only, not placed. Mover scan not live.
+- Context: QQQ +0.8% from open; NQ 26,697 over VWAP 26,648 (data ~15 min delayed).
