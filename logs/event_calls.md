@@ -7,3 +7,4 @@
 2026-12-03 10:08 NY | NONE | stop 248.50 tgt 621.25 | encryption warning, crypto drop, Huang hearing priced pre-open; no unpriced catalyst today (jobs Fri) | n/a
 2026-12-04 10:10 NY | NONE | stop 238.00 tgt 595.00 | OpenAI revenue report, soft jobs, chip drop priced pre-open; no catalyst left today (FOMC 9 Dec) | n/a
 2026-12-07 10:09 NY | NONE | stop 241.00 tgt 602.50 | NVDA 10-Q delay, Tesla-SpaceX talks off, chip drop priced pre-open; no catalyst left today (FOMC Wed 9 Dec, CPI Thu) | n/a
+2026-12-08 10:08 NY | NONE | stop 186.25 tgt 465.75 | rebound after 2-day AI selloff, NVDA/Tesla news priced pre-open; no catalyst today (FOMC Wed 14:00, CPI Thu) | n/a
