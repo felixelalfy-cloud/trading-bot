@@ -1,1 +1,28 @@
-{"ideas":[{"id":"nq0952a","written_at":"2026-12-08T09:56:00-05:00","side":"buy","entry_type":"stop","entry_price":26735,"stop":26635,"target":26935,"risk_usd":350,"valid_until":"11:30","reason":"[orb] buy-stop over OR high 26,728 WITH the gap up, price over VWAP 26,648; stop under VWAP"}]}
+{
+ "ideas": [
+  {
+   "id": "nq0952a",
+   "written_at": "2026-12-08T09:56:00-05:00",
+   "side": "buy",
+   "entry_type": "stop",
+   "entry_price": 26735,
+   "stop": 26635,
+   "target": 26935,
+   "risk_usd": 350,
+   "valid_until": "11:30",
+   "reason": "[orb] buy-stop over OR high 26,728 WITH the gap up, price over VWAP 26,648; stop under VWAP"
+  },
+  {
+   "id": "nq1152a",
+   "written_at": "2026-12-08T11:56:00-05:00",
+   "side": "sell",
+   "entry_type": "stop",
+   "entry_price": 26475,
+   "stop": 26625,
+   "target": 26175,
+   "risk_usd": 250,
+   "valid_until": "13:30",
+   "reason": "[trend] failed bounce: 09:52 long stopped, NQ back under VWAP 26,618 near Mon close; sell-stop under day low 26,482, stop over VWAP. Against the small gap -> reduced size"
+  }
+ ]
+}

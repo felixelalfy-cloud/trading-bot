@@ -148,3 +148,7 @@ date,time_ny,symbol,side,entry,stop,target,tag,why_skipped
 2026-12-08,09:52,CRWD,buy,261.62,252.32,280.23,newsreact,sector sympathy - no own news
 2026-12-08,09:52,PANW,buy,475.92,462.82,502.12,newsreact,sector sympathy - no own news
 2026-12-08,09:52,PLTR,buy,186.57,181.15,197.43,newsreact,Ukraine funding round small news; 2-slot limit, kept INTU
+2026-12-08,11:52,SMCI,sell,21.86,22.66,20.26,newsreact,"own news (NVDA testimony) but bounced 5% off low, sitting at VWAP: no clean side; bot disabled anyway"
+2026-12-08,11:52,CSCO,buy,118.54,116.71,121.96,newsreact,"headline in scan is SailPoint, not CSCO: news not verified; bot disabled"
+2026-12-08,11:52,CRWD,buy,262.26,254.38,278.02,newsreact,"sector bounce/sympathy, no own news"
+2026-12-08,11:52,MSTR,sell,61.9,65.08,55.52,rs,"crypto weak but no fresh own news; rs half size, bot disabled"

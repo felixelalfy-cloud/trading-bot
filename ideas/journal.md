@@ -574,3 +574,10 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - NQ: nq0952a buy-stop 26,735 over OR high, stop 26,635 under VWAP, tgt 26,935 (2R), $350, valid 11:30 [orb] WITH the gap.
 - NOTE: Claude paper bot + swing still disabled_manually (BF engine runs the account) -> INTU idea paper-tracked only, not placed. Mover scan not live.
 - Context: QQQ +0.8% from open; NQ 26,697 over VWAP 26,648 (data ~15 min delayed).
+
+### 2026-12-08 11:52 NY
+- X: news 0.75 (bot floor 0.75). event_risk 0.35 down (Fed hike Wed, AVGO+ADBE Wed, CPI Thu, NVDA 10-Q risk). No event mode. Morning AI/software bounce FADED: QQQ flat from open, NQ under VWAP. No Felix ideas.
+- INTU (paper-tracked, not placed): now 278.7 < stop 280 -> would be -1R (-$300). Bounce-day longs faded with the market.
+- No new stock idea: bot still disabled (BF engine); SMCI (at VWAP after 5% bounce off low), CSCO (news unverified), CRWD (sympathy), MSTR (rs) -> shadow.csv.
+- NQ: nq0952a buy-stop 26,735 likely filled (high 26,821) and stopped (low 26,482) ~ -$350. Rule (b): only the other side. nq1152a sell-stop 26,475 under day low, stop 26,625 over VWAP, tgt 26,175 (2R), $250 (smaller: against the small gap, room ~$1.5k), valid 13:30 [trend].
+- Context: QQQ ~646.9 (+0.05% from open), NQ 26,560 vs VWAP 26,618 (delayed ~15 min). Same pattern as Mon: morning bounce, then sellers.
