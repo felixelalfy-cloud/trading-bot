@@ -441,7 +441,7 @@ class Engine:
         df = pd.DataFrame(rows)
         if not len(df):
             log("no fills today")
-            if self.cfg.get("virtual_equity"): self.ledger.setdefault("equity_close", {})[str(self.today)] = round(self.equity(), 2)
+            if self.cfg.get("virtual_equity"): self.record_equity_day(self.equity())
             return
         df["sid"] = df.groupby("sym")["sid"].transform(lambda s: s.ffill().bfill())
         df["cash"] = np.where(df.side == "buy", -1, 1) * df.qty * df.px
@@ -455,13 +455,20 @@ class Engine:
         with open(os.path.join(d, f"{self.today}_report.md"), "w") as f:
             f.write(f"# bf_live {self.cfg['name']} {self.today}\n\nRound trips: {len(g)}, P&L ${g.cash.sum():,.2f}\n\n" + by.to_markdown(index=False) + "\n")
         day_pnl = float(g.cash.sum())
-        if self.cfg.get("virtual_equity"):
-            self.ledger["realized"] = float(self.ledger.get("realized", 0)) + day_pnl
-            self.ledger.setdefault("days", {})[str(self.today)] = round(day_pnl, 2)
         log(f"DAY P&L ${day_pnl:,.2f} over {len(g)} round trips"); log("\n" + by.to_string())
         if self.cfg.get("virtual_equity"):
-            ve = self.equity(); self.ledger.setdefault("equity_close", {})[str(self.today)] = round(ve, 2)
+            ve = self.equity(); self.record_equity_day(ve)
             log(f"VIRTUAL ACCOUNT at close: ${ve:,.2f} (start 50,000)")
+
+    def record_equity_day(self, ve):
+        """8 Dec 2026: MRD trades are held overnight, so same-day round trips miss them (entry day and exit day each have
+        one fill). The day P&L of the virtual account = today's close equity - the previous close equity (start 50,000)."""
+        ec = self.ledger.setdefault("equity_close", {})
+        prev = [v for d, v in sorted(ec.items()) if d < str(self.today)]
+        base = prev[-1] if prev else float(self.ledger.get("start_equity") or self.cfg.get("virtual_equity") or ve)
+        ec[str(self.today)] = round(ve, 2)
+        self.ledger.setdefault("days", {})[str(self.today)] = round(ve - base, 2)
+        self.ledger["realized"] = round(ve - float(self.ledger.get("start_equity") or base), 2)
 
 
 def main():
