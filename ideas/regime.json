@@ -1,16 +1,17 @@
 {
- "date": "2026-12-07",
- "written_ny": "2026-12-07 10:09",
+ "date": "2026-12-08",
+ "written_ny": "2026-12-08 10:08",
  "mode": "normal",
  "size_mult": 1.0,
  "plan_ok": true,
  "flatten": false,
- "reason": "10:07 check: no Fed decision or intraday decision today. QQQ -1.1%, NVDA -6.1%, SMH -4.2%, TSLA -11.8%, VIX ~22.5 on NVDA 10-Q delay + Tesla-SpaceX talks off, known pre-open. X 0.46.",
+ "reason": "10:07 check: no Fed decision today (meeting day 1, hike Wed 14:00). NQ +0.8%, QQQ +0.5%, NVDA +0.2%, SMH +0.3%, VIX ~21.8 (-6%): rebound after 2-day AI selloff, all known pre-open. X 0.42.",
  "events": [
   "no data release today",
-  "FOMC decision Wed 9 Dec 14:00 NY (hike priced)",
-  "CPI Thu 10 Dec 08:30 NY",
-  "Huang back in Congress this week (no set time)"
+  "FOMC meeting day 1, decision Wed 9 Dec 14:00 NY (hike priced)",
+  "NVDA late 10-Q due by Wed (no set time)",
+  "AVGO+ADBE earnings Wed after close",
+  "CPI Thu 10 Dec 08:30 NY"
  ],
  "meaning": "agent's event check: can only shrink size / switch TREND-A off / flatten; hard limits stay in claude_bot.py"
 }
