@@ -1,8 +1,8 @@
 {
- "updated_utc": "2026-12-05 03:02",
+ "updated_utc": "2026-12-08 00:19",
  "first": "2026-11-16",
- "days": 13,
- "days_with_call": 13,
+ "days": 14,
+ "days_with_call": 14,
  "days_agent_changed_result": 0,
  "baseline_usd": -308,
  "agent_usd": -308,
@@ -206,6 +206,20 @@
    "effect_usd": 0,
    "day_mode": "normal",
    "claude_bot_usd": -61.2
+  },
+  {
+   "day": "2026-12-07",
+   "mode": "normal",
+   "size": 1.0,
+   "plan_on": true,
+   "reason": "10:07 check: no Fed decision or intraday decision today. QQQ -1.1%, NVDA -6.1%, SMH -4.2%, TSLA -11.8%, VIX ~22.5 on NVDA 10-Q delay + Tesla-SpaceX talks off, known pre-open. X 0.46.",
+   "signal": "none",
+   "note": "6 VWAP crosses",
+   "base_usd": 0,
+   "agent_usd": 0,
+   "effect_usd": 0,
+   "day_mode": "normal",
+   "claude_bot_usd": null
   }
  ]
 }
