@@ -474,6 +474,36 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
   4 MNQ 17/4 vs 6/9; 8 MNQ 46/23 vs 25/38. => under HIS recent view the edge is ~0; size advice unchanged (fixed, decide once), odds told honestly. Coach row.
 - News: NQ fut +0.5% Sun night 27,068, BTC +8% ~$46.5k, KOSPI -5% Fri; 23-hour US stock trading starts Sun night.
 
+8 Dec 2026 night (Tue 01:17) - NEW SYSTEM CHECK + CRON FALLBACK (research/worker/mrd_recent.py; ~14 cells; total own+inherited ~807):
+- CHAT 7 Dec (Felix: bot "near useless"): Claude paper bot + Swing v3 workflows DISABLED; 7 Dec = "anything goes" brute-force day (tools/bf_live.py,
+  17 intraday strategies, 33 round trips, -$788; BIL liquidated). From 8 Dec: bf_live runs ONLY 'mrd' (research/brute/live_tomorrow.json):
+  QQQ/SMH/XLK, buy ~15:50 NY if IBS<0.3 or (RSI2<20 & >SMA200), exit next day 15:50 unless signal repeats, 1/3 of a VIRTUAL $50k per ETF
+  (state/bf_ledger.json, baseline = real equity at first run). Brute force: 903 variants, 33 'robust' vs ~23 expected by luck; intraday failed OOS.
+- CRON DEAD again Mon 7 Dec (0 schedule runs since Sat 04:21 UTC) -> no eval_signal (it was chained to the now-disabled Claude bot), no evening jobs.
+  FIX: bf_live + eval_signal also start on push of ideas/risk_x.json (Claude's 09:52/11:52/14:52 NY idea pushes); guards 14:40-15:55 / 09:30-11:30 NY;
+  bf_live dispatches nq_log/hq_data/eval_forward/ledger after its run; backup cron 20:42 UTC; manual dispatch default = live_tomorrow (was the
+  liquidating 7 Dec config). Crons re-registered (disable/enable). Verified: real push -> both workflows started, guards skipped (00:27 UTC);
+  2 dry dispatches of bf_live with the new config ran clean (virtual 50,000 = real $94,790, no positions).
+- FIX bf_live report: MRD holds overnight, so 'round trips' never counted it (ledger days/realized would stay $0). Day P&L now = close equity -
+  previous close equity. tests/test_bf_ledger.py (6 cases) + CI. All 14 test files pass locally.
+- MRD on RECENT data (yfinance daily, same engine as bf.py port): last 20d +2.0% (basket B&H -5.0%) | 40d -9.1% (-21.8%) | 60d -7.7% (-17.2%) |
+  120d -5.3% (-19.6%) | 250d +14.9% (+9.3%). Rolling 60d negative 16% of the time; now -7.7% = worse than the 10th pct (-1.5%). By ETF 60d:
+  QQQ +2.4%, SMH -15.4%, XLK -9.9%. Market: QQQ 644 vs SMA200 684, SMH 423 vs 527 (deep downtrend), 20d stdev SMH 5.6%/day.
+  Loss cuts tested (all rejected, Felix's asymmetry rule): below SMA200 x0.5/x0 -> last60 worse (-7.8/-8.4%); below SMA50 x0.5 -> last60 -5.7%
+  but CAGR 23->16%; vol-target slots (1-2.5%/day) -> Sharpe same 1.31-1.34, maxDD -19 -> -9..-17%, but top-10 days shrink as much as bottom-10
+  (32.9 vs -30.6 at 1%; base 78.4 vs -55.1) = plain de-leveraging, not asymmetric. => NO CHANGE. Judge MRD live after 20 trading days.
+- Claude bot final scorecard (off): 51 trades +5.07R planned; real last 20d -$568. 7 Dec ideas (not traded) ~-0.2R. Eval data unchanged since 5 Dec.
+- Paper ORB account: attempt #3 day 8/10 -$1,978 (7 stops since 20 Nov). Virtual Claude NQ acct 7 Dec trend short -$159.
+
+## 2a. Open paths (ranked, 8 Dec) - NEW SYSTEM
+A. Verify Tue 8 Dec: bf_live started by the 14:52 NY push (or cron), "MRD <sym>: IBS .. RSI2 .." lines at 15:50, ledger days/equity_close written,
+   evening jobs started by bf_live. Wed: eval_signal started by the 09:52 push and sent the ORB push.
+B. Live IBS (IEX 5-min range + last trade) vs SIP daily IBS: compare the logged MRD values with yfinance daily bars each night; flag mismatched signals.
+C. HQ shows nothing of the new system (status/daily = old Claude bot). Add bf ledger to hq_export (daily P&L, virtual equity, open MRD positions).
+D. Half day Thu 24 Dec (close 13:00): MRD at 15:50 misses -> add a 12:50 slot for early closes before then.
+E. MRD 20-day live verdict (~6 Jan): vs same-rule backtest on the same days (execution gap) and vs basket B&H.
+F. Brute-force selection bias: params picked on full-period Sharpe (test period included). Re-run port() with selection on train only.
+
 ## 2. Open paths (ranked, 2 Dec)
 00. DONE 4 Dec: cron fires on time again (3 Dec evening jobs ran by schedule). Old: GitHub cron back since 2 Dec but fired ~16-22 h late (stale schedules): keep dispatching eval_forward/nq_log/ledger/audit/hq_data nightly until schedule runs fire on time again (check created_at vs cron).
 00a. HIS REAL EVAL now logged (2 accounts): each night read eval/days, compute room + days left; re-run eval_size_now.py with new balances. Confirm window end date (assumed ~19 Dec).
@@ -499,6 +529,7 @@ Claude bot: total -$428 (6 Nov -$85: ABNB gapfade_S -$78, ISRG weak_S ~-$7). Swi
 event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. 9 Nov 0.25 (CPI) -> CPI hot but NQ range normal (574 pts) -> OK. 10 Nov 0.35 (CoreWeave AMC, NVDA probe) -> NQ +~1% overnight -> too cautious (swing at x0.65). Running 2/3 (judge after 10+ days). X calls: 0.25 all day 6 Nov (no score yet; need rule for scoring X).
 
 ## 4. Usefulness log
+- 2026-12-08 (Tue): FOUND + FIXED: cron dead Mon 7 Dec + Claude bot disabled -> the new MRD system and his ORB phone signal would not have started today; push-triggered fallback + evening-job chain, verified with a real push and 2 dry runs. Fixed MRD P&L reporting (+test). ACTIONABLE: MRD recent check (60d -7.7% vs basket -17%) -> no change (loss cuts = de-leveraging, not asymmetric). Changed approach: audited the brand-new system before its first day.
 - 2026-12-07 (Mon): weekend, systems green. ACTIONABLE: his ORB rule on its own last 20 days = ~0R (0/7 last 10 days) -> 758 odds at 6 MNQ are ~19-37% pass / 14-26% breach, not 36/14; advice stays fixed size. Coach + Monday brief + events. No bot change (no new trades). Changed approach: none needed.
 - 2026-12-06 (Sun): weekend, systems OK (late Fri crons done; fixed missing 4 Dec equity row by re-dispatch). ACTIONABLE: size-policy sim for 758 -> keep a FIXED size (6, or 8 for more pass/more breach); shrinking after losses/wins cuts pass 36% -> ~8%; Fed day half size instead of skip (36% vs 33%). Coach + Monday news brief (Fed/CPI/Broadcom/shutdown week). No bot change (no new trades). Changed approach: none needed.
 - 2026-12-05 (Sat): ACTIONABLE: first real eval data -> 757 room $138 (effectively lost, rule breaks: 25 MNQ, early hours, adding to loser); 758 +$192: time-limited sim says 2-3 MNQ passes only ~2-7% -> coach 6 MNQ (pass 23-37%, breach 14-28%). Evening crons late again -> 3 jobs dispatched. No tag at 20. Changed approach: none needed.
