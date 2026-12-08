@@ -2,13 +2,19 @@ name: BF live engine (paper)
 on:
   workflow_dispatch:
     inputs:
-      config: {default: "research/brute/live_today.json"}
+      config: {default: "research/brute/live_tomorrow.json"}
       first: {default: "false"}
       dry: {default: "false"}
       maxmin: {default: "340"}
   schedule:
-    - cron: "5 14 7 12 *"     # 7 Dec 2026 only: brute-force day start 15:05 Berlin (uses live_today.json)
     - cron: "35 20 * * 1-5"   # 21:35 Berlin / 15:35 NY (winter): daily-MR system only needs the last 25 min (saves Actions minutes)
+    - cron: "42 20 * * 1-5"   # backup start (concurrency queues it; the guard below stops it if it starts after 15:55 NY)
+  # 8 Dec 2026 (night worker): GitHub cron fired NOTHING on Mon 7 Dec (last scheduled run 5 Dec 04:21 UTC).
+  # Fallback: Claude's 14:52 NY idea push (ideas/risk_x.json) starts this job ~14:56 NY; it waits for the 15:50 NY MRD window.
+  # Pushes at 09:5x / 11:5x NY also start it, but the guard stops those in ~2 s.
+  push:
+    branches: [main]
+    paths: ["ideas/risk_x.json"]
 permissions:
   contents: write
   actions: write
@@ -20,11 +26,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 358
     steps:
+      - name: Time window (schedule/push runs only)
+        id: win
+        run: |
+          t=$(TZ=America/New_York date +%H%M); go=true
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ] && { [ "$t" -lt 1440 ] || [ "$t" -gt 1555 ]; }; then go=false; fi
+          echo "NY $t -> go=$go"; echo "go=$go" >> $GITHUB_OUTPUT
       - uses: actions/checkout@v4
+        if: steps.win.outputs.go == 'true'
       - uses: actions/setup-python@v5
+        if: steps.win.outputs.go == 'true'
         with: {python-version: "3.12"}
       - run: pip install alpaca-py pandas tabulate
+        if: steps.win.outputs.go == 'true'
       - name: Engine
+        if: steps.win.outputs.go == 'true'
         env:
           ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
@@ -38,10 +54,21 @@ jobs:
           [ -f "$BF_CONFIG" ] || { echo "no config $BF_CONFIG"; exit 0; }
           python tools/bf_live.py
       - name: Hand over to a fresh job
-        if: always()
+        if: always() && steps.win.outputs.go == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ -f .bf_handover ] && [ "${{ inputs.dry }}" != "true" ]; then
             gh api -X POST repos/${{ github.repository }}/actions/workflows/bf_live.yml/dispatches -f ref=main -f "inputs[config]=$(cat .bf_handover)" -f "inputs[first]=false"
+          fi
+      - name: Start evening jobs (cron fallback, 8 Dec 2026)
+        if: always() && steps.win.outputs.go == 'true' && inputs.dry != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          t=$(TZ=America/New_York date +%H%M)
+          if [ ! -f .bf_handover ] && [ "$t" -ge 1600 ]; then
+            for w in nq_log.yml hq_data.yml eval_forward.yml ledger.yml; do
+              gh api -X POST repos/${{ github.repository }}/actions/workflows/$w/dispatches -f ref=main && echo "started $w" || echo "could not start $w"
+            done
           fi
