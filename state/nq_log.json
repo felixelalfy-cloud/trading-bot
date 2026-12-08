@@ -275,14 +275,36 @@
   },
   "2026-12-04": {
    "status": "news day - no trading"
+  },
+  "2026-12-07": {
+   "status": "ok",
+   "v0": {
+    "trades": [
+     {
+      "time": "10:35",
+      "dir": "LONG",
+      "entry": 26603.75,
+      "stop": 26572.75,
+      "exit": "stop",
+      "R": -1.0,
+      "R_net": -1.03,
+      "usd_1MNQ": -64
+     }
+    ],
+    "day_R": -1.03
+   },
+   "v1": {
+    "trades": [],
+    "day_R": 0
+   }
   }
  },
  "summary": {
   "v0": {
-   "trades": 1,
+   "trades": 2,
    "win_rate": 0.0,
-   "total_R": -1.03,
-   "total_usd_1MNQ": -64
+   "total_R": -2.06,
+   "total_usd_1MNQ": -128
   },
   "v1": {
    "trades": 0,
@@ -291,5 +313,5 @@
    "total_usd_1MNQ": 0
   }
  },
- "updated_ny": "2026-12-04 19:02"
+ "updated_ny": "2026-12-07 19:19"
 }
