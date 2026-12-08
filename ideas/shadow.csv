@@ -152,3 +152,7 @@ date,time_ny,symbol,side,entry,stop,target,tag,why_skipped
 2026-12-08,11:52,CSCO,buy,118.54,116.71,121.96,newsreact,"headline in scan is SailPoint, not CSCO: news not verified; bot disabled"
 2026-12-08,11:52,CRWD,buy,262.26,254.38,278.02,newsreact,"sector bounce/sympathy, no own news"
 2026-12-08,11:52,MSTR,sell,61.9,65.08,55.52,rs,"crypto weak but no fresh own news; rs half size, bot disabled"
+2026-12-08,14:52,MSFT,buy,477.2,467.2,497.21,newsreact,"no own headline (tech rebound); 14:52 too late; bot disabled"
+2026-12-08,14:52,IBM,buy,284.56,279.07,295.54,newsreact,"no own headline; 14:52 too late; bot disabled"
+2026-12-08,14:52,RBLX,buy,69.36,67.11,73.85,newsreact,"headline is commentary, no real news; bot disabled"
+2026-12-08,14:52,SNOW,buy,298.99,290.76,315.47,newsreact,"analyst-only news, already faded from morning; bot disabled"

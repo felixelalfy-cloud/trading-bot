@@ -581,3 +581,10 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - No new stock idea: bot still disabled (BF engine); SMCI (at VWAP after 5% bounce off low), CSCO (news unverified), CRWD (sympathy), MSTR (rs) -> shadow.csv.
 - NQ: nq0952a buy-stop 26,735 likely filled (high 26,821) and stopped (low 26,482) ~ -$350. Rule (b): only the other side. nq1152a sell-stop 26,475 under day low, stop 26,625 over VWAP, tgt 26,175 (2R), $250 (smaller: against the small gap, room ~$1.5k), valid 13:30 [trend].
 - Context: QQQ ~646.9 (+0.05% from open), NQ 26,560 vs VWAP 26,618 (delayed ~15 min). Same pattern as Mon: morning bounce, then sellers.
+
+### 2026-12-08 14:52 NY
+- X: news 0.75 (bot floor 0.75). event_risk 0.35 down (Fed hike Wed 14:00 NY, AVGO+ADBE Wed after close, CPI Thu; NVDA 10-Q risk) -> no IBS dip-buy. No event mode. Afternoon rally: QQQ +0.8%, VIX 22 (from 24). No Felix ideas.
+- No new stock trade: 14:52 too late with delayed data; Claude paper bot still disabled (BF engine). MSFT/IBM/RBLX/SNOW movers had no clear own news -> shadow.csv.
+- NQ: nq1152a sell-stop 26,475 never filled (low after 11:56 = 26,575), expired 13:30. No new idea (too late). Day = nq0952a about -1R (~-$350).
+- Context: NQ ~26,695 over VWAP, day range 26,482-26,821. Unlike Mon, the midday dip was bought.
+- DAY SUMMARY: Claude bot no real trades (disabled). INTU paper-tracked idea = -1R (-$300) if it had run. Alerts today 0/3 right (INTU -1.7%, SNOW -2.4% after long alerts; SMCI +1.9% after down alert): running ~68/142. Mon event_risk 0.5 down for Tue was WRONG (QQQ +0.8%). NQ CLAUDE eval: day 2 about -$350 (long stopped), Mon short ~flat. Lesson: on relief-bounce days the morning longs faded and the afternoon recovered = chop; the 11:52 'fade repeat' read was wrong; skipping the late short was right.
