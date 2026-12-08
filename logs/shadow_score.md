@@ -1,8 +1,8 @@
 # Shadow score (skipped ideas, paper)
 
-_Updated 2026-12-07 00:18 UTC by tools/live_scorecard.py. Positive R = skipping COST money; negative = skipping SAVED money._
+_Updated 2026-12-08 00:33 UTC by tools/live_scorecard.py. Positive R = skipping COST money; negative = skipping SAVED money._
 
-Ideas: 136, scored 121, total +8.24R -> skipping cost 8.24R.
+Ideas: 145, scored 130, total +8.00R -> skipping cost 8.00R.
 
 | Day | Time | Symbol | Side | Tag | R | Exit | Why skipped |
 |---|---|---|---|---|---|---|---|
@@ -142,3 +142,12 @@ Ideas: 136, scored 121, total +8.24R -> skipping cost 8.24R.
 | 2026-12-04 | 11:52 | SNOW | buy | newsreact | -0.98 | stop | headline is analyst opinion not fresh news; tech tape weak |
 | 2026-12-04 | 11:52 | INTU | buy | newsreact | -1.00 | stop | no real own news (old TurboTax/Mailchimp headlines) |
 | 2026-12-04 | 14:52 | COIN | sell | newsreact | +0.27 | 15:35 | 14:52 too late with ~15 min delayed data; 2 newsreact slots used |
+| 2026-12-07 | 09:52 | MU | sell | newsreact | -0.44 | 15:35 | Bernstein downgrade -9% real but keep 2 newsreact slots (TSLA NVDA); mover rule  |
+| 2026-12-07 | 09:52 | SHOP | buy | newsreact | -0.93 | stop | +10% on unclear headline (Walmart checkout data); not clear own news |
+| 2026-12-07 | 09:52 | RBLX | sell | gapfade_S | +0.92 | 15:35 | gap +10% fading below VWAP; no clear news; against nothing but low conviction |
+| 2026-12-07 | 09:52 | AMD | sell | newsreact | -0.12 | 15:35 | sympathy with NVDA/MU no own news; at VWAP |
+| 2026-12-07 | 11:52 | CRWD | sell | newsreact | +0.21 | 15:35 | no clear own headline; already -8% from open at lows; Claude bot disabled |
+| 2026-12-07 | 11:52 | COIN | buy | newsreact | +0.00 | 15:35 | crypto bounce + minor upgrade not real news; Claude bot disabled |
+| 2026-12-07 | 11:52 | ORCL | sell | newsreact | -0.00 | 15:35 | headlines are sector talk not own news; at VWAP |
+| 2026-12-07 | 14:52 | TSM | sell | newsreact | +0.12 | 15:35 | too late (14:52 + 15-min delay); Claude bot disabled (BF engine runs account) |
+| 2026-12-07 | 14:52 | SMCI | sell | newsreact | +0.02 | 15:35 | sector sympathy |
