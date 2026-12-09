@@ -1,20 +1,20 @@
 {
- "date": "2026-12-08",
- "updated_utc": "2026-12-08 19:53",
- "X": 0.4,
- "X_data": 0.53,
- "S": 1.34,
+ "date": "2026-12-09",
+ "updated_utc": "2026-12-09 14:54",
+ "X": 0.63,
+ "X_data": 0.84,
+ "S": 0.45,
  "news_mult": 0.75,
- "news_note": "AI/chip relief bounce held into afternoon (QQQ +0.8%, VIX 22); Fed hike Wed, AVGO+ADBE Wed, CPI Thu",
+ "news_note": "Fed hike decision 14:00 NY; AVGO+ADBE after close; NVDA 10-Q deadline",
  "event_risk": 0.35,
  "event_dir": "down",
- "event_note": "Fed Wed hike + AVGO/ADBE earnings Wed + CPI Thu; NVDA 10-Q risk",
+ "event_note": "Fed hike today, AVGO tonight, CPI Thu, NVDA filing risk",
  "swing_mult": 0.65,
  "swing_inverse": false,
  "components": {
-  "vxn_lvl": 1.78,
-  "semi_rel": 2.58,
-  "gap": -0.32
+  "vxn_lvl": 1.31,
+  "semi_rel": 0.83,
+  "gap": -0.8
  },
  "meaning": "size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction"
 }

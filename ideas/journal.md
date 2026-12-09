@@ -588,3 +588,11 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - NQ: nq1152a sell-stop 26,475 never filled (low after 11:56 = 26,575), expired 13:30. No new idea (too late). Day = nq0952a about -1R (~-$350).
 - Context: NQ ~26,695 over VWAP, day range 26,482-26,821. Unlike Mon, the midday dip was bought.
 - DAY SUMMARY: Claude bot no real trades (disabled). INTU paper-tracked idea = -1R (-$300) if it had run. Alerts today 0/3 right (INTU -1.7%, SNOW -2.4% after long alerts; SMCI +1.9% after down alert): running ~68/142. Mon event_risk 0.5 down for Tue was WRONG (QQQ +0.8%). NQ CLAUDE eval: day 2 about -$350 (long stopped), Mon short ~flat. Lesson: on relief-bounce days the morning longs faded and the afternoon recovered = chop; the 11:52 'fade repeat' read was wrong; skipping the late short was right.
+
+### 2026-12-09 09:52 NY
+- X: news 0.75 (bot floor 0.75). event_risk 0.35 down (Fed hike 14:00 NY, AVGO+ADBE after close, CPI Thu, NVDA 10-Q) -> no IBS dip-buy. No event mode. No Felix ideas.
+- COIN long market, stop 105.7 (under VWAP 107 / open area), tgt 117.5 (2R), $300, valid 11:00 [newsreact] bitcoin near $50k.
+- Skipped MSTR (same theme), MU (stretched, sector news), RIVN (unclear sell-the-news), SMCI (no own news) -> shadow.csv.
+- NQ: nq0952a buy-stop 26,875 over OR high, stop 26,755 under VWAP, tgt 27,115 (2R), $250 (Fed day, against the small gap but gap already filled), valid 11:30 [orb].
+- NOTE: Claude paper bot still not running (only BF engine runs) -> COIN paper-tracked only. Mover scan not live (last 12-04).
+- Context: QQQ +0.85% from open; NQ ~26,815 over VWAP 26,759 (data ~15 min delayed). 3rd bounce morning in a row; Mon+Tue morning bounces faded.
