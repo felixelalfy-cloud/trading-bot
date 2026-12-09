@@ -160,3 +160,8 @@ date,time_ny,symbol,side,entry,stop,target,tag,why_skipped
 2026-12-09,09:52,MU,buy,714.58,684.86,774.01,newsreact,+7% stretched far over VWAP; news is sector (Sandisk) not own
 2026-12-09,09:52,RIVN,sell,11.32,11.70,10.55,newsreact,news is positive (Uber investment); sell-the-news read unclear
 2026-12-09,09:52,SMCI,buy,23.42,22.62,25.03,newsreact,no own news; at VWAP
+2026-12-09,11:52,MU,buy,735.4,711.7,782.9,newsreact,+10.6% stretched; sector/buyback news; Fed 14:00
+2026-12-09,11:52,MSTR,buy,69.9,66.8,76.1,newsreact,same bitcoin theme as COIN; COIN fading
+2026-12-09,11:52,ADBE,sell,210.8,214.9,202.7,newsreact,no own news; earnings tonight
+2026-12-09,11:52,SMCI,buy,23.6,22.8,25.3,newsreact,at VWAP; DOJ case news weak quality
+2026-12-09,11:52,CRM,sell,177.8,181.8,169.6,rs,sympathy with MSFT/ADBE; no own news

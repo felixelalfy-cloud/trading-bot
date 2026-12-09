@@ -596,3 +596,12 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - NQ: nq0952a buy-stop 26,875 over OR high, stop 26,755 under VWAP, tgt 27,115 (2R), $250 (Fed day, against the small gap but gap already filled), valid 11:30 [orb].
 - NOTE: Claude paper bot still not running (only BF engine runs) -> COIN paper-tracked only. Mover scan not live (last 12-04).
 - Context: QQQ +0.85% from open; NQ ~26,815 over VWAP 26,759 (data ~15 min delayed). 3rd bounce morning in a row; Mon+Tue morning bounces faded.
+
+### 2026-12-09 11:52 NY
+- X: news 0.75 (bot floor 0.75). event_risk 0.35 down (Fed 14:00 NY, AVGO+ADBE after close, CPI Thu, NVDA 10-Q) -> no IBS dip-buy. No event mode. No Felix ideas.
+- COIN (paper-tracked): entry ~110, now 107.5, stop 105.7 not hit -> about -0.5R open. Bitcoin rally faded with the market.
+- MSFT short market, stop 465.8 (over VWAP 462.4), tgt 444.8 (2R), $300, valid 13:30 [newsreact] EU names Azure DMA gatekeeper + OpenAI growth worry; -3.8%, at day low.
+- Skipped MU (stretched), MSTR (same theme), ADBE (no own news, earnings tonight), SMCI (at VWAP), CRM (sympathy) -> shadow.csv.
+- NQ: nq0952a buy-stop 26,875 filled ~10:00; low 26,760 just held stop 26,755 (delayed data, tight). Open ~-50 pts. nq1152a sell-stop 26,750 (reverse WITH the gap if long stops), stop 26,870, tgt 26,510 (2R), $250, valid 13:30 [trend].
+- NOTE: Claude paper bot still not running (status file last 12-04) -> ideas paper-tracked only.
+- Context: QQQ +0.77% from open but faded from 10:10 high; NQ 26,827 = VWAP 26,833; software weak (MSFT/ADBE/CRM), chips strong (MU +10%). 3rd morning bounce in a row fading to VWAP before the Fed.
