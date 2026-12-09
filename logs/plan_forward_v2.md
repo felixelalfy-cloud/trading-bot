@@ -1,5 +1,5 @@
 # Plan forward test: TREND-A 10:30 + TREND11 (v2: ORB30 dropped, no edge over 10 years), Top One 50K rules (paper, no money)
-Updated 2026-12-08 21:02 UTC. Started 2026-11-05.
+Updated 2026-12-09 06:08 UTC. Started 2026-11-05.
 
 Finished attempts: 4 | passed 2 | breached 0 | timed out 2
 
