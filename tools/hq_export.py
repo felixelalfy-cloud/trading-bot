@@ -74,7 +74,15 @@ s = load("state/claude_status.json", {})
 x = load("ideas/risk_x.json", {})
 reg = load("ideas/regime.json", {})
 last5 = [v for k, v in sorted(daily.items())][-5:]
+# 9 Dec 2026: the Claude bot + swing are OFF since 7 Dec; the live paper system is bf_live 'mrd' (virtual $50k ledger).
+bf = load("state/bf_ledger.json", {}) or {}
+bf_days = bf.get("days", {}) or {}
+bf_eq = bf.get("equity_close", {}) or {}
+bf_last = sorted(bf_eq)[-1] if bf_eq else None
 write("status.csv", [{
+    "mrd_equity": bf_eq.get(bf_last) if bf_last else None, "mrd_last_day": bf_last,
+    "mrd_today": bf_days.get(bf_last) if bf_last else None, "mrd_total": bf.get("realized"),
+    "mrd_days": len(bf_days), "mrd_open": " ".join(sorted(bf.get("open_daily", {}) or {})) or "none",
     "updated_ny": s.get("updated_ny"), "equity": s.get("equity"),
     "claude_today": round(s.get("claude_pnl_today") or 0, 2), "claude_total": round(s.get("claude_pnl_total") or 0, 2),
     "swing_total": round(s.get("swing_pnl_total") or 0, 2), "x": x.get("X"), "event_risk": x.get("event_risk"),
@@ -82,11 +90,14 @@ write("status.csv", [{
     "regime_size": reg.get("size_mult"), "trend_a_on": reg.get("plan_ok"), "regime_reason": reg.get("reason"),
     "last5_sum": round(sum(last5), 2), "brake_on": sum(last5) <= -500, "halted_today": s.get("halted_today"),
 }], ["updated_ny", "equity", "claude_today", "claude_total", "swing_total", "x", "event_risk", "event_dir", "news_note",
-     "regime_mode", "regime_size", "trend_a_on", "regime_reason", "last5_sum", "brake_on", "halted_today"])
+     "regime_mode", "regime_size", "trend_a_on", "regime_reason", "last5_sum", "brake_on", "halted_today",
+     "mrd_equity", "mrd_last_day", "mrd_today", "mrd_total", "mrd_days", "mrd_open"])
 
 # 4) open positions
 write("positions.csv", [{"symbol": p["symbol"], "qty": p["qty"], "avg": round(p["avg"], 2), "price": round(p["price"], 2),
-                         "pnl": round(p["pnl"], 2)} for p in s.get("claude_positions", [])],
+                         "pnl": round(p["pnl"], 2)} for p in s.get("claude_positions", [])]
+      + [{"symbol": f"MRD {sym} (since {rec.get('since')})", "qty": None, "avg": None, "price": None, "pnl": None}
+         for sym, rec in sorted((bf.get("open_daily", {}) or {}).items())],
       ["symbol", "qty", "avg", "price", "pnl"])
 
 # 5) events (from the regime agent)
