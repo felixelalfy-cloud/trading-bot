@@ -517,7 +517,7 @@ C. DONE 9 Dec (status/positions). Next: ask Felix whether the HQ page should cha
 D. Half day Thu 24 Dec (close 13:00): MRD at 15:50 misses -> add a 12:50 slot for early closes before then.
 E. MRD 20-day live verdict (~6 Jan): vs same-rule backtest on the same days (execution gap) and vs basket B&H.
 F. DONE 9 Dec: train-only selection gives the same test Sharpe (1.43 vs 1.41); closed.
-G. eval_signal is log-only since PAPER gate: confirm with Felix he gets no ORB push on purpose (coach row of 8 Dec promises a push by 16:15).
+G. DONE 9 Dec: eval_signal log-only since 1 Dec by design (LIVE_SETUPS empty); 8 Dec coach row corrected.
 
 ## 2. Open paths (ranked, 2 Dec)
 00. DONE 4 Dec: cron fires on time again (3 Dec evening jobs ran by schedule). Old: GitHub cron back since 2 Dec but fired ~16-22 h late (stale schedules): keep dispatching eval_forward/nq_log/ledger/audit/hq_data nightly until schedule runs fire on time again (check created_at vs cron).
