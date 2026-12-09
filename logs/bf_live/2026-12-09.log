@@ -1,3 +1,6 @@
 14:55:56 === bf_live from-8dec-virtual-50k | 1 strategies, 3 symbols | market open=True | equity used 50,000 ===
 14:55:57 prev closes 3 via DataFeed.SIP
 14:55:57 adopted open {}
+15:50:17 MRD QQQ: IBS 0.50 RSI2 37 <SMA200 -> no
+15:50:17 MRD SMH: IBS 0.52 RSI2 40 <SMA200 -> no
+15:50:17 MRD XLK: IBS 0.49 RSI2 39 <SMA200 -> no
