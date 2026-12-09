@@ -1,12 +1,12 @@
 {
- "updated_utc": "2026-12-09 06:08",
+ "updated_utc": "2026-12-09 21:02",
  "first": "2026-11-16",
- "days": 15,
- "days_with_call": 15,
- "days_agent_changed_result": 0,
- "baseline_usd": -308,
+ "days": 16,
+ "days_with_call": 16,
+ "days_agent_changed_result": 1,
+ "baseline_usd": -1058,
  "agent_usd": -308,
- "agent_effect_usd": 0,
+ "agent_effect_usd": 750,
  "verdict": "too early (<20 days)",
  "claude_bot_by_mode": {
   "normal": {
@@ -22,7 +22,7 @@
  },
  "trend_a_last_60d": {
   "trades": 23,
-  "total_R": -0.76
+  "total_R": -0.84
  },
  "rows": [
   {
@@ -233,6 +233,20 @@
    "agent_usd": 0,
    "effect_usd": 0,
    "day_mode": "normal",
+   "claude_bot_usd": null
+  },
+  {
+   "day": "2026-12-09",
+   "mode": "event",
+   "size": 1.0,
+   "plan_on": false,
+   "reason": "FOMC decision day: hike 14:00 NY (~96% priced on Polymarket), Powell 14:30. QQQ +0.7%, NVDA +2%, SMH +2.2%, VIX ~20.9 (-4%). TREND-A off per FOMC rule; size kept 1.0, X 0.63.",
+   "signal": "LONG",
+   "note": "stop",
+   "base_usd": -750,
+   "agent_usd": 0,
+   "effect_usd": 750,
+   "day_mode": "event",
    "claude_bot_usd": null
   }
  ]
