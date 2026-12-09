@@ -1,20 +1,20 @@
 {
  "date": "2026-12-09",
- "updated_utc": "2026-12-09 16:55",
- "X": 0.63,
- "X_data": 0.84,
- "S": 0.47,
+ "updated_utc": "2026-12-09 19:54",
+ "X": 0.64,
+ "X_data": 0.86,
+ "S": 0.41,
  "news_mult": 0.75,
- "news_note": "Fed decision 14:00 NY, AVGO+ADBE after close, CPI Thu",
- "event_risk": 0.35,
+ "news_note": "Fed hiked + signals 2 more 2027; AVGO/ADBE tonight, CPI Thu",
+ "event_risk": 0.4,
  "event_dir": "down",
- "event_note": "Fed hike risk 14:00, AVGO/ADBE tonight, CPI Thu, NVDA 10-Q",
- "swing_mult": 0.65,
+ "event_note": "hawkish Fed hike, CPI Thu, AVGO tonight; AI-spend worry",
+ "swing_mult": 0.6,
  "swing_inverse": false,
  "components": {
   "vxn_lvl": 1.31,
   "semi_rel": 0.75,
-  "gap": -0.66
+  "gap": -0.83
  },
  "meaning": "size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction"
 }

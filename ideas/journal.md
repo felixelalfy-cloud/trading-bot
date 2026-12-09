@@ -605,3 +605,11 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - NQ: nq0952a buy-stop 26,875 filled ~10:00; low 26,760 just held stop 26,755 (delayed data, tight). Open ~-50 pts. nq1152a sell-stop 26,750 (reverse WITH the gap if long stops), stop 26,870, tgt 26,510 (2R), $250, valid 13:30 [trend].
 - NOTE: Claude paper bot still not running (status file last 12-04) -> ideas paper-tracked only.
 - Context: QQQ +0.77% from open but faded from 10:10 high; NQ 26,827 = VWAP 26,833; software weak (MSFT/ADBE/CRM), chips strong (MU +10%). 3rd morning bounce in a row fading to VWAP before the Fed.
+
+### 2026-12-09 14:52 NY
+- X 0.64 (news 0.75, data 0.86). event_risk 0.4 down: Fed HIKED 25bp, dots show 2 more hikes in 2027; stocks dipped modestly. AVGO+ADBE tonight, CPI Thu. -> no IBS dip-buy; swing_mult 0.6. No event mode. No Felix ideas.
+- No new stock trade: too late with delayed data. HOOD (bitcoin theme, COIN already failed) + MSFT duplicate -> shadow.csv.
+- Paper-tracked: COIN long stopped (low 105.0 < 105.7) ~-1R (-$300). MSFT short entry ~457, now 456.6, high 459.6 < stop -> ~0R.
+- NQ: nq0952a long stopped (low 26,518 < 26,755) ~-$250; nq1152a sell-stop 26,750 filled, low 26,518 (tgt 26,510 missed by 8 pts), now ~26,650 -> ~+0.8R open. No new idea (too late, Fed + AVGO).
+- Context: QQQ 649 (+0.4% from open, high 655.4 faded); NQ 26,650 under VWAP 26,773; VIX 22.
+- DAY SUMMARY: Claude paper bot still NOT running (status file last 12-04; only BF engine + eval signal runs) -> no live trades. Paper-tracked ideas: COIN -1R, MSFT ~0R. Alerts 3/4 right (MU +1.9%, RIVN -0.5%, MSFT -0.5% after down alerts; COIN -2.8% after long) -> running ~71/146. Yesterday's event_risk 0.35 down for today: roughly right (hawkish Fed, NQ -0.2% day, morning bounce faded). NQ CLAUDE eval: long -1R, reverse short ~+0.8R open -> day ~flat to small plus. Lesson: 4th faded morning bounce in a row; the 'reverse WITH the gap after a stop' rule worked.
