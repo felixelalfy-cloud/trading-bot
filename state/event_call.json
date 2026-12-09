@@ -1,1 +1,7 @@
-{"date": "2026-12-08", "side": "NONE", "why": "rebound after 2-day AI selloff and NVDA/Tesla news priced pre-open; no catalyst today, Fed decision is Wed", "wrong_if": "n/a", "made_ny": "10:08"}
+{
+ "date": "2026-12-09",
+ "side": "NONE",
+ "why": "Fed hike ~96% priced, chip bounce known pre-open; real catalyst is 14:00 decision, no edge on its outcome now",
+ "wrong_if": "n/a",
+ "made_ny": "10:08"
+}
