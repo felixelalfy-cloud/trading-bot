@@ -1,17 +1,16 @@
 {
- "date": "2026-12-08",
- "written_ny": "2026-12-08 10:08",
- "mode": "normal",
+ "date": "2026-12-09",
+ "written_ny": "2026-12-09 10:08",
+ "mode": "event",
  "size_mult": 1.0,
- "plan_ok": true,
+ "plan_ok": false,
  "flatten": false,
- "reason": "10:07 check: no Fed decision today (meeting day 1, hike Wed 14:00). NQ +0.8%, QQQ +0.5%, NVDA +0.2%, SMH +0.3%, VIX ~21.8 (-6%): rebound after 2-day AI selloff, all known pre-open. X 0.42.",
+ "reason": "FOMC decision day: hike 14:00 NY (~96% priced on Polymarket), Powell 14:30. QQQ +0.7%, NVDA +2%, SMH +2.2%, VIX ~20.9 (-4%). TREND-A off per FOMC rule; size kept 1.0, X 0.63.",
  "events": [
-  "no data release today",
-  "FOMC meeting day 1, decision Wed 9 Dec 14:00 NY (hike priced)",
-  "NVDA late 10-Q due by Wed (no set time)",
-  "AVGO+ADBE earnings Wed after close",
-  "CPI Thu 10 Dec 08:30 NY"
+  "FOMC decision 14:00 NY + Powell press conf 14:30 NY",
+  "AVGO+ADBE earnings after close",
+  "CPI Thu 10 Dec 08:30 NY",
+  "NVDA late 10-Q (no set time)"
  ],
  "meaning": "agent's event check: can only shrink size / switch TREND-A off / flatten; hard limits stay in claude_bot.py"
 }
