@@ -61,7 +61,7 @@ jobs:
         if: steps.win.outputs.go == 'true' && steps.chk.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NTFY_TOPIC: felix-tof-60466f77
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
           EVAL_TEST: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.mode != 'live' && 'true' || 'false' }}
         run: |

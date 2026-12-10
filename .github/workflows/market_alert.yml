@@ -23,7 +23,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -q yfinance pandas
       - env:
-          NTFY_TOPIC: felix-tof-60466f77
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python tools/market_alert.py
       - name: Save state
         run: |
