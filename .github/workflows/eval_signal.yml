@@ -41,7 +41,8 @@ jobs:
         id: win
         run: |
           t=$(TZ=America/New_York date +%H%M); go=true
-          if { [ "${{ github.event_name }}" = "workflow_run" ] || [ "${{ github.event_name }}" = "push" ]; } && { [ "$t" -lt 930 ] || [ "$t" -gt 1130 ]; }; then go=false; fi
+          # 10 Dec 2026: guard now also covers schedule (a cron fired at 00:12 NY and burned 140 Actions min waiting)
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ] && { [ "$t" -lt 930 ] || [ "$t" -gt 1130 ]; }; then go=false; fi
           echo "NY $t -> go=$go"; echo "go=$go" >> $GITHUB_OUTPUT
       - uses: actions/checkout@v4
         if: steps.win.outputs.go == 'true'

@@ -221,6 +221,9 @@ def live():
     except Exception:
         prev_close = None
     start = dt.datetime.combine(now.date(), dt.time(10, 0, 30), NY)
+    if (start - now).total_seconds() > 45 * 60:   # 10 Dec 2026: late/early cron fired at 00:12 NY and slept ~10h -> 2x140 Actions min wasted
+        print(f"too early ({now:%H:%M} NY), not waiting until 10:00 NY - exit", flush=True)
+        return
     if now < start:
         print(f"waiting {(start - now).seconds / 60:.1f} min for 10:00 NY", flush=True)
         time.sleep((start - now).total_seconds())
