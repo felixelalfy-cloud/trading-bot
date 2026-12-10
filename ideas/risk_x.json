@@ -1,20 +1,20 @@
 {
  "date": "2026-12-10",
- "updated_utc": "2026-12-10 14:54",
- "X": 0.78,
- "X_data": 1.04,
- "S": -0.12,
+ "updated_utc": "2026-12-10 16:55",
+ "X": 0.51,
+ "X_data": 0.68,
+ "S": 0.9,
  "news_mult": 0.75,
- "news_note": "hot Nov CPI after Fed hike; AVGO beat lifts chips, QQQ reversed up from gap",
- "event_risk": 0.25,
+ "news_note": "AI build-out worry (Nscale data center pause) + hot CPI, more hikes priced",
+ "event_risk": 0.45,
  "event_dir": "down",
- "event_note": "hike bets after CPI; AI-financing worry; no big event next 2 days",
- "swing_mult": 0.75,
+ "event_note": "AI capex selloff ongoing, QQQ -2% at lows; no IBS dip-buy",
+ "swing_mult": 0.55,
  "swing_inverse": false,
  "components": {
-  "vxn_lvl": 0.91,
-  "semi_rel": -0.39,
-  "gap": -0.87
+  "vxn_lvl": 1.77,
+  "semi_rel": -0.06,
+  "gap": 1.0
  },
  "meaning": "size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction"
 }

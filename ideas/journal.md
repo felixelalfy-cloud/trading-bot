@@ -621,3 +621,12 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - NQ: nq0952a buy-stop 27,040 over day high 27,029, stop 26,880, tgt 27,360 (2R), $300, valid 11:30 [orb]. Gap-down already filled, price over VWAP 26,829.
 - PROBLEM: GitHub Actions jobs not starting ("recent account payments have failed or spending limit") -> all workflows fail since today; Claude paper bot + swing bot also disabled_manually. Ideas paper-tracked only. news.json/mover_scan stale (12-05/12-04).
 - Context: QQQ +1.4% from open after -1.1% gap on hot CPI; NQ ~26,965 (data ~15 min delayed).
+
+### 2026-12-10 11:52 NY
+- X 0.51 (news 0.75, data 0.68; bot floor 0.75). event_risk 0.45 down: AI build-out worry (Nscale data-center pause after Microsoft cut) + hot CPI; QQQ -2% at day low. -> no IBS dip-buy, swing_mult 0.55. No event mode (<0.5). No Felix ideas.
+- AVGO long (paper): stop 331 hit (low 323.5) -> ~-1R (-$300). Beat-and-raise gap faded under VWAP.
+- CAT short market, stop 551.3 (over VWAP 544 + open area), tgt 522.8 (2R), $300, valid 14:00 [newsreact] Nscale pauses data center, AI build-out worry.
+- Skipped AMAT, MSTR, COIN, DKNG (max 2 newsreact/day; weaker news), NVDA [rs] (not 3% weaker) -> shadow.csv.
+- NQ: nq0952a buy-stop 27,040 never filled (high 27,030.75). nq1152a sell-stop 26,300 under day low, stop 26,480, tgt 25,940 (2R), $300, valid 13:30 [trend] with the gap + under VWAP.
+- PROBLEM still: GitHub Actions not running (billing) -> paper-tracked only.
+- Context: NQ 26,326 vs VWAP 26,637; QQQ 640.7 (-2.0%, -0.9% from open). 5th faded morning bounce in a row.

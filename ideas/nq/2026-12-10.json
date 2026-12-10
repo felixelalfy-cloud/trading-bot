@@ -11,6 +11,18 @@
       "risk_usd": 300,
       "valid_until": "11:30",
       "reason": "[orb] hot-CPI gap-down fully bought back, over VWAP; buy break of 27,030 high"
+    },
+    {
+      "id": "nq1152a",
+      "written_at": "2026-12-10T11:55:00-05:00",
+      "side": "sell",
+      "entry_type": "stop",
+      "entry_price": 26300,
+      "stop": 26480,
+      "target": 25940,
+      "risk_usd": 300,
+      "valid_until": "13:30",
+      "reason": "[trend] AI-capex selloff, NQ -1% from open, 310 pts under VWAP, with the gap; sell break of day low 26,312"
     }
   ]
 }

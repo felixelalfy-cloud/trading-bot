@@ -1,5 +1,5 @@
 {
-  "written_at": "2026-12-10T09:55:00-05:00",
+  "written_at": "2026-12-10T11:55:00-05:00",
   "ideas": [
     {
       "id": "avgo0952",
@@ -12,6 +12,18 @@
       "risk_usd": 300,
       "valid_until": "12:00",
       "reason": "[newsreact] Broadcom beat and raise, holds over VWAP"
+    },
+    {
+      "id": "cat1152",
+      "symbol": "CAT",
+      "side": "sell",
+      "entry_type": "market",
+      "entry_price": 0,
+      "stop": 551.3,
+      "target": 522.8,
+      "risk_usd": 300,
+      "valid_until": "14:00",
+      "reason": "[newsreact] Nscale pauses data center, AI build-out worry"
     }
   ],
   "cancel": []
