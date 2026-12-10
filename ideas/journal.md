@@ -613,3 +613,11 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - NQ: nq0952a long stopped (low 26,518 < 26,755) ~-$250; nq1152a sell-stop 26,750 filled, low 26,518 (tgt 26,510 missed by 8 pts), now ~26,650 -> ~+0.8R open. No new idea (too late, Fed + AVGO).
 - Context: QQQ 649 (+0.4% from open, high 655.4 faded); NQ 26,650 under VWAP 26,773; VIX 22.
 - DAY SUMMARY: Claude paper bot still NOT running (status file last 12-04; only BF engine + eval signal runs) -> no live trades. Paper-tracked ideas: COIN -1R, MSFT ~0R. Alerts 3/4 right (MU +1.9%, RIVN -0.5%, MSFT -0.5% after down alerts; COIN -2.8% after long) -> running ~71/146. Yesterday's event_risk 0.35 down for today: roughly right (hawkish Fed, NQ -0.2% day, morning bounce faded). NQ CLAUDE eval: long -1R, reverse short ~+0.8R open -> day ~flat to small plus. Lesson: 4th faded morning bounce in a row; the 'reverse WITH the gap after a stop' rule worked.
+
+### 2026-12-10 09:52 NY
+- X: news 0.75 (bot floor 0.75). event_risk 0.25 down (hot Nov CPI -> more-hike bets; AI financing worry; nothing big next 2 days). No event mode. No Felix ideas.
+- AVGO long market, stop 331 (under VWAP 334.4), tgt 372.5 (2R), $300, valid 12:00 [newsreact] Broadcom beat and raise, +9%.
+- Skipped CAT (no own news), SNOW (no fresh news), MU (sympathy, stretched) -> shadow.csv.
+- NQ: nq0952a buy-stop 27,040 over day high 27,029, stop 26,880, tgt 27,360 (2R), $300, valid 11:30 [orb]. Gap-down already filled, price over VWAP 26,829.
+- PROBLEM: GitHub Actions jobs not starting ("recent account payments have failed or spending limit") -> all workflows fail since today; Claude paper bot + swing bot also disabled_manually. Ideas paper-tracked only. news.json/mover_scan stale (12-05/12-04).
+- Context: QQQ +1.4% from open after -1.1% gap on hot CPI; NQ ~26,965 (data ~15 min delayed).

@@ -1,0 +1,16 @@
+{
+  "ideas": [
+    {
+      "id": "nq0952a",
+      "written_at": "2026-12-10T09:55:00-05:00",
+      "side": "buy",
+      "entry_type": "stop",
+      "entry_price": 27040,
+      "stop": 26880,
+      "target": 27360,
+      "risk_usd": 300,
+      "valid_until": "11:30",
+      "reason": "[orb] hot-CPI gap-down fully bought back, over VWAP; buy break of 27,030 high"
+    }
+  ]
+}

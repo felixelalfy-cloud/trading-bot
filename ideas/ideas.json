@@ -1,29 +1,17 @@
 {
-  "written_at": "2026-12-09T11:58:00-05:00",
+  "written_at": "2026-12-10T09:55:00-05:00",
   "ideas": [
     {
-      "id": "coin0952",
-      "symbol": "COIN",
+      "id": "avgo0952",
+      "symbol": "AVGO",
       "side": "buy",
       "entry_type": "market",
       "entry_price": 0,
-      "stop": 105.7,
-      "target": 117.5,
+      "stop": 331.0,
+      "target": 372.5,
       "risk_usd": 300,
-      "valid_until": "11:00",
-      "reason": "[newsreact] bitcoin back near $50k, holds over VWAP"
-    },
-    {
-      "id": "msft1152",
-      "symbol": "MSFT",
-      "side": "sell",
-      "entry_type": "market",
-      "entry_price": 0,
-      "stop": 465.8,
-      "target": 444.8,
-      "risk_usd": 300,
-      "valid_until": "13:30",
-      "reason": "[newsreact] EU names Azure DMA gatekeeper, at lows"
+      "valid_until": "12:00",
+      "reason": "[newsreact] Broadcom beat and raise, holds over VWAP"
     }
   ],
   "cancel": []

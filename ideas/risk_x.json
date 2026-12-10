@@ -1,20 +1,20 @@
 {
- "date": "2026-12-09",
- "updated_utc": "2026-12-09 19:54",
- "X": 0.64,
- "X_data": 0.86,
- "S": 0.41,
+ "date": "2026-12-10",
+ "updated_utc": "2026-12-10 14:54",
+ "X": 0.78,
+ "X_data": 1.04,
+ "S": -0.12,
  "news_mult": 0.75,
- "news_note": "Fed hiked + signals 2 more 2027; AVGO/ADBE tonight, CPI Thu",
- "event_risk": 0.4,
+ "news_note": "hot Nov CPI after Fed hike; AVGO beat lifts chips, QQQ reversed up from gap",
+ "event_risk": 0.25,
  "event_dir": "down",
- "event_note": "hawkish Fed hike, CPI Thu, AVGO tonight; AI-spend worry",
- "swing_mult": 0.6,
+ "event_note": "hike bets after CPI; AI-financing worry; no big event next 2 days",
+ "swing_mult": 0.75,
  "swing_inverse": false,
  "components": {
-  "vxn_lvl": 1.31,
-  "semi_rel": 0.75,
-  "gap": -0.83
+  "vxn_lvl": 0.91,
+  "semi_rel": -0.39,
+  "gap": -0.87
  },
  "meaning": "size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction"
 }
