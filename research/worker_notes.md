@@ -509,12 +509,25 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
   758 sim 6 MNQ: 32/16 (50d) vs 9/39 (last20) vs 17/31 (no edge). Coach: Fed day 3 MNQ; fixed size; 4 MNQ if breach risk too high.
 - Eval data unchanged since 4 Dec (5 trading days unlogged). Coach notes/journal/replay/check empty. Claude bot + swing off (no scorecard change).
 
-## 2a. Open paths (ranked, 9 Dec) - NEW SYSTEM
+10 Dec 2026 night (Thu 01:17) - HALF-DAY FIX (path D) + CPI-DAY CORRECTION (research/worker/orb_recent_7d.py; ~4 cells; total own+inherited ~853):
+- Systems 9 Dec: all runs green (bf_live via 09:55/11:56/14:55 NY pushes; evening jobs started by bf_live 21:02 UTC; Bot audit only the stale 07:39 UTC run).
+  MRD 15:50: QQQ IBS 0.50 RSI2 37 / SMH 0.52 40 / XLK 0.49 39, all <SMA200 -> no trade. Ledger 3 days, $0, no positions. Claude bot + swing still off.
+- Scorecard unchanged (51 trades +5.07R; Claude real last 20d -$1,131). SHADOW: 7-9 Dec ideas -9.2R (8-9 Dec 18/23 red, 6 stops) -> total +8.24R -> -1.00R.
+  Mostly "sector sympathy, no own news" newsreact. Bot off -> no decision; if revived, own-news only. Regime: 16 days, effect +$750 (one TREND-A veto), too early.
+- PATH D DONE: bf_live.close_shift(clock) + hm_close(): times >= 15:00 (MRD 15:50, last entry, flatten, 16:02 end) move earlier by (16:00 - Alpaca next_close).
+  Workflow: half-day window 11:40-12:55 NY + crons 17:35/17:42 UTC on 24 Dec; evening jobs from 13:00 on half days. tests/test_bf_early_close.py (14 cases, CI green);
+  real dry dispatch on Alpaca (market closed, shift 0) ran clean. Commit d12c63f. VERIFY 24 Dec: log line "EARLY CLOSE today ... MRD at 12:50".
+- ORB his rule: 9 Dec (Fed) short stopped -> 9 stops in a row since 20 Nov; last20 -0.23R, 50d +0.26R, P=18%. 758 sim with 7 days left (balance unknown, assumed $50,192):
+  6 MNQ 22/12 (50d) vs 7/25 (last20) vs 13/23 (no edge); 8 MNQ 35/20 vs 13/38.
+- CORRECTION: 9 Dec brief said "CPI: half size, ORB weaker on data days" - contradicts own tests (8:30 days nocap +0.07R 7/11; NFP no cut; news830). Brief + coach now: fixed size on CPI.
+- Eval data unchanged since 4 Dec (6 trading days). Coach notes/journal/replay/check empty. Overnight: Fed hiked to 4.00-4.25% (2 more 2027 dots), AVGO beat -> NQ ~26,980 (+1%).
+
+## 2a. Open paths (ranked, 10 Dec) - NEW SYSTEM
 A. Verify Tue 8 Dec: bf_live started by the 14:52 NY push (or cron), "MRD <sym>: IBS .. RSI2 .." lines at 15:50, ledger days/equity_close written,
    evening jobs started by bf_live. Wed: eval_signal started by the 09:52 push and sent the ORB push.
 B. Live IBS (IEX 5-min range + last trade) vs SIP daily IBS: compare the logged MRD values with yfinance daily bars each night; flag mismatched signals.
 C. DONE 9 Dec (status/positions). Next: ask Felix whether the HQ page should chart mrd daily P&L (daily.csv is still the old Claude bot).
-D. Half day Thu 24 Dec (close 13:00): MRD at 15:50 misses -> add a 12:50 slot for early closes before then.
+D. DONE 10 Dec (commit d12c63f): half-day shift. Verify on 24 Dec log (MRD at 12:50, evening jobs after 13:00).
 E. MRD 20-day live verdict (~6 Jan): vs same-rule backtest on the same days (execution gap) and vs basket B&H.
 F. DONE 9 Dec: train-only selection gives the same test Sharpe (1.43 vs 1.41); closed.
 G. DONE 9 Dec: eval_signal log-only since 1 Dec by design (LIVE_SETUPS empty); 8 Dec coach row corrected.
@@ -544,6 +557,7 @@ Claude bot: total -$428 (6 Nov -$85: ABNB gapfade_S -$78, ISRG weak_S ~-$7). Swi
 event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. 9 Nov 0.25 (CPI) -> CPI hot but NQ range normal (574 pts) -> OK. 10 Nov 0.35 (CoreWeave AMC, NVDA probe) -> NQ +~1% overnight -> too cautious (swing at x0.65). Running 2/3 (judge after 10+ days). X calls: 0.25 all day 6 Nov (no score yet; need rule for scoring X).
 
 ## 4. Usefulness log
+- 2026-12-10 (Thu): systems green; MRD day 2 no signal. ACTIONABLE: fixed 24 Dec half-day miss in the MRD system (+14 tests, dry run); corrected last night's wrong "half size on CPI" brief row (own 10-yr tests say no cut); 758 7-day odds into coach. Shadow ideas -9R in 3 days (bot off, no action). Changed approach: none needed.
 - 2026-12-09 (Wed): systems green; MRD day 1 ran clean (no signal), live IBS = daily bars. ACTIONABLE: HQ now shows the MRD system (commit 014924a); Path F closed (train-only params give same test Sharpe 1.43 vs 1.41 -> no change); ORB rule last20 now -0.23R (8 stops in a row) -> coach rows: Fed day 3 MNQ, fixed size, log balance. Found: eval_signal is log-only (no phone push) -> open path G.
 - 2026-12-08 (Tue): FOUND + FIXED: cron dead Mon 7 Dec + Claude bot disabled -> the new MRD system and his ORB phone signal would not have started today; push-triggered fallback + evening-job chain, verified with a real push and 2 dry runs. Fixed MRD P&L reporting (+test). ACTIONABLE: MRD recent check (60d -7.7% vs basket -17%) -> no change (loss cuts = de-leveraging, not asymmetric). Changed approach: audited the brand-new system before its first day.
 - 2026-12-07 (Mon): weekend, systems green. ACTIONABLE: his ORB rule on its own last 20 days = ~0R (0/7 last 10 days) -> 758 odds at 6 MNQ are ~19-37% pass / 14-26% breach, not 36/14; advice stays fixed size. Coach + Monday brief + events. No bot change (no new trades). Changed approach: none needed.
