@@ -1,20 +1,20 @@
 {
  "date": "2026-12-10",
- "updated_utc": "2026-12-10 16:55",
- "X": 0.51,
- "X_data": 0.68,
- "S": 0.9,
+ "updated_utc": "2026-12-10 19:54",
+ "X": 0.44,
+ "X_data": 0.59,
+ "S": 1.16,
  "news_mult": 0.75,
- "news_note": "AI build-out worry (Nscale data center pause) + hot CPI, more hikes priced",
+ "news_note": "AI build-out fear + more Fed hikes priced, Nasdaq ~-2.5%",
  "event_risk": 0.45,
  "event_dir": "down",
- "event_note": "AI capex selloff ongoing, QQQ -2% at lows; no IBS dip-buy",
+ "event_note": "AI-capex selloff + hike bets; follow-through risk Fri, no big scheduled event",
  "swing_mult": 0.55,
  "swing_inverse": false,
  "components": {
-  "vxn_lvl": 1.77,
-  "semi_rel": -0.06,
-  "gap": 1.0
+  "vxn_lvl": 1.95,
+  "semi_rel": -0.01,
+  "gap": 1.56
  },
  "meaning": "size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction"
 }

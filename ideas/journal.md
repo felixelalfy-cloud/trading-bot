@@ -630,3 +630,11 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - NQ: nq0952a buy-stop 27,040 never filled (high 27,030.75). nq1152a sell-stop 26,300 under day low, stop 26,480, tgt 25,940 (2R), $300, valid 13:30 [trend] with the gap + under VWAP.
 - PROBLEM still: GitHub Actions not running (billing) -> paper-tracked only.
 - Context: NQ 26,326 vs VWAP 26,637; QQQ 640.7 (-2.0%, -0.9% from open). 5th faded morning bounce in a row.
+
+### 2026-12-10 14:52 NY
+- X: news 0.75 (bot floor 0.75), swing_mult 0.55. event_risk 0.45 down for Fri: AI build-out fear + more-hike bets, Wall St ~-3%, close near lows. -> no IBS dip-buy. No event mode. No Felix ideas.
+- No new stock trade (late, delayed data, 2 newsreact used). MSTR/AMAT/COIN/DKNG -> shadow.csv.
+- Paper-tracked: CAT short ~541.7 -> 533.2 (+0.9R, ~+$260 open). AVGO -1R (-$300). Day ~-$40.
+- NQ: nq1152a sell-stop 26,300 filled; low 26,055 (tgt 25,940 missed), now ~26,117 -> ~+1.0R (+$300) open. No 14:52 idea.
+- Context: NQ 26,117 vs VWAP 26,481 (-1.8% from open, -2.9% vs Wed). Trend day down.
+- DAY SUMMARY: Claude paper bot still NOT running (GitHub Actions billing / spending-limit error since today; status file last 12-04) -> paper-tracked only. Ideas: AVGO -1R, CAT ~+0.9R open -> ~flat. Alerts 4/5 right (AVGO gap-and-go wrong) -> running ~75/151. Yesterday's event_risk 0.4 down: right (hot CPI + AI selloff, NQ -2.9%). NQ CLAUDE eval: long never filled, short ~+1R open -> day ~+$300 if held to close. Lesson: 'good news sold' (AVGO) was the tell for the whole day; trend-with-gap short worked again.

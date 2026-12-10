@@ -175,3 +175,7 @@ date,time_ny,symbol,side,entry,stop,target,tag,why_skipped
 2026-12-10,11:52,COIN,sell,100.9,104.2,94.5,newsreact,same bitcoin theme as MSTR; max 2/day
 2026-12-10,11:52,DKNG,sell,16.8,17.3,15.8,newsreact,"analyst report only, low price"
 2026-12-10,11:52,NVDA,sell,127.1,130.0,121.3,rs,not 3% weaker than QQQ (-2.3% rel); sector move
+2026-12-10,14:52,MSTR,sell,64.21,67.3,58.02,newsreact,too late + max 2 newsreact/day; quantum/bitcoin theme
+2026-12-10,14:52,AMAT,sell,303.66,312.51,285.97,newsreact,too late + max 2 newsreact/day
+2026-12-10,14:52,COIN,sell,100.11,103.33,93.67,newsreact,too late + max 2 newsreact/day
+2026-12-10,14:52,DKNG,sell,16.6,17.08,15.64,newsreact,no fresh real news (analyst report) + too late
