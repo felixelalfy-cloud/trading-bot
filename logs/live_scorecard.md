@@ -1,12 +1,12 @@
 # Live scorecard (paper, Claude bot)
 
-_Updated 2026-12-08 00:33 UTC by tools/live_scorecard.py. Trades re-scored on yfinance 5-min prices (entry next bar, exit stop/target/15:35, original 2R targets). Planned risk in $, not real fills._
+_Updated 2026-12-10 00:19 UTC by tools/live_scorecard.py. Trades re-scored on yfinance 5-min prices (entry next bar, exit stop/target/15:35, original 2R targets). Planned risk in $, not real fills._
 
 ## By setup tag
 
 | Tag | Trades | Total R | Avg R | Win % | $ (planned risk) | Last 20d R | Before R |
 |---|---|---|---|---|---|---|---|
-| TREND-A | 4 | +0.49 | +0.12 | 50% | -727 | +0.49 | +0.00 |
+| TREND-A | 4 | +0.49 | +0.12 | 50% | -727 | -1.50 | +1.99 |
 | event | 2 | -0.50 | -0.25 | 0% | -25 | -0.50 | +0.00 |
 | gapfade_L | 2 | +0.03 | +0.01 | 50% | +12 | +0.00 | +0.03 |
 | gapfade_S | 1 | -0.75 | -0.75 | 0% | -54 | +0.00 | -0.75 |
@@ -16,7 +16,7 @@ _Updated 2026-12-08 00:33 UTC by tools/live_scorecard.py. Trades re-scored on yf
 | weak_S | 13 | -0.40 | -0.03 | 46% | -493 | +0.71 | -1.11 |
 | **all** | 51 | +5.07 | +0.10 | 41% | -942 | | |
 
-Real Claude-bot P&L (state/claude_daily.json), last 20 trading days: **$-568**.
+Real Claude-bot P&L (state/claude_daily.json), last 20 trading days: **$-1,131**.
 
 ## Trade list
 

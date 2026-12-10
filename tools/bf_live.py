@@ -35,6 +35,23 @@ def hm(s):
     h, m = s.split(":"); return int(h) * 60 + int(m)
 
 
+def close_shift(clock):
+    """10 Dec 2026 (night worker): minutes the session closes early today (180 on a 13:00 half day such as 24 Dec), else 0.
+    Uses Alpaca clock.next_close while the market is open (same idea as claude_bot.session_times)."""
+    try:
+        if not getattr(clock, "is_open", False) or getattr(clock, "next_close", None) is None: return 0
+        c = clock.next_close
+        if getattr(c, "tzinfo", None) is not None: c = c.astimezone(NY)
+        return max(0, min(390, 16 * 60 - (c.hour * 60 + c.minute)))
+    except Exception:
+        return 0
+
+
+def hm_close(s, shift):
+    """Close-anchored times (15:00 or later: MRD 15:50, last entry, flatten, 16:02 end) move earlier by the early-close shift."""
+    t = hm(s); return t - shift if shift and t >= 15 * 60 else t
+
+
 class Engine:
     def __init__(self, cfg):
         from alpaca.trading.client import TradingClient
@@ -50,7 +67,11 @@ class Engine:
         self.bars = {}; self.last_fetch_slot = None
         self.prev_close = {}; self.daily_close = {}
         self.n_orders = 0
+        self.shift = 0             # early-close minutes (set in run() from the Alpaca clock)
         self.ledger = self.load_ledger()
+
+    def hm(self, s):
+        return hm_close(s, getattr(self, "shift", 0))
 
     # ------------------------------------------------------------ ledger (virtual account)
     def load_ledger(self):
@@ -279,7 +300,7 @@ class Engine:
         """DAILY mean reversion (the family that survived the brute force): at ~15:50 NY buy if IBS < ibs or
         (RSI2 < rsi and above SMA200). Exit at ~15:50 on a later day when IBS > exit_ibs or RSI2 > 70 or held > max_hold days.
         Slot size = equity / number of symbols * lev."""
-        at = hm(p.get("at", "15:50"))
+        at = self.hm(p.get("at", "15:50"))
         if not (at <= nowm <= at + 6): return
         m = self.mr_state(sym, g)
         if not m: return
@@ -296,7 +317,7 @@ class Engine:
         for sym, rec in list(self.ledger.get("open_daily", {}).items()):
             st = cfg_by.get(rec["sid"])
             if not st or st["kind"] != "mrd" or rec.get("since") == str(self.today) or rec.get("checked") == str(self.today): continue
-            at = hm(st["p"].get("at", "15:50"))
+            at = self.hm(st["p"].get("at", "15:50"))
             if not (at <= nowm <= at + 6): continue
             g = self.bars.get(sym); m = self.mr_state(sym, g) if g is not None else None
             if not m: continue
@@ -315,7 +336,7 @@ class Engine:
 
     def s_ibs(self, st, sym, g, nowm, p):
         """daily: buy near the close if today's IBS < thr; exit next day near the close."""
-        if not (hm(p.get("at", "15:50")) <= nowm <= hm(p.get("at", "15:50")) + 6): return
+        if not (self.hm(p.get("at", "15:50")) <= nowm <= self.hm(p.get("at", "15:50")) + 6): return
         hi, lo, c = g.high.max(), g.low.min(), g.close.iloc[-1]
         if hi <= lo: return
         ibs = (c - lo) / (hi - lo)
@@ -358,11 +379,11 @@ class Engine:
             if o.get("daily"):
                 if {x["id"]: x["kind"] for x in self.cfg["strategies"]}.get(o["sid"]) == "mrd": continue
                 since = self.ledger.get("open_daily", {}).get(sym, {}).get("since")
-                if since and since != str(self.today) and nowm >= hm("15:50"):
+                if since and since != str(self.today) and nowm >= self.hm("15:50"):
                     self.close(sym, "daily exit (next day close)"); self.ledger["open_daily"].pop(sym, None)
                 continue
-            if o.get("exit_tm") and nowm >= hm(o["exit_tm"]): self.close(sym, f"time exit {o['exit_tm']}")
-        if nowm >= hm(self.cfg.get("flatten", "15:52")) and not getattr(self, "flattened", False):
+            if o.get("exit_tm") and nowm >= self.hm(o["exit_tm"]): self.close(sym, f"time exit {o['exit_tm']}")
+        if nowm >= self.hm(self.cfg.get("flatten", "15:52")) and not getattr(self, "flattened", False):
             daily = set(self.ledger.get("open_daily", {}))
             for sym, o in list(self.open.items()):
                 if not o.get("daily"): self.close(sym, "end of day flatten")
@@ -395,6 +416,8 @@ class Engine:
 
     def run(self):
         clock = self.tc.get_clock()
+        self.shift = close_shift(clock)
+        if self.shift: log(f"EARLY CLOSE today: close-anchored times move {self.shift} min earlier (MRD at {self.hm('15:50') // 60}:{self.hm('15:50') % 60:02d})")
         log(f"=== bf_live {self.cfg['name']} | {len(self.cfg['strategies'])} strategies, {len(self.syms)} symbols | market open={clock.is_open} | equity used {self.equity():,.0f} ===")
         if self.cfg.get("liquidate_first") and os.environ.get("BF_FIRST", "false") == "true" and not DRY:
             self.tc.cancel_orders(); time.sleep(2)
@@ -408,7 +431,7 @@ class Engine:
             now = datetime.now(NY); nowm = now.hour * 60 + now.minute
             if (time.time() - T0) / 60 > MAX_MIN:
                 log("job time limit -> hand over"); self.commit("bf_live hand-over"); return "handover"
-            if nowm >= 16 * 60 + 2:
+            if nowm >= self.hm("16:02"):
                 log("session over"); break
             if nowm < 9 * 60 + 30:
                 time.sleep(20); continue
@@ -417,7 +440,7 @@ class Engine:
                 if self.fetch_bars():
                     self.last_fetch_slot = slot
                     self.mrd_exits(nowm)
-                    if nowm < hm(self.cfg.get("last_entry", "15:52")):
+                    if nowm < self.hm(self.cfg.get("last_entry", "15:52")):
                         for st in self.cfg["strategies"]: self.run_strategy(st, nowm)
             self.sync_closed(); self.time_exits(nowm)
             if time.time() - last_commit > 600: self.commit(f"bf_live {now:%H:%M}"); last_commit = time.time()

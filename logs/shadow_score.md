@@ -1,8 +1,8 @@
 # Shadow score (skipped ideas, paper)
 
-_Updated 2026-12-08 00:33 UTC by tools/live_scorecard.py. Positive R = skipping COST money; negative = skipping SAVED money._
+_Updated 2026-12-10 00:19 UTC by tools/live_scorecard.py. Positive R = skipping COST money; negative = skipping SAVED money._
 
-Ideas: 145, scored 130, total +8.00R -> skipping cost 8.00R.
+Ideas: 168, scored 153, total -1.00R -> skipping saved 1.00R.
 
 | Day | Time | Symbol | Side | Tag | R | Exit | Why skipped |
 |---|---|---|---|---|---|---|---|
@@ -151,3 +151,26 @@ Ideas: 145, scored 130, total +8.00R -> skipping cost 8.00R.
 | 2026-12-07 | 11:52 | ORCL | sell | newsreact | -0.00 | 15:35 | headlines are sector talk not own news; at VWAP |
 | 2026-12-07 | 14:52 | TSM | sell | newsreact | +0.12 | 15:35 | too late (14:52 + 15-min delay); Claude bot disabled (BF engine runs account) |
 | 2026-12-07 | 14:52 | SMCI | sell | newsreact | +0.02 | 15:35 | sector sympathy |
+| 2026-12-08 | 09:52 | SNOW | buy | newsreact | -0.52 | 15:35 | analyst defense only (weak own news); +8.6% already stretched |
+| 2026-12-08 | 09:52 | CRWD | buy | newsreact | -0.70 | 15:35 | sector sympathy - no own news |
+| 2026-12-08 | 09:52 | PANW | buy | newsreact | -0.42 | 15:35 | sector sympathy - no own news |
+| 2026-12-08 | 09:52 | PLTR | buy | newsreact | -0.32 | 15:35 | Ukraine funding round small news; 2-slot limit |
+| 2026-12-08 | 11:52 | SMCI | sell | newsreact | -0.52 | 15:35 | own news (NVDA testimony) but bounced 5% off low, sitting at VWAP: no clean side |
+| 2026-12-08 | 11:52 | CSCO | buy | newsreact | -0.99 | stop | headline in scan is SailPoint, not CSCO: news not verified; bot disabled |
+| 2026-12-08 | 11:52 | CRWD | buy | newsreact | -1.05 | stop | sector bounce/sympathy, no own news |
+| 2026-12-08 | 11:52 | MSTR | sell | rs | -1.05 | stop | crypto weak but no fresh own news; rs half size, bot disabled |
+| 2026-12-08 | 14:52 | MSFT | buy | newsreact | -0.04 | 15:35 | no own headline (tech rebound); 14:52 too late; bot disabled |
+| 2026-12-08 | 14:52 | IBM | buy | newsreact | +0.01 | 15:35 | no own headline; 14:52 too late; bot disabled |
+| 2026-12-08 | 14:52 | RBLX | buy | newsreact | -0.26 | 15:35 | headline is commentary, no real news; bot disabled |
+| 2026-12-08 | 14:52 | SNOW | buy | newsreact | -0.04 | 15:35 | analyst-only news, already faded from morning; bot disabled |
+| 2026-12-09 | 09:52 | MSTR | buy | newsreact | -0.53 | 15:35 | same bitcoin theme as COIN; one per theme |
+| 2026-12-09 | 09:52 | MU | buy | newsreact | -0.12 | 15:35 | +7% stretched far over VWAP; news is sector (Sandisk) not own |
+| 2026-12-09 | 09:52 | RIVN | sell | newsreact | -0.92 | stop | news is positive (Uber investment); sell-the-news read unclear |
+| 2026-12-09 | 09:52 | SMCI | buy | newsreact | -0.86 | 15:35 | no own news; at VWAP |
+| 2026-12-09 | 11:52 | MU | buy | newsreact | -1.03 | stop | +10.6% stretched; sector/buyback news; Fed 14:00 |
+| 2026-12-09 | 11:52 | MSTR | buy | newsreact | -0.33 | 15:35 | same bitcoin theme as COIN; COIN fading |
+| 2026-12-09 | 11:52 | ADBE | sell | newsreact | +0.62 | 15:35 | no own news; earnings tonight |
+| 2026-12-09 | 11:52 | SMCI | buy | newsreact | -1.03 | stop | at VWAP; DOJ case news weak quality |
+| 2026-12-09 | 11:52 | CRM | sell | rs | +0.83 | 15:35 | sympathy with MSFT/ADBE; no own news |
+| 2026-12-09 | 14:52 | HOOD | buy | newsreact | +0.19 | 15:35 | too late (14:52 + delayed data); same bitcoin theme as COIN which stopped out |
+| 2026-12-09 | 14:52 | MSFT | sell | newsreact | +0.12 | 15:35 | already have msft1152 short; too late for a new entry |

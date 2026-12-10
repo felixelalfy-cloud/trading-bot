@@ -9,6 +9,8 @@ on:
   schedule:
     - cron: "35 20 * * 1-5"   # 21:35 Berlin / 15:35 NY (winter): daily-MR system only needs the last 25 min (saves Actions minutes)
     - cron: "42 20 * * 1-5"   # backup start (concurrency queues it; the guard below stops it if it starts after 15:55 NY)
+    - cron: "35 17 24 12 *"   # 10 Dec 2026: half day 24 Dec (close 13:00 NY) -> MRD runs at 12:50 NY; start 12:35 NY
+    - cron: "42 17 24 12 *"   # backup start for the half day
   # 8 Dec 2026 (night worker): GitHub cron fired NOTHING on Mon 7 Dec (last scheduled run 5 Dec 04:21 UTC).
   # Fallback: Claude's 14:52 NY idea push (ideas/risk_x.json) starts this job ~14:56 NY; it waits for the 15:50 NY MRD window.
   # Pushes at 09:5x / 11:5x NY also start it, but the guard stops those in ~2 s.
@@ -29,8 +31,10 @@ jobs:
       - name: Time window (schedule/push runs only)
         id: win
         run: |
-          t=$(TZ=America/New_York date +%H%M); go=true
-          if [ "${{ github.event_name }}" != "workflow_dispatch" ] && { [ "$t" -lt 1440 ] || [ "$t" -gt 1555 ]; }; then go=false; fi
+          t=$(TZ=America/New_York date +%H%M); d=$(TZ=America/New_York date +%F); go=true; lo=1440; hi=1555
+          # half days (13:00 NY close): MRD at 12:50 -> window 11:40-12:55 (11:52 idea push or the 24 Dec crons start it)
+          case "$d" in 2026-12-24|2027-11-26) lo=1140; hi=1255;; esac
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ] && { [ "$t" -lt $lo ] || [ "$t" -gt $hi ]; }; then go=false; fi
           echo "NY $t -> go=$go"; echo "go=$go" >> $GITHUB_OUTPUT
       - uses: actions/checkout@v4
         if: steps.win.outputs.go == 'true'
@@ -66,8 +70,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          t=$(TZ=America/New_York date +%H%M)
-          if [ ! -f .bf_handover ] && [ "$t" -ge 1600 ]; then
+          t=$(TZ=America/New_York date +%H%M); d=$(TZ=America/New_York date +%F); end=1600
+          case "$d" in 2026-12-24|2027-11-26) end=1300;; esac
+          if [ ! -f .bf_handover ] && [ "$t" -ge $end ]; then
             for w in nq_log.yml hq_data.yml eval_forward.yml ledger.yml; do
               gh api -X POST repos/${{ github.repository }}/actions/workflows/$w/dispatches -f ref=main && echo "started $w" || echo "could not start $w"
             done
