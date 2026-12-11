@@ -647,3 +647,11 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - NQ: nq0952a buy-stop 26,170 over 30-min high, stop 26,040, tgt 26,430 (2R), $300 [orb] with the small gap-up.
 - NOTE: Actions run again (BF engine OK) but "Claude paper bot" + swing workflow are disabled_manually -> ideas paper-tracked only. news.json/mover_scan stale (12-09).
 - Context: QQQ +0.3% from open; NQ 26,029 vs VWAP 26,054, range 25,965-26,164.
+
+### 2026-12-11 11:52 NY
+- X 0.65 (news 0.75, data 0.87; bot floor 0.75), swing_mult 0.70. event_risk 0.30 down: bounce day (QQQ +1.5%, SMH +2.9%) but hike talk (Goolsbee) + gov funding deadline midnight. No IBS-block, no event mode. No Felix ideas.
+- No new stock idea: 2 [newsreact] already used (XOM, MSTR). SNOW (no fresh own news), SHOP (no real news, just tech bounce), CVX (same oil theme) -> shadow.csv.
+- Paper-tracked: XOM short ~152.7 (in profit, under VWAP 153.2), MSTR short ~61.3 (small profit, under VWAP 61.8).
+- NQ: nq0952a buy-stop 26,170 filled 10:10, stopped 26,040 at 10:15 (-1R, -$300), then NQ ran to 26,520. Rule (b): after stop-out only the other side -> no short into a trend-up day -> no NQ idea.
+- NOTE: Claude paper bot + swing workflow still disabled_manually -> paper-tracked only.
+- Context: NQ ~26,400 vs VWAP 26,183 (+1.4% from open); oil -5.6%, VIX 23.

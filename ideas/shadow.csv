@@ -184,3 +184,6 @@ date,time_ny,symbol,side,entry,stop,target,tag,why_skipped
 2026-12-11,09:52,OXY,sell,50.10,50.65,49.02,newsreact,oil theme already used with XOM; max 2 newsreact/day
 2026-12-11,09:52,DELL,buy,309.45,297.15,334.03,other,-6% but bounced over VWAP; no clear headline; against the move
 2026-12-11,09:52,SNOW,sell,270.27,278.81,253.18,rs,no fresh own news; only 3.6% weaker
+2026-12-11,11:52,SNOW,sell,263.62,272.78,245.3,newsreact,max 2 newsreact used; no fresh own news found
+2026-12-11,11:52,SHOP,buy,157.34,152.6,166.81,newsreact,headline is an opinion piece not news; max 2 newsreact used
+2026-12-11,11:52,CVX,sell,199.32,201.08,195.79,newsreact,same oil theme as XOM; at VWAP; max 2 used
