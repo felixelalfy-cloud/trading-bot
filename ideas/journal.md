@@ -638,3 +638,12 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - NQ: nq1152a sell-stop 26,300 filled; low 26,055 (tgt 25,940 missed), now ~26,117 -> ~+1.0R (+$300) open. No 14:52 idea.
 - Context: NQ 26,117 vs VWAP 26,481 (-1.8% from open, -2.9% vs Wed). Trend day down.
 - DAY SUMMARY: Claude paper bot still NOT running (GitHub Actions billing / spending-limit error since today; status file last 12-04) -> paper-tracked only. Ideas: AVGO -1R, CAT ~+0.9R open -> ~flat. Alerts 4/5 right (AVGO gap-and-go wrong) -> running ~75/151. Yesterday's event_risk 0.4 down: right (hot CPI + AI selloff, NQ -2.9%). NQ CLAUDE eval: long never filled, short ~+1R open -> day ~+$300 if held to close. Lesson: 'good news sold' (AVGO) was the tell for the whole day; trend-with-gap short worked again.
+
+### 2026-12-11 09:52 NY
+- X 0.70 (news 0.75), swing_mult 0.70. event_risk 0.30 down: after Thu crash (NQ -3.9%) small bounce; AI build-out fear + more-hike bets; gov funding deadline midnight. No IBS-block (<0.35), no event mode. No Felix ideas.
+- XOM short market, stop 154.6 (over VWAP 153.8), tgt 150.6 (2R), $200 (notional cap), valid 12:00 [newsreact] oil 4-month low on Iran de-escalation.
+- MSTR short market, stop 64.5, tgt 55.6 (2R), $300, valid 12:00 [newsreact] bitcoin -4% on Fed warning.
+- Skipped COP/CVX/OXY (same oil theme), DELL (bounced, no headline), SNOW (no news) -> shadow.csv.
+- NQ: nq0952a buy-stop 26,170 over 30-min high, stop 26,040, tgt 26,430 (2R), $300 [orb] with the small gap-up.
+- NOTE: Actions run again (BF engine OK) but "Claude paper bot" + swing workflow are disabled_manually -> ideas paper-tracked only. news.json/mover_scan stale (12-09).
+- Context: QQQ +0.3% from open; NQ 26,029 vs VWAP 26,054, range 25,965-26,164.

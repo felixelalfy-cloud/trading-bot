@@ -179,3 +179,8 @@ date,time_ny,symbol,side,entry,stop,target,tag,why_skipped
 2026-12-10,14:52,AMAT,sell,303.66,312.51,285.97,newsreact,too late + max 2 newsreact/day
 2026-12-10,14:52,COIN,sell,100.11,103.33,93.67,newsreact,too late + max 2 newsreact/day
 2026-12-10,14:52,DKNG,sell,16.6,17.08,15.64,newsreact,no fresh real news (analyst report) + too late
+2026-12-11,09:52,COP,sell,128.37,129.76,125.58,newsreact,oil theme already used with XOM (one name per theme)
+2026-12-11,09:52,CVX,sell,199.88,201.64,196.36,newsreact,oil theme already used with XOM
+2026-12-11,09:52,OXY,sell,50.10,50.65,49.02,newsreact,oil theme already used with XOM; max 2 newsreact/day
+2026-12-11,09:52,DELL,buy,309.45,297.15,334.03,other,-6% but bounced over VWAP; no clear headline; against the move
+2026-12-11,09:52,SNOW,sell,270.27,278.81,253.18,rs,no fresh own news; only 3.6% weaker
