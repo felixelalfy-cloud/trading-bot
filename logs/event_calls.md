@@ -10,3 +10,4 @@
 2026-12-08 10:08 NY | NONE | stop 186.25 tgt 465.75 | rebound after 2-day AI selloff, NVDA/Tesla news priced pre-open; no catalyst today (FOMC Wed 14:00, CPI Thu) | n/a
 2026-12-09 10:08 NY | NONE | stop 173.00 tgt 432.50 | Fed hike ~96% priced, chip bounce known pre-open; real catalyst is 14:00 decision, no edge on its outcome now | n/a
 2026-12-10 10:09 NY | NONE | stop 164.00 tgt 410.00 | hot CPI, AVGO beat, Adobe drop, Huang hearing priced pre-open; no unpriced catalyst left today | n/a
+2026-12-11 10:07 NY | NONE | stop 175.25 tgt 438.25 | Thu -3.9% crash, oil drop on Iran de-escalation, shutdown deadline (midnight) known pre-open; no unpriced catalyst in US hours | n/a
