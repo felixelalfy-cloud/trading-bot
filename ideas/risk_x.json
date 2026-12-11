@@ -1,20 +1,20 @@
 {
  "date": "2026-12-11",
- "updated_utc": "2026-12-11 16:54",
- "X": 0.65,
- "X_data": 0.87,
- "S": 0.38,
+ "updated_utc": "2026-12-11 19:53",
+ "X": 0.68,
+ "X_data": 0.91,
+ "S": 0.26,
  "news_mult": 0.75,
- "news_note": "rebound after Thu AI selloff; hike bets, gov funding deadline tonight",
+ "news_note": "bounce after AI selloff, fades pm; hike bets; gov funding deadline midnight",
  "event_risk": 0.3,
  "event_dir": "down",
- "event_note": "AI build-out fear + gov funding deadline midnight; bounce so far",
+ "event_note": "gov funding deadline + hike talk over weekend; AI build-out fear",
  "swing_mult": 0.7,
  "swing_inverse": false,
  "components": {
-  "vxn_lvl": 1.36,
-  "semi_rel": -0.65,
-  "gap": 0.43
+  "vxn_lvl": 1.33,
+  "semi_rel": -0.89,
+  "gap": 0.35
  },
  "meaning": "size multiplier: >1 calm, <1 stressed; predicts move SIZE, not direction"
 }

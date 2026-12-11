@@ -1,8 +1,30 @@
 {
-  "written_at": "2026-12-11T09:55:00-05:00",
+  "written_at": "2026-12-11T14:55:00-05:00",
   "ideas": [
-    {"id": "xom0952", "symbol": "XOM", "side": "sell", "entry_type": "market", "entry_price": 0, "stop": 154.6, "target": 150.6, "risk_usd": 200, "valid_until": "12:00", "reason": "[newsreact] oil 4-month low on Iran de-escalation"},
-    {"id": "mstr0952", "symbol": "MSTR", "side": "sell", "entry_type": "market", "entry_price": 0, "stop": 64.5, "target": 55.6, "risk_usd": 300, "valid_until": "12:00", "reason": "[newsreact] bitcoin -4% on Fed warning, under VWAP"}
+    {
+      "id": "xom0952",
+      "symbol": "XOM",
+      "side": "sell",
+      "entry_type": "market",
+      "entry_price": 0,
+      "stop": 154.6,
+      "target": 150.6,
+      "risk_usd": 200,
+      "valid_until": "12:00",
+      "reason": "[newsreact] oil 4-month low on Iran de-escalation"
+    },
+    {
+      "id": "mstr0952",
+      "symbol": "MSTR",
+      "side": "sell",
+      "entry_type": "market",
+      "entry_price": 0,
+      "stop": 64.5,
+      "target": 55.6,
+      "risk_usd": 300,
+      "valid_until": "12:00",
+      "reason": "[newsreact] bitcoin -4% on Fed warning, under VWAP"
+    }
   ],
   "cancel": []
 }

@@ -655,3 +655,11 @@ Every hourly decision (including "no trade") with the reasoning, so we can grade
 - NQ: nq0952a buy-stop 26,170 filled 10:10, stopped 26,040 at 10:15 (-1R, -$300), then NQ ran to 26,520. Rule (b): after stop-out only the other side -> no short into a trend-up day -> no NQ idea.
 - NOTE: Claude paper bot + swing workflow still disabled_manually -> paper-tracked only.
 - Context: NQ ~26,400 vs VWAP 26,183 (+1.4% from open); oil -5.6%, VIX 23.
+
+### 2026-12-11 14:52 NY
+- X: news 0.75 (bot floor 0.75). event_risk 0.30 down for Mon: bounce fading a bit pm, hike talk, gov funding deadline midnight, AI build-out fear. No IBS-block, no event mode. No Felix ideas.
+- No new stock trade: 2 [newsreact] used, too late. MU +7% (buyback talk, earnings next week) -> alert + shadow.csv.
+- No NQ idea: rule (b) after the 9:52 stop-out only shorts allowed, but NQ over VWAP -> none.
+- Paper-tracked: XOM short ~153.3 (~0R), MSTR short ~60.7 (+0.27R, ~+$80). NQ -$300.
+- Context: QQQ 641.6 (+1.45%), NQ 26,385 vs VWAP 26,264, VIX 23 (-11%), oil -3.5%.
+- DAY SUMMARY: Claude paper bot + swing workflow still disabled_manually -> no real paper fills, paper-tracked only. Ideas ~+0.3R (~+$80 if closed now). NQ CLAUDE eval: -1R (-$300) today. Alerts 1/4 right (MSTR; XOM/CVX flat, SHOP wrong) -> scored total 39/79; news-momentum 11/18 best type. Yesterday's event_risk 0.45 down: wrong (bounce day, QQQ +1.5%). Lesson: after a -3.9% crash day, the next day bounced; the 9:55 ORB long was right in direction but the stop was too tight under a choppy open.
