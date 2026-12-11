@@ -2,3 +2,7 @@
 14:55:47 === bf_live mrd+gldtom-11dec | 2 strategies, 4 symbols | market open=True | equity used 50,000 ===
 14:55:47 prev closes 4 via DataFeed.SIP
 14:55:47 adopted open {}
+15:50:05 MRD QQQ: IBS 0.66 RSI2 46 <SMA200 -> no
+15:50:05 MRD SMH: IBS 0.82 RSI2 56 <SMA200 -> no
+15:50:05 MRD XLK: IBS 0.71 RSI2 41 <SMA200 -> no
+15:50:05 TOM GLD: last trading day of month=False -> no
