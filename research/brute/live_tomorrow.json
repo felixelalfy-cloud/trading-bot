@@ -1,12 +1,12 @@
 {
- "name": "from-8dec-virtual-50k",
+ "name": "mrd+gldtom-11dec",
  "virtual_equity": 50000,
  "frac": 0.1,
  "max_open": 10,
  "liquidate_first": false,
  "last_entry": "15:57",
  "flatten": "15:58",
- "note": "Only the family that survived the 7 Dec brute force (903 variants): daily mean reversion on QQQ/SMH/XLK. 2016-2026 backtest 1x: CAGR 23.8%, Sharpe 1.39 (train 1.45 / test 1.07), max DD -19.3%, 73% winning months. Intraday families failed out of sample.",
+ "note": "Only the family that survived the 7 Dec brute force (903 variants): daily mean reversion on QQQ/SMH/XLK. 2016-2026 backtest 1x: CAGR 23.8%, Sharpe 1.39 (train 1.45 / test 1.07), max DD -19.3%, 73% winning months. Intraday families failed out of sample. | 11 Dec 2026: + GLD turn-of-month sleeve (33%): buy close of last trading day, sell close of 3rd trading day. MRD+GLD 2016-2026: CAGR 23.1->25.6%, Sharpe 1.35->1.47 (train 1.42->1.51, test 1.02->1.26), max DD -19.3->-16.8%, corr -0.01. Max gross 1.33x.",
  "strategies": [
   {
    "id": "mrd",
@@ -23,6 +23,19 @@
     "QQQ",
     "SMH",
     "XLK"
+   ]
+  },
+  {
+   "id": "tom",
+   "kind": "tom",
+   "p": {
+    "w": 0.33,
+    "pre": 1,
+    "post": 3,
+    "at": "15:50"
+   },
+   "symbols": [
+    "GLD"
    ]
   }
  ]

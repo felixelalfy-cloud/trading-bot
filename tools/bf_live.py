@@ -81,8 +81,14 @@ class Engine:
     def equity(self):
         """Virtual account: start 50,000 + (real paper equity now - real equity when the virtual account started).
         Works because nothing else trades this paper account (other bots disabled 7 Dec)."""
-        eq = float(self.tc.get_account().equity)
+        acct = self.tc.get_account(); eq = float(acct.equity)
         if self.cfg.get("virtual_equity"):
+            # 11 Dec 2026: new Alpaca paper account (new keys) -> start the virtual account fresh automatically
+            aid = str(getattr(acct, "account_number", "") or getattr(acct, "id", ""))
+            if aid and self.ledger.get("account") and self.ledger["account"] != aid:
+                log(f"NEW paper account {aid} (was {self.ledger['account']}) -> fresh ledger")
+                self.ledger = {"start_equity": float(self.cfg["virtual_equity"]), "realized": 0.0, "days": {}, "open_daily": {}}
+            if aid: self.ledger["account"] = aid
             if not self.ledger.get("baseline_equity"):
                 self.ledger["baseline_equity"] = eq; self.ledger["start_equity"] = float(self.cfg["virtual_equity"])
                 self.ledger["start_date"] = str(self.today); log(f"virtual account starts: 50,000 = real {eq:,.2f}")
@@ -334,6 +340,49 @@ class Engine:
                 log(f"MRD hold {sym}: IBS {m['ibs']:.2f} RSI2 {m['rsi']:.0f} day {rec['days']}")
                 self.done.add((rec["sid"], sym))
 
+    # ------------------------------------------------------------ 11 Dec 2026: turn-of-month (GLD)
+    def trading_days(self):
+        """Alpaca trading calendar around today (cached): list of dates."""
+        if getattr(self, "_tdays", None) is None:
+            from alpaca.trading.requests import GetCalendarRequest
+            cal = self.tc.get_calendar(GetCalendarRequest(start=self.today - timedelta(days=10), end=self.today + timedelta(days=45)))
+            self._tdays = sorted(c.date for c in cal)
+        return self._tdays
+
+    def tom_dates(self, today, tdays, pre=1, post=3):
+        """(entry_today?, exit_date): enter at the close of the pre-th last trading day of the month,
+        exit at the close of the post-th trading day of the next month (same as research/brute/bf.py 'tom')."""
+        month_days = [d for d in tdays if (d.year, d.month) == (today.year, today.month)]
+        nxt = [d for d in tdays if (d.year, d.month) > (today.year, today.month)]
+        if len(month_days) < pre or len(nxt) < post: return False, None
+        return today == month_days[-pre], nxt[post - 1]
+
+    def s_tom(self, st, sym, g, nowm, p):
+        """Buy GLD at ~15:50 NY on the last trading day of the month, sell at ~15:50 on the 3rd trading day of the next month.
+        Backtest 2016-2026 next to MRD (w=0.33): Sharpe 1.35 -> 1.47, max DD -19.3% -> -16.8%, train AND test better, corr ~0."""
+        at = self.hm(p.get("at", "15:50"))
+        if not (at <= nowm <= at + 6): return
+        try: go, ex = self.tom_dates(self.today, self.trading_days(), int(p.get("pre", 1)), int(p.get("post", 3)))
+        except Exception as e: log("TOM calendar failed", e); return
+        log(f"TOM {sym}: last trading day of month={go} -> {'BUY, exit ' + str(ex) if go else 'no'}")
+        if not go: self.done.add((st["id"], sym)); return
+        st2 = dict(st); st2["frac"] = float(p.get("w", 0.33))
+        self.enter(st2, sym, 1, exit_tm=None, daily=True, why="turn of month")
+        if sym in self.open: self.ledger.setdefault("open_daily", {})[sym] = {"sid": st["id"], "since": str(self.today), "exit": str(ex)}
+        self.done.add((st["id"], sym))
+
+    def tom_exits(self, nowm):
+        cfg_by = {s["id"]: s for s in self.cfg["strategies"]}
+        for sym, rec in list(self.ledger.get("open_daily", {}).items()):
+            st = cfg_by.get(rec["sid"])
+            if not st or st["kind"] != "tom" or rec.get("since") == str(self.today): continue
+            at = self.hm(st.get("p", {}).get("at", "15:50"))
+            if not (at <= nowm <= at + 6): continue
+            if rec.get("exit") and str(self.today) >= rec["exit"]:
+                if sym not in self.open: self.open[sym] = dict(sid=rec["sid"], side=1, qty=0, exit_tm=None, daily=True)
+                self.close(sym, f"TOM exit (day 3 of month)"); self.ledger["open_daily"].pop(sym, None)
+            self.done.add((rec["sid"], sym))
+
     def s_ibs(self, st, sym, g, nowm, p):
         """daily: buy near the close if today's IBS < thr; exit next day near the close."""
         if not (self.hm(p.get("at", "15:50")) <= nowm <= self.hm(p.get("at", "15:50")) + 6): return
@@ -369,7 +418,7 @@ class Engine:
         for pos in self.tc.get_all_positions():
             s = pos.symbol; sid = sid_of.get(s) or self.ledger.get("open_daily", {}).get(s, {}).get("sid")
             if not sid: continue
-            st = cfg_by.get(sid, {}); daily = st.get("kind") in ("ibs", "mrd")
+            st = cfg_by.get(sid, {}); daily = st.get("kind") in ("ibs", "mrd", "tom")
             self.open[s] = dict(sid=sid, side=1 if float(pos.qty) > 0 else -1, qty=abs(int(float(pos.qty))),
                                 exit_tm=None if daily else st.get("p", {}).get("exit", "15:50"), daily=daily)
         log("adopted open", self.open)
@@ -377,7 +426,7 @@ class Engine:
     def time_exits(self, nowm):
         for sym, o in list(self.open.items()):
             if o.get("daily"):
-                if {x["id"]: x["kind"] for x in self.cfg["strategies"]}.get(o["sid"]) == "mrd": continue
+                if {x["id"]: x["kind"] for x in self.cfg["strategies"]}.get(o["sid"]) in ("mrd", "tom"): continue
                 since = self.ledger.get("open_daily", {}).get(sym, {}).get("since")
                 if since and since != str(self.today) and nowm >= self.hm("15:50"):
                     self.close(sym, "daily exit (next day close)"); self.ledger["open_daily"].pop(sym, None)
@@ -439,7 +488,7 @@ class Engine:
             if slot != self.last_fetch_slot and now.second >= 4:
                 if self.fetch_bars():
                     self.last_fetch_slot = slot
-                    self.mrd_exits(nowm)
+                    self.mrd_exits(nowm); self.tom_exits(nowm)
                     if nowm < self.hm(self.cfg.get("last_entry", "15:52")):
                         for st in self.cfg["strategies"]: self.run_strategy(st, nowm)
             self.sync_closed(); self.time_exits(nowm)

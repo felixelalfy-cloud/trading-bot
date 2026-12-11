@@ -22,6 +22,8 @@ jobs:
       - run: python tests/test_with_move.py
       - run: python tests/test_plan_bars.py
       - run: python tests/test_kill_stale.py
+      - run: python tests/test_new_account.py
+      - run: python tests/test_tom.py
       - run: python tests/test_swing_audit.py
       - run: python tests/test_mover.py
       - run: python tests/test_early_close.py
