@@ -1,8 +1,8 @@
 # Shadow score (skipped ideas, paper)
 
-_Updated 2026-12-10 00:19 UTC by tools/live_scorecard.py. Positive R = skipping COST money; negative = skipping SAVED money._
+_Updated 2026-12-11 00:20 UTC by tools/live_scorecard.py. Positive R = skipping COST money; negative = skipping SAVED money._
 
-Ideas: 168, scored 153, total -1.00R -> skipping saved 1.00R.
+Ideas: 180, scored 165, total -0.30R -> skipping saved 0.30R.
 
 | Day | Time | Symbol | Side | Tag | R | Exit | Why skipped |
 |---|---|---|---|---|---|---|---|
@@ -174,3 +174,15 @@ Ideas: 168, scored 153, total -1.00R -> skipping saved 1.00R.
 | 2026-12-09 | 11:52 | CRM | sell | rs | +0.83 | 15:35 | sympathy with MSFT/ADBE; no own news |
 | 2026-12-09 | 14:52 | HOOD | buy | newsreact | +0.19 | 15:35 | too late (14:52 + delayed data); same bitcoin theme as COIN which stopped out |
 | 2026-12-09 | 14:52 | MSFT | sell | newsreact | +0.12 | 15:35 | already have msft1152 short; too late for a new entry |
+| 2026-12-10 | 09:52 | CAT | sell | newsreact | +1.63 | 15:35 | no own news (headlines unrelated) |
+| 2026-12-10 | 09:52 | SNOW | buy | newsreact | -0.98 | stop | no fresh own news (old quarter article) |
+| 2026-12-10 | 09:52 | MU | buy | newsreact | -0.91 | stop | sector sympathy with AVGO; stretched |
+| 2026-12-10 | 11:52 | AMAT | sell | newsreact | +0.52 | 15:35 | max 2 newsreact/day; chip-equipment, no fresh own news |
+| 2026-12-10 | 11:52 | MSTR | sell | newsreact | +0.24 | 15:35 | bitcoin quantum story, crypto failed yesterday; max 2/day |
+| 2026-12-10 | 11:52 | COIN | sell | newsreact | +0.12 | 15:35 | same bitcoin theme as MSTR; max 2/day |
+| 2026-12-10 | 11:52 | DKNG | sell | newsreact | +0.31 | 15:35 | analyst report only, low price |
+| 2026-12-10 | 11:52 | NVDA | sell | rs | +0.17 | 15:35 | not 3% weaker than QQQ (-2.3% rel); sector move |
+| 2026-12-10 | 14:52 | MSTR | sell | newsreact | -0.17 | 15:35 | too late + max 2 newsreact/day; quantum/bitcoin theme |
+| 2026-12-10 | 14:52 | AMAT | sell | newsreact | +0.08 | 15:35 | too late + max 2 newsreact/day |
+| 2026-12-10 | 14:52 | COIN | sell | newsreact | -0.22 | 15:35 | too late + max 2 newsreact/day |
+| 2026-12-10 | 14:52 | DKNG | sell | newsreact | -0.10 | 15:35 | no fresh real news (analyst report) + too late |
