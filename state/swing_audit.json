@@ -1,14 +1,14 @@
 {
  "live": -3765,
- "rules": 236,
- "gap": -4001,
+ "rules": 407,
+ "gap": -4172,
  "last_day": {
-  "day": "2026-12-07",
-  "live": -753,
-  "rules": 1,
-  "gap": -754
+  "day": "2026-12-10",
+  "live": 0,
+  "rules": 7,
+  "gap": -7
  },
- "last_day_flag": true,
+ "last_day_flag": false,
  "flagged_days": [
   "2026-11-04",
   "2026-11-20",
