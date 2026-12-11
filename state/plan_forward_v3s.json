@@ -21,7 +21,8 @@
   "2026-12-07",
   "2026-12-08",
   "2026-12-09",
-  "2026-12-10"
+  "2026-12-10",
+  "2026-12-11"
  ],
  "attempts": [
   {
@@ -73,12 +74,14 @@
  "cur": {
   "no": 2,
   "start": "2026-12-10",
-  "days": 1,
+  "days": 2,
   "bal": 51487.774999999994,
   "hic": 51487.774999999994,
   "floor": 48000,
   "trades": [
-   "2026-12-10 TREND11 SHORT 2 MNQ 11:00-15:55 NY $+1,488"
+   "2026-12-10 TREND11 SHORT 2 MNQ 11:00-15:55 NY $+1,488",
+   "2026-12-11 TREND-A skipped (chop filter: >2 VWAP crosses)",
+   "2026-12-11 TREND11 skipped (chop filter: >4 VWAP crosses)"
   ]
  }
 }

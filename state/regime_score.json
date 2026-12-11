@@ -1,12 +1,12 @@
 {
- "updated_utc": "2026-12-11 11:24",
+ "updated_utc": "2026-12-11 21:02",
  "first": "2026-11-16",
- "days": 17,
- "days_with_call": 17,
- "days_agent_changed_result": 0,
- "baseline_usd": -308,
+ "days": 18,
+ "days_with_call": 18,
+ "days_agent_changed_result": 1,
+ "baseline_usd": -1058,
  "agent_usd": -308,
- "agent_effect_usd": 0,
+ "agent_effect_usd": 750,
  "verdict": "too early (<20 days)",
  "claude_bot_by_mode": {
   "normal": {
@@ -22,7 +22,7 @@
  },
  "trend_a_last_60d": {
   "trades": 23,
-  "total_R": -0.76
+  "total_R": -0.84
  },
  "rows": [
   {
@@ -241,11 +241,11 @@
    "size": 1.0,
    "plan_on": false,
    "reason": "FOMC decision day: hike 14:00 NY (~96% priced on Polymarket), Powell 14:30. QQQ +0.7%, NVDA +2%, SMH +2.2%, VIX ~20.9 (-4%). TREND-A off per FOMC rule; size kept 1.0, X 0.63.",
-   "signal": "none",
-   "note": "move +0.86% too small / wrong side of VWAP",
-   "base_usd": 0,
+   "signal": "LONG",
+   "note": "stop",
+   "base_usd": -750,
    "agent_usd": 0,
-   "effect_usd": 0,
+   "effect_usd": 750,
    "day_mode": "event",
    "claude_bot_usd": null
   },
@@ -257,6 +257,20 @@
    "reason": "10:07 check: no Fed decision or intraday decision. CPI 3.7% out 08:30 (data day = best for rule). QQQ -0.7%, NVDA -2.8%, SMH -1.5%, AVGO +5.9%, VIX ~20.3. Huang hearing = headlines. X 0.78.",
    "signal": "none",
    "note": "move -0.33% too small / wrong side of VWAP",
+   "base_usd": 0,
+   "agent_usd": 0,
+   "effect_usd": 0,
+   "day_mode": "normal",
+   "claude_bot_usd": null
+  },
+  {
+   "day": "2026-12-11",
+   "mode": "normal",
+   "size": 1.0,
+   "plan_on": true,
+   "reason": "10:07 check: no Fed decision or intraday decision. After Thu NQ -3.9%, NQ +0.3%, QQQ +0.3%, NVDA -0.7%, SMH +1%, VIX ~25.5 (-3%), oil down on Iran de-escalation. Shutdown deadline midnight. X 0.70.",
+   "signal": "none",
+   "note": "5 VWAP crosses",
    "base_usd": 0,
    "agent_usd": 0,
    "effect_usd": 0,

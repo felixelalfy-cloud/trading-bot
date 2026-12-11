@@ -1,18 +1,18 @@
 # Agent regime scorecard (paper)
 
-_Updated 2026-12-11 11:24 UTC. Counting from 2026-11-16._
+_Updated 2026-12-11 21:02 UTC. Counting from 2026-11-16._
 
 Does the agent's event check beat the fixed rule alone?
 
 | | Result |
 |---|---|
-| Days scored | 17 (17 with an agent call) |
-| Fixed TREND-A rule alone | -$308 |
+| Days scored | 18 (18 with an agent call) |
+| Fixed TREND-A rule alone | -$1,058 |
 | Same rule with the agent's size / veto | -$308 |
-| **Agent effect** | **+$0** |
+| **Agent effect** | **+$750** |
 | Verdict | too early (<20 days) |
 
-Context: TREND-A on QQQ, last 60 days: 23 trades, -0.76R in total.
+Context: TREND-A on QQQ, last 60 days: 23 trades, -0.84R in total.
 
 ## Claude bot real paper P&L by regime mode
 | Mode | Days | Total | Per day |
@@ -23,8 +23,9 @@ Context: TREND-A on QQQ, last 60 days: 23 trades, -0.76R in total.
 ## Day by day
 | Day | Regime | Size | TREND-A | Signal | Rule alone | With agent | Effect | Why |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-11 | normal | x1.00 | on | none (5 VWAP crosses) | +$0 | +$0 | +$0 | 10:07 check: no Fed decision or intraday decision. After Thu NQ -3.9%, NQ +0.3%, |
 | 2026-12-10 | normal | x1.00 | on | none (move -0.33% too small / wrong side of VWAP) | +$0 | +$0 | +$0 | 10:07 check: no Fed decision or intraday decision. CPI 3.7% out 08:30 (data day  |
-| 2026-12-09 | event | x1.00 | OFF | none (move +0.86% too small / wrong side of VWAP) | +$0 | +$0 | +$0 | FOMC decision day: hike 14:00 NY (~96% priced on Polymarket), Powell 14:30. QQQ  |
+| 2026-12-09 | event | x1.00 | OFF | LONG (stop) | -$750 | +$0 | +$750 | FOMC decision day: hike 14:00 NY (~96% priced on Polymarket), Powell 14:30. QQQ  |
 | 2026-12-08 | normal | x1.00 | on | none (move +0.08% too small / wrong side of VWAP) | +$0 | +$0 | +$0 | 10:07 check: no Fed decision today (meeting day 1, hike Wed 14:00). NQ +0.8%, QQ |
 | 2026-12-07 | normal | x1.00 | on | none (move -0.04% too small / wrong side of VWAP) | +$0 | +$0 | +$0 | 10:07 check: no Fed decision or intraday decision today. QQQ -1.1%, NVDA -6.1%,  |
 | 2026-12-04 | normal | x1.00 | on | SHORT (stop) | -$750 | -$750 | +$0 | 10:07 check: no Fed decision or intraday decision. QQQ -2.7%, NVDA -8%, SMH -6.5 |
