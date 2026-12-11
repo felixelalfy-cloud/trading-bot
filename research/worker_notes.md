@@ -522,7 +522,27 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
 - CORRECTION: 9 Dec brief said "CPI: half size, ORB weaker on data days" - contradicts own tests (8:30 days nocap +0.07R 7/11; NFP no cut; news830). Brief + coach now: fixed size on CPI.
 - Eval data unchanged since 4 Dec (6 trading days). Coach notes/journal/replay/check empty. Overnight: Fed hiked to 4.00-4.25% (2 more 2027 dots), AVGO beat -> NQ ~26,980 (+1%).
 
-## 2a. Open paths (ranked, 10 Dec) - NEW SYSTEM
+11 Dec 2026 night (Fri 01:17) - GITHUB ACTIONS DOWN (BILLING) + ORB STOP CAP BY REGIME (research/worker/orb_cap_regime.py; 12 cells; total own+inherited ~865):
+- SYSTEMS BROKEN: every GitHub job since 10 Dec 05:12 UTC failed in 3 s with 0 steps; annotation: "job was not started because recent account payments
+  have failed or your spending limit needs to be increased". Repo still private (a 10 Dec chat moved the ntfy topic to a secret "repo going public").
+  Minutes 7-10 Dec: bf_live ~549 (7 Dec dispatch 341; push-started runs ~67/day), eval_signal ~342 (~100/day WAITING for a log-only result, + one 140-min
+  late cron). Private free tier = 2,000 min/month. No code change (cannot verify any workflow change with a real run while Actions is down). Felix decides:
+  public repo (no keys found by a tree grep) or spending limit. If it stays private: cut eval_signal waiting (LIVE_SETUPS empty -> replay once at 11:35 NY).
+- MISSED: MRD buy signal Thu 10 Dec 15:50 NY: QQQ IBS 0.06 / SMH 0.12 / XLK 0.05 (yfinance 5m to 15:45) -> should have bought all 3 at ~635.1/418.1/155.2
+  (closes 632.4/413.5/154.3). Ledger stuck at 2 days. Score the missed trade on Fri close next run (shadow only).
+- Market 10 Dec: NQ -3.9% (25,824, at the low), QQQ -3.2%, SMH -5.1%, VIX 26.2, BTC -7%: sticky core CPI + hawkish Fed + datacenter build-out halted.
+- ORB his rule: 10 Dec with-gap short? stopped -> 10 stops in a row since 20 Nov; last20 n15 -0.50R (P=7%), 50d +0.26R. 758 est. ~$48,940 if 6/3/6 MNQ
+  on 8/9/10 Dec (unlogged since 4 Dec) -> room ~$940, need ~$4,060, 6 days: 6 MNQ pass ~5% (50d) / 0.3% (last20); 10 MNQ one shot 14% / 2%.
+- STOP CAP BY REGIME (vol-scaled cap k x ATR10, 3R, cost 1.2): 10-yr all k .0615 -0.26R | .09 -0.17 | .123 -0.11 | .18 -0.04 (all negative, 1-5/11 yrs).
+  ATR% top quintile (>=2.0%, now 1.9%) n460: +0.01 | -0.04 | -0.08 | -0.06; top decile -0.03 | -0.03 | -0.11 | -0.10. Recent 32 trades (15 Oct-10 Dec):
+  +0.34 | +0.19 | +0.48 | +0.49; last 15: -0.50 | -0.30 | +0.05 | +0.28 (wide caps won 17 Nov + 10 Dec as +3R). => recent wide-stop edge = 2-3 days;
+  matching long-run regime says ~0 for all widths. KEEP 40 pts. Stop-width family CLOSED (fixed and vol-scaled).
+- Scorecard: no Claude/swing trades (both off). Shadow 165 scored -0.30R (10 Dec +1.0R: shorts green on the -3.9% day). Coach stores empty (no eval log since 4 Dec).
+
+## 2a. Open paths (ranked, 11 Dec) - NEW SYSTEM
+0. GitHub Actions DOWN since 10 Dec 05:12 UTC (billing). Each night: check a run started; if still down, say so. When back: verify bf_live + evening jobs,
+   re-dispatch hq_data/ledger; consider cutting eval_signal wait (~100 min/day for a log-only result) if repo stays private.
+0a. Score the MISSED 10 Dec MRD buy (QQQ/SMH/XLK at 15:50 Thu -> exit Fri 15:50 unless signal repeats) as a shadow day.
 A. Verify Tue 8 Dec: bf_live started by the 14:52 NY push (or cron), "MRD <sym>: IBS .. RSI2 .." lines at 15:50, ledger days/equity_close written,
    evening jobs started by bf_live. Wed: eval_signal started by the 09:52 push and sent the ORB push.
 B. Live IBS (IEX 5-min range + last trade) vs SIP daily IBS: compare the logged MRD values with yfinance daily bars each night; flag mismatched signals.
@@ -557,6 +577,7 @@ Claude bot: total -$428 (6 Nov -$85: ABNB gapfade_S -$78, ISRG weak_S ~-$7). Swi
 event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. 9 Nov 0.25 (CPI) -> CPI hot but NQ range normal (574 pts) -> OK. 10 Nov 0.35 (CoreWeave AMC, NVDA probe) -> NQ +~1% overnight -> too cautious (swing at x0.65). Running 2/3 (judge after 10+ days). X calls: 0.25 all day 6 Nov (no score yet; need rule for scoring X).
 
 ## 4. Usefulness log
+- 2026-12-11 (Fri): FOUND: all GitHub jobs stopped 10 Dec 05:12 UTC (billing/spending limit) -> MRD missed its first buy (IBS 0.05-0.12 Thu), no HQ data/logs; cannot fix (his account) -> told him + minute math (eval_signal ~100 min/day log-only). ACTIONABLE (stop a dead path): ORB stop width vol-scaled 10 yrs in a high-vol regime = ~0R for all widths -> keep 40 pts, family closed. 758 est. room ~$940 -> coach. Changed approach: none needed.
 - 2026-12-10 (Thu): systems green; MRD day 2 no signal. ACTIONABLE: fixed 24 Dec half-day miss in the MRD system (+14 tests, dry run); corrected last night's wrong "half size on CPI" brief row (own 10-yr tests say no cut); 758 7-day odds into coach. Shadow ideas -9R in 3 days (bot off, no action). Changed approach: none needed.
 - 2026-12-09 (Wed): systems green; MRD day 1 ran clean (no signal), live IBS = daily bars. ACTIONABLE: HQ now shows the MRD system (commit 014924a); Path F closed (train-only params give same test Sharpe 1.43 vs 1.41 -> no change); ORB rule last20 now -0.23R (8 stops in a row) -> coach rows: Fed day 3 MNQ, fixed size, log balance. Found: eval_signal is log-only (no phone push) -> open path G.
 - 2026-12-08 (Tue): FOUND + FIXED: cron dead Mon 7 Dec + Claude bot disabled -> the new MRD system and his ORB phone signal would not have started today; push-triggered fallback + evening-job chain, verified with a real push and 2 dry runs. Fixed MRD P&L reporting (+test). ACTIONABLE: MRD recent check (60d -7.7% vs basket -17%) -> no change (loss cuts = de-leveraging, not asymmetric). Changed approach: audited the brand-new system before its first day.
