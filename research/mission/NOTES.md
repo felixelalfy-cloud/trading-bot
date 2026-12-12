@@ -388,3 +388,9 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## TQQQ / 3x Nasdaq with SMA200 filter (12 Dec 2026, worker) - DANGEROUS - m3_tqqq_sma.*
 - Synthetic 3x incl. financing: 3x>SMA200 2000-04 -26.8%/yr, DD -95%; 2005-15 DD -64%; 2016-26 31%/yr but DD -57%. Sharpe never above QQQ. Never.
+
+## NEXT for the following worker runs (written 12 Dec 2026 15:52 Berlin)
+- Workflows are still disabled_manually (only tests.yml active). Do not enable; Needs Felix. Each run: python tools/bf_scorecard.py, commit logs/bf_scorecard.md (core shadow + option D shadow start 14 Dec).
+- Tue 15 Dec: ORCL PEAD candidate (gap >= 5% held + beat?) - check by hand from daily data if the engine is off; log what the engine WOULD have done.
+- After 19 Dec: eval over -> list eval workflows/tasks for Felix to remove (M2), no action by worker.
+- Research space for daily ETF anomalies is largely exhausted (~40 families). Better use of time: forward-test monitoring, IBKR deliverables when Felix sets up Flex (M5), and only genuinely new data sources (e.g. FOMC dates, short interest) if available.
