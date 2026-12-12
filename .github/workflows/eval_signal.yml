@@ -71,6 +71,6 @@ jobs:
         run: |
           git config user.name "trading-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add logs/eval_signal.md state/market_alert.json state/eval_signal.json 2>/dev/null || true
+          git add logs/eval_signal.md state/market_alert.json state/eval_signal.json state/eval_endgame.json 2>/dev/null || true
           git commit -m "eval signal $(date -u +%F)" || exit 0
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

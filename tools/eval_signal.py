@@ -20,6 +20,69 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG = os.path.join(ROOT, "logs", "eval_signal.md")
 STATE = os.path.join(ROOT, "state", "eval_signal.json")
 LOOP_END = dt.time(11, 35)
+# 12 Dec 2026 ENDGAME (Felix: "do more toward the eval"): the Elite Access window ends ~18 Dec (5 US trading days left).
+# research/mission/eval_endgame.md: TOF334758 needs +$2,808 with $2,192 room; P(pass in 5 trades) ~7% at 1 MNQ,
+# ~31% at 2, ~42% at 3 (best), ~38% at 4 - IF TREND1030's 10-yr edge holds (~30-35% with zero edge). TOF334757 ($138 room) ~0%.
+# So for these 5 days only, TREND1030 is pushed as PLACE for acct 334758 at ~$1,200 risk (3 MNQ at a 200-pt stop, 4 at 125),
+# shrunk to what fits above the fail line.
+ENDGAME = dict(acct="TOF334758", start="2026-12-14", until="2026-12-18", risk_usd=1200.0, max_c=6, balance=50192.20, fail=48000.0,
+               target=53000.0, buf=100.0)
+ENDGAME_STATE = os.path.join(ROOT, "state", "eval_endgame.json")
+
+
+def endgame_on(day):
+    return ENDGAME["start"] <= str(day) <= ENDGAME["until"]
+
+
+def eg_load():
+    try:
+        return json.load(open(ENDGAME_STATE))
+    except Exception:
+        return {"balance": ENDGAME["balance"], "trades": [], "status": "open"}
+
+
+def eg_save(d):
+    os.makedirs(os.path.dirname(ENDGAME_STATE), exist_ok=True)
+    json.dump(d, open(ENDGAME_STATE, "w"), indent=1)
+
+
+def eg_contracts(pts, balance):
+    """~$1,200 risk (best in the endgame sim), max 6 MNQ, never more than fits a full stop above the fail line (+$100)."""
+    per = pts * PT_USD + FEE
+    room = balance - ENDGAME["fail"] - ENDGAME["buf"]
+    return max(0, min(ENDGAME["max_c"], int(ENDGAME["risk_usd"] / per + 0.5), int(room // per)))
+
+
+def eg_settle(d, bars=None, today=None):
+    """Settle earlier ENDGAME signals on NQ 1-min bars (stop/target in order, else exit at 15:55 NY).
+    Assumes Felix placed each pushed signal; he can correct state/eval_endgame.json 'balance' any time."""
+    today = today or dt.datetime.now(NY).date()
+    todo = [t for t in d["trades"] if not t.get("done") and t["date"] < str(today)]
+    if not todo:
+        return d
+    if bars is None:
+        bars = yf_bars("NQ=F", "7d", "1m")
+    for t in todo:
+        day = dt.date.fromisoformat(t["date"])
+        g = bars[[i.date() == day for i in bars.index]].between_time(t.get("after", "10:31"), "15:55")
+        if not len(g):
+            continue
+        b = 1 if t["side"] == "BUY" else -1
+        stop, tgt = t["entry"] - b * t["pts"], t["entry"] + b * t["tgt"]
+        exit_px, why = float(g.close.iloc[-1]), "close 15:55 NY"
+        for _, r in g.iterrows():
+            if (b > 0 and r.low <= stop) or (b < 0 and r.high >= stop):
+                exit_px, why = stop, "stop"; break
+            if (b > 0 and r.high >= tgt) or (b < 0 and r.low <= tgt):
+                exit_px, why = tgt, "target"; break
+        pnl = round((exit_px - t["entry"]) * b * PT_USD * t["n"] - FEE * t["n"], 2)
+        t.update(done=True, exit=exit_px, why=why, pnl=pnl)
+        d["balance"] = round(d["balance"] + pnl, 2)
+    if d["balance"] >= ENDGAME["target"]:
+        d["status"] = "PASSED (estimated)"
+    elif d["balance"] <= ENDGAME["fail"]:
+        d["status"] = "FAILED (estimated)"
+    return d
 
 
 def yf_bars(sym, period, interval):
@@ -113,7 +176,9 @@ def to_order(s, nq):
 def text(s, o, nq, now):
     if s.get("side") is None:
         return f"EVAL SIGNAL {now:%H:%M} NY: {s['setup']} - NO TRADE today", s["why"]
-    paper = "" if s["setup"] in LIVE_SETUPS else "PAPER - do NOT place | "
+    paper = "" if (s["setup"] in LIVE_SETUPS or s.get("endgame")) else "PAPER - do NOT place | "
+    if s.get("endgame"):
+        paper = "ENDGAME - PLACE on 758 | "
     ev = EVIDENCE.get(s["setup"], "UNPROVEN: no record")
     title = (f"{paper}{ev.split(':')[0]} | EVAL SIGNAL {now:%H:%M} NY ({now.astimezone(ZoneInfo('Europe/Berlin')):%H:%M} Berlin): "
              f"{s['side']} {o['n']} MNQ - stop {o['pts']:g} pts, target {o['tgt']:g} pts")
@@ -123,7 +188,8 @@ def text(s, o, nq, now):
             f"- Risk ~${o['risk']}, reward ~${int(o['n'] * o['tgt'] * PT_USD)}\n"
             f"- Setup: {s['setup']} - {s['why']}\n- NQ ~{nq:,.0f} (delayed ~10 min, only used to size the points)\n\n"
             f"- **Evidence: {ev}.** This is NOT a recommendation. Treat it as a gamble with ~${o['risk']} at risk.\n\n"
-            f"Skip it if you can't enter within ~5 min, or if huge news is breaking right now.")
+            + ("- **Endgame (14-18 Dec):** if the trade is still open at 21:55 Berlin, click Exit at Mkt (the test closed at 15:55 NY).\n\n" if s.get("endgame") else "")
+            + f"Skip it if you can't enter within ~5 min, or if huge news is breaking right now.")
     return title, body
 
 
@@ -215,6 +281,11 @@ def live():
         st = {}
     if st.get("date") != str(now.date()):
         st = {"date": str(now.date()), "sent": []}
+    if endgame_on(now.date()) or str(now.date()) > ENDGAME["until"]:
+        try:
+            eg_save(eg_settle(eg_load()))          # settle yesterday's endgame trade before today's signal
+        except Exception as e:
+            print("endgame settle failed:", e, flush=True)
     rng = ten_day_range()
     try:
         dd = yf_bars("QQQ", "10d", "1d"); prev_close = float(dd[dd.index.date < now.date()].close.iloc[-1])
@@ -238,7 +309,8 @@ def live():
             for s in day_signals(g, rng, prev_close=prev_close):
                 if s["setup"] in st["sent"]:
                     continue
-                if s["setup"] not in LIVE_SETUPS:
+                eg = s["setup"] == "TREND1030" and endgame_on(now.date())
+                if s["setup"] not in LIVE_SETUPS and not eg:
                     print("logged only (not pushed):", s["setup"], s.get("side"), flush=True)
                     st["sent"].append(s["setup"]); continue
                 if s["setup"] == "TREND1030" and s.get("side"):
@@ -254,6 +326,15 @@ def live():
                     # 60-day test: TREND against a still-open ORB 0/2, and in Tradovate it would just close the ORB
                     s = dict(s, side=None, why=s["why"] + " | opposite to today's ORB which is still open -> keep the ORB, no TREND")
                 o = to_order(s, nq) if s.get("side") else None
+                if eg and o:
+                    egd = eg_load()
+                    if egd.get("status") != "open":
+                        s = dict(s, side=None, why=s["why"] + f" | endgame over: {egd['status']}")
+                    else:
+                        o = dict(o, n=eg_contracts(o["pts"], egd["balance"]))
+                        o["risk"] = round(o["n"] * (o["pts"] * PT_USD + FEE))
+                        s = dict(s, endgame=True, why=s["why"] + f" | ENDGAME 758: est. balance ${egd['balance']:,.0f}, "
+                                 f"{o['n']} MNQ fits above the $48,000 line")
                 if s.get("side") and (o is None or o["n"] < 1):
                     s = dict(s, side=None, why=s["why"] + f" | stop too small/large to size -> skipped")
                 if s["setup"] == "ORB30" and o:
@@ -262,6 +343,11 @@ def live():
                                      tgt=e + b * s["stop_pct"] * e * s["tgt_r"])
                 title, body = text(s, o, nq, now)
                 notify(title, body)
+                if s.get("endgame") and s.get("side") and o and o["n"] >= 1:
+                    egd = eg_load()
+                    egd["trades"].append(dict(date=str(now.date()), side=s["side"], entry=nq, pts=o["pts"], tgt=o["tgt"],
+                                              n=o["n"], after=(now + dt.timedelta(minutes=1)).strftime("%H:%M")))
+                    eg_save(egd)
                 st["sent"].append(s["setup"])
                 json.dump(st, open(STATE, "w"), indent=1)
         except Exception as e:

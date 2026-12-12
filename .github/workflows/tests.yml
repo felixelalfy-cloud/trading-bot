@@ -31,5 +31,6 @@ jobs:
       - run: python tests/test_bf_ledger.py
       - run: python tests/test_bf_early_close.py
       - run: python tests/test_pead.py
+      - run: python tests/test_endgame.py
       - run: python tests/test_bf_scorecard.py
       - run: python tests/test_rot.py
