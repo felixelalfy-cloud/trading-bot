@@ -761,3 +761,4 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - New data source: publicreporting.cftc.gov (Socrata). fiscaldata auctions_query has offering_amt + bid_to_cover (auctions_30y_sizes.csv).
 - Watch: 30y TIPS auction windows (flat since 2016) -> mid-2027; scorecard 'bond regime' line for tme/auct expectations.
 - 12 Dec 23:53 tme placebo (m3_tme_placebo.md, 1986-2026, 490 months): last-3-days t -6.45 (5y) / -5.25 (10y); the next best of 16 other fixed 3-day positions is only t -1.10 / -1.19. The month-end window is a 5+ sigma outlier, not a lucky pick among many windows.
+- 12 Dec 23:59 tme instrument by tenor at similar risk (m4_tme_tenor_etf.md): engine Sharpe TLT 0.5 (live) 1.21/1.60, IEF 1.0 1.20/1.64, IEI 1.5 1.20/1.63, mix 1.20/1.62 (2006-15 / 2016-26). Intermediate better only since 2016 (sleeve Sharpe 0.91-0.96 vs 0.62) -> fails +0.05-in-both; keep VGLT 0.5. Revisit if VGLT window stays weak in 2027.
