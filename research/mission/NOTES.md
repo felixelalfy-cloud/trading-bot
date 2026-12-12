@@ -216,3 +216,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - All prices converted to EUR (unhedged UCITS twins), momentum in EUR, 1k account fees. EUR cash 0%: D 9.1%/yr Sharpe 0.73 DD -18% (2005-15); 8.3%, 0.73, -16% (2016-26).
 - Nasdaq in EUR: 12.4%, 0.62, -47% / 17.6%, 0.82, -31%.
 - => For Felix (EUR) option D is a drawdown tool (DD about half), Sharpe only ~equal to Nasdaq, return clearly lower. Not a money maker. Plain Nasdaq buy & hold = higher expected return, bigger falls.
+
+## MRD with VIX filters (12 Dec 2026, worker) - FAIL (opposite) - m3_mrd_vix.*
+- Skip entries when VIX > VIX3M (11% of days): Sharpe 0.71 -> 0.32 (07-15), 1.43 -> 1.01 (16-26). Skip when VIX > 30 (9% of days): 0.25 / 1.06.
+- => MRD earns a big share of its money on panic days (backwardation / VIX > 30). Never add a "risk-off" filter to MRD. Explains why the 10 Dec missed signal mattered.
