@@ -176,3 +176,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Live-config smoke test (12 Dec 2026, worker) - tests/test_live_config_smoke.py
 - Runs the REAL live_tomorrow.json (mrd + pead + rot) through fetch_daily and the 15:50 steps with a fake broker/data client: MRD buys 3 ETFs, PEAD buys a fake +8% gap beat, ROT picks IAU via adjusted closes, gross cap, late pass off, flatten keeps daily holds. 8 PASS. In CI.
+
+## MRD by weekday (12 Dec 2026, worker) - no change - m3_mrd_weekday.*
+- Held-day return (bp/day, 3 ETFs pooled; t overstated by correlation): Friday weakest in both periods (-1.0 bp t -0.17 / +14 bp t 1.65), Tue/Wed best (~+22..39 bp).
+- Rule set in advance (skip a day only if t < -2 in both periods) -> no filter. Friday weakness = weekend effect hint, not tradeable alone.
