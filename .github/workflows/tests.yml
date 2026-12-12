@@ -35,3 +35,4 @@ jobs:
       - run: python tests/test_gross_cap.py
       - run: python tests/test_bf_scorecard.py
       - run: python tests/test_rot.py
+      - run: python tests/test_ibkr_flex.py

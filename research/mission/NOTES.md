@@ -123,3 +123,11 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - TLT/IEF/GLD/IAU: Sharpe -0.4..0.56, alpha vs own buy & hold <= 0 -> no dip effect in bonds/gold. Do not add to ROT symbols.
 - EFA/EEM: strong 2005-15 (Sharpe 0.78/0.98, alpha t 2.6/3.3) but 2016-26 only 0.46/0.40, alpha t ~0.5 -> decayed like the broad dip effect. DIA weak (0.40/0.28).
 - QQQ remains the best MRD market (2016-26 alpha t 3.0, 2005-15 1.1).
+
+## M5 IBKR read-only bridge, step 1 (12 Dec 2026, worker) - tools/ibkr_flex.py
+- Design: no API keys, no login by Claude. Felix creates ONE Activity Flex Query (Open Positions + Cash Report, XML) delivered daily by email.
+  The worker reads the attachment from his mailbox (read-only), parses it in its sandbox, and writes the drift report + order ideas
+  ONLY to Felix's private Drive doc (amounts/account = personal data, never into this public repo).
+- tools/ibkr_flex.py: parse() -> NAV, cash, positions in base currency (drops accountId); drift() -> whole-share order ideas outside a 10-pt band, sells first.
+- tests/test_ibkr_flex.py 8 PASS (synthetic statement), added to CI.
+- Needs Felix: create the Flex Query + email delivery (steps in the IBKR plan doc).
