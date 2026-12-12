@@ -67,3 +67,7 @@ Verdict: out of sample MRD is mostly low-beta QQQ exposure with small, unproven 
 ## Privacy fix (12 Dec 2026, worker)
 - state/bf_ledger.json stored the raw Alpaca paper account id (public repo). bf_live now stores only acct_hash() = "h"+sha256[:12], and migrates a raw value once (ledger kept). Test added in tests/test_new_account.py (5/5 PASS); all 17 other tests pass locally (test_kill_stale hangs here on network, unrelated to bf_live).
 - Top One eval account ids replaced by eval-x757 / eval-x758 in code, logs and notes. Old values remain in git history (no history rewrite on main).
+
+## M4 forward scorecard (12 Dec 2026, worker) - BUILT
+- tools/bf_scorecard.py (read-only, no keys): virtual equity from state/bf_ledger.json vs QQQ/SPY from start-day close, max DD, Sharpe, closed trades by sleeve (FIFO across days, sleeve from client_order_id), open positions, research expectations.
+- Runs nightly in ledger.yml (22:50 UTC, continue-on-error) -> logs/bf_scorecard.md. tests/test_bf_scorecard.py (3 PASS) added to CI.

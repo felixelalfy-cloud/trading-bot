@@ -1,0 +1,105 @@
+"""12 Dec 2026 (mission M4): forward scorecard of the 50k PAPER engine (bf_live) vs QQQ / SPY buy & hold.
+Read-only: uses state/bf_ledger.json (virtual equity at each close), logs/bf_live/*_fills.csv and yfinance closes.
+Sends NO orders and needs no keys. Output: logs/bf_scorecard.md
+"""
+import os, sys, json, glob
+import numpy as np, pandas as pd
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LEDGER = os.path.join(ROOT, "state/bf_ledger.json")
+OUT = os.path.join(ROOT, "logs/bf_scorecard.md")
+# what the research says each sleeve should do (research/mission/NOTES.md), to judge the forward test against
+EXPECT = {
+    "mrd": "unseen 2005-15: Sharpe 0.62, ~7%/yr, ~65% exposure; 2016-26 fit: 23%/yr",
+    "tom": "GLD turn-of-month, ~12 trades/yr",
+    "pead": "+2.5..3.1% vs SPY per trade (40d hold), ~2-4 entries/month on 107 stocks",
+}
+
+
+def load_fills(start):
+    rows = []
+    for f in sorted(glob.glob(os.path.join(ROOT, "logs/bf_live/*_fills.csv"))):
+        day = os.path.basename(f)[:10]
+        if day < start: continue
+        try: d = pd.read_csv(f)
+        except Exception: continue
+        if not len(d): continue
+        d["day"] = day
+        d["sid"] = d["cid"].astype(str).str.split("-").str[1]
+        rows.append(d)
+    if not rows: return pd.DataFrame(columns=["day", "sid", "sym", "side", "qty", "px", "cid"])
+    return pd.concat(rows, ignore_index=True)
+
+
+def round_trips(fills):
+    """FIFO per symbol across days: a trip closes when the running position returns to 0. Sleeve = sid of the entry."""
+    out = []
+    for sym, g in fills.sort_values(["day", "cid"]).groupby("sym", sort=False):
+        pos = 0.0; cash = 0.0; sid = None; d0 = None
+        for _, r in g.iterrows():
+            q = float(r.qty) * (1 if r.side == "buy" else -1)
+            if pos == 0: sid = r.sid; d0 = r.day; cash = 0.0
+            pos += q; cash -= q * float(r.px)
+            if abs(pos) < 1e-9:
+                out.append(dict(sleeve=sid, sym=sym, entry=d0, exit=r.day, pnl=round(cash, 2))); pos = 0.0
+    return pd.DataFrame(out, columns=["sleeve", "sym", "entry", "exit", "pnl"])
+
+
+def bench(start, days):
+    try:
+        import yfinance as yf
+        px = yf.download(["QQQ", "SPY"], start=pd.Timestamp(start) - pd.Timedelta(days=7), progress=False, auto_adjust=True)["Close"]
+        px.index = px.index.strftime("%Y-%m-%d")
+        return px
+    except Exception as e:
+        print("benchmark download failed", e); return None
+
+
+def stats(eq):
+    r = eq.pct_change().dropna()
+    dd = float((eq / eq.cummax() - 1).min() * 100)
+    sh = float(r.mean() / r.std() * 252 ** .5) if len(r) > 5 and r.std() > 0 else float("nan")
+    return float((eq.iloc[-1] / eq.iloc[0] - 1) * 100), dd, sh
+
+
+def main():
+    L = json.load(open(LEDGER))
+    start = L.get("start_date") or "2026-12-11"; v0 = float(L.get("start_equity") or 50000)
+    ec = pd.Series({d: float(v) for d, v in sorted(L.get("equity_close", {}).items()) if d >= start})
+    days = list(ec.index)
+    lines = [f"# Paper engine forward scorecard (virtual 50k)\n",
+             f"_Built by tools/bf_scorecard.py from the repo ledger + fill logs; benchmarks from yfinance. Start {start}._\n"]
+    if not len(ec):
+        lines.append("No closed days yet.\n"); open(OUT, "w").write("\n".join(lines)); print("\n".join(lines)); return
+    ret, dd, sh = stats(ec.reset_index(drop=True))
+    tab = [dict(what="Paper engine", ret_pct=round(ret, 2), max_dd_pct=round(dd, 2), sharpe=round(sh, 2) if sh == sh else None,
+                last=round(float(ec.iloc[-1]), 2))]
+    px = bench(start, days)
+    if px is not None:
+        for s in ["QQQ", "SPY"]:
+            b = px[s].reindex(days).dropna()   # base = close of the start day (the virtual account starts that afternoon)
+            if len(b) >= 2:
+                r_, d_, s_ = stats(b.reset_index(drop=True) / b.iloc[0] * v0)
+                tab.append(dict(what=f"{s} buy & hold", ret_pct=round(r_, 2), max_dd_pct=round(d_, 2), sharpe=round(s_, 2) if s_ == s_ else None,
+                                last=round(float(b.iloc[-1] / b.iloc[0] * v0), 2)))
+    lines.append(f"Trading days: {len(ec)} (last {days[-1]})\n")
+    lines.append(pd.DataFrame(tab).to_markdown(index=False) + "\n")
+    lines.append("Sharpe needs months of data; under ~60 days it is noise. Judge the trade counts and per-trade P&L first.\n")
+    rt = round_trips(load_fills(start))
+    lines.append("## Closed trades by sleeve\n")
+    if len(rt):
+        by = rt.groupby("sleeve").agg(trades=("pnl", "size"), pnl=("pnl", "sum"), avg=("pnl", "mean"), wins=("pnl", lambda x: int((x > 0).sum()))).reset_index()
+        lines.append(by.round(2).to_markdown(index=False) + "\n")
+        lines.append("Last 15 trades:\n\n" + rt.tail(15).to_markdown(index=False) + "\n")
+    else:
+        lines.append("None yet.\n")
+    od = L.get("open_daily", {})
+    lines.append("## Open positions (ledger)\n")
+    lines.append((pd.DataFrame([dict(sym=k, **v) for k, v in od.items()]).to_markdown(index=False) if od else "None.") + "\n")
+    lines.append("## What the research expects\n")
+    for k, v in EXPECT.items(): lines.append(f"- {k}: {v}")
+    open(OUT, "w").write("\n".join(lines) + "\n"); print("\n".join(lines))
+
+
+if __name__ == "__main__":
+    main()
