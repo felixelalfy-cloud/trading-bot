@@ -483,3 +483,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## MRD in long bears (12 Dec 2026 pm, worker) - FAIL - m3_mrd_longbear.*
 - No-entry after > 120 days below SMA200: Sharpe 0.25 / 0.52 / 1.35 vs 0.35 / 0.65 / 1.36. 2026 H2 losses were above-SMA dips at the top (SMH -43 bp/day, XLK -37); below-SMA dips +25..+75 bp.
+
+## Option D back-check Jul-Dec 2026 (12 Dec 2026 pm, worker)
+- optd_shadow from 1 Jul: -7.2% vs QQQ -12.9%, max DD -8.5% (paper core: -11.4%, DD -20%). The IBKR candidate held up better than the paper core in this sell-off; now 16% Nasdaq / 84% money market.
