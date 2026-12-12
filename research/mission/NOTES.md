@@ -349,3 +349,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Credit-spread timing (HYG/IEF > SMA -> QQQ else IEF, monthly) (12 Dec 2026, worker) - FAIL - m3_credit_timing.*
 - 2008-15 Sharpe 0.76-1.15 (2008 escape); 2016-26 0.70-0.89, DD -40..-45%, alpha t 0.7-1.5. Not robust; worse DD than QQQ lately.
+
+## M7: Nasdaq unhedged vs EUR-hedged for Felix (12 Dec 2026, worker) - m7_hedge.*
+- Unhedged (EUR): 12.4%/17.6%, Sharpe 0.62/0.82, DD -47/-31. Hedged proxy: 10.5/15.5, 0.59/0.76, DD -52/-36. Keep unhedged UCITS (USD cushions crashes, no hedge cost).
