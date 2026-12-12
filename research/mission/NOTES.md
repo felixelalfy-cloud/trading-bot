@@ -346,3 +346,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - IBKR (Ireland) index CFD US Tech 100: commission 0.010% of value, min USD 1.00/order, multiplier 1; trades 09:30-16:00 ET liquid hours (so a near-close entry is possible); overnight financing benchmark +/- 1.5%.
 - Smallest lot = 1 x index level (~26k USD now) -> not possible with 1,000 EUR. At >= ~26k: cost ~0.01% + spread per side and ~1.8%/yr financing drag (held ~1/3 of days) -> MRD (QQQ leg) would be cost-viable. Later path, not now.
 - Sources: https://interactivebrokers.ie/en/pricing/commissions-cfd-index.php , https://www.interactivebrokers.com/support/faq/content/equity-index-cfds-facts-q-1353322385
+
+## Credit-spread timing (HYG/IEF > SMA -> QQQ else IEF, monthly) (12 Dec 2026, worker) - FAIL - m3_credit_timing.*
+- 2008-15 Sharpe 0.76-1.15 (2008 escape); 2016-26 0.70-0.89, DD -40..-45%, alpha t 0.7-1.5. Not robust; worse DD than QQQ lately.
