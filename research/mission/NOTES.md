@@ -305,3 +305,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Country ETF momentum (16 countries, top 3) (12 Dec 2026, worker) - FAIL - m3_country_mom.*
 - Sharpe 0.40-0.60, excess vs EW t -0.79..0.79, DD -36..-49%.
+
+## Pair (relative dip) reversal QQQ/SPY, SMH/QQQ, XLK/SPY, IWM/SPY (12 Dec 2026, worker) - FAIL - m3_pair_rev.*
+- All pairs Sharpe 0.03 / 0.03. Dip effect is market-wide, not relative.
