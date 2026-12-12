@@ -762,3 +762,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - Watch: 30y TIPS auction windows (flat since 2016) -> mid-2027; scorecard 'bond regime' line for tme/auct expectations.
 - 12 Dec 23:53 tme placebo (m3_tme_placebo.md, 1986-2026, 490 months): last-3-days t -6.45 (5y) / -5.25 (10y); the next best of 16 other fixed 3-day positions is only t -1.10 / -1.19. The month-end window is a 5+ sigma outlier, not a lucky pick among many windows.
 - 12 Dec 23:59 tme instrument by tenor at similar risk (m4_tme_tenor_etf.md): engine Sharpe TLT 0.5 (live) 1.21/1.60, IEF 1.0 1.20/1.64, IEI 1.5 1.20/1.63, mix 1.20/1.62 (2006-15 / 2016-26). Intermediate better only since 2016 (sleeve Sharpe 0.91-0.96 vs 0.62) -> fails +0.05-in-both; keep VGLT 0.5. Revisit if VGLT window stays weak in 2027.
+
+## Buyback blackout calendar (12 Dec 2026 22:55 Berlin, worker) - FAIL - m3_buyback_window.*
+- Open window (quarter day 15-45) vs blackout (last 10 + first 14 days) on SPY/QQQ/RSP, 1995-2010 / 2011-26: no cell |t| > 1.6; 2011-26 blackout even slightly better (SPY +6.8 vs +4.8 bp, t 0.6). Open-window-only SPY Sharpe 0.48 vs b&h 0.82. Closed.
