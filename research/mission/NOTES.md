@@ -71,3 +71,15 @@ Verdict: out of sample MRD is mostly low-beta QQQ exposure with small, unproven 
 ## M4 forward scorecard (12 Dec 2026, worker) - BUILT
 - tools/bf_scorecard.py (read-only, no keys): virtual equity from state/bf_ledger.json vs QQQ/SPY from start-day close, max DD, Sharpe, closed trades by sleeve (FIFO across days, sleeve from client_order_id), open positions, research expectations.
 - Runs nightly in ledger.yml (22:50 UTC, continue-on-error) -> logs/bf_scorecard.md. tests/test_bf_scorecard.py (3 PASS) added to CI.
+
+## Path 3: trend / bond-gold rotation next to MRD (12 Dec 2026, worker) - PASS -> LIVE ON PAPER
+Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
+- Hedge A (TLT/GLD/IEF only when QQQ < 10m SMA): too rarely on (18%), unseen Sharpe 0.09 -> useless.
+- Hedge B = monthly "hold the better of TLT/GLD by 6m return if > 0, else cash": alone unseen 2005-15 Sharpe 0.67, 2016-26 0.43 (weak alone),
+  but corr with MRD ~ -0.1 -> 50/50 MRD + B: 2005-15 Sharpe 0.98, t 3.25, alpha t 2.82; 2016-26 1.30.
+- Robust: 20 variants (TLT/GLD/IEF sets, 3-12m): 50/50 combo unseen Sharpe 0.65-0.99, median 0.875; 16-26 median 1.31.
+- Engine-faithful (TLT/IAU, 126 trading days, decided at month-end close, 50% on top of MRD+TOM): 2006-15 Sharpe 0.68 -> 0.96, t 3.04, CAGR 8.5 -> 14.4%, DD -15.7 -> -17.3; 2016-26 1.47 -> 1.52. Lookbacks 63-252: unseen 0.88-0.96. ~2.4 switches/yr.
+- Bad years: 2013 (-12% rot), 2022 (-9%), 2026 YTD (-11%). Edge = diversification, not prediction.
+- LIVE ON PAPER: bf_live kind "rot" (s_rot), config id rot w 0.5 lb 126, symbols TLT IAU. Decides on first run, month-end, or after a missed month-end (ledger rot_last). tests/test_rot.py 13 PASS, all bf tests pass.
+- Mon 14 Dec expected: TLT -4.7%, IAU -11.8% (126d) -> cash. Engine momentum uses raw (unadjusted) Alpaca closes -> TLT ~2% low vs backtest (dividends); small.
+- Also fits IBKR (2.4 orders/yr): candidate for the low-turnover real-money mix (next: vol-managed QQQ + rot).

@@ -211,6 +211,9 @@ class Engine:
         k, p = st["kind"], st.get("p", {})
         if k == "xsec":
             return self.s_xsec(st, nowm, p)
+        if k == "rot":
+            try: return self.s_rot(st, nowm, p)
+            except Exception as e: log("strategy error", st["id"], e); self.done.add((st["id"], "*")); return
         for sym in st["symbols"]:
             if (st["id"], sym) in self.done or sym in self.open: continue
             g = self.bars.get(sym)
@@ -437,6 +440,44 @@ class Engine:
                 log(f"PEAD hold {sym}: day {rec['days']}/{st.get('p', {}).get('hold', 40)}")
             self.done.add((rec["sid"], sym))
 
+    # ------------------------------------------------------------ 12 Dec 2026: monthly bond/gold rotation (research/mission/m3_rot_*.md)
+    def s_rot(self, st, nowm, p):
+        """At ~15:50 NY on the LAST trading day of the month: mom = price / close `lb` trading days ago - 1 for each symbol
+        (TLT, IAU). Hold the best one if its mom > 0, else nothing. Weight w of equity. ~2.4 switches/yr.
+        Also decides on the first run ever and when a month-end was missed (ledger rot_last). Never exits otherwise.
+        Backtest next to MRD+TOM, w 0.5: 2006-15 (MRD unseen) Sharpe 0.68 -> 0.96, t 3.04; 2016-26 1.47 -> 1.52."""
+        key = (st["id"], "*")
+        if key in self.done: return
+        at = self.hm(p.get("at", "15:50"))
+        if not (at <= nowm <= at + 6): return
+        self.done.add(key)
+        tdays = self.trading_days()
+        month_days = [d for d in tdays if (d.year, d.month) == (self.today.year, self.today.month)]
+        is_last = bool(month_days) and self.today == month_days[-1]
+        prev_m = f"{(self.today.replace(day=1) - timedelta(days=1)):%Y-%m}"
+        last = self.ledger.get("rot_last")
+        if not (is_last or last is None or last < prev_m):
+            held = [s for s, r in self.ledger.get("open_daily", {}).items() if r.get("sid") == st["id"]]
+            log(f"ROT: not month-end, hold {held or 'cash'}"); return
+        lb = int(p.get("lb", 126)); mom = {}
+        for sym in st["symbols"]:
+            h = self.daily_close.get(sym); px = self.price(sym)
+            if h is None or len(h) < lb or not px: log(f"ROT: no data for {sym} -> no decision today"); return
+            mom[sym] = px / float(h[-lb]) - 1
+        best = max(mom, key=mom.get); target = best if mom[best] > 0 else None
+        cur = [s for s, r in self.ledger.get("open_daily", {}).items() if r.get("sid") == st["id"]]
+        log("ROT momentum " + ", ".join(f"{k} {v*100:+.1f}%" for k, v in mom.items()) + f" -> target {target or 'cash'}, held {cur or 'cash'}")
+        for sym in cur:
+            if sym != target:
+                if sym not in self.open: self.open[sym] = dict(sid=st["id"], side=1, qty=0, exit_tm=None, daily=True)
+                self.close(sym, f"ROT switch -> {target or 'cash'}"); self.ledger["open_daily"].pop(sym, None)
+        if target and target not in cur:
+            st2 = dict(st); st2["frac"] = float(p.get("w", 0.5))
+            self.enter(st2, target, 1, exit_tm=None, daily=True, why=f"ROT mom {mom[target]*100:+.1f}%")
+            if target in self.open: self.ledger.setdefault("open_daily", {})[target] = {"sid": st["id"], "since": str(self.today)}
+            else: return                                  # order failed -> try again next run (rot_last not set)
+        self.ledger["rot_last"] = f"{self.today:%Y-%m}" if is_last else prev_m
+
     def s_ibs(self, st, sym, g, nowm, p):
         """daily: buy near the close if today's IBS < thr; exit next day near the close."""
         if not (self.hm(p.get("at", "15:50")) <= nowm <= self.hm(p.get("at", "15:50")) + 6): return
@@ -472,7 +513,7 @@ class Engine:
         for pos in self.tc.get_all_positions():
             s = pos.symbol; sid = sid_of.get(s) or self.ledger.get("open_daily", {}).get(s, {}).get("sid")
             if not sid: continue
-            st = cfg_by.get(sid, {}); daily = st.get("kind") in ("ibs", "mrd", "tom", "pead")
+            st = cfg_by.get(sid, {}); daily = st.get("kind") in ("ibs", "mrd", "tom", "pead", "rot")
             self.open[s] = dict(sid=sid, side=1 if float(pos.qty) > 0 else -1, qty=abs(int(float(pos.qty))),
                                 exit_tm=None if daily else st.get("p", {}).get("exit", "15:50"), daily=daily)
         log("adopted open", self.open)
@@ -480,7 +521,7 @@ class Engine:
     def time_exits(self, nowm):
         for sym, o in list(self.open.items()):
             if o.get("daily"):
-                if {x["id"]: x["kind"] for x in self.cfg["strategies"]}.get(o["sid"]) in ("mrd", "tom", "pead"): continue
+                if {x["id"]: x["kind"] for x in self.cfg["strategies"]}.get(o["sid"]) in ("mrd", "tom", "pead", "rot"): continue
                 since = self.ledger.get("open_daily", {}).get(sym, {}).get("since")
                 if since and since != str(self.today) and nowm >= self.hm("15:50"):
                     self.close(sym, "daily exit (next day close)"); self.ledger["open_daily"].pop(sym, None)
