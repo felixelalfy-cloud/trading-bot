@@ -385,3 +385,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## M7: option D UCITS legs vs US proxies (12 Dec 2026, worker) - m7_ucits_optd.*
 - 5y in EUR: 20+yr Treasury (IS04 stand-in for SXRC) +0.35%/yr vs TLT, corr 0.977; 4GLD +0.25%/yr vs GLD, corr 0.973; XEON +2.2%/yr. US-proxy backtests valid. SXRC not on Yahoo: confirm the symbol in IBKR.
+
+## TQQQ / 3x Nasdaq with SMA200 filter (12 Dec 2026, worker) - DANGEROUS - m3_tqqq_sma.*
+- Synthetic 3x incl. financing: 3x>SMA200 2000-04 -26.8%/yr, DD -95%; 2005-15 DD -64%; 2016-26 31%/yr but DD -57%. Sharpe never above QQQ. Never.
