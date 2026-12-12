@@ -29,5 +29,10 @@ Files: m3_lowturnover.py (+ _cost10bp.md), m3_alpha_band.py (+ m3_small_account.
 - Practical: EU retail at IBKR usually cannot buy US-listed ETFs (PRIIPs/KID) -> use UCITS twins (Nasdaq-100 UCITS acc, e.g. on Xetra) + a money-market/short-bond UCITS ETF. Verify on IBKR before any plan.
 - Next M3 ideas: turn-of-month on SPY/QQQ (daily data, ~12 trades/yr), overnight vs intraday split, pre-holiday, PEAD.
 
+## M3 chunk 2 – turn-of-month on SPY/QQQ/XLK/TLT (12 Dec 2026, worker) – m3_tom.py / m3_tom.md
+- Window fixed in advance (returns of day -1..+3), long only, 19% exposure.
+- FAIL everywhere: best = QQQ test Sharpe 0.47, t 1.55 at 0.03%/side; train 0.22. TOM days only +1-4 bp/day better than other days. TLT negative in train.
+- Remove path "TOM on equity indexes and bonds". (GLD TOM in the engine is a separate result from the brute force.)
+
 ## Next
 - M2 sprawl cut. M3 edge #2/#3 (trend-following crash hedge, TOM, vol-managed QQQ). For IBKR small account: low-turnover only (monthly rebalance), because fees kill high turnover.
