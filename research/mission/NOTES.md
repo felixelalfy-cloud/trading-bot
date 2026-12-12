@@ -164,3 +164,8 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - Rule set in advance: change only if a variant beats live (TLT/IAU top-1) by >= 0.05 Sharpe in BOTH periods. None does.
 - MRD + 0.5 ROT (no TOM): live 1.01 / 1.44. +SHY cash 1.01/1.45; +IEF 1.05/1.45; +DBC 0.95/1.66 (helps only 2016-26, i.e. 2021-22 commodities); top-2 0.96/1.47.
 - Keep TLT/IAU top-1. Idle cash in SHY adds ~nothing (cash only ~18% of the time).
+
+## PEAD hold 20 vs 40 days, 5 vs 10 slots (12 Dec 2026, worker) - no change - pead_hold.py/.md
+- 107 names, alpha t vs SPY by period (04-12 / 13-19 / 20-26): 20d x5 slots 0.00 / 2.77 / 2.41; 40d x5 (LIVE) 1.79 / 3.06 / -0.04.
+- 246 unseen names: all variants weak (alpha t -0.4..2.0, no variant good in all periods).
+- Ranking flips by period -> noise, no robust winner. Keep live 40d x5. Picking 20d now would be fitting 2020-26.
