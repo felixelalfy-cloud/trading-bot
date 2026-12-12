@@ -180,6 +180,12 @@ def main():
         lines.append(optd_shadow.report() + "\n")
     except Exception as e:
         lines.append(f"shadow failed: {e}\n")
+    lines.append("## Core shadow from end-of-day data (keeps the record when the engine misses days)\n")
+    try:
+        import core_shadow
+        lines.append(core_shadow.report() + "\n")
+    except Exception as e:
+        lines.append(f"core shadow failed: {e}\n")
     lines.append("## MRD watch levels for the next session\n")
     try:
         import mrd_levels

@@ -1,0 +1,25 @@
+"""12 Dec 2026: core shadow (MRD + 0.5 ROT from EOD data) on synthetic prices."""
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import numpy as np, pandas as pd, core_shadow as cs
+ok = True
+def check(n, c):
+    global ok; ok &= bool(c); print(("PASS " if c else "FAIL ") + n)
+idx = pd.bdate_range("2025-06-02", "2027-02-26")
+rng = np.random.default_rng(3); n = len(idx)
+C = pd.DataFrame({s: 100 * np.exp(np.cumsum(rng.normal(0.0004, 0.012, n))) for s in cs.MRD}, index=idx)
+C["TLT"] = np.linspace(100, 90, n); C["IAU"] = np.linspace(100, 140, n)
+H = C * 1.01; L = C * 0.99
+# force a deep low close on one day for QQQ -> IBS 0 -> MRD on
+d0 = pd.Timestamp("2027-01-05"); L.loc[d0, "QQQ"] = C.loc[d0, "QQQ"]; H.loc[d0, "QQQ"] = C.loc[d0, "QQQ"] * 1.02
+w = cs.weights(C, H, L, "2026-12-14")
+check("nothing before start", w.loc[:"2026-12-11"].abs().sum().sum() == 0)
+check("MRD QQQ on at an IBS-0 close (1/3)", abs(w.loc[d0, "QQQ"] - 1/3) < 1e-9)
+check("ROT picks IAU (rising) at 0.5 from the first day", w.loc["2026-12-14", "IAU"] == 0.5 and w.loc["2026-12-14", "TLT"] == 0)
+check("ROT never holds the falling TLT", w["TLT"].max() == 0)
+r, _ = cs.run(C, H, L, "2026-12-14")
+check("returns start the day after start and are finite", r.index[0] > pd.Timestamp("2026-12-14") and np.isfinite(r).all())
+px = pd.concat({"Close": C, "High": H, "Low": L}, axis=1)
+check("report string", "Core shadow" in cs.report(px, "2026-12-14"))
+check("report before start", "no data yet" in cs.report(px, "2027-12-01"))
+print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)

@@ -318,3 +318,8 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## MRD rule on SPY/DIA 1994-2004 (12 Dec 2026, worker) - WEAK - m1_spy_1990s.*
 - SPY 0.50 / 0.31, DIA 0.12 / 0.36 (1994-99 / 2000-04, 0.03%). MRD edge is time-varying: weak pre-2005, OK 05-15, strong 16-26. Plan on 05-15-like results.
+
+## Core shadow from EOD data (12 Dec 2026, worker) - tools/core_shadow.py
+- MRD + 0.5 ROT from daily closes since 14 Dec (rules frozen = live config, no PEAD), in the nightly scorecard. Keeps a forward record even when the engine does not run (all workflows off now) and shows execution gaps vs the real paper equity.
+- Back-check 2 Nov - 11 Dec 2026: +0.5% (+261 USD on 50k) vs QQQ -6.0%, max DD -10.5%.
+- tests/test_core_shadow.py 7 PASS, in CI.
