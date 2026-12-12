@@ -631,3 +631,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## auct vs the 1.9x gross cap (12 Dec 2026 22:00 Berlin, worker) - check, no change
 - Core (MRD+ROT) gross on auct entry days 2005-26: mean 0.75, median 0.50, p90 1.50. With 0.5 auct: cap 1.9 binds in ~21% of entries (core alone), ~33% if PEAD is full (0.5). auct is last in config -> it is the one shrunk (partial size); if room is 0 the entry is skipped and the catch-up retries on the next window days (auct_last only set after a fill). Expect live auct P&L ~20-30% below the full-size backtest. No change: MRD/PEAD have higher value per unit of gross.
+
+## S&P 500 additions (12 Dec 2026 22:20 Berlin, worker) - NOT TRADABLE here - m3_sp500_add.*
+- Wikipedia current members + 'Date added' (survivors only), 266 adds 2005-26. Excess vs SPY days -3..-1: +1.65% (t 3.5) / +0.26% (0.7) / +1.69% (2.8); post +0..19: -2.5% / -0.1% / -0.9%.
+- Day profile: gains spread over days -5..-2 = the announcement jump lands at different days -> the -3..-1 number has look-ahead. Needs real announcement times (S&P press releases, no feed here); 2013-19 nothing; d-1 negative lately. Wikipedia has no Nasdaq-100 / S&P change tables any more. Path closed unless an announcement source appears.
