@@ -656,3 +656,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Treasury long-end buyback days (12 Dec 2026 20:56 Berlin, worker) - WEAK, watch - m3_buyback.*
 - fiscaldata buybacks_operations (reachable; treasury_buybacks.csv), 77 long-end (10-30Y) operations since 2024. TLT on the operation day +11.1 bp vs -0.6 (t 1.34, 53% up); IEF +3.1 (t 0.4); days before ~0. Too few events; re-check mid-2027 (~+50 ops). Not added.
+
+## TGA 'liquidity' timing (12 Dec 2026 20:58 Berlin, worker) - FAIL - m3_tga.*
+- Daily Treasury Statement cash balance (fiscaldata, tga_daily.csv 2005-26). Long QQQ/SPY next day only if TGA fell over the last 5 published days: on-minus-off t 0.9/0.6 (QQQ 2009-17/2018-26), 0.25/1.0 (SPY); Sharpe below buy & hold in all 4 cells; terciles not monotonic. The popular liquidity story does not time stocks day to day.
