@@ -580,3 +580,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Non-earnings 5% gaps (13 Dec 2026, worker) - FAIL - m3_news_gap.*
 - UP held: edge +8.1/+1.6/+1.0% but month-clustered t 2.6/0.65/-1.7; DOWN not recovered: +10.2/+3.1/+3.6%, t 1.65/1.65/-0.39. Means driven by crash clusters (2008, 2020); not robust lately.
+
+## Quarter-end window dressing (13 Dec 2026, worker) - FAIL - m3_window_dressing.*
+- Top-30 YTD stocks vs equal weight, last 5 days of quarter: +0.12/-0.02/+0.11% (t <= 0.6), no reversal after; control month-ends similar. Nothing.
