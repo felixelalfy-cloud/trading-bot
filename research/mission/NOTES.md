@@ -797,4 +797,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 ## Watch-list shadow (12 Dec 2026 23:12 Berlin, worker) - BUILT - tools/watch_shadow.py, tests/test_watch_shadow.py
 - Frozen near-miss rules tracked forward from 14 Dec in the nightly scorecard (EOD, no orders): ung_thu (short UNG Wed->Thu close), reit_me (VNQ+PFF last 3 days), tip_me (TIP last 3 days). Gives a clean out-of-sample record to decide mid-2027.
 - Back-check Jun-Dec 2026 (in-sample of nothing, just a sanity look): ung_thu -6 bp/trade (27), reit_me -53 bp (6), tip_me -17 bp (6) -> all three weak lately; another reason not to add them now.
-- 12 Dec 23:15 MSCI quarterly review days (m3_msci_rebal.md): EEM/VWO day after rebalance +55-59 bp (t 2.7-2.8) in 2016-26 but negative in 2005-15; day 0 flips too -> FAIL.
+- 12 Dec 23:14 MSCI quarterly review days (m3_msci_rebal.md): EEM/VWO day after rebalance +55-59 bp (t 2.7-2.8) in 2016-26 but negative in 2005-15; day 0 flips too -> FAIL.
+- 12 Dec 23:16 CPI/jobs days on GLD/UUP/SLV/IWM (m3_macro_days2.md): 0 of 16 hold in both 2007-16 and 2017-26 (UUP CPI day t -2.2 only recently) -> FAIL. Macro-day path closed.
