@@ -515,3 +515,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Basket route as a paper-engine sleeve? (12 Dec 2026 pm, worker) - NOT added (reasoned)
 - Built a 'signal symbol' option for MRD (trade AAPL/MSFT/AMZN/GOOGL on QQQ's signal), then reverted: the engine keys positions by symbol and these 4 names are also PEAD names (one sleeve would block the other), and 15:50-vs-close slippage is already measured on the QQQ/SMH/XLK MRD fills. Forward record of the route = EOD basket shadow in the scorecard. Revisit if Felix gets near ~5k USD.
+
+## Tax-loss reversal Dec->Jan (12 Dec 2026 pm, worker) - FAIL - m3_taxloss.*
+- Losers +4.1% (t 2.2) but winners +4.35% and survivorship bias -> no specific edge.
