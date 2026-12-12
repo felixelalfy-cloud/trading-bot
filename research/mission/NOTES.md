@@ -405,3 +405,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 ## M4 decision rule (12 Dec 2026 pm, worker) - m4_decision_rule.*
 - Bootstrap of unseen 2005-15 core days: after 12 months a dead strategy still shows Sharpe > 0.8 in 18% of paths (live: 61%). Paper test = execution check only.
 - Fixed rule: mid-March 2027 PASS if slippage <= 5 bp, live/EOD agreement >= 90%, drawdown inside the 5% band (-12.5% 3m / -15.7% 6m / -19.7% 12m). Break the band -> stop & review.
+
+## Halloween / Sell in May (12 Dec 2026 pm, worker) - FAIL - m7_halloween.*
+- Winter-summer t SPY 1.21 / 0.94 / -0.24, QQQ 0.25 / 0.04 / -0.55 (1994-04 / 05-15 / 16-26). 2016-26 Halloween SPY 6.5%/yr vs hold 13.8%. Not for IBKR.
