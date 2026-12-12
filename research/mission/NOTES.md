@@ -361,3 +361,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## M7: option D vol target 15/20/25% (12 Dec 2026, worker) - keep 15% - m7_optd_voltarget.*
 - 50/50: 25% target +1.2/+1.7%/yr, Sharpe 1.00/0.89 vs 0.99/0.85 (2005-15/2016-26), but dot-com 2000-02 DD -27.8% vs -11%. Keep 15%.
+
+## Earnings-announcement premium (buy 6d before, sell 2d before) (12 Dec 2026, worker) - FAIL - m3_earn_premium.*
+- 107 + 239 names: +0.13 / -0.32 / +0.07% (live), +0.14 / -0.21 / +0.08% (unseen) per event vs QQQ after cost. No edge.
