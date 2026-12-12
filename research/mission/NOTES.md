@@ -695,3 +695,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## tme on 10y yields since 1962 (12 Dec 2026 21:03 Berlin, worker) - MECHANISM CONFIRMED - m3_tme_yield_1962.*
 - Last-3-days yield change minus other 3-day changes: 1962-75 t -0.1, 1976-85 +0.2 (nothing before bond indexing), then 1986-95 -2.3 bp (t -2.3), 1996-05 -2.0 (t -2.0), 2006-15 -2.5 (t -2.7), 2016-26 -2.7 (t -4.0). The effect switches on exactly when bond index benchmarks took over (Lehman Agg 1986) and holds 40 years -> index-extension mechanism, not data mining. Strongest evidence we have for any sleeve.
+
+## tme size/instrument revisit (12 Dec 2026 21:04 Berlin, worker) - keep VGLT 0.5 - m4_tme_edv.*
+- Next to core + auct, Sharpe 2007-15 / 2016-26: none 1.07/1.54, VGLT 0.5 (live) 1.21/1.60, EDV 0.5 1.21/1.61 (DD worse -19.5/-23.6), VGLT 1.0 1.30/1.64 (DD -19.4/-24.4). 1.0 adds +0.09/+0.04 -> fails +0.05-in-both and costs ~2.6 pp DD; core gross > 1.4 in 17% of window days (cap would shrink it). No change.
