@@ -16,7 +16,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install alpaca-py pandas tabulate yfinance
-      - env:
+      - continue-on-error: true   # 12 Dec 2026: old-bot ledgers must not block the BF scorecard below
+        env:
           ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
         run: python tools/trade_ledger.py && python tools/swing_ledger.py
