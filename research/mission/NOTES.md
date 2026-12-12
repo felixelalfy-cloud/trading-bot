@@ -498,3 +498,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## PEAD on German large caps (12 Dec 2026 pm, worker) - FAIL - m7_pead_dax.*
 - 63 DAX/MDAX names, 31 events 2014-26: edge -3.4% per 40d (t -2.0), strong -4.9%. Portfolio ~0. No EUR-stock PEAD for IBKR.
+
+## M7: MRD via a US mega-cap stock basket at IBKR (12 Dec 2026 pm, worker) - ROUTE FROM ~5k USD - m7_mrd_basket.*
+- QQQ signal, basket execution. 0.05%/side: B4 Sharpe 0.54/1.09, B7 0.68/1.33 (05-15/16-26) ~ QQQ-MRD 0.63/1.24. 0.10%: B7 0.38/1.04. 0.25%: loses.
+- IBKR Ireland tiered US stocks: 0.0035 USD/share, min 0.35 USD (web-checked). -> ~0.05%/side from ~5k USD; 1k EUR ~0.23% = no. IBKR has MOC orders. Needs automation (~350 orders/yr).
