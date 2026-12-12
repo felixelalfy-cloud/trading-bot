@@ -769,3 +769,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 ## Insider purchases, SEC Form 4 (12 Dec 2026 22:50 Berlin, worker) - FAIL on large caps - m3_insider.*, insider_fetch.py
 - NEW data source: SEC 'Insider Transactions Data Sets' (sec.gov/files/structureddata/data/insider-transactions-data-sets/<YYYYqN>_form345.zip, User-Agent header needed), 2006q1-2026q1 (2026q2+ not posted yet). 833k purchase lines (code P). Rebuild with insider_fetch.py (~1 min; file 16 MB, not committed).
 - Large caps (346 PEAD + 79 unseen): 60d excess vs SPY 2006-15 +3.4% (t 4.9), clusters +6.4%, CEO/CFO +6.8% -> 2016-26 +0.85% (t 1.3), clusters t -0.4, CEO/CFO t 1.1. 20d: t 1.95 / 0.73. Faded -> FAIL. Next: small/mid caps (where the literature finds it), with survivorship caveat.
+
+## CPI / jobs days with exact release dates (12 Dec 2026 22:47 Berlin, worker) - FAIL - m3_macro_days.*, macro_release_dates.*
+- NEW data: exact US CPI and jobs-report release dates 2000-2026 from ALFRED vintages (alfredgraph.csv returns max 12 vintage columns per call, named by requested date). macro_release_dates.csv kept for later tests.
+- CPI day, day before CPI, jobs day, day before jobs on SPY/QQQ/TLT/IEF, 2001-13 vs 2014-26: 0 cells with same sign and |t| >= 2. Pre-CPI day flipped (QQQ t -2.0 -> +1.8). QQQ CPI day +15/+18 bp (t 0.95/0.95) consistent but weak. Closed.
