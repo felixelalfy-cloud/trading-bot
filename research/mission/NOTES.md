@@ -538,3 +538,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 13 Dec: core_shadow.py prints a separate 'TME shadow' line (finished months only; M4 band unchanged = frozen core). tests in test_core_shadow.py. Back-check Jun-Nov 2026: -2.7% on 50k (2026 is one of the 2 losing years of 24) -> honest caveat; keep, judge after 12+ months.
 - 13 Dec: month-end window on 8 more bond ETFs (m3_bond_monthend_wide.md): window > other days everywhere; diff t 2008-15/2016-26: AGG 3.6/3.6, BND 2.9/3.6, TIP 2.4/3.5, IEF 2.3/4.1, LQD 1.2/2.7, SHY 4.2/4.9 (tiny bp), HYG/EMB/MUB weaker (credit/munis not in the Treasury index). Pattern fits index-extension flow -> supports tme being real, not luck. No change to the sleeve (VGLT 0.5).
 - 13 Dec M7: tme at IBKR (m7_tme_ibkr.md): 1k EUR net ~0 (fees 25 bp + spread 10 bp vs ~35 bp gross per month); from ~5k EUR +1.8%/yr. EU listings close before the US month-end flow. Paper only.
+
+## Commodity roll window short (13 Dec 2026, worker) - FAIL - m3_roll_window.*
+- Short USO/UNG/DBC/DBO/GSG on business days 5-9: 2008-15 ~0, 2016-26 window days are BETTER (diff t +0.8..+1.8), short loses (Sharpe -0.4..-0.75). Dead.
