@@ -452,3 +452,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Beat but gapped down (12 Dec 2026 pm, worker) - FAIL - pead_gapdown_beat.*
 - Gap <= -5% with EPS beat, 40d: edge after survivorship baseline ~0 (pooled t -0.6..0.6), sign flips by period, both universes.
+
+## Gap held vs faded (12 Dec 2026 pm, worker) - keep 'held' - pead_held.*
+- Strong held vs strong faded, edge after baseline: 107 2.3/3.9/2.6 vs 1.6/0.4/0.7; 239 0.8/1.1/1.1 vs 1.7/0.2/0.2. Keep the held condition.
