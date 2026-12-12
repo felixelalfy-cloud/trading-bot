@@ -382,3 +382,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## M7: which Nasdaq-100 UCITS tracks best (12 Dec 2026, worker) - m7_ucits_tracking.*
 - Gap vs QQQ in EUR per year (5y / 8y): LYMS -0.11 / -0.25 (best), XNAS -0.18 / n.a., SXRV -0.29 / -0.32, EQQQ -0.28 / -0.29, EXXT -0.42 / -0.44, NQSE (EUR-hedged) -3.99 / -3.53. Keep LYMS.
+
+## M7: option D UCITS legs vs US proxies (12 Dec 2026, worker) - m7_ucits_optd.*
+- 5y in EUR: 20+yr Treasury (IS04 stand-in for SXRC) +0.35%/yr vs TLT, corr 0.977; 4GLD +0.25%/yr vs GLD, corr 0.973; XEON +2.2%/yr. US-proxy backtests valid. SXRC not on Yahoo: confirm the symbol in IBKR.
