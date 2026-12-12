@@ -558,3 +558,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## tme placebo (13 Dec 2026, worker) - m3_tme_placebo.*
 - Same TLT 0.5 sleeve on 9 other 3-day windows: dSharpe -0.21..+0.09 (2006-15), -0.15..+0.03 (2016-26); month-end +0.13/+0.06 is best in both. Not just 'more bonds'. Month-start days 1-5 are the worst (possible reversal; not tested as a short, would be a new search).
+
+## Bond month-start weakness (13 Dec 2026, worker) - FAIL - m3_bond_monthstart.*
+- Days 1-3 vs other: TLT t -2.95/-3.20 (03-07/08-15) but +0.55 in 2016-26; all 6 ETFs flip positive in 2016-26. Gone; no short sleeve.
