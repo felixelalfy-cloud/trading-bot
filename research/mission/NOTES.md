@@ -449,3 +449,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## PEAD slots 5/7/10 (12 Dec 2026 pm, worker) - keep 5 - pead_slots.*
 - Engine Sharpe 5: 1.03/1.44/1.47; 7: 1.08/1.47/1.35; 10: 1.11/1.52/1.25 (2005-12 / 13-19 / 20-26). More slots fail 2020-26.
+
+## Beat but gapped down (12 Dec 2026 pm, worker) - FAIL - pead_gapdown_beat.*
+- Gap <= -5% with EPS beat, 40d: edge after survivorship baseline ~0 (pooled t -0.6..0.6), sign flips by period, both universes.
