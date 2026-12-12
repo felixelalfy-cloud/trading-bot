@@ -32,6 +32,11 @@ def log(*a):
         pass
 
 
+def acct_hash(raw):
+    import hashlib
+    return "h" + hashlib.sha256(raw.encode()).hexdigest()[:12]
+
+
 def hm(s):
     h, m = s.split(":"); return int(h) * 60 + int(m)
 
@@ -85,7 +90,10 @@ class Engine:
         acct = self.tc.get_account(); eq = float(acct.equity)
         if self.cfg.get("virtual_equity"):
             # 11 Dec 2026: new Alpaca paper account (new keys) -> start the virtual account fresh automatically
-            aid = str(getattr(acct, "account_number", "") or getattr(acct, "id", ""))
+            raw = str(getattr(acct, "account_number", "") or getattr(acct, "id", ""))
+            # 12 Dec 2026: public repo -> keep only a short hash of the account id in the ledger (migrate a raw value once)
+            aid = acct_hash(raw) if raw else ""
+            if raw and self.ledger.get("account") == raw: self.ledger["account"] = aid
             if aid and self.ledger.get("account") and self.ledger["account"] != aid:
                 log(f"NEW paper account {aid} (was {self.ledger['account']}) -> fresh ledger")
                 self.ledger = {"start_equity": float(self.cfg["virtual_equity"]), "realized": 0.0, "days": {}, "open_daily": {}}

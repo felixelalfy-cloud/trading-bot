@@ -63,3 +63,7 @@ Verdict: out of sample MRD is mostly low-beta QQQ exposure with small, unproven 
 - Implemented: tools/pead.py + bf_live.py kind "pead" (load_pead, s_pead, pead_exits; protected from safety flatten), config research/brute/live_tomorrow.json (w 10%, max 5, hold 40), yfinance in bf_live.yml.
 - Checks: tests/test_pead.py (signal rules, size, 40d hold, flatten protection) PASS locally + CI; live earnings fetch 107 symbols 60 s, 0 errors (2 runs); live code vs backtest on 191 real events Jul-Nov 2026: 191/191 agree, 13 buys.
 - First live run: Mon 14 Dec 2026 15:35 NY. Next: watch logs/bf_live/2026-12-14.log for "PEAD earnings: N of 107"; weekly forward scorecard vs QQQ.
+
+## Privacy fix (12 Dec 2026, worker)
+- state/bf_ledger.json stored the raw Alpaca paper account id (public repo). bf_live now stores only acct_hash() = "h"+sha256[:12], and migrates a raw value once (ledger kept). Test added in tests/test_new_account.py (5/5 PASS); all 17 other tests pass locally (test_kill_stale hangs here on network, unrelated to bf_live).
+- Top One eval account ids replaced by eval-x757 / eval-x758 in code, logs and notes. Old values remain in git history (no history rewrite on main).

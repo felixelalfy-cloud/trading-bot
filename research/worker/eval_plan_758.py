@@ -1,4 +1,4 @@
-"""6 Dec 2026 night: his real eval TOF334758 ($50,192, floor $48,000 static, target $53,000, ~10 trading days 7-18 Dec).
+"""6 Dec 2026 night: his real eval eval-x758 ($50,192, floor $48,000 static, target $53,000, ~10 trading days 7-18 Dec).
 Question: fixed 6 MNQ vs FOMC-day handling vs ADAPTIVE size (resize each day from room/need/days left).
 Trade source: his ORB 30 rule (cap-40 stop, 3R, one try/day) on NQ=F 5m last ~50 days (recent view) and mean forced to 0R (no-edge view).
 FOMC day (Wed 9 Dec = day index 2) modelled as R - 0.25 (10-yr ORB Fed-day gap, orb_fomc.py). Commission $1.90/MNQ. Fail at window end = loss."""

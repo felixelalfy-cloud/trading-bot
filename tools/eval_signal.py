@@ -117,7 +117,7 @@ def text(s, o, nq, now):
     ev = EVIDENCE.get(s["setup"], "UNPROVEN: no record")
     title = (f"{paper}{ev.split(':')[0]} | EVAL SIGNAL {now:%H:%M} NY ({now.astimezone(ZoneInfo('Europe/Berlin')):%H:%M} Berlin): "
              f"{s['side']} {o['n']} MNQ - stop {o['pts']:g} pts, target {o['tgt']:g} pts")
-    acct = "TOF334758" if s["setup"] == "TREND1030" else "TOF334757"
+    acct = "eval-x758" if s["setup"] == "TREND1030" else "eval-x757"
     body = (f"**{s['side']} {o['n']} MNQ at market** (account {acct}, MNQZ6)\n\n"
             f"- Bracket: stop **{o['pts']:g} pts** ({o['ticks']} ticks), target **{o['tgt']:g} pts** ({o['tgt_ticks']} ticks)\n"
             f"- Risk ~${o['risk']}, reward ~${int(o['n'] * o['tgt'] * PT_USD)}\n"

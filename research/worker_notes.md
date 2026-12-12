@@ -445,8 +445,8 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
 - Scorecard 51 trades +5.07R / -$942 planned: news 7 +3.17R | newsreact 19 +2.85R | weak_S 13 -0.40R (off) | TREND-A 4 +0.49R (shadow).
   Real Claude last 20d -$561. Swing live last 20 rows (to 3 Dec) -$3,248. trend_a_last_60d 23 / -0.76R (regime_score 00:18 UTC). Regime 13 days, effect $0.
   Shadow 121 scored +8.24R; 4 Dec skipped no-news longs SNOW/INTU = -1R stops (good skips). No tag at 20 -> no size change.
-- HIS REAL EVAL (eval/days, logged 5 Dec 00:35): TWO accounts. TOF334757 $48,138 (room $138; 18 trades, early morning, added to losing short, 25 MNQ).
-  TOF334758 $50,192 (+$192, room $2,192, need $2,808). Paper ORB rule: 7 signal-stops in a row (20 Nov-4 Dec); paper ORB acct room $19.
+- HIS REAL EVAL (eval/days, logged 5 Dec 00:35): TWO accounts. eval-x757 $48,138 (room $138; 18 trades, early morning, added to losing short, 25 MNQ).
+  eval-x758 $50,192 (+$192, room $2,192, need $2,808). Paper ORB rule: 7 signal-stops in a row (20 Nov-4 Dec); paper ORB acct room $19.
 - SIM (his ORB rule, NQ=F last 50 days: 40 trades, 80% of days, +0.36R, win 35%; plus mean forced to 0R), 10 trading days left, static floor:
   758: 3 MNQ pass 6.6% / breach 0.9% (no-edge 2.2/5.0) | 4: 16.8/4.3 (7.7/13.7) | 6: 37.4/13.6 (23.1/29.2) | 8: 50/23 (33/42) | 10: 54/34 (38/46) | 12: 60/35 (37/58).
   757: 1 MNQ pass 0%. => with a time limit, 2-3 MNQ cannot pass; coach says 6 MNQ on 758, leave 757. (Fail by time = same as breach.)
@@ -541,7 +541,7 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
 
 12 Dec 2026 night (Sat 01:17) - GITHUB BACK + ORB STREAK PERSISTENCE / FADE (research/worker/orb_streak_fade.py; ~12 cells; total own+inherited ~877):
 - Systems: Actions back since 11 Dec 11:23 UTC (repo now PUBLIC); every run since green (Bot tests, HQ data 21:02, bf_live push runs, ledger, eval forward, nq_log, audit).
-  bf_live 11 Dec: fresh 50k ledger on new Alpaca acct PA3VPPQ6W; MRD QQQ/SMH/XLK IBS 0.66/0.82/0.71 -> no; TOM GLD not month-end. regime_score.json current (21:02 UTC).
+  bf_live 11 Dec: fresh 50k ledger on new Alpaca acct <paper acct id removed>; MRD QQQ/SMH/XLK IBS 0.66/0.82/0.71 -> no; TOM GLD not month-end. regime_score.json current (21:02 UTC).
 - PATH 0a DONE: missed 10 Dec MRD buy, 15:45 Thu -> 15:45 Fri: QQQ +0.85%, SMH +2.07%, XLK +0.65% -> ~+1.19% x 50k = ~+$595 (~+$575 after costs). Shadow only.
 - Scorecard: Claude bot off (real last 20d -$370). Swing off. Shadow 174 scored -2.78R (11 Dec ~-2.5R: oil-theme shorts + dip-buys). No tag decision (bots off).
 - ORB his rule: 11 Dec with-gap long stopped -> 11 stops in a row; last20 n15 -0.76R (P 1.5%), 50d +0.27R.

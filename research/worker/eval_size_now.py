@@ -30,12 +30,12 @@ def run(bal,ndays,mnq,shift=0.0,N=20000):
             if b>=53000: passed+=1; break
         end.append(b)
     return passed/N, breach/N
-for name,bal in [('TOF334758',50192.20),('TOF334757',48138.18)]:
+for name,bal in [('eval-x758',50192.20),('eval-x757',48138.18)]:
     print(f"\n{name} balance {bal:,.0f} room {bal-48000:,.0f} need {53000-bal:,.0f}")
     for m in ([1,2,3,4,5,6] if bal>49000 else [1]):
         a=run(bal,10,m,shift=None); b=run(bal,10,m,shift=0.0)
         print(f"  {m} MNQ (loss/stop ~${40*2*m+1.9*m:.0f}): recent-edge pass {a[0]:.1%} breach {a[1]:.1%} | no-edge pass {b[0]:.1%} breach {b[1]:.1%}")
-print("\nTOF334758 larger sizes and window length (fail at window end = same loss as a breach):")
+print("\neval-x758 larger sizes and window length (fail at window end = same loss as a breach):")
 for nd in [8,10,15]:
     for m in [4,6,8,10,12]:
         a=run(50192.20,nd,m,shift=None,N=10000); b=run(50192.20,nd,m,shift=0.0,N=10000)
