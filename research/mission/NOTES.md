@@ -526,3 +526,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - Real-money ladder (M7): 1k EUR = option D; >= ~5k USD = basket MRD (IBKR tiered, tools/basket_ticket.py); >= 10k = 50/50 mix.
 - Open ideas: PEAD SPY hedge (near miss), basket automation via IBKR API (after paper/forward proof), check PEAD shadow trades 15-22 Dec.
 - PEAD price cache: /tmp/claude-0/pead_oc.pkl from yfinance (see m7_pead_ibkr.py header) - rebuild if missing.
+
+## PEAD beat-streak filter (13 Dec 2026, worker) - FAIL - pead_streak.*
+- prev report beat: diff t 0.96/0.28/-1.47 (107), -1.30/-0.29/0.37 (239). prev report also a trigger: 107 positive (t 1.76 pooled) but 239 negative (-0.41). No filter.
