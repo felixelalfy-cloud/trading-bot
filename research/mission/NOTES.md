@@ -83,3 +83,11 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - LIVE ON PAPER: bf_live kind "rot" (s_rot), config id rot w 0.5 lb 126, symbols TLT IAU. Decides on first run, month-end, or after a missed month-end (ledger rot_last). tests/test_rot.py 13 PASS, all bf tests pass.
 - Mon 14 Dec expected: TLT -4.7%, IAU -11.8% (126d) -> cash. Engine momentum uses raw (unadjusted) Alpaca closes -> TLT ~2% low vs backtest (dividends); small.
 - Also fits IBKR (2.4 orders/yr): candidate for the low-turnover real-money mix (next: vol-managed QQQ + rot).
+
+## PEAD on 246 UNSEEN stocks (12 Dec 2026, worker) - files pead_wide.py/.md, pead_events_wide.csv
+- Same live rule (gap>=5 held surprise>0, 40d, 0.10% cost), 20,226 events 2003-26, none of the 107 live symbols.
+- Per trade vs SPY: 2004-12 +2.29% (t 3.77), 2013-19 +0.82% (t 1.50), 2020-26 +0.36% (t 0.51). Baseline all events: +1.05 / +0.58 / -0.47.
+- Edge vs same-quarter baseline, quarter-clustered t: 2.19 / 0.33 / 0.80; all 2004-26 +0.89%, t 1.92.
+- 20d hold: edge ~+0.2..0.8%/trade, positive in all 3 periods but small.
+- VERDICT: PEAD is weaker out of universe (edge ~1/3 of the 107-stock number, weak since 2013). The 107-stock result was partly universe luck.
+  Keep the paper sleeve as is (10%, max 5) as a forward test; do NOT widen the universe; expect ~+0.5..1%/trade, not +2.5%.
