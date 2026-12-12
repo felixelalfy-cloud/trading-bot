@@ -20,6 +20,31 @@ def parse(text):
     return sorted(out)
 
 
+UPCOMING = "https://www.treasurydirect.gov/TA_WS/securities/upcoming?format=json"
+
+
+def parse_upcoming(rows):
+    """TreasuryDirect 'upcoming' JSON (announced + about-to-be-announced auctions) -> sorted 30-year auction dates
+    (bonds and TIPS, new issues and reopenings: securityTermYear >= 29)."""
+    out = set()
+    for r in rows or []:
+        try:
+            if int(r.get("securityTermYear") or 0) >= 29 and r.get("competitiveAuctionCloseDate"):
+                out.add(r["competitiveAuctionCloseDate"][:10])
+        except (TypeError, ValueError):
+            continue
+    return sorted(out)
+
+
+def upcoming_30y(timeout=10):
+    """Live supplement for the engine: 30y auction dates TreasuryDirect lists as upcoming (about 1-2 weeks ahead). [] on any error."""
+    try:
+        with urllib.request.urlopen(UPCOMING, timeout=timeout) as f:
+            return parse_upcoming(json.load(f))
+    except Exception:
+        return []
+
+
 def nyse_days(start, end):
     """Approximate NYSE trading days (federal holidays without Columbus/Veterans Day, plus Good Friday). For reports only;
     the engine uses Alpaca's real calendar."""

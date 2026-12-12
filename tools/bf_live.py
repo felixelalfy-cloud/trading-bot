@@ -465,12 +465,22 @@ class Engine:
 
     def auction_dates(self, p):
         if getattr(self, "_auct", None) is None:
+            from datetime import date as _d
             try:
-                from datetime import date as _d
                 raw = json.load(open(os.path.join(ROOT, p.get("dates_file", "research/brute/auctions_30y.json"))))["dates"]
                 self._auct = [_d.fromisoformat(x) for x in raw]
             except Exception as e:
                 log("auction dates missing", e); self._auct = []
+            if not DRY:      # 12 Dec 2026: add what TreasuryDirect lists as upcoming (covers a stale file; ~1-2 weeks ahead)
+                try:
+                    import auction_dates as _ad
+                    extra = [_d.fromisoformat(x) for x in _ad.upcoming_30y()]
+                    new = sorted(set(extra) - set(self._auct))
+                    if new: log(f"AUCT: TreasuryDirect upcoming adds {new}")
+                    keep = [d for d in self._auct if not any(0 < abs((d - x).days) <= 5 for x in extra)]   # moved date -> official one wins
+                    self._auct = sorted(set(keep) | set(extra))
+                except Exception as e:
+                    log("AUCT upcoming fetch failed", e)
             if not [d for d in self._auct if d > self.today + timedelta(days=21)]:
                 log("WARNING auction date list runs out within 3 weeks -> run tools/auction_dates.py")
         return self._auct

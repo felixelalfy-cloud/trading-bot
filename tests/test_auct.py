@@ -93,4 +93,19 @@ nd = auction_dates.nyse_days(date(2027, 1, 1), date(2027, 4, 10))
 check("nyse_days: 1 Jan, 18 Jan, 15 Feb, Good Friday 26 Mar closed; Columbus-type days not removed", all(d not in nd for d in (date(2027, 1, 1), date(2027, 1, 18), date(2027, 2, 15), date(2027, 3, 26))) and date(2027, 1, 4) in nd)
 tab = auction_dates.next_windows(date(2026, 12, 12), n=2)
 check("next_windows: 13 Jan auction shorted on Wed 06 Jan", "| Wed 13 Jan 2027 | Wed 06 Jan | Wed 13 Jan |" in tab and tab.count("\n") == 3)
+# TreasuryDirect upcoming parser + merge (a moved date replaces the tentative one)
+rows = [{"securityTermYear": "29", "securityType": "Bond", "competitiveAuctionCloseDate": "2027-01-14T00:00:00"},
+        {"securityTermYear": "19", "securityType": "Bond", "competitiveAuctionCloseDate": "2027-01-20T00:00:00"},
+        {"securityTermYear": "30", "securityType": "TIPS", "competitiveAuctionCloseDate": "2027-02-18T00:00:00"},
+        {"securityTermYear": "", "securityType": "Bill", "competitiveAuctionCloseDate": "2027-01-12T00:00:00"}]
+check("parse_upcoming keeps 30y bond + TIPS only", auction_dates.parse_upcoming(rows) == ["2027-01-14", "2027-02-18"])
+bf_live.DRY = False
+auction_dates.upcoming_30y = lambda timeout=10: ["2027-01-14"]
+e2 = bf_live.Engine.__new__(bf_live.Engine); e2.today = date(2027, 1, 4)
+got = e2.auction_dates({"dates_file": "research/brute/auctions_30y.json"})
+check("merge: 14 Jan (moved) replaces 13 Jan, others kept", date(2027, 1, 14) in got and date(2027, 1, 13) not in got and date(2027, 2, 11) in got)
+auction_dates.upcoming_30y = lambda timeout=10: (_ for _ in ()).throw(RuntimeError("net down"))
+e3 = bf_live.Engine.__new__(bf_live.Engine); e3.today = date(2027, 1, 4)
+check("network error -> file dates still used", date(2027, 1, 13) in e3.auction_dates({}))
+bf_live.DRY = True
 print("ALL OK" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)
