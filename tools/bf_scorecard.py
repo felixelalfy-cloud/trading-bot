@@ -4,6 +4,7 @@ Sends NO orders and needs no keys. Output: logs/bf_scorecard.md
 """
 import os, sys, json, glob
 import numpy as np, pandas as pd
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEDGER = os.path.join(ROOT, "state/bf_ledger.json")
@@ -124,6 +125,12 @@ def main():
     od = L.get("open_daily", {})
     lines.append("## Open positions (ledger)\n")
     lines.append((pd.DataFrame([dict(sym=k, **v) for k, v in od.items()]).to_markdown(index=False) if od else "None.") + "\n")
+    lines.append("## IBKR option D shadow (no orders; the real-money candidate)\n")
+    try:
+        import optd_shadow
+        lines.append(optd_shadow.report() + "\n")
+    except Exception as e:
+        lines.append(f"shadow failed: {e}\n")
     lines.append("## What the research expects\n")
     for k, v in EXPECT.items(): lines.append(f"- {k}: {v}")
     open(OUT, "w").write("\n".join(lines) + "\n"); print("\n".join(lines))

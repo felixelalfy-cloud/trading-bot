@@ -201,3 +201,8 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - VERDICT: the daily MRD edge does NOT survive IBKR EU costs at any realistic size for Felix (needs ~0.03%/side = zero-commission US ETFs). Real money: only low-turnover (option D / buy & hold). MRD stays a paper strategy unless Felix gets a zero-commission broker with US ETFs (check: EU rules usually block US ETFs).
 - Zero-commission route check (web, 12 Dec): Alpaca says live accounts are open to non-US residents in "195+ countries" (Canada excluded), commission-free on US-listed securities, $1 minimum; Germany not named; no word on PRIIPs/KID. Alpaca also passported into 29 EEA countries (via WealthKernel -> "Alpaca Europe"), which may bring EU rules (no US ETFs). OPEN: Felix could ask Alpaca support whether a German resident can trade QQQ/SMH/XLK live. Only relevant AFTER the paper forward test passes.
   Sources: https://alpaca.markets/learn/live-trading-account-non-us , https://alpaca.markets/blog/alpaca-completes-eea-passporting-to-29-countries-expanding-access-to-regulated-investment-services-across-europe.md
+
+## Option D shadow forward test (12 Dec 2026, worker) - tools/optd_shadow.py
+- Rule frozen 12 Dec (same as m5_ibkr_mix.py, US proxies QQQ/TLT/GLD/SHY, 1.40 EUR/ticket on 1k + 0.05%). No orders anywhere.
+- Shown nightly in logs/bf_scorecard.md from 14 Dec vs QQQ. Back-check 2 Nov-11 Dec 2026: D -2.25% vs QQQ -7.23%, DD -5.0%. Current weights QQQ 16% / SHY 84%.
+- tests/test_optd_shadow.py 5 PASS, in CI.
