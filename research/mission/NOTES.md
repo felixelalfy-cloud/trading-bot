@@ -180,3 +180,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 ## MRD by weekday (12 Dec 2026, worker) - no change - m3_mrd_weekday.*
 - Held-day return (bp/day, 3 ETFs pooled; t overstated by correlation): Friday weakest in both periods (-1.0 bp t -0.17 / +14 bp t 1.65), Tue/Wed best (~+22..39 bp).
 - Rule set in advance (skip a day only if t < -2 in both periods) -> no filter. Friday weakness = weekend effect hint, not tradeable alone.
+
+## PEAD watch 14-22 Dec (12 Dec 2026, worker) - pead_week.py/.md
+- Of the 107 paper names: ORCL (Mon 14 after close -> reacts Tue 15), GIS (Thu 17 pre-open), MU and NKE (Thu 17 after close -> Fri 18). So the PEAD sleeve can trade at most ~4 names this week; most likely 0-1 (needs gap >= +5% held + beat).
+- Re-run weekly: python research/mission/pead_week.py 10
