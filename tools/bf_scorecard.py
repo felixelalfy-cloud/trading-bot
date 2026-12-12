@@ -230,6 +230,12 @@ def main():
         lines.append(auction_dates.next_windows(_date.today()) + "\n")
     except Exception as e:
         lines.append(f"auction windows failed: {e}\n")
+    lines.append("## M7 candidate (NO orders): bond-calendar trades on Micro 30Y yield futures, next tickets\n")
+    try:
+        import yield_ticket
+        lines.append(yield_ticket.report(n=4) + "\n")
+    except Exception as e:
+        lines.append(f"yield tickets failed: {e}\n")
     lines.append("## MRD watch levels for the next session\n")
     try:
         import mrd_levels

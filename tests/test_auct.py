@@ -108,4 +108,12 @@ auction_dates.upcoming_30y = lambda timeout=10: (_ for _ in ()).throw(RuntimeErr
 e3 = bf_live.Engine.__new__(bf_live.Engine); e3.today = date(2027, 1, 4)
 check("network error -> file dates still used", date(2027, 1, 13) in e3.auction_dates({}))
 bf_live.DRY = True
+# M7 yield-futures tickets (no orders): dates, DST-safe Berlin times, Feb auction windows merged
+import yield_ticket
+T = yield_ticket.tickets(date(2026, 12, 12), 8)
+check("tickets: first = tme 28 Dec -> 31 Dec SELL/BUY", T[0] == ("tme", date(2026, 12, 28), date(2026, 12, 31), "SELL", "BUY"))
+check("tickets: auct 6 -> 13 Jan BUY/SELL", ("auct", date(2027, 1, 6), date(2027, 1, 13), "BUY", "SELL") in T)
+check("tickets: Feb bond + TIPS windows merged 4 -> 18 Feb", ("auct", date(2027, 2, 4), date(2027, 2, 18), "BUY", "SELL") in T)
+check("Berlin time 21:50 normally, 20:50 in the US-only DST week (25 Mar 2027)", yield_ticket.berlin(date(2027, 1, 6)).endswith("21:50") and yield_ticket.berlin(date(2027, 3, 25)).endswith("20:50"))
+check("report renders", "Micro 30-Year Yield" in yield_ticket.report(date(2026, 12, 12)))
 print("ALL OK" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)

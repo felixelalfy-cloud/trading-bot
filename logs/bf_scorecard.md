@@ -74,6 +74,17 @@ Engine shadow: no data yet.
 | Thu 11 Feb 2027 | Thu 04 Feb | Thu 11 Feb |
 | Thu 18 Feb 2027 | Wed 10 Feb | Thu 18 Feb |
 
+## M7 candidate (NO orders): bond-calendar trades on Micro 30Y yield futures, next tickets
+
+| trade | open (Berlin) | close (Berlin) | contract |
+|---|---|---|---|
+| month-end long bonds | SELL 1 @ market, Mon 28 Dec 21:50 | BUY 1 @ market, Thu 31 Dec 21:50 | CME Micro 30-Year Yield, front month |
+| auction short | BUY 1 @ market, Wed 06 Jan 21:50 | SELL 1 @ market, Wed 13 Jan 21:50 | CME Micro 30-Year Yield, front month |
+| month-end long bonds | SELL 1 @ market, Tue 26 Jan 21:50 | BUY 1 @ market, Fri 29 Jan 21:50 | CME Micro 30-Year Yield, front month |
+| auction short | BUY 1 @ market, Thu 04 Feb 21:50 | SELL 1 @ market, Thu 18 Feb 21:50 | CME Micro 30-Year Yield, front month |
+
+Risk per contract: 10 USD per 0.01% of yield; a 20 bp move = 200 USD. Check at IBKR first: futures permission, contract expiry (do not hold into expiry), margin. If an auct and a tme window overlap, they offset (net 0).
+
 ## MRD watch levels for the next session
 
 | sym | data to | last close | RSI2 now | RSI2<20 if 15:50 price below | SMA200 | RSI path possible |
