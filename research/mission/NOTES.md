@@ -211,3 +211,8 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - Disabled at 11:23 (audit, eval_forward, market_alert, nq_log) and 11:54:59-11:55:07 (bf_live, eval_signal, ledger, hq_data, ...) by someone else (not this worker). Reason unknown.
 - Not re-enabled (may be deliberate). Without bf_live the paper engine will not run Mon 14 Dec. Logged as Needs Felix + inbox (high).
 - To enable (only if Felix wants): gh api -X PUT repos/felixelalfy-cloud/trading-bot/actions/workflows/bf_live.yml/enable (same for ledger.yml for the nightly scorecard).
+
+## M7: option D in EUR terms (12 Dec 2026, worker) - m7_eur.py/.md
+- All prices converted to EUR (unhedged UCITS twins), momentum in EUR, 1k account fees. EUR cash 0%: D 9.1%/yr Sharpe 0.73 DD -18% (2005-15); 8.3%, 0.73, -16% (2016-26).
+- Nasdaq in EUR: 12.4%, 0.62, -47% / 17.6%, 0.82, -31%.
+- => For Felix (EUR) option D is a drawdown tool (DD about half), Sharpe only ~equal to Nasdaq, return clearly lower. Not a money maker. Plain Nasdaq buy & hold = higher expected return, bigger falls.
