@@ -647,3 +647,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - Finanzagentur auction history since 1999 (bund_auctions_1999.csv; reachable from the shell: emissionshistorie_en.xlsx). ETFs DBXG.DE / EXHE.DE (Xetra, stale quotes dropped).
 - Long (15-30Y) Bund auction windows -4..0: diff t -0.9/+0.3 (DBXG), +0.2/-0.4 (EXHE); 10Y: -0.3/-1.0. Since 2016 long Bunds are tapped so often that ~40% of days are 'window'. No German supply effect -> no EUR version for IBKR.
 - Side note: the US 30y window shows in Bunds 2016-26 (DBXG t -1.6, EXHE -2.1) = global duration spillover; supports the US sleeve.
+
+## Halloween switch (12 Dec 2026 20:52 Berlin, worker) - FAIL - m3_halloween.*
+- Stocks Nov-Apr / long Treasuries May-Oct, 0.14%/order. SPY version Sharpe 1.01 / 0.67 / 0.31 vs B&H 0.65 / 0.44 / 0.82 (1993-05 / 06-15 / 16-26); QQQ 0.39/0.69/0.34 vs 0.11/0.62/0.85. Worked until 2015, broke since 2016 (bonds lost in summers, stocks did fine). Not for IBKR.
