@@ -545,3 +545,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 ## Whole engine with tme (13 Dec 2026, worker) - m4_engine_tme.*
 - Sharpe before -> now: 1.03->1.14 (2005-12), 1.44->1.56 (13-19), 1.47->1.49 (20-26); DD unchanged (-22.5/-20.4/-25.8). Monthly p10 -3.1%, median +2.3%, p90 +8.1%, 69% up. tme per year ~+1..2% of the account, 2026 -2.0%.
 - PEAD price cache rebuilt at /tmp/claude-0/pead_oc.pkl (347 tickers, Open+Close).
+
+## FX month-end hedge flow (13 Dec 2026, worker) - FAIL - m3_fx_monthend.*
+- UUP last 3 days, short if SPY up MTD else long: 2008-15 Sharpe 0.69 (t 1.96), 2016-26 -0.11. Faded.
