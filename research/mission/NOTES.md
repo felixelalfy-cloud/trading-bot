@@ -302,3 +302,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## ROT weekly vs monthly decisions (12 Dec 2026, worker) - keep monthly - m4_rot_freq.*
 - Weekly: 0.93 / 1.44 vs monthly 1.01 / 1.44. No gain.
+
+## Country ETF momentum (16 countries, top 3) (12 Dec 2026, worker) - FAIL - m3_country_mom.*
+- Sharpe 0.40-0.60, excess vs EW t -0.79..0.79, DD -36..-49%.
