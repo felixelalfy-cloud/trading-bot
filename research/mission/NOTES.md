@@ -251,3 +251,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - Only-above-SMA200 version: Sharpe 0.64 -> 0.16 / 1.37 -> 1.08. The current bear regime (all 3 below SMA200) is MRD's best regime historically.
 - SMA200 gate variants (m3_mrd_nosma.*): RSI path without gate 0.56/1.39, RSI path only below SMA 0.47/1.32, IBS only 0.55/1.29 vs live 0.65/1.36 -> keep live.
 - Sizing by dip depth / regime (m3_mrd_sizing.*): best S2 +0.05/-0.07, S3 +0.04/-0.03 -> keep equal 1/3.
+
+## Multi-asset trend (8 ETFs) as ROT replacement (12 Dec 2026, worker) - keep ROT - m3_tsmom.*
+- Next to MRD: TSMOM 126d/252d 1/8 each 0.79/1.41 and 0.74/1.38; top1 of 8 0.85/1.31 vs live ROT 0.95/1.44 (2008-15 / 2016-26). Keep.
