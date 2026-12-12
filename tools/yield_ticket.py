@@ -37,6 +37,37 @@ def tickets(today, n=6):
     return [t for t in merged if t[2] >= today][:n]
 
 
+FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS30"
+
+
+def shadow(yields, start="2026-12-14", cost=3.7):
+    """Forward record (no orders): P&L in USD of 1 contract per finished window from daily 30y yields (pd.Series, percent).
+    Window close-to-close in the yield series; yields missing on a window day -> that window is skipped."""
+    import pandas as pd
+    y = yields.dropna(); y = y[y.index >= pd.Timestamp(start) - pd.Timedelta(days=15)]
+    res = []
+    if len(y) < 2: return res
+    last = y.index[-1].date()
+    for k, o, c, s1, _ in tickets(pd.Timestamp(start).date() - timedelta(days=0), 200):
+        if c > last or o < pd.Timestamp(start).date(): continue
+        if pd.Timestamp(o) not in y.index or pd.Timestamp(c) not in y.index: continue
+        dy = (y[pd.Timestamp(c)] - y[pd.Timestamp(o)]) * 100
+        res.append((k, o, c, round((dy if s1 == "BUY" else -dy) * 10 - cost, 1)))
+    return res
+
+
+def shadow_line(start="2026-12-14"):
+    try:
+        import pandas as pd
+        y = pd.read_csv(FRED, index_col=0, parse_dates=True).iloc[:, 0].apply(pd.to_numeric, errors="coerce")
+    except Exception as e:
+        return f"Yield-futures shadow: no FRED data ({e})."
+    r = shadow(y, start)
+    if not r: return f"Yield-futures shadow (1 contract per trade, after 3.7 USD costs) since {start}: no finished window yet."
+    return (f"Yield-futures shadow (1 contract per trade, after costs) since {start}: {sum(x[3] for x in r):+.0f} USD over {len(r)} windows ("
+            + ", ".join(f"{k} {c:%d %b} {p:+.0f}" for k, o, c, p in r[-6:]) + ").")
+
+
 def report(today=None, n=6):
     today = today or date.today()
     rows = ["| trade | open (Berlin) | close (Berlin) | contract |", "|---|---|---|---|"]
@@ -45,7 +76,7 @@ def report(today=None, n=6):
         rows.append(f"| {what} | {s1} 1 @ market, {berlin(o)} | {s2} 1 @ market, {berlin(c)} | CME Micro 30-Year Yield, front month |")
     note = ("\n\nRisk per contract: 10 USD per 0.01% of yield; a 20 bp move = 200 USD. Check at IBKR first: futures permission, "
             "contract expiry (do not hold into expiry), margin. If an auct and a tme window overlap, they offset (net 0).")
-    return "\n".join(rows) + note
+    return "\n".join(rows) + note + "\n\n" + shadow_line()
 
 
 if __name__ == "__main__":
