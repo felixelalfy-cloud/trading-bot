@@ -610,35 +610,35 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - Short TLT 0.5 on those days (cost 0.03%/side, borrow 0.5%/yr) next to core + tme: Sharpe +0.05/+0.17/+0.06; alone 0.42/0.61/0.35. Placebo -9..-5: -0.11/-0.11/+0.02. Windows -5..0 ... -2..0 all >= 0 in every period.
 - Literature: Lou, Yan, Zhang (2013, RFS) supply effect. Engine needs future dates: TreasuryDirect TA_WS 'announced' / 'upcoming' (30y announced Thu, auction next Thu = exactly day -5 -> entry possible at 15:50 on the announcement day).
 
-## Pre-auction short LIVE ON PAPER as sleeve 'auct' (12 Dec 2026 20:30 Berlin, worker) - m3_auction_sptl.*
+## Pre-auction short LIVE ON PAPER as sleeve 'auct' (12 Dec 2026 20:26 Berlin, worker) - m3_auction_sptl.*
 - ETF check: window -4..0 vs other days, diff t 2008-12/13-19/20-26: TLT -2.3/-3.1/-1.1, SPTL -2.0/-3.2/-1.1, VGLT -2.0/-3.2/-1.1, EDV -2.8/-3.2/-1.3; SPTL corr 0.993 with TLT.
 - Engine: kind auct, SHORT SPTL (SCHQ fallback; TLT=ROT, VGLT=tme) 50%, enter 15:50 on trading day -5, cover 15:50 on the auction day; catch-up inside the window; one trade per auction (ledger auct_last); overlapping windows (Feb bond 11th + 30y TIPS 18th) roll instead of cover+re-short; Alpaca asset shortable+ETB check. max_open 10 -> 11, last in config.
 - Dates: research/brute/auctions_30y.json from Treasury's tentative schedule PDF (tools/auction_dates.py; needs pdftotext). Now through 13 Apr 2027; engine logs a WARNING when < 3 weeks of dates are left -> re-run the tool monthly.
 - Next trades: short 6 Jan 2027 -> cover 13 Jan; 4 Feb -> roll 11 Feb -> 18 Feb; 4 Mar -> 11 Mar; 6 Apr -> 13 Apr.
 - tests/test_auct.py (31 checks) + 5 new checks in test_monthend_smoke.py (real config, 6 Jan / 13 Jan); test_pead_wide bar_syms counts updated. test_kill_stale.py hangs locally also before this change (old claude_bot, network) - not caused here.
 
-## Pre-auction window for other terms (12 Dec 2026 20:40 Berlin, worker) - no extension - m3_auction_terms.*
+## Pre-auction window for other terms (12 Dec 2026 20:27 Berlin, worker) - no extension - m3_auction_terms.*
 - 10y: TLT -6.9/-3.9/-8.4 bp in window (t -2.5/-2.2/-1.5) BUT outside the 30y week it is gone (t -1.8/-0.4/+0.2) -> it is the same 30y supply week.
 - 20y (2020-26 only, own week): TLT -4.7 bp t -1.1, IEF t -1.5. 5y/7y: no effect after 2012. Sleeve stays 30y-only.
 
-## Whole engine with auct (12 Dec 2026 21:05 Berlin, worker) - m4_engine_auct.*
+## Whole engine with auct (12 Dec 2026 20:35 Berlin, worker) - m4_engine_auct.*
 - Sharpe before -> now: 1.14->1.17 (2005-12), 1.56->1.67 (13-19), 1.50->1.54 (20-26); DD -22.5/-20.4->-19.5/-25.8->-23.9. auct alone Sharpe 0.41/0.61/0.35, +1.3..2%/yr of the account, 14 of 21 years positive, corr with engine 0.02, 2022 +3.9%.
 - Monthly yardstick (2005-26): p10 -3.2%, median +2.4%, p90 +8.5%, 72% up. ~62 short days/yr (~13 trades).
 - PEAD price cache rebuilt at /tmp/claude-0/pead_oc.pkl (347 tickers).
 
-## TIPS pre-auction window (12 Dec 2026 21:50 Berlin, worker) - WEAK, not added - m3_auction_tips.*
+## TIPS pre-auction window (12 Dec 2026 20:41 Berlin, worker) - WEAK, not added - m3_auction_tips.*
 - 249 TIPS auctions since 2003, days -4..0 vs days outside TIPS/30y windows: TIP diff t -4.1/-1.45/-1.47 (2004-12/13-19/20-26), SCHP -1.2/-1.4/-1.6, LTPZ -1.2/-1.3/-1.4. Sign always negative, but t < 2 since 2013 and TIP-minus-IEF flips positive (0.9/1.8) -> no real-yield-specific supply effect left; just general duration weakness. ~0.5%/yr at best. Not added.
 
-## auct vs the 1.9x gross cap (12 Dec 2026 22:00 Berlin, worker) - check, no change
+## auct vs the 1.9x gross cap (12 Dec 2026 20:42 Berlin, worker) - check, no change
 - Core (MRD+ROT) gross on auct entry days 2005-26: mean 0.75, median 0.50, p90 1.50. With 0.5 auct: cap 1.9 binds in ~21% of entries (core alone), ~33% if PEAD is full (0.5). auct is last in config -> it is the one shrunk (partial size); if room is 0 the entry is skipped and the catch-up retries on the next window days (auct_last only set after a fill). Expect live auct P&L ~20-30% below the full-size backtest. No change: MRD/PEAD have higher value per unit of gross.
 
-## S&P 500 additions (12 Dec 2026 22:20 Berlin, worker) - NOT TRADABLE here - m3_sp500_add.*
+## S&P 500 additions (12 Dec 2026 20:45 Berlin, worker) - NOT TRADABLE here - m3_sp500_add.*
 - Wikipedia current members + 'Date added' (survivors only), 266 adds 2005-26. Excess vs SPY days -3..-1: +1.65% (t 3.5) / +0.26% (0.7) / +1.69% (2.8); post +0..19: -2.5% / -0.1% / -0.9%.
 - Day profile: gains spread over days -5..-2 = the announcement jump lands at different days -> the -3..-1 number has look-ahead. Needs real announcement times (S&P press releases, no feed here); 2013-19 nothing; d-1 negative lately. Wikipedia has no Nasdaq-100 / S&P change tables any more. Path closed unless an announcement source appears.
-- 12 Dec 22:30: engine also merges TreasuryDirect 'upcoming' 30y dates at runtime (tools/auction_dates.upcoming_30y; reachable, ~1-2 weeks ahead); a date moved by <= 5 days replaces the tentative one; network error -> file dates only. 4 more checks in test_auct.py.
+- 12 Dec 20:45: engine also merges TreasuryDirect 'upcoming' 30y dates at runtime (tools/auction_dates.upcoming_30y; reachable, ~1-2 weeks ahead); a date moved by <= 5 days replaces the tentative one; network error -> file dates only. 4 more checks in test_auct.py.
 
-## Earnings announcement premium (12 Dec 2026 22:40 Berlin, worker) - FAIL (faded) - m3_earn_premium.*
+## Earnings announcement premium (12 Dec 2026 20:46 Berlin, worker) - FAIL (faded) - m3_earn_premium.*
 - 28.9k events, 346 large caps, excess vs SPY minus same-stock baseline. Days -5..-1: +0.28% (t 3.9) / -0.06% (-0.4) / +0.10% (1.2); through the reaction day -5..0: +0.65% (6.0) / +0.28% (3.1) / +0.10% (0.4). Cost 0.10% eats the rest since 2013. Dead.
 
-## auct unseen pre-2006 check with VUSTX (12 Dec 2026 22:50 Berlin, worker) - same sign, weak - m3_auction_1980s.*
+## auct unseen pre-2006 check with VUSTX (12 Dec 2026 20:47 Berlin, worker) - same sign, weak - m3_auction_1980s.*
 - Window -4..0 minus other days (month-end/start days dropped for fund dividends): 1987-95 -7.2 bp/day (t -1.5, 30 auctions), 1996-2005 -1.2 bp (t -0.2, 20 auctions; 30y paused 2001-06), 2006-15 -7.4 (t -1.8), 2016-26 -7.4 (t -1.9). Sign holds in all 4 periods; few events before 2006. Keep auct; no size change.
