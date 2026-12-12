@@ -727,3 +727,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Post-auction rebound, 30y (12 Dec 2026 21:46 Berlin, worker) - FAIL - m3_post_auction.*
 - 30y yield after the auction close vs other days: falls 2006-12 / 2013-19 (k=2: -2.5 / -1.0 bp, t -2.6 / -1.8) but NOT 2020-26 (+0.6, t +0.3) nor 1979-2001 (t -0.1). TLT long +1..+3 days: +16-19 bp/day 2006-12 (t 2.2), +4 2013-19 (t 0.7-1.0), -5..-7 2020-26 (t -0.6..-1.1). Faded and flipped -> no long-after-auction leg. Path closed.
+
+## Month-end bond effect outside the US (12 Dec 2026 21:52 Berlin, worker) - MECHANISM IS GLOBAL - m3_tme_global.*
+- Last 3 trading days vs other days (local govt-bond ETFs, 2005-15 / 2016-26, diff t): Canada XGB 2.2 / 4.0, German DBXG 3.0 / 2.0, German long EXHE 3.1 / 1.9, UK long gilts GLTL 2.2 / 1.6, UK gilts IGLT 0.5 / 1.6, Euro long IBGL 0.7 / 0.5, Euro all SEGA 0.4 / 0.8, US TLT 2.9 / 2.5; JGB 2510.T -0.4 (BoJ yield control). 15 of 16 non-JGB cells positive.
+- Read: index extension at month-end moves bonds in every market with index-tracking money -> tme is a real, broad effect (strongest support yet). EUR version (DBXG, ~+8 bp/day in the window 2016-26 = ~23 bp/month gross) still dies on IBKR fees at 1k EUR (~25 bp round trip); ~+1%/yr from ~5k EUR. No engine change.
