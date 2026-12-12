@@ -373,3 +373,9 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## MRD parameter map incl. 2000-04 (12 Dec 2026, worker) - m1_param_map.*
 - IBS 0.2-0.4 x RSI2 10-30: all positive; 2000-04 0.18-0.51, 2005-15 0.61-0.75, 2016-26 1.15-1.38. Live point is mid-plateau -> not overfit to the parameters.
+
+## Alpaca live for a German resident - web re-check (12 Dec 2026, worker) - still OPEN
+- EEA passporting (July 2026, WealthKernel Spain, CNMV) is B2B for broker partners, not direct retail.
+- The non-US live page: onboarding by country of tax residence + W-8BEN, commission-free US-listed securities, $30k minimum lifted; no country list, no word on US ETFs/PRIIPs for EU residents.
+- => Only Alpaca support can answer. One-line question for Felix (only after the paper test passes): "Can a German tax resident open an individual live account and buy US ETFs like QQQ?"
+- Sources: https://alpaca.markets/blog/alpaca-completes-eea-passporting-to-29-countries-expanding-access-to-regulated-investment-services-across-europe.md , https://alpaca.markets/learn/live-trading-account-non-us
