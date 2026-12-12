@@ -41,3 +41,9 @@ Files: m3_lowturnover.py (+ _cost10bp.md), m3_alpha_band.py (+ m3_small_account.
 File: m3_mrd_alpha.md. Unseen 2005-15: beta 0.39, alpha +3.1%/yr, alpha t 1.06 (NOT significant). 2016-26 (fit period): alpha 13.2%/yr, t 3.5.
 Verdict: out of sample MRD is mostly low-beta QQQ exposure with small, unproven alpha. Value = drawdown control, not a money machine.
 (qqq_same_expo column looks too low, likely an exposure-averaging bug; do not rely on it until rechecked.)
+
+## Batch 1 (12 Dec 2026, chat) - file m3_batch1.md
+- (a) MRD on 10 unseen symbols: positive almost everywhere (Sharpe 0.2-1.0) but alpha vs QQQ only significant in single periods (XLF 05-15 t 2.8, XLV 05-15 t 2.4, SOXX 16-26 t 3.5), never in both. SPY steady: Sharpe 0.63 / 0.64. -> Dip effect is broad but small; mostly low-beta exposure. FAIL as alpha.
+- (b) Overnight vs intraday: gross overnight 3-6 bp/day, but 0.06% daily round trip kills it (all CAGR negative). FAIL.
+- (c) Pre-holiday day: QQQ +16/+11 bp vs 5/8 bp normal, t 1.6/1.1; SPY t 1.1/1.9. Consistent sign, ~9 days/yr, too small to matter. WEAK, not traded.
+- (d) Weekly sector momentum top-3 of 9: below SPY in both periods (excess t -0.26 / -1.28). FAIL.
