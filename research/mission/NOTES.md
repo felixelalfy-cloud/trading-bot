@@ -296,3 +296,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 ## MRD kill switch (12 Dec 2026, worker) - FAIL - m4_killswitch.*
 - Equity>SMA100 filter: 0.09 / 0.21 / 0.96 vs live 0.35 / 0.65 / 1.36 (2000-04 / 05-15 / 16-26), DD not better. Pause at -15% DD: DD -35 vs -36%, Sharpe lower. Drop the kill-switch idea; manage risk by position size.
 - Exit variants on 2000-04 too (m3_mrd_exit_3p.*): A -0.03, B +0.02, C -0.05, D +0.10 (but -0.19 in 16-26). Exit A path CLOSED; keep live exit.
+
+## Option D in the dot-com crash (12 Dec 2026, worker) - m7_dotcom_optd.*
+- Proxies VUSTX/GC=F/VFISX (2005-15 check Sharpe 0.90 vs real 0.99). 2000-02: D +1.0%/yr, DD -11% (Nasdaq -83%, vol-managed Nasdaq alone -37%). 2000-04 +2.8%/yr.
