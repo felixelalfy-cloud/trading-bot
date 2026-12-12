@@ -12,5 +12,22 @@ Files: m1_mrd_verify.py, m1_live_rule.md, m1_results_cost3bp.md, m1_results_cost
 - Verdict: REAL but ~3x weaker than the backtest headline. Keep on paper. Do not expect 23%/yr. Realistic: QQQ-like return with about half the drawdown.
 - Side finding: the pure AND-version (IBS<0.3 AND RSI2<20 AND >SMA200) fails out of sample (Sharpe 0.31); without SMA200 it holds (0.71 / 0.98).
 
+## M2 – sprawl audit (12 Dec 2026, worker) – file m2_sprawl.md
+- Claude bot + Swing workflows already disabled_manually (7 Dec). Live paper system = BF engine only.
+- Regime agent (10:07 NY) = USELESS: writes regime.json for the disabled bot; 13 eval event calls in a row = NONE. Tried to pause it -> blocked by the permission guard -> Needs Felix.
+- Market watch 3x/day: mostly useless (ideas for a disabled bot), BUT its 14:52 NY push of ideas/risk_x.json is the cron fallback that starts bf_live. Do not pause before that fallback is replaced.
+- After ~19 Dec (eval ends): radar, eval sync, eval_signal/nq_log/eval_forward workflows can go.
+
+## M3 chunk 1 – low-turnover monthly strategies for IBKR (12 Dec 2026, worker)
+Files: m3_lowturnover.py (+ _cost10bp.md), m3_alpha_band.py (+ m3_small_account.md). Train 2005-15 picks lookback, test 2016-26.
+- A QQQ>SMA6m: test Sharpe 0.81, t 2.68, CAGR 13.9, DD -28.6. QQQ B&H test 0.85 / 18.1% / -35%. Alpha vs QQQ t 0.64.
+- B dual momentum top-1 (QQQ/SPY/TLT/GLD, 3m): test Sharpe 0.64 -> FAIL.
+- C top-2 abs momentum (3m): test 0.73 -> FAIL.
+- D vol-managed QQQ (15% target, monthly): test 0.93, t 3.09, DD -22.8. Small-account cost (1.25 EUR/ticket on 1,000 EUR) with 20% rebalance band: test 0.90, t 2.98, CAGR 14.0, DD -21.7, 7 tickets/yr; alpha vs QQQ +1.6%/yr, t 0.96.
+- VERDICT: nothing has significant alpha vs QQQ. A and D are "QQQ with ~2/3 beta and ~35% less drawdown", not an edge. D-band is the best fit for the 1,000 EUR IBKR account if Felix wants smoother QQQ exposure (low fees, ~7 orders/yr). Not a money maker beyond buy & hold.
+- 50/50 with MRD: TEST numbers are inflated (MRD was fit on 2016-26). Fair period 2005-15: B+MRD Sharpe 0.87, D+MRD 0.71.
+- Practical: EU retail at IBKR usually cannot buy US-listed ETFs (PRIIPs/KID) -> use UCITS twins (Nasdaq-100 UCITS acc, e.g. on Xetra) + a money-market/short-bond UCITS ETF. Verify on IBKR before any plan.
+- Next M3 ideas: turn-of-month on SPY/QQQ (daily data, ~12 trades/yr), overnight vs intraday split, pre-holiday, PEAD.
+
 ## Next
 - M2 sprawl cut. M3 edge #2/#3 (trend-following crash hedge, TOM, vol-managed QQQ). For IBKR small account: low-turnover only (monthly rebalance), because fees kill high turnover.
