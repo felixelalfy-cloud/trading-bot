@@ -591,3 +591,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - Low-minus-high MAX quintile: -1.1/-0.7/-1.3%/month (t -2.0..-2.4), i.e. reversed. Today's large caps that were wild in the past are the survivors that won -> the sample is biased exactly against this effect. No conclusion without a point-in-time universe.
 - 13 Dec: live code = backtest check for tme: engine tom_dates(pre 4, post 0) on the real NYSE days 2016-Nov 2026 -> held days equal the backtest window on 100% of days (133 trades, 0 mismatches).
 - 13 Dec: pre-2003 check with Vanguard Treasury funds is contaminated (fund ex-dividend = last business day -> adjusted data jumps inside the window); not evidence. Raw-close ETF check shows the TLT/IEF/AGG window effect is not a dividend artifact (m3_tme_1990s.md).
+
+## tme conditional on stocks-vs-bonds MTD (13 Dec 2026, worker) - no effect - m3_tme_conditional.*
+- Window sum when stocks beat bonds vs not: TLT 36.5 vs 40.1 / 32.0 vs 28.4 bp, IEF 16.6 vs 23.6 / 21.0 vs 26.7; diff t -0.6..+0.15. Unconditional flow (index extension), not pension rebalancing. Keep unconditional.
