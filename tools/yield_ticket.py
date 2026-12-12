@@ -2,7 +2,8 @@
 by hand IF he decides to (research/mission/m7_auct_micro_yield.md, m7_tme_micro_yield.md). Paper versions run in the engine
 (auct from 6 Jan 2027, tme from 28 Dec 2026); real money only after they show it live.
   auct: BUY 1 yield future (bet: 30y yield rises) at ~15:50 New York on trading day -5 before each 30y auction, SELL at ~15:50 on the auction day.
-  tme : SELL 1 Micro 10-Year Yield future (10y moves more at month-end: -2.4 bp t -4.4 vs 30y -2.1 bp, m7_yield_tenor.md) (bet: 30y yield falls) at ~15:50 NY on the 4th-last trading day of the month, BUY back at ~15:50 on the last trading day.
+  tme : SELL 1 5-Year Yield future (5YY: biggest month-end move along the curve, -3.1 bp t -5.5 in 2006-26, -2.9 bp t -3.6 in 1986-2005;
+        per contract Sharpe 1.12 / 0.59; research/mission/m3_tme_curve.md, m7_tme_curve_contract.md) (bet: 30y yield falls) at ~15:50 NY on the 4th-last trading day of the month, BUY back at ~15:50 on the last trading day.
 Times are printed in Berlin time (DST-safe). Usage: python tools/yield_ticket.py [n]"""
 import os, sys, json
 from datetime import date, datetime, time, timedelta
@@ -38,7 +39,7 @@ def tickets(today, n=6):
 
 
 FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS30"
-FRED10 = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10"
+FRED10 = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS5"   # tme leg uses the 5y yield (name kept)
 
 
 def shadow(yields, start="2026-12-14", cost=3.7, y10=None):
@@ -76,7 +77,7 @@ def report(today=None, n=6):
     rows = ["| trade | open (Berlin) | close (Berlin) | contract |", "|---|---|---|---|"]
     for k, o, c, s1, s2 in tickets(today, n):
         what = "auction short" if k == "auct" else "month-end long bonds"
-        con = "CME 30-Year Yield (30Y), front month" if k == "auct" else "CME 10-Year Yield (10Y), NEXT month (front expires on the exit day)"
+        con = "CME 30-Year Yield (30Y), front month" if k == "auct" else "CME 5-Year Yield (5YY), NEXT month (front expires on the exit day)"
         rows.append(f"| {what} | {s1} 1 @ market, {berlin(o)} | {s2} 1 @ market, {berlin(c)} | {con} |")
     note = ("\n\nSpecs (CME, checked 12 Dec 2026): yield futures 2YY/5YY/10Y/30Y, 10 USD per bp, tick 0.1 bp = 1 USD, cash-settled, "
             "2 monthly contracts listed, last trade = last business day of the month (BrokerTec 15:00 ET fix). "
