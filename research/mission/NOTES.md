@@ -270,3 +270,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## M4 yardsticks in today's regime (QQQ < SMA200) (12 Dec 2026, worker) - m4_regime_yardstick.*
 - Core MRD+0.5ROT, starts below SMA200: 1 month p10 -4.0..-4.2 / median +1.3..3.0 / p90 +9.9..10.8%; 3 months median +4.3..7.6%. Beats QQQ in 43-61% of months. Judge after >= 3 months.
+
+## QQQ during mega-cap earnings windows (12 Dec 2026, worker) - FAIL - m3_megacap_week.*
+- In-window 6.3 / 7.2 bp/day vs out 4.3 / 7.8 (diff t 0.36 / -0.10). No timing edge.
