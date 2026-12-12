@@ -586,3 +586,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## tme cost sensitivity (13 Dec 2026, worker) - m3_tme_cost.*
 - dSharpe next to core at 0.03/0.05/0.10/0.20%/side: +0.13/+0.11/+0.07/-0.01 (2006-15), +0.06/+0.05/+0.02/-0.05 (2016-26). Fine on Alpaca (VGLT spread ~1-2 bp); dead above ~0.15%/side (IBKR 1k).
+
+## MAX effect (13 Dec 2026, worker) - FAIL / not testable here - m3_max_effect.*
+- Low-minus-high MAX quintile: -1.1/-0.7/-1.3%/month (t -2.0..-2.4), i.e. reversed. Today's large caps that were wild in the past are the survivors that won -> the sample is biased exactly against this effect. No conclusion without a point-in-time universe.
