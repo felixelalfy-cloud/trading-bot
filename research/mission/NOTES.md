@@ -98,3 +98,8 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - Fee drag ~1.3%/yr at 1,000 EUR. 70/30 variant: 9.4 / 10.6%/yr, Sharpe 0.86 / 0.91.
 - Written into the Drive doc "IBKR - Real-money plan (draft)" as option D with UCITS tickers (LYMS, SXRC IE00BFM6TC58 TER 0.07%, 4GLD, XEON TER 0.10%) and an order ticket (2 LYMS + 5 XEON for the Nov-30 signal). Felix decides; nothing placed.
 - Signal 30 Nov 2026: QQQ 21d vol 48% -> Nasdaq part 31%; TLT -2.7%, GLD -19% (6m) -> rotation in money market.
+
+## Recheck: MRD exposure (12 Dec 2026, worker) - the "qqq_same_expo bug" was NOT a bug
+- Real average gross exposure of MRD (mean of the 3 legs' on-flags) = 33.6% (2005-15) / 32.1% (2016-26); any leg on 46% / 42% of days.
+- m1's "expo 65-69%" counted days with a non-zero return (incl. exit-cost days) -> overstated. qqq_same_expo in m3_mrd_alpha.md (QQQ x 0.33) is right.
+- So unseen 2005-15: MRD 7.3%/yr at 1/3 average exposure vs QQQ at the same exposure 3.9%/yr (Sharpe 0.62 vs 0.58). MRD leaves ~2/3 of capital idle -> room for ROT/PEAD on the same paper account; typical gross stays well below 2x.
