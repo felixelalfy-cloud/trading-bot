@@ -115,7 +115,7 @@ check("tickets: first = tme 28 Dec -> 31 Dec SELL/BUY", T[0] == ("tme", date(202
 check("tickets: auct 6 -> 13 Jan BUY/SELL", ("auct", date(2027, 1, 6), date(2027, 1, 13), "BUY", "SELL") in T)
 check("tickets: Feb bond + TIPS windows merged 4 -> 18 Feb", ("auct", date(2027, 2, 4), date(2027, 2, 18), "BUY", "SELL") in T)
 check("Berlin time 21:50 normally, 20:50 in the US-only DST week (25 Mar 2027)", yield_ticket.berlin(date(2027, 1, 6)).endswith("21:50") and yield_ticket.berlin(date(2027, 3, 25)).endswith("20:50"))
-check("report renders", "Micro 30-Year Yield" in yield_ticket.report(date(2026, 12, 12)))
+check("report renders", "30-Year Yield (30Y)" in yield_ticket.report(date(2026, 12, 12)))
 import pandas as pd
 ys = pd.Series({pd.Timestamp(d): 4.80 for d in pd.bdate_range("2026-12-14", "2027-01-20")})
 ys[pd.Timestamp("2026-12-31")] = 4.70                       # yield falls 10 bp over the month-end window -> tme +100 - 3.7

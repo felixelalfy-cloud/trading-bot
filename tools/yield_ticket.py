@@ -76,10 +76,11 @@ def report(today=None, n=6):
     rows = ["| trade | open (Berlin) | close (Berlin) | contract |", "|---|---|---|---|"]
     for k, o, c, s1, s2 in tickets(today, n):
         what = "auction short" if k == "auct" else "month-end long bonds"
-        con = "CME Micro 30-Year Yield" if k == "auct" else "CME Micro 10-Year Yield"
-        rows.append(f"| {what} | {s1} 1 @ market, {berlin(o)} | {s2} 1 @ market, {berlin(c)} | {con}, front month |")
-    note = ("\n\nRisk per contract: 10 USD per 0.01% of yield; a 20 bp move = 200 USD. Check at IBKR first: futures permission, "
-            "contract expiry (do not hold into expiry), margin. If an auct and a tme window overlap, they offset (net 0).")
+        con = "CME 30-Year Yield (30Y), front month" if k == "auct" else "CME 10-Year Yield (10Y), NEXT month (front expires on the exit day)"
+        rows.append(f"| {what} | {s1} 1 @ market, {berlin(o)} | {s2} 1 @ market, {berlin(c)} | {con} |")
+    note = ("\n\nSpecs (CME, checked 12 Dec 2026): yield futures 2YY/5YY/10Y/30Y, 10 USD per bp, tick 0.1 bp = 1 USD, cash-settled, "
+            "2 monthly contracts listed, last trade = last business day of the month (BrokerTec 15:00 ET fix). "
+            "Check at IBKR first: futures permission, margin, fees. A 20 bp move = 200 USD per contract.")
     return "\n".join(rows) + note + "\n\n" + shadow_line()
 
 
