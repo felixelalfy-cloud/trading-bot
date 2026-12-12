@@ -36,3 +36,8 @@ Files: m3_lowturnover.py (+ _cost10bp.md), m3_alpha_band.py (+ m3_small_account.
 
 ## Next
 - M2 sprawl cut. M3 edge #2/#3 (trend-following crash hedge, TOM, vol-managed QQQ). For IBKR small account: low-turnover only (monthly rebalance), because fees kill high turnover.
+
+## MRD alpha vs beta (12 Dec 2026, chat) - path 8 DONE
+File: m3_mrd_alpha.md. Unseen 2005-15: beta 0.39, alpha +3.1%/yr, alpha t 1.06 (NOT significant). 2016-26 (fit period): alpha 13.2%/yr, t 3.5.
+Verdict: out of sample MRD is mostly low-beta QQQ exposure with small, unproven alpha. Value = drawdown control, not a money machine.
+(qqq_same_expo column looks too low, likely an exposure-averaging bug; do not rely on it until rechecked.)
