@@ -1,12 +1,11 @@
-benchmark: SPY if in the price file, else QQQ (files were downloaded with QQQ only)
+# Earnings announcement premium, 346 large caps (12 Dec 2026)
 
-| universe   | period   |   events |   mean_pct |   base_pct |   q_t |   hit |
-|:-----------|:---------|---------:|-----------:|-----------:|------:|------:|
-| live107    | 2004-12  |     3460 |       0.13 |       0.07 |  1.28 |    52 |
-| live107    | 2013-19  |     2912 |      -0.32 |      -0.01 | -4.25 |    44 |
-| live107    | 2020-26  |     2957 |       0.07 |      -0.03 |  0.51 |    49 |
-| unseen     | 2004-12  |     6808 |       0.14 |       0.11 |  1.11 |    50 |
-| unseen     | 2013-19  |     6112 |      -0.21 |       0    | -2.02 |    45 |
-| unseen     | 2020-26  |     6653 |       0.08 |      -0.04 |  0.49 |    49 |
+Excess vs SPY minus same-stock average window.
 
-Verdict (12 Dec 2026, worker): FAIL. Pre-earnings run-up (vs QQQ, after 0.10%) is ~0 and even negative in 2013-19 (-0.2..-0.3%, t -2..-4.3). No sleeve.
+| period | events | days -5..-1 | days -5..0 | day -1 alone |
+|---|---|---|---|---|
+| 2004-12 | 10268 | +0.28% (clustered t 3.93) | +0.65% (clustered t 6.03) | +14 bp |
+| 2013-19 | 9024 | -0.06% (clustered t -0.40) | +0.28% (clustered t 3.08) | +4 bp |
+| 2020-26 | 9610 | +0.10% (clustered t 1.18) | +0.10% (clustered t 0.40) | +5 bp |
+
+Cost ~0.10% round trip per trade.

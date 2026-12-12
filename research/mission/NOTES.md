@@ -636,3 +636,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - Wikipedia current members + 'Date added' (survivors only), 266 adds 2005-26. Excess vs SPY days -3..-1: +1.65% (t 3.5) / +0.26% (0.7) / +1.69% (2.8); post +0..19: -2.5% / -0.1% / -0.9%.
 - Day profile: gains spread over days -5..-2 = the announcement jump lands at different days -> the -3..-1 number has look-ahead. Needs real announcement times (S&P press releases, no feed here); 2013-19 nothing; d-1 negative lately. Wikipedia has no Nasdaq-100 / S&P change tables any more. Path closed unless an announcement source appears.
 - 12 Dec 22:30: engine also merges TreasuryDirect 'upcoming' 30y dates at runtime (tools/auction_dates.upcoming_30y; reachable, ~1-2 weeks ahead); a date moved by <= 5 days replaces the tentative one; network error -> file dates only. 4 more checks in test_auct.py.
+
+## Earnings announcement premium (12 Dec 2026 22:40 Berlin, worker) - FAIL (faded) - m3_earn_premium.*
+- 28.9k events, 346 large caps, excess vs SPY minus same-stock baseline. Days -5..-1: +0.28% (t 3.9) / -0.06% (-0.4) / +0.10% (1.2); through the reaction day -5..0: +0.65% (6.0) / +0.28% (3.1) / +0.10% (0.4). Cost 0.10% eats the rest since 2013. Dead.

@@ -1,30 +1,29 @@
-"""Earnings-announcement premium (12 Dec 2026, worker): stocks tend to rise INTO their earnings (Frazzini-Lamont).
-Rule fixed in advance: buy at the close 6 trading days before the reaction day, sell at the close 2 days before the reaction day
-(i.e. out before the announcement; no earnings risk). Excess vs SPY, cost 0.10% round trip. Universes: 107 live names and 239 unseen.
-Periods 2004-12 / 2013-19 / 2020-26. Baseline = same-length windows at random other times (all days mean x 4).
-Pass = excess >= +0.3%/event with quarter-clustered t >= 2 on the UNSEEN names in all three periods."""
+"""12 Dec 2026 (worker): earnings announcement premium (Frazzini-Lamont 2007; Barber et al. 2013): stocks earn more in the days
+right before/at a scheduled earnings release. Data: real reaction days (pead_events*.csv, 346 large caps, 2004-26), prices
+/tmp/claude-0/pead_oc.pkl. Fixed in advance: excess vs SPY for return days -5..-1 (buy close of day -6, sell close of day -1,
+i.e. BEFORE the release; no information needed except the date) and -5..0 (hold through the reaction day).
+Baseline = same stock any 5-day window (removes survivorship drift). Month-clustered t. Cost 0.10% round trip."""
 import numpy as np, pandas as pd
+px = pd.read_pickle('/tmp/claude-0/pead_oc.pkl'); C = px['Close']; idx = C.index
+R = C.pct_change(); X = R.sub(R['SPY'], axis=0)
+E = pd.concat([pd.read_csv(f, parse_dates=['day']) for f in ['pead_events.csv', 'pead_events_wide.csv']]).drop_duplicates(['sym', 'day'])
+E = E[E.sym.isin(C.columns)]
+base5 = X.rolling(5).sum().mean() ; base6 = X.rolling(6).sum().mean()   # same-stock average of any 5/6-day window
 rows = []
-for tag, ev_file in [('live107', 'pead_events.csv'), ('unseen', 'pead_events_wide.csv')]:
-    ev = pd.read_csv(ev_file, parse_dates=['day']); d = pd.read_pickle(f'/tmp/w/stk_{tag}.pkl')['Close']
-    if tag == 'unseen': ev = ev[~ev.sym.isin(pd.read_csv('pead_events.csv').sym.unique())]
-    spy = d['QQQ'] if 'SPY' not in d.columns else d['SPY']
-    idx = d.index; out = []
-    for _, e in ev.iterrows():
-        if e.sym not in d.columns: continue
-        i = idx.searchsorted(e.day)
-        if i >= len(idx) or idx[i] != e.day or i < 7: continue
-        a, b = idx[i - 6], idx[i - 2]
-        p = d[e.sym]
-        if not (np.isfinite(p[a]) and np.isfinite(p[b])): continue
-        out.append(dict(day=e.day, x=(p[b] / p[a] - 1) - (spy[b] / spy[a] - 1) - 0.001))
-    o = pd.DataFrame(out); o['q'] = o.day.dt.to_period('Q')
-    # baseline: average 4-day excess of the universe over all days
-    r4 = (d.drop(columns=[c for c in ['QQQ','SPY'] if c in d.columns]).pct_change(4).sub(spy.pct_change(4), axis=0)).stack()
-    for per, lo, hi in [('2004-12','2004','2012-12-31'), ('2013-19','2013','2019-12-31'), ('2020-26','2020','2026-12-31')]:
-        x = o[(o.day >= lo) & (o.day <= hi)]; qm = x.groupby('q').x.mean()
-        base = r4.loc[lo:hi].mean()
-        rows.append(dict(universe=tag, period=per, events=len(x), mean_pct=round(x.x.mean()*100, 2), base_pct=round(base*100, 2),
-                         q_t=round(qm.mean()/qm.std()*np.sqrt(len(qm)), 2), hit=round((x.x > 0).mean()*100)))
-print("benchmark: SPY if in the price file, else QQQ (files were downloaded with QQQ only)\n")
-print(pd.DataFrame(rows).to_markdown(index=False))
+for s, g in E.groupby('sym'):
+    x = X[s].values
+    for d in g.day:
+        i = idx.searchsorted(d)
+        if i >= len(idx) or idx[i] != d or i < 7: continue
+        pre = np.nansum(x[i - 5:i]); thru = np.nansum(x[i - 5:i + 1])
+        rows.append(dict(sym=s, day=d, pre=pre - base5[s], thru=thru - base6[s], d1=x[i - 1], d0=x[i]))
+D = pd.DataFrame(rows); D['m'] = D.day.dt.to_period('M')
+def ct(col, sub):
+    m = sub.groupby('m')[col].mean(); return f"{sub[col].mean()*100:+.2f}% (clustered t {m.mean()/m.std()*np.sqrt(len(m)):.2f})"
+out = []
+for per, a, b in [('2004-12', '2004', '2012'), ('2013-19', '2013', '2019'), ('2020-26', '2020', '2026')]:
+    sub = D[(D.day >= a) & (D.day < str(int(b) + 1))]
+    out.append(f"| {per} | {len(sub)} | {ct('pre', sub)} | {ct('thru', sub)} | {sub.d1.mean()*1e4:+.0f} bp |")
+md = ("# Earnings announcement premium, 346 large caps (12 Dec 2026)\n\nExcess vs SPY minus same-stock average window.\n\n"
+      "| period | events | days -5..-1 | days -5..0 | day -1 alone |\n|---|---|---|---|---|\n" + "\n".join(out) + "\n\nCost ~0.10% round trip per trade.\n")
+print(md); open('m3_earn_premium.md', 'w').write(md)
