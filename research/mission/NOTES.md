@@ -173,3 +173,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 ## SPY/IWM dip sleeve next to MRD (12 Dec 2026, worker) - no change - m3_mrd_spyiwm.*
 - Corr with live MRD 0.79 / 0.75 -> little diversification. 1/5 x 5 ETFs: 06-15 0.70 -> 0.76 but 16-26 1.36 -> 1.20; adding on top: 0.75 / 1.27. With ROT: 1.07/1.29 and 1.02/1.37 vs live 1.01/1.44.
 - No variant better in both periods -> keep QQQ/SMH/XLK.
+
+## Live-config smoke test (12 Dec 2026, worker) - tests/test_live_config_smoke.py
+- Runs the REAL live_tomorrow.json (mrd + pead + rot) through fetch_daily and the 15:50 steps with a fake broker/data client: MRD buys 3 ETFs, PEAD buys a fake +8% gap beat, ROT picks IAU via adjusted closes, gross cap, late pass off, flatten keeps daily holds. 8 PASS. In CI.

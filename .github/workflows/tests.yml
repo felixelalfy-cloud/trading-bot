@@ -37,3 +37,4 @@ jobs:
       - run: python tests/test_rot.py
       - run: python tests/test_ibkr_flex.py
       - run: python tests/test_late_pass.py
+      - run: python tests/test_live_config_smoke.py
