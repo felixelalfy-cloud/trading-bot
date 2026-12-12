@@ -257,3 +257,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Weekly dip rule for IBKR (12 Dec 2026, worker) - FAIL - m7_weekly_dip.*
 - QQQ weekly IBS/RSI2 signals, 1-week hold, ~3-10 round trips/yr: Sharpe 0.07-0.48 even at 0.03% cost (QQQ B&H 0.59/0.85). Dip edge is daily only; no low-fee MRD for IBKR.
+
+## ROT weight 0.5 vs 0.75 / 1.0 (12 Dec 2026, worker) - keep 0.5 - m4_rot_weight.*
+- 0.75: 17.5%/29.4%, Sharpe 1.03/1.40, DD -22; 1.0: 19.8/29.9, 1.02/1.31, DD -26/-29 vs live 14.7/27.5, 1.01/1.44, -19/-20.
