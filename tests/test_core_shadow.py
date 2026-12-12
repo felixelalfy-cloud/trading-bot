@@ -38,4 +38,13 @@ check("tme pays cost on entry and exit only", abs(t.loc[jan[-3]:jan[-1]].sum() -
 px2 = pd.concat({"Close": C2, "High": C2 * 1.01, "Low": C2 * 0.99}, axis=1)
 check("report has TME line", "TME shadow" in cs.report(px2, "2026-12-14"))
 check("no VGLT -> no tme", len(cs.tme_run(C, "2026-12-14")) == 0)
+# 12 Dec 2026: auct sleeve shadow (short SPTL 0.5 over days -4..0 of an auction)
+d = pd.bdate_range("2027-01-04", "2027-01-20"); sp = pd.Series(25.0, index=d); sp.loc[pd.Timestamp("2027-01-12")] = 25.25; sp.loc["2027-01-13":] = 25.25
+C3 = pd.DataFrame({"SPTL": sp})
+a = cs.auct_run(C3, "2027-01-01", dates=["2027-01-13"])
+check("auct: window 7..13 Jan, entry cost on 7 Jan", abs(a.loc["2027-01-07"] + 0.5 * 0.0003) < 1e-12 and a.loc["2027-01-06"] == 0)
+check("auct: short loses 0.5 x 1% on the +1% day", abs(a.loc["2027-01-12"] + 0.005) < 1e-12)
+check("auct: exit cost the day after the auction, flat after", abs(a.loc["2027-01-14"] + 0.5 * 0.0003) < 1e-12 and a.loc["2027-01-15":].abs().sum() == 0)
+check("no SPTL -> no auct", len(cs.auct_run(C, "2026-12-14")) == 0)
+check("auct reads the real dates file", isinstance(cs.auct_run(C3, "2027-01-01"), pd.Series))
 print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)

@@ -7,6 +7,7 @@ Compare with the real paper equity in the scorecard: a gap = missed runs or exec
 import sys, numpy as np, pandas as pd
 START = "2026-12-14"
 MRD = ["QQQ", "SMH", "XLK"]; ROT = ["TLT", "IAU"]; COST = 0.0003
+AUCT = "SPTL"  # 12 Dec 2026: pre-auction short sleeve (0.5 short, days -4..0 of each 30y auction), own line, NOT in the band
 TME = "VGLT"   # 13 Dec 2026: month-end Treasury sleeve (0.5, last 3 trading days), shown as its own line; NOT in the frozen M4 band
 
 
@@ -69,13 +70,35 @@ def tme_run(C, start=START, w=0.5, n=3):
     return r[r.index > pd.Timestamp(start)]
 
 
+def auct_run(C, start=START, w=0.5, dates=None, pre=5):
+    """12 Dec 2026: 'auct' sleeve from EOD data: SHORT SPTL (weight w) over return days -(pre-1)..0 of each auction date
+    (= short at the close of day -pre, cover at the auction-day close). dates: list of dates (default research/brute/auctions_30y.json)."""
+    if AUCT not in C.columns: return pd.Series(dtype=float)
+    if dates is None:
+        import json, os
+        dates = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "research/brute/auctions_30y.json")))["dates"]
+    c = C[AUCT].dropna(); idx = c.index; win = pd.Series(0.0, index=idx)
+    for a in pd.to_datetime(list(dates)):
+        i = idx.searchsorted(a)
+        if i < len(idx) and idx[i] == a: win.iloc[max(0, i - pre + 1):i + 1] = 1.0
+    r = -w * win * c.pct_change().fillna(0) - w * win.diff().abs().fillna(0) * COST
+    return r[r.index > pd.Timestamp(start)]
+
+
+def auct_line(C, start=START):
+    a = auct_run(C, start)
+    if len(a) == 0: return ""
+    return (f"\n\nAUCT shadow (SPTL 0.5 short, days -4..0 of each 30y auction, separate from the band): "
+            f"{((1 + a).prod() - 1) * 100:+.2f}% = {50000 * ((1 + a).prod() - 1):+,.0f} USD on 50k ({int((a != 0).sum())} active days).")
+
+
 LAST_R = None   # daily core returns of the last report() (for the combined engine shadow)
 
 
 def report(px=None, start=START):
     if px is None:
         import yfinance as yf
-        px = yf.download(MRD + ROT + [TME], start="2025-06-01", auto_adjust=True, progress=False)
+        px = yf.download(MRD + ROT + [TME, AUCT], start="2025-06-01", auto_adjust=True, progress=False)
     C, H, L = px["Close"], px["High"], px["Low"]
     r, w = run(C, H, L, start)
     global LAST_R
@@ -85,7 +108,7 @@ def report(px=None, start=START):
     now = {k: round(v, 2) for k, v in w.iloc[-1].items() if v}
     return (f"Core shadow (MRD + 0.5 ROT, EOD, no PEAD) since {start} ({len(r)} days): {(eq.iloc[-1]-1)*100:+.2f}% "
             f"= {50000*(eq.iloc[-1]-1):+,.0f} USD on 50k (QQQ {(qe.iloc[-1]-1)*100:+.2f}%), max DD {((eq/eq.cummax())-1).min()*100:.1f}%. "
-            f"Holding after last close: {now or 'cash'}\n\n" + band_status(r) + tme_line(C, start))
+            f"Holding after last close: {now or 'cash'}\n\n" + band_status(r) + tme_line(C, start) + auct_line(C, start))
 
 
 def tme_line(C, start=START):
