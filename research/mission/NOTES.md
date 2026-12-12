@@ -552,3 +552,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 ## Bond mid-month coupon window (13 Dec 2026, worker) - FAIL - m3_bond_midmonth.*
 - Days 14-17 vs other (ex month-end): t ~2.0-2.1 in 2008-15, 0.3-0.6 in 2016-26 for TLT/IEF/AGG. Faded; not added.
 - 13 Dec: tme catch-up (p.catchup, only for post<=0): missed entry day -> buy on day -3 or -2, never the last day; ledger tom_month[sid] blocks a 2nd trade per month. 9 new checks in tests/test_tme.py; all CI tests pass locally.
+
+## FOMC day in bonds/gold (13 Dec 2026, worker) - WEAK - m3_fomc_bonds.*
+- FOMC-day mean above other days in 9/9 cells but diff t 0.0-2.1 (TLT 0.03/1.07/1.70, IEF 0.70/0.78/2.07, GLD 0.2-0.9). ~8 days/yr -> <0.6%/yr at 50%. Not added.
