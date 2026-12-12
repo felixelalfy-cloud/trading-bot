@@ -91,3 +91,10 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 20d hold: edge ~+0.2..0.8%/trade, positive in all 3 periods but small.
 - VERDICT: PEAD is weaker out of universe (edge ~1/3 of the 107-stock number, weak since 2013). The 107-stock result was partly universe luck.
   Keep the paper sleeve as is (10%, max 5) as a forward test; do NOT widen the universe; expect ~+0.5..1%/trade, not +2.5%.
+
+## M5/M7 prep: IBKR low-turnover mix (12 Dec 2026, worker) - m5_ibkr_mix.py/.md
+- MIX = 50% vol-managed Nasdaq (15% vol target) + 50% TLT/GLD 6m rotation, monthly, 10-pt band, 1.40 EUR/order on 1,000 EUR + 0.05% spread.
+- 2005-15: 10.0%/yr, Sharpe 0.99, DD -14.8%, alpha t 2.64; 2016-26: 9.3%/yr, Sharpe 0.85, DD -17.9%, alpha t 1.30. QQQ B&H 10.7 / 18.1%/yr, DD -53 / -35. ~8-13 tickets/yr.
+- Fee drag ~1.3%/yr at 1,000 EUR. 70/30 variant: 9.4 / 10.6%/yr, Sharpe 0.86 / 0.91.
+- Written into the Drive doc "IBKR - Real-money plan (draft)" as option D with UCITS tickers (LYMS, SXRC IE00BFM6TC58 TER 0.07%, 4GLD, XEON TER 0.10%) and an order ticket (2 LYMS + 5 XEON for the Nov-30 signal). Felix decides; nothing placed.
+- Signal 30 Nov 2026: QQQ 21d vol 48% -> Nasdaq part 31%; TLT -2.7%, GLD -19% (6m) -> rotation in money market.
