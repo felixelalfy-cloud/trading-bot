@@ -358,3 +358,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## M7: min-vol ETFs as IBKR core (12 Dec 2026, worker) - NO - m7_minvol.*
 - USMV/SPLV 2020-26: 8.0/5.8%/yr, Sharpe 0.56/0.41, DD -33/-36% vs SPY 13.5%, 0.73, -34%. Low-vol factor did not protect lately.
+
+## M7: option D vol target 15/20/25% (12 Dec 2026, worker) - keep 15% - m7_optd_voltarget.*
+- 50/50: 25% target +1.2/+1.7%/yr, Sharpe 1.00/0.89 vs 0.99/0.85 (2005-15/2016-26), but dot-com 2000-02 DD -27.8% vs -11%. Keep 15%.
