@@ -790,4 +790,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - Preview on 11 Dec close (m7_optd_ticket_preview.md): Nasdaq part only ~18% (QQQ 21d vol 41% -> vol scaling 15/41), rotation in cash (126d mom TLT -2.4%, GLD -11.8%, both < 0) -> 1 LYMS + 5 XEON, 2 orders ~2.80 EUR. Not advice; Felix decides after M4.
 - Test added to tests.yml (13 checks pass).
 - 12 Dec 23:07 month-end window in bond-proxy equities (m3_monthend_proxies.md): VNQ/IYR/PFF positive both periods (t 1.2-1.8), uncorrelated with the TLT window; XLU/XLP nothing. VNQ+PFF basket t 0.87/1.84, sleeve Sharpe 0.41/0.55 -> FAIL (below rule). Watch only.
-- 12 Dec 23:12 scorecard now prints the option D ticket preview each night (fresh 1,000 EUR, today's signal), via optd_ticket.report(); scorecard + ticket tests pass, full scorecard run OK.
+- 12 Dec 23:10 scorecard now prints the option D ticket preview each night (fresh 1,000 EUR, today's signal), via optd_ticket.report(); scorecard + ticket tests pass, full scorecard run OK.
+- 12 Dec 23:13 EIA report days (m3_eia_day.md): USO/XLE Wednesday flips -> nothing. UNG Thursday (gas storage) is the weekday outlier in both periods (-34/-27 bp, t -1.8/-1.7); short-UNG-Thursday after costs t 1.95/1.44, Sharpe 0.64/0.46 -> below rule, WATCH only.
