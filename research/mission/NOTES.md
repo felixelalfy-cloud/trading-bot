@@ -189,3 +189,8 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 21-day block bootstrap, 2000 paths. 2006-15 (unseen): MRD 0.31 / 0.71 / 1.11 (p5/median/p95), MRD+0.5ROT 0.53 / 0.99 / 1.45, QQQ 0.12 / 0.61 / 1.12.
 - Chance MRD+0.5ROT has a higher Sharpe than QQQ on a random path: 85% (2006-15), 97% (2016-26). MRD alone: 65% / 95%.
 - Sharpe < 0 in under 0.2% of paths. => The combo's risk-adjusted edge over QQQ is fairly robust; the absolute return edge is not (lower beta).
+
+## MRD leverage next to ROT (12 Dec 2026, worker) - keep lev 1.0 - m4_leverage.*
+- Gross cap 1.9x. MRD lev 1.0 + 0.5 ROT: 2006-15 14.7%/yr, Sharpe 1.01, DD -19% | 2016-26 27.5%, 1.44, -20% -> already ABOVE QQQ's return (11.7% / 18.1%) with ~half the drawdown (-53% / -35%).
+- lev 1.5: 18.4% / 38.6%, Sharpe 0.96 / 1.44, DD -24 / -29%; lev 2.0: Sharpe 0.94 / 1.39, DD -25 / -35%. With 6% margin interest Sharpe drops further (0.89 / 0.86 unseen).
+- Keep lev 1.0 on paper (best Sharpe, avg gross ~0.75x). Leverage is a later choice after the forward test, not now.
