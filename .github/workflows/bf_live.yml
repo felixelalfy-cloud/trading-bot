@@ -38,6 +38,9 @@ jobs:
           echo "NY $t -> go=$go"; echo "go=$go" >> $GITHUB_OUTPUT
       - uses: actions/checkout@v4
         if: steps.win.outputs.go == 'true'
+        with:
+          # A queued event SHA can predate the previous runner's exit checkpoint.
+          ref: refs/heads/main
       - uses: actions/setup-python@v5
         if: steps.win.outputs.go == 'true'
         with: {python-version: "3.12"}

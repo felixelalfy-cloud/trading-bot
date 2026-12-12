@@ -2,6 +2,7 @@
 import json
 import os
 from pathlib import Path
+import subprocess
 import sys
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -105,6 +106,59 @@ class ExitTests(unittest.TestCase):
         first, retry = self.broker.requests
         self.assertEqual(first.client_order_id, retry.client_order_id)
         self.assertEqual(retry.qty, 10)
+
+    def test_fresh_runner_uses_published_checkpoint_instead_of_queued_snapshot(self):
+        def git(cwd, *args):
+            return subprocess.run(
+                ["git", "-c", "user.name=BF test", "-c", "user.email=bf-test@example.invalid", *args],
+                cwd=cwd, check=True, capture_output=True, text=True,
+            ).stdout.strip()
+
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            first, fresh = (root / name for name in ("first", "fresh"))
+            git(root, "init", "--initial-branch=main", str(first))
+            fresh.mkdir()
+            (first / "ledger.json").write_text(json.dumps(self.engine.ledger))
+            git(first, "add", "ledger.json")
+            git(first, "commit", "-m", "queued event")
+            queued_sha = git(first, "rev-parse", "HEAD")
+
+            def publish(message):
+                git(first, "add", "ledger.json")
+                git(first, "commit", "-m", message)
+                return True
+
+            with patch.object(bf_live, "LEDGER", str(first / "ledger.json")), \
+                    patch.dict(os.environ, GITHUB_ACTIONS="true"), patch.object(self.engine, "commit", publish):
+                self.engine.close("QQQ", "MRD exit")
+            cid = self.broker.requests[0].client_order_id
+            self.broker.orders[cid].status = "partially_filled"
+            self.broker.orders[cid].filled_qty = "4"
+            self.broker.qty = 6
+            ledger = fresh / "ledger.json"
+            self.assertNotIn("pending_exits", json.loads(git(first, "show", f"{queued_sha}:ledger.json")))
+            workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/bf_live.yml").read_text()
+            self.assertIn("ref: refs/heads/main", workflow)
+            ledger.write_text(git(first, "show", "main:ledger.json"))
+            with patch.object(bf_live, "LEDGER", str(ledger)):
+                engine = self.restart(day=14)
+                engine.time_exits(600)
+                self.assertEqual(engine.ledger["pending_exits"]["QQQ"]["cid"], cid)
+                self.assertEqual(engine.open["QQQ"]["qty"], 6)
+                self.assertEqual(len(self.broker.requests), 1)
+
+    def test_failed_order_checkpoint_blocks_submission(self):
+        with patch.dict(os.environ, GITHUB_ACTIONS="true"), patch.object(
+            self.engine, "commit", side_effect=[True, False]
+        ):
+            self.engine.close("QQQ", "MRD exit")
+        self.assertEqual(self.broker.requests, [])
+        self.assertIn("QQQ", self.engine.ledger["open_daily"])
+        cid = self.engine.load_ledger()["pending_exits"]["QQQ"]["cid"]
+        engine = self.restart()
+        engine.time_exits(600)
+        self.assertEqual(self.broker.requests[0].client_order_id, cid)
 
     def test_rejection_and_canceled_partial_retry_only_remaining_shares(self):
         self.engine.close("QQQ", "MRD exit")
