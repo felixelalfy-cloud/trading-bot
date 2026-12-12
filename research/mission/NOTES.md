@@ -489,3 +489,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Dividend-month premium (12 Dec 2026 pm, worker) - FAIL - m3_div_month.*
 - 293 large-cap payers, predicted ex-div month vs all payers: +0.05 / -0.16 / -0.06 %/mo (t 0.7 / -2.8 / -0.8).
+
+## PEAD third sample: 47 high-vol names (12 Dec 2026 pm, worker) - NO EDGE - pead_third.*
+- 191 strong events 2010-26: edge after any-day baseline -0.2% (t 0.4), median -4.1%. PEAD strong rule = large caps only. No change.
