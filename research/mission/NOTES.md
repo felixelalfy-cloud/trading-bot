@@ -502,3 +502,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 ## M7: MRD via a US mega-cap stock basket at IBKR (12 Dec 2026 pm, worker) - ROUTE FROM ~5k USD - m7_mrd_basket.*
 - QQQ signal, basket execution. 0.05%/side: B4 Sharpe 0.54/1.09, B7 0.68/1.33 (05-15/16-26) ~ QQQ-MRD 0.63/1.24. 0.10%: B7 0.38/1.04. 0.25%: loses.
 - IBKR Ireland tiered US stocks: 0.0035 USD/share, min 0.35 USD (web-checked). -> ~0.05%/side from ~5k USD; 1k EUR ~0.23% = no. IBKR has MOC orders. Needs automation (~350 orders/yr).
+
+## M7 basket MRD, point-in-time top-4 (12 Dec 2026 pm, worker) - PASS at <= 0.05%/side - m7_mrd_basket_pit.*
+- 2005-26 Sharpe 0.97 / 0.84 / 0.51 at 0.03 / 0.05 / 0.10%/side (t 4.5 / 3.9 / 2.4); 2010-14 weak. Survivorship-reduced. Real-money route needs >= ~5k USD at IBKR tiered + automation; forward shadow in the scorecard (tools/basket_shadow.py).
