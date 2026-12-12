@@ -577,3 +577,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Dividend-increase drift (13 Dec 2026, worker) - FAIL - m3_divup_drift.*
 - 2,343 ex-dates with a >=10% raise: edge after baseline -0.21/-0.57/-0.83% per 40d, pooled t -2.5. Priced at announcement; nothing left at the ex-date.
+
+## Non-earnings 5% gaps (13 Dec 2026, worker) - FAIL - m3_news_gap.*
+- UP held: edge +8.1/+1.6/+1.0% but month-clustered t 2.6/0.65/-1.7; DOWN not recovered: +10.2/+3.1/+3.6%, t 1.65/1.65/-0.39. Means driven by crash clusters (2008, 2020); not robust lately.
