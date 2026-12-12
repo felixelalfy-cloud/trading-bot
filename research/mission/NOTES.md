@@ -681,3 +681,9 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 1 contract after ~3.7 USD costs: +23 USD per window, sd 107, worst window -224; per year +292 USD avg (+320/+341/+215), worst year -266, 15 of 21 years up, yearly Sharpe 0.81.
 - On ~1,000 EUR that is ~+25%/yr expected but ~-25% in a bad year and -20% in one window: only with Felix's OK, after the paper sleeve (from 6 Jan) shows it live. Needs: futures permission at IBKR, Micro yield futures KID/availability for EU retail, margin (few hundred USD), exact contract month/expiry -> check in IBKR before anything.
 - Unlike ETFs, futures are not blocked by the PRIIPs ETF rule, fees are tiny vs the move (3.7 USD vs ~27 USD edge) -> first real-money route found where cost does not kill a small account.
+
+## M7: tme via Micro 30Y yield futures + combined with auct (12 Dec 2026 20:56 Berlin, worker) - CANDIDATE - m7_tme_micro_yield.*
+- 30y yield over the last 3 trading days of the month (FRED DGS30, no fund-dividend issue): -1.7/-3.3 bp (t -1.9/-3.0) in UNSEEN 1987-94/1995-01, -3.1/-2.1/-1.0 (t -2.6/-3.4/-1.2) in 2006-12/13-19/20-26. Strong confirmation of tme before ETFs existed.
+- 1 contract: +324/+213/+80 USD/yr (2006-12/13-19/20-26), worst month -324.
+- auct + tme, 1 contract each: +499 USD/yr avg, sd 494, worst year -289, 18 of 21 years up, yearly Sharpe 1.01. 2026 YTD -289 (both sleeves had a bad 2026).
+- Same caveats as auct-futures: Felix's IBKR futures permission/KID/margin, paper proof first (tme from 28 Dec, auct from 6 Jan).
