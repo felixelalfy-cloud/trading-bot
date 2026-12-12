@@ -156,3 +156,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - GitHub crons for bf_live fired 8-14 h late on 9-12 Dec (e.g. Fri 20:35 UTC cron ran Sat 10:42 UTC); the guard stopped them. 10 Dec all jobs failed (billing limit while the repo was private; repo now public).
 - The only reliable daily start is still the market-watch 14:52 NY push (Claude task) -> keep it (M2).
 - Added 7 cheap extra cron slots 14:07-15:37 NY (guard stops those before 14:40 in ~2 s). If even one fires on time, the engine starts without Claude.
+
+## PEAD short side (12 Dec 2026, worker) - FAIL - pead_short.py/.md
+- Gap <= -5%, not recovered, EPS miss -> short, 20/40d, after 0.10% + borrow. Both universes 2004-26: -0.37% / -0.51% per trade (t -0.9), edge vs baseline ~0. Sign flips by period. Short side has no edge (also: shorting on paper adds borrow/locate risk). Not added.
