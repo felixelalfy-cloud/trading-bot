@@ -473,3 +473,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## PEAD strong-cut map (12 Dec 2026 pm, worker) - keep 10/10 - pead_strong_map.*
 - Gap cut 7/10/15 x surprise cut 5/10/20: unseen strong edge after baseline positive in all 27 cells (+0.4..+1.8%). Not a lucky pick.
+
+## PEAD 5 slots fractional at IBKR (12 Dec 2026 pm, worker) - FAIL - m7_pead_ibkr5.*
+- 0.5%/side: 2004-26 10.3%/yr, Sharpe 0.56, alpha t 0.8; 2020-26 Sharpe 0.37 (SPY 0.73). 0.25%/side: 0.66 overall, 0.46 in 2020-26. Not for real money.
