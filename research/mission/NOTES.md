@@ -330,3 +330,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## MRD per year 2000-2026 (12 Dec 2026, worker) - m1_rolling.*
 - Rolling 3y Sharpe end-2026 1.01 (range 0.38-2.04). 2025 +30%, 2026 YTD +18% vs QQQ +4.6%. Losing years: 2002 -20%, 2015 -6%, 2005 -2%. Not fading (but 16-26 is fit period).
+
+## MRD on Xetra Nasdaq-100 ETFs (EXXT/EQQQ/SXRV.DE) (12 Dec 2026, worker) - FAIL - m7_xetra_mrd.*
+- 2016-26 Sharpe -0.08..-0.13 even at 0.03%/side (Xetra closes mid US session). MRD only on US closes.
