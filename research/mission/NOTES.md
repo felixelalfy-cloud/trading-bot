@@ -355,3 +355,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## M7: fee math for regular IBKR buys (12 Dec 2026, worker) - m7_dca_fees.*
 - ~1.40 EUR/order. Best: 50 EUR/mo -> buy quarterly (1.4% drag); 100-200 -> every 2 months (0.6-1.0%); 500 -> monthly (0.3%). Monthly 25-50 EUR orders cost 2.8-5.6%. Orders >= 150-300 EUR, one ETF per order.
+
+## M7: min-vol ETFs as IBKR core (12 Dec 2026, worker) - NO - m7_minvol.*
+- USMV/SPLV 2020-26: 8.0/5.8%/yr, Sharpe 0.56/0.41, DD -33/-36% vs SPY 13.5%, 0.73, -34%. Low-vol factor did not protect lately.
