@@ -9,6 +9,9 @@ on:
   schedule:
     - cron: "35 20 * * 1-5"   # 21:35 Berlin / 15:35 NY (winter): daily-MR system only needs the last 25 min (saves Actions minutes)
     - cron: "42 20 * * 1-5"   # backup start (concurrency queues it; the guard below stops it if it starts after 15:55 NY)
+    - cron: "27 20 * * 1-5"   # 12 Dec 2026: extra backups replace the old Claude market-watch fallback (switched off)
+    - cron: "48 20 * * 1-5"
+    - cron: "20 20 * * 1-5"
     - cron: "35 17 24 12 *"   # 10 Dec 2026: half day 24 Dec (close 13:00 NY) -> MRD runs at 12:50 NY; start 12:35 NY
     - cron: "42 17 24 12 *"   # backup start for the half day
   # 8 Dec 2026 (night worker): GitHub cron fired NOTHING on Mon 7 Dec (last scheduled run 5 Dec 04:21 UTC).
