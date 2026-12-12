@@ -148,6 +148,26 @@ def bond_regime(yields, n=63):
     return ch, f"bond regime: 5y yield {ch:+.0f} bp over {n} days (rising) -> expect a weak tme/auct edge (~-1..-3 bp per month-end window, like 2026)"
 
 
+# 12 Dec 2026: sleeve Sharpe by macro regime (research/mission/m3_mrd_macro_regime.md, m3_rot_macro_regime.md, m3_tme_inflation.md,
+# m3_tme_qe.md). Expectation only, never a trading filter.
+REGIME_SHARPE = {"mrd": {"cpi": (0.80, 1.28, 0.55), "bs": (1.36, 0.64, 1.13)},
+                 "rot": {"cpi": (0.15, 1.09, 0.58), "bs": (0.45, 0.46, 0.98)}}
+
+
+def macro_regime(cpi, walcl):
+    """cpi: monthly CPI index (pd.Series), walcl: weekly Fed balance sheet. -> text with the regime and the historical sleeve
+    Sharpe in it. CPI y/y buckets < 2% / 2-3% / > 3%; balance sheet 13-week change > +1% / within 1% / < -1%."""
+    c = cpi.dropna(); w = walcl.dropna()
+    if len(c) < 13 or len(w) < 14: return "macro regime: not enough data"
+    yoy = float(c.iloc[-1] / c.iloc[-13] - 1); bs = float(w.iloc[-1] / w.iloc[-14] - 1)
+    ci = 0 if yoy < 0.02 else (1 if yoy <= 0.03 else 2); bi = 0 if bs > 0.01 else (1 if bs >= -0.01 else 2)
+    cl = ("low", "normal", "high")[ci]; bl = ("growing", "flat", "shrinking")[bi]
+    m, r = REGIME_SHARPE["mrd"], REGIME_SHARPE["rot"]
+    return (f"macro regime: CPI y/y {yoy*100:.1f}% ({cl}), Fed balance sheet {bs*100:+.1f}% over 13 weeks ({bl}) -> historical Sharpe "
+            f"MRD {m['cpi'][ci]:.2f}/{m['bs'][bi]:.2f}, ROT {r['cpi'][ci]:.2f}/{r['bs'][bi]:.2f} (by CPI / by balance sheet); "
+            f"tme works in every regime (t <= -2.4)")
+
+
 def main():
     L = json.load(open(LEDGER))
     start = L.get("start_date") or "2026-12-11"; v0 = float(L.get("start_equity") or 50000)
@@ -260,6 +280,12 @@ def main():
         lines.append(bond_regime(_fv)[1] + "\n")
     except Exception as e:
         lines.append(f"bond regime failed: {e}\n")
+    try:   # 12 Dec 2026: macro regime expectation line (FRED CPI + Fed balance sheet)
+        import io as _io, urllib.request as _u
+        _f = lambda sid: pd.read_csv(_io.StringIO(_u.urlopen(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}", timeout=30).read().decode()), index_col=0).iloc[:, 0].apply(pd.to_numeric, errors="coerce")
+        lines.append(macro_regime(_f("CPIAUCSL"), _f("WALCL")) + "\n")
+    except Exception as e:
+        lines.append(f"macro regime failed: {e}\n")
     lines.append("## M7 candidate (NO orders): bond-calendar trades on Micro 30Y yield futures, next tickets\n")
     try:
         import yield_ticket
