@@ -123,6 +123,16 @@ def stats(eq):
     return float((eq.iloc[-1] / eq.iloc[0] - 1) * 100), dd, sh
 
 
+def combined_shadow(core_r, pead_r, start=None):
+    """12 Dec 2026 pm: core (MRD + 0.5 ROT) + PEAD sleeve daily returns -> one forward line on 50k."""
+    if core_r is None or not len(core_r): return "Engine shadow: no data yet."
+    r = core_r.copy()
+    if pead_r is not None and len(pead_r): r = r.add(pead_r.reindex(r.index).fillna(0), fill_value=0)
+    eq = (1 + r).cumprod(); dd = ((eq / eq.cummax()) - 1).min()
+    return (f"Engine shadow since {r.index[0]:%Y-%m-%d} ({len(r)} days): {(eq.iloc[-1]-1)*100:+.2f}% = {50000*(eq.iloc[-1]-1):+,.0f} USD on 50k, "
+            f"max DD {dd*100:.1f}%.")
+
+
 def main():
     L = json.load(open(LEDGER))
     start = L.get("start_date") or "2026-12-11"; v0 = float(L.get("start_equity") or 50000)
@@ -193,6 +203,12 @@ def main():
         lines.append(pead_shadow.report() + "\n")
     except Exception as e:
         lines.append(f"PEAD shadow failed: {e}\n")
+    lines.append("## Engine shadow = core + PEAD shadows (what the whole paper engine would have made from EOD data)\n")
+    try:
+        import core_shadow, pead_shadow
+        lines.append(combined_shadow(core_shadow.LAST_R, pead_shadow.LAST_DAILY) + "\n")
+    except Exception as e:
+        lines.append(f"combined shadow failed: {e}\n")
     lines.append("## PEAD: earnings in the next 8 days (both sleeves; holidays not removed from reaction days)\n")
     try:
         import pead_shadow

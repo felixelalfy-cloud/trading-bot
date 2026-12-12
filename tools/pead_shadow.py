@@ -61,6 +61,23 @@ def trades(O, C, releases, start=START, gap=0.05, w=0.10, max_open=5, hold=40, b
     return pd.DataFrame(out, columns=cols), cands
 
 
+LAST_DAILY = None   # daily sleeve returns of the last report() (for the combined engine shadow in the scorecard)
+
+
+def daily(t, C, cost=COST):
+    """trades -> daily sleeve return on the whole account: w x stock return on held days (entry close .. exit close),
+    cost w x COST on the entry and exit days."""
+    r = pd.Series(0.0, index=C.index)
+    if t is None or not len(t): return r
+    R = C.pct_change()
+    for _, x in t.iterrows():
+        i0 = int(x.i_in); i1 = min(int(x.i_out), len(C.index) - 1)
+        if i1 > i0: r.iloc[i0 + 1:i1 + 1] += x.w * R[x.sym].iloc[i0 + 1:i1 + 1].fillna(0).values
+        r.iloc[i0] -= x.w * cost
+        if int(x.i_out) < len(C.index): r.iloc[int(x.i_out)] -= x.w * cost
+    return r
+
+
 def report(px=None, releases=None, start=START, log=lambda *a: None):
     syms, p, pmap, rank = live_params()
     if releases is None:
@@ -74,6 +91,8 @@ def report(px=None, releases=None, start=START, log=lambda *a: None):
     O, C = px["Open"], px["Close"]
     t, cands = trades(O, C, releases, start, float(p.get("gap", 0.05)), float(p.get("w", 0.10)),
                       int(p.get("max_open", 5)), int(p.get("hold", 40)), p=p, pmap=pmap, rank=rank)
+    global LAST_DAILY
+    LAST_DAILY = daily(t, C)
     if C.index[-1] < pd.Timestamp(start):
         return f"PEAD shadow (EOD): starts {start} (no data yet)."
     s = (f"PEAD shadow (EOD, {len(syms)} names) since {start}: {len(cands)} reaction days seen, {len(t)} trades "

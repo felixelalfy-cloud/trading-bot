@@ -56,12 +56,17 @@ def band_status(r):
     return f"M4 band: {months:.1f} months, max DD {dd*100:.1f}% vs limit {lim*100:.1f}% -> {tag}. Pass check mid-March 2027."
 
 
+LAST_R = None   # daily core returns of the last report() (for the combined engine shadow)
+
+
 def report(px=None, start=START):
     if px is None:
         import yfinance as yf
         px = yf.download(MRD + ROT, start="2025-06-01", auto_adjust=True, progress=False)
     C, H, L = px["Close"], px["High"], px["Low"]
     r, w = run(C, H, L, start)
+    global LAST_R
+    LAST_R = r
     if len(r) == 0: return f"Core shadow (MRD + 0.5 ROT, EOD): starts {start} (no data yet)."
     eq = (1 + r).cumprod(); q = C["QQQ"].pct_change().loc[r.index]; qe = (1 + q).cumprod()
     now = {k: round(v, 2) for k, v in w.iloc[-1].items() if v}

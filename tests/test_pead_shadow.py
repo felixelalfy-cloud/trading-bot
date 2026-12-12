@@ -44,4 +44,11 @@ tab = ps.upcoming_table([(datetime(2026, 12, 14, 16, 0, tzinfo=NY), "ORCL", "pea
 check("upcoming: after-close release reacts next day", "| ORCL | pead | Tue 15 Dec |" in tab)
 check("upcoming: pre-market release reacts same day", "| GIS | pead | Thu 17 Dec |" in tab)
 check("upcoming: empty", "No PEAD" in ps.upcoming_table([], tdays))
+# daily(): AAA bought at 108 on 16 Dec, flat after -> only the entry cost; a +10% day while held counts 10% x 10%
+C3 = C.copy(); C3.iloc[d + 3:, 0] = 108 * 1.1
+t3, _ = ps.trades(O, C3, rel, "2026-12-14")
+dr = ps.daily(t3, C3)
+check("daily: entry cost on the entry day", abs(dr.iloc[d] + 0.10 * ps.COST) < 1e-12)
+check("daily: +10% day while held -> +1% of the account", abs(dr.iloc[d + 3] - 0.01) < 1e-9)
+check("daily: nothing after the exit", abs(dr.iloc[d + 41:].sum()) < 1e-12)
 print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)

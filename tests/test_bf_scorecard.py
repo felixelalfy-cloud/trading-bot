@@ -28,4 +28,11 @@ chk = sc.mrd_signal_check({("2026-12-14", "QQQ"): (0.10, 15.0, True)}, {"QQQ": d
 check("EOD IBS 0.08 -> BUY, matches live BUY", len(chk) == 1 and chk.iloc[0].eod == "BUY" and bool(chk.iloc[0].match))
 chk = sc.mrd_signal_check({("2026-12-14", "QQQ"): (0.50, 40.0, False)}, {"QQQ": dd})
 check("live no vs EOD BUY -> mismatch flagged", not bool(chk.iloc[0].match))
+# 12 Dec 2026 pm: combined engine shadow
+import pandas as _p
+ix = _p.bdate_range("2026-12-15", periods=3)
+cr = _p.Series([0.01, 0.0, -0.005], index=ix); pr = _p.Series([0.0, 0.0, 0.0, 0.0, 0.002, 0.0, 0.0, 0.0], index=_p.bdate_range("2026-12-10", periods=8))
+txt = sc.combined_shadow(cr, pr)
+check("combined shadow adds core + PEAD on core days", "+0.70%" in txt or "+0.69%" in txt or "+0.71%" in txt)
+check("combined shadow empty", "no data" in sc.combined_shadow(None, None))
 print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)

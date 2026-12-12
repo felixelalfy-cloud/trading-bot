@@ -476,3 +476,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## PEAD 5 slots fractional at IBKR (12 Dec 2026 pm, worker) - FAIL - m7_pead_ibkr5.*
 - 0.5%/side: 2004-26 10.3%/yr, Sharpe 0.56, alpha t 0.8; 2020-26 Sharpe 0.37 (SPY 0.73). 0.25%/side: 0.66 overall, 0.46 in 2020-26. Not for real money.
+
+## WARNING: core already in record drawdown (12 Dec 2026 pm, worker) - m4_band_check.*
+- EOD back-check Jul-Dec 2026: core -11.4%, max DD -20.0% (worst of 2005-26; band -15.7% broken). Losses from SMH/XLK dips; QQQ leg positive; ROT in cash. Whole engine shadow incl. PEAD since 1 Jul: -9.7%, DD -22.1%.
+- Scorecard now prints one 'engine shadow' line (core + PEAD from EOD data); tests added.
