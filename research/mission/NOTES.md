@@ -364,3 +364,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Earnings-announcement premium (buy 6d before, sell 2d before) (12 Dec 2026, worker) - FAIL - m3_earn_premium.*
 - 107 + 239 names: +0.13 / -0.32 / +0.07% (live), +0.14 / -0.21 / +0.08% (unseen) per event vs QQQ after cost. No edge.
+
+## Idle-cash fill with QQQ/SPY (12 Dec 2026, worker) - keep cash - m4_idle_fill.*
+- F1 QQQ if >SMA200: 1.03/1.31 (DD -24 in 16-26); F2 SPY: 0.93/1.40; F3 QQQ always: 0.91/1.07 vs core 1.01/1.44. No.
