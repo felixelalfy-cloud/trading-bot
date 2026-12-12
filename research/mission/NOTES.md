@@ -443,3 +443,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## PEAD strong-only for the 1k IBKR account (12 Dec 2026 pm, worker) - FAIL - m7_pead_ibkr.*
 - K=2-3 slots, 0.25%/side: CAGR 15-16% (SPY 10.4%), Sharpe 0.70-0.73, alpha t ~2.0 over 2004-26, but DD -46..-50% and 2020-26 Sharpe 0.62-0.70 < SPY 0.73. Next-open entry ~= close entry.
+
+## PEAD survivorship check (12 Dec 2026 pm, worker) - pead_surv.*
+- Any-day 40d excess of today's large caps: +0.1..1.6% (survivorship). Strong events after that: +2.3/3.9/2.6% (107), +0.8/1.1/1.1% (239), steady. Weak on 239 negative 2013-26 -> peadw strong-only confirmed.
