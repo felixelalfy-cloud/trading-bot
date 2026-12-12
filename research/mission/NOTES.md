@@ -505,3 +505,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## M7 basket MRD, point-in-time top-4 (12 Dec 2026 pm, worker) - PASS at <= 0.05%/side - m7_mrd_basket_pit.*
 - 2005-26 Sharpe 0.97 / 0.84 / 0.51 at 0.03 / 0.05 / 0.10%/side (t 4.5 / 3.9 / 2.4); 2010-14 weak. Survivorship-reduced. Real-money route needs >= ~5k USD at IBKR tiered + automation; forward shadow in the scorecard (tools/basket_shadow.py).
+
+## Basket MRD at ~1k EUR (12 Dec 2026 pm, worker) - FAIL - m7_mrd_basket_small.*
+- 2005-26 Sharpe: 1 stock 0.62, 2 stocks 0.44, 4 stocks 0.38 at realistic 1k costs. Route starts at ~5k USD.
