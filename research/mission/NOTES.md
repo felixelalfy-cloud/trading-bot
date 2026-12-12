@@ -495,3 +495,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## PEAD third sample: 80 mid/large caps (12 Dec 2026 pm, worker) - pead_third_lc.*
 - Strong +1.28% (t 1.5, n 255), weak -1.05% after baseline. Same shape as peadw's 239 -> supports strong-only; not added (t < 2).
+
+## PEAD on German large caps (12 Dec 2026 pm, worker) - FAIL - m7_pead_dax.*
+- 63 DAX/MDAX names, 31 events 2014-26: edge -3.4% per 40d (t -2.0), strong -4.9%. Portfolio ~0. No EUR-stock PEAD for IBKR.
