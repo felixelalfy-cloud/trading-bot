@@ -650,3 +650,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Halloween switch (12 Dec 2026 20:52 Berlin, worker) - FAIL - m3_halloween.*
 - Stocks Nov-Apr / long Treasuries May-Oct, 0.14%/order. SPY version Sharpe 1.01 / 0.67 / 0.31 vs B&H 0.65 / 0.44 / 0.82 (1993-05 / 06-15 / 16-26); QQQ 0.39/0.69/0.34 vs 0.11/0.62/0.85. Worked until 2015, broke since 2016 (bonds lost in summers, stocks did fine). Not for IBKR.
+
+## IG/aggregate month-end add-on to tme (12 Dec 2026 20:53 Berlin, worker) - not added - m3_tme_lqd.*
+- Same last-3-days window, next to core+tme+auct: LQD 0.25/0.5 dSharpe +0.02/+0.03 (2006-15), +0.01/+0.02 (2016-26); AGG +0.02/+0.05, +0.01/+0.02; DD slightly worse 2016-26. Below the +0.05-in-both rule. AGG window alone Sharpe 1.10/0.76 (low vol) but adds little next to VGLT.
