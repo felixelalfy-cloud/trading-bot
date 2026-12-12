@@ -370,3 +370,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## MRD universe leave-one-out (12 Dec 2026, worker) - m1_universe_loo.*
 - QQQ alone: Sharpe 0.79 / 0.63 / 1.24 (2000-04 / 05-15 / 16-26), DD -29/-17/-16 -> steadiest. SMH, XLK alone: DD ~-50% in 2000-04. Paper universe unchanged.
+
+## MRD parameter map incl. 2000-04 (12 Dec 2026, worker) - m1_param_map.*
+- IBS 0.2-0.4 x RSI2 10-30: all positive; 2000-04 0.18-0.51, 2005-15 0.61-0.75, 2016-26 1.15-1.38. Live point is mid-plateau -> not overfit to the parameters.
