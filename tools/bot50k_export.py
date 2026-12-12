@@ -8,8 +8,10 @@ Usage: python3 tools/bot50k_export.py OUT_DIR
 """
 import os, sys, json, glob, csv
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NAMES = {"mrd": "Dip-buy (QQQ/SMH/XLK)", "tom": "Gold month-turn (GLD)", "pead": "Earnings jump (PEAD)"}
+NAMES = {"mrd": "Dip-buy (QQQ/SMH/XLK)", "tom": "Gold month-turn (GLD)", "pead": "Earnings jump (PEAD)",
+         "peadw": "Earnings jump, strong only (239 more stocks)", "rot": "Bond/gold rotation (TLT/IAU)"}
 EXIT = {"mrd": "sells when the dip is over (usually next day)", "tom": "sells on the 3rd trading day of the month",
+        "peadw": "sells after 40 trading days", "rot": "re-checked at each month end (better 6-month trend of TLT/IAU, else cash)",
         "pead": "sells after 40 trading days"}
 
 
