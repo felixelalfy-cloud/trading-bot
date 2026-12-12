@@ -529,3 +529,9 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## PEAD beat-streak filter (13 Dec 2026, worker) - FAIL - pead_streak.*
 - prev report beat: diff t 0.96/0.28/-1.47 (107), -1.30/-0.29/0.37 (239). prev report also a trigger: 107 positive (t 1.76 pooled) but 239 negative (-0.41). No filter.
+
+## Treasury month-end sleeve 'tme' (13 Dec 2026, worker) - PASS as diversifier -> LIVE ON PAPER - m3_tlt_monthend*.*
+- Rule fixed in advance: hold long Treasuries the last 3 trading days of each month (index-extension flow). TLT window mean 10.8/14.4/10.2 bp/day vs 3.0/-0.3/-1.5 other days (2003-08/09-15/16-26), diff t 1.46/2.27/2.65; IEF diff t 1.4/2.2/4.1.
+- Alone: TLT Sharpe 0.72/0.79/0.62 (fails the 0.8 standalone bar), 22 of 24 years positive (2022 +1.6% while TLT -31%), corr with core ~0.05.
+- Next to MRD + 0.5 ROT (variant rule +0.05 Sharpe in both periods): w 0.5 TLT 1.01->1.14 (2006-15), 1.44->1.50 (2016-26) PASS; w 0.25 +0.07/+0.03; window 2-5 days all +0.13..0.15 in 2006-15, +0.02..0.09 in 2016-26.
+- Engine: kind tom with pre=4, post=0 (new: post<=0 = exit on the last trading day of the same month). Symbol VGLT (corr 0.98 with TLT, same window stats 2010-26) so it never clashes with ROT's TLT. w 0.5, last in config (gross cap shrinks it first). tests/test_tme.py (17 checks) in CI; smoke + peadw tests updated. First trade: Mon 28 Dec 2026 15:50, exit Thu 31 Dec.

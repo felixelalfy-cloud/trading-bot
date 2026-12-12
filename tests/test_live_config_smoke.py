@@ -65,6 +65,7 @@ aq = e.open.get("AAPL", {}).get("qty", 0); apx = last["AAPL"]
 check("PEAD AAPL sized 5% (gap 8%, surprise 4.2% = weak event)", 0.04 * 50000 < aq * apx <= 0.05 * 50000)
 rot_held = [s for s, r in e.ledger["open_daily"].items() if r["sid"] == "rot"]
 check("ROT decided (IAU up-trend, TLT down) -> IAU", rot_held == ["IAU"] and e.ledger.get("rot_last") == "2026-11")
-check("no GLD TOM sleeve any more", "GLD" not in e.open and "tom" not in kinds)
+check("no GLD TOM sleeve any more", "GLD" not in e.open and not any(st["kind"] == "tom" and "GLD" in st["symbols"] for st in cfg["strategies"]))
+check("tme (VGLT month-end) does not buy on 14 Dec", "VGLT" not in e.open and ("tme", "VGLT") in e.done)
 check("daily holds survive the 15:58 flatten", all(s in e.open for s in ("QQQ", "SMH", "XLK", "AAPL", "IAU")))
 print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)

@@ -396,6 +396,8 @@ class Engine:
         month_days = [d for d in tdays if (d.year, d.month) == (today.year, today.month)]
         nxt = [d for d in tdays if (d.year, d.month) > (today.year, today.month)]
         if len(month_days) < pre or len(nxt) < post: return False, None
+        if post <= 0:   # 13 Dec 2026: month-end window (e.g. pre=4, post=0 -> hold the last 3 trading days, exit on the last day)
+            return today == month_days[-pre], month_days[-1]
         return today == month_days[-pre], nxt[post - 1]
 
     def s_tom(self, st, sym, g, nowm, p):
@@ -405,7 +407,7 @@ class Engine:
         if not (at <= nowm <= at + 6): return
         try: go, ex = self.tom_dates(self.today, self.trading_days(), int(p.get("pre", 1)), int(p.get("post", 3)))
         except Exception as e: log("TOM calendar failed", e); return
-        log(f"TOM {sym}: last trading day of month={go} -> {'BUY, exit ' + str(ex) if go else 'no'}")
+        log(f"TOM {sym} ({st['id']}): entry day (pre={p.get('pre', 1)})={go} -> {'BUY, exit ' + str(ex) if go else 'no'}")
         if not go: self.done.add((st["id"], sym)); return
         st2 = dict(st); st2["frac"] = float(p.get("w", 0.33))
         self.enter(st2, sym, 1, exit_tm=None, daily=True, why="turn of month")
@@ -421,7 +423,7 @@ class Engine:
             if not (at <= nowm <= at + 6): continue
             if rec.get("exit") and str(self.today) >= rec["exit"]:
                 if sym not in self.open: self.open[sym] = dict(sid=rec["sid"], side=1, qty=0, exit_tm=None, daily=True)
-                self.close(sym, f"TOM exit (day 3 of month)"); self.ledger["open_daily"].pop(sym, None)
+                self.close(sym, f"TOM exit ({st['id']}, planned {rec['exit']})"); self.ledger["open_daily"].pop(sym, None)
             self.done.add((rec["sid"], sym))
 
     # ------------------------------------------------------------ 12 Dec 2026: PEAD (post-earnings drift), see tools/pead.py

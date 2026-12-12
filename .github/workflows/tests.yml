@@ -47,3 +47,4 @@ jobs:
       - run: python tests/test_pead_catchup.py
       - run: python tests/test_basket_shadow.py
       - run: python tests/test_basket_ticket.py
+      - run: python tests/test_tme.py
