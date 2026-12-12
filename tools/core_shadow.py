@@ -43,6 +43,19 @@ def run(C, H, L, start=START):
     return r, w
 
 
+# 12 Dec 2026 (research/mission/m4_decision_rule.md): 5% drawdown band from the unseen-period bootstrap, by months elapsed
+BAND = [(3, -0.125), (6, -0.157), (12, -0.197), (24, -0.238)]
+
+
+def band_status(r):
+    """r: daily returns since start. Returns 'OK ...' or 'STOP ...' text (fixed rule, set before any forward data)."""
+    if len(r) == 0: return "M4 band: no data yet."
+    eq = (1 + r).cumprod(); dd = ((eq / eq.cummax()) - 1).min(); months = len(r) / 21
+    lim = next((b for m, b in BAND if months <= m), BAND[-1][1])
+    tag = "STOP & review (drawdown outside the 5% bootstrap band)" if dd < lim else "OK (inside the band)"
+    return f"M4 band: {months:.1f} months, max DD {dd*100:.1f}% vs limit {lim*100:.1f}% -> {tag}. Pass check mid-March 2027."
+
+
 def report(px=None, start=START):
     if px is None:
         import yfinance as yf
@@ -54,7 +67,7 @@ def report(px=None, start=START):
     now = {k: round(v, 2) for k, v in w.iloc[-1].items() if v}
     return (f"Core shadow (MRD + 0.5 ROT, EOD, no PEAD) since {start} ({len(r)} days): {(eq.iloc[-1]-1)*100:+.2f}% "
             f"= {50000*(eq.iloc[-1]-1):+,.0f} USD on 50k (QQQ {(qe.iloc[-1]-1)*100:+.2f}%), max DD {((eq/eq.cummax())-1).min()*100:.1f}%. "
-            f"Holding after last close: {now or 'cash'}")
+            f"Holding after last close: {now or 'cash'}\n\n" + band_status(r))
 
 
 if __name__ == "__main__":

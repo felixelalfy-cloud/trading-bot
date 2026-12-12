@@ -22,4 +22,8 @@ check("returns start the day after start and are finite", r.index[0] > pd.Timest
 px = pd.concat({"Close": C, "High": H, "Low": L}, axis=1)
 check("report string", "Core shadow" in cs.report(px, "2026-12-14"))
 check("report before start", "no data yet" in cs.report(px, "2027-12-01"))
+check("band OK on a flat path", cs.band_status(pd.Series([0.001] * 30)).startswith("M4 band") and "OK" in cs.band_status(pd.Series([0.001] * 30)))
+check("band STOP at -15% in month 1", "STOP" in cs.band_status(pd.Series([-0.01] * 17)))
+check("band OK at -15% in month 5 (limit -15.7%)", "OK" in cs.band_status(pd.Series([-0.01] * 16 + [0.0] * 90)))
+check("band empty", "no data" in cs.band_status(pd.Series([], dtype=float)))
 print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)
