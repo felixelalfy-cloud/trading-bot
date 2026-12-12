@@ -166,6 +166,7 @@ class Engine:
         px = self.price(sym)
         if not px: return
         notional = self.equity() * float(st.get("frac", self.cfg.get("frac", 0.1)))
+        notional = self.fit_gross(notional, st["id"], sym)
         qty = int(notional // px)
         if qty < 1: return
         if stop is not None and (side == 1 and stop >= px or side == -1 and stop <= px): log("stop on wrong side, skip", st["id"], sym); return
@@ -185,6 +186,21 @@ class Engine:
             self.open[sym] = dict(sid=st["id"], side=side, qty=qty, exit_tm=exit_tm, daily=daily, t=time.time())
         except Exception as e:
             log("order failed", st["id"], sym, e)
+
+    def fit_gross(self, notional, sid, sym):
+        """12 Dec 2026: MRD 1.0 + TOM 0.33 + PEAD 0.5 + ROT 0.5 can reach 2.33x equity, above Alpaca's 2x overnight
+        buying power -> orders would be rejected. Shrink a new entry so total gross stays <= max_gross x real equity."""
+        cap = float(self.cfg.get("max_gross", 1.9))
+        try:
+            acct = self.tc.get_account(); eq = float(acct.equity)
+            gross = sum(abs(float(p.market_value)) for p in self.tc.get_all_positions())
+        except Exception:
+            return notional
+        room = cap * eq - gross
+        if room < notional:
+            log(f"gross cap {cap}x: {sid} {sym} notional {notional:,.0f} -> {max(0, room):,.0f} (gross now {gross:,.0f}, equity {eq:,.0f})")
+            return max(0.0, room)
+        return notional
 
     def close(self, sym, why):
         from alpaca.trading.requests import MarketOrderRequest, GetOrdersRequest
