@@ -2,7 +2,7 @@
 import json, sys, pandas as pd, yfinance as yf
 from datetime import date, timedelta
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 10
-syms = [s for st in json.load(open('research/brute/live_tomorrow.json'))['strategies'] if st['kind'] == 'pead' for s in st['symbols']]
+syms = [s for st in json.load(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', 'brute', 'live_tomorrow.json')))['strategies'] if st['kind'] == 'pead' for s in st['symbols']]
 today = date.today(); rows = []
 for s in syms:
     try:

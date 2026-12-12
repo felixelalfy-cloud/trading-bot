@@ -284,3 +284,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - Bug: pead_exits counted engine RUNS, so missed days (workflows off since 12 Dec, late crons) would stretch the 40-day hold.
 - Fix: held_tdays(since) from the Alpaca calendar; days = max(counter+1, calendar days); falls back to the counter on any error; never lowers it.
 - tests/test_pead_missed.py 6 PASS (in CI); all 27 local tests pass (test_kill_stale skipped locally: network). MRD exits need no fix (max_hold 1 -> exits on the next run anyway).
+
+## IBS short side (fade bear rallies) (12 Dec 2026, worker) - WEAK - m3_ibs_short.*
+- Short IBS>0.9 & <SMA200: 0.47 / 0.28 alone; core +0.05 / +0.02 as 0.33 sleeve. Any trend: 0.13 / -0.29. Not added. (pead_week.py now runs from any folder.)
