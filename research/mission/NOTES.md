@@ -760,3 +760,4 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - Today's FAILs (do not redo): post-auction rebound, auction size/type/bid-to-cover splits, CFTC TFF + legacy COT timing, bond weekday, tax days, tme trend tilt in the engine, intl/MBS/TIPS month-end add-ons (real effect, below the +0.05 rule). Blocked: Nasdaq-100 reconstitution history.
 - New data source: publicreporting.cftc.gov (Socrata). fiscaldata auctions_query has offering_amt + bid_to_cover (auctions_30y_sizes.csv).
 - Watch: 30y TIPS auction windows (flat since 2016) -> mid-2027; scorecard 'bond regime' line for tme/auct expectations.
+- 12 Dec 23:53 tme placebo (m3_tme_placebo.md, 1986-2026, 490 months): last-3-days t -6.45 (5y) / -5.25 (10y); the next best of 16 other fixed 3-day positions is only t -1.10 / -1.19. The month-end window is a 5+ sigma outlier, not a lucky pick among many windows.
