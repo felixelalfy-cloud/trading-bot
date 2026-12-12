@@ -54,14 +54,18 @@ def main(argv=None):
     a = argparse.ArgumentParser(); a.add_argument("--eur", type=float, default=1000.0); a.add_argument("--held", default=""); a.add_argument("--cash", type=float, default=None)
     a.add_argument("--preview", action="store_true"); x = a.parse_args(argv)
     held = {k: int(v) for k, v in (s.split("=") for s in x.held.split(",") if s)} if x.held else {}
+    print(report(x.eur, held, x.cash, x.preview))
+
+
+def report(eur=1000.0, held=None, cash=None, preview=True):
+    """Ticket text with live yfinance prices (used by tools/bf_scorecard.py as a nightly preview)."""
     import yfinance as yf
     px = yf.download(list(MAP), start="2025-01-01", auto_adjust=True, progress=False)["Close"].dropna()
     ep = yf.download([v[1] for v in MAP.values()], period="10d", auto_adjust=True, progress=False)["Close"].ffill().iloc[-1]
     eur_px = {MAP[k][0]: float(ep[MAP[k][1]]) for k in MAP}
-    w, d = target_weights(px, x.preview)
-    t, txt = ticket(w, eur_px, x.eur, held, x.cash)
-    print(f"# IBKR option D ticket ({'PREVIEW, signal at ' if x.preview else 'month-end signal of '}{d:%Y-%m-%d}; prices = last close)\n")
-    print(txt)
+    w, d = target_weights(px, preview)
+    t, txt = ticket(w, eur_px, eur, held or {}, cash)
+    return f"IBKR option D ticket ({'PREVIEW, signal at ' if preview else 'month-end signal of '}{d:%Y-%m-%d}; prices = last close)\n\n" + txt
 
 
 if __name__ == "__main__":

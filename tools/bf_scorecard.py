@@ -206,6 +206,11 @@ def main():
         lines.append(optd_shadow.report() + "\n")
     except Exception as e:
         lines.append(f"shadow failed: {e}\n")
+    try:   # 12 Dec 2026: what Felix would type into IBKR if today were month-end (fresh 1,000 EUR; tools/optd_ticket.py)
+        import optd_ticket
+        lines.append(optd_ticket.report(1000.0, preview=True) + "\n")
+    except Exception as e:
+        lines.append(f"ticket preview failed: {e}\n")
     lines.append("## IBKR basket shadow (possible real-money MRD route from ~5k USD; research/mission/m7_mrd_basket.md)\n")
     try:
         import basket_shadow
