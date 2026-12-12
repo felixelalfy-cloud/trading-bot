@@ -659,3 +659,9 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## TGA 'liquidity' timing (12 Dec 2026 20:58 Berlin, worker) - FAIL - m3_tga.*
 - Daily Treasury Statement cash balance (fiscaldata, tga_daily.csv 2005-26). Long QQQ/SPY next day only if TGA fell over the last 5 published days: on-minus-off t 0.9/0.6 (QQQ 2009-17/2018-26), 0.25/1.0 (SPY); Sharpe below buy & hold in all 4 cells; terciles not monotonic. The popular liquidity story does not time stocks day to day.
+
+## NEXT (written 12 Dec 2026 20:51 Berlin, worker; supersedes earlier NEXT blocks)
+- Paper: MRD + PEAD (tilt) + peadw + ROT + tme (VGLT, from 28 Dec) + auct (SPTL short, from 6 Jan). Workflows still off (Needs Felix).
+- auct: dates file research/brute/auctions_30y.json runs to 13 Apr 2027 -> re-run tools/auction_dates.py from ~Feb 2027 (Treasury posts the next quarter); engine also merges TreasuryDirect 'upcoming'.
+- Today's FAILs (do not redo): 5/7/10/20y + TIPS auction windows, Bund auctions, S&P additions (no announcement data), earnings announcement premium, Halloween switch, LQD/AGG month-end add-on, TGA liquidity timing. WATCH: Treasury buyback days (re-check mid-2027).
+- Reachable data sources found today: fiscaldata API (auctions, buybacks, DTS), TreasuryDirect TA_WS, home.treasury.gov PDFs, Finanzagentur xlsx, Wikipedia. Blocked: spglobal.
