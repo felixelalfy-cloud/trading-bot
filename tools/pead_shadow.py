@@ -16,12 +16,17 @@ CFG = os.path.join(ROOT, "research/brute/live_tomorrow.json")
 
 
 def live_params():
+    """all PEAD sleeves (pead, peadw): symbols in config order, base params of the first sleeve, per-symbol params."""
     cfg = json.load(open(CFG))
-    st = [s for s in cfg["strategies"] if s["kind"] == "pead"][0]
-    return st["symbols"], st.get("p", {})
+    sts = [s for s in cfg["strategies"] if s["kind"] == "pead"]
+    pmap, rank = {}, {}
+    for k, st in enumerate(sts):
+        for x in st["symbols"]:
+            pmap.setdefault(x, st.get("p", {})); rank.setdefault(x, k)
+    return list(pmap), sts[0].get("p", {}), pmap, rank
 
 
-def trades(O, C, releases, start=START, gap=0.05, w=0.10, max_open=5, hold=40, bench="SPY", p=None):
+def trades(O, C, releases, start=START, gap=0.05, w=0.10, max_open=5, hold=40, bench="SPY", p=None, pmap=None, rank=None):
     """O, C: DataFrames (dates x symbols, incl. bench). releases: {sym: [(ts, surprise%), ...]}.
     Returns a DataFrame of trades (open ones have exit=None and are marked to the last close)."""
     days = list(C.index.date)
@@ -36,9 +41,12 @@ def trades(O, C, releases, start=START, gap=0.05, w=0.10, max_open=5, hold=40, b
             o, c, pc = O[sym].iloc[i], C[sym].iloc[i], C[sym].iloc[i - 1]
             if not (o == o and c == c and pc == pc): continue
             ok, why = pead.signal(rd, ts, days, o, pc, c, sp, gap)
-            cands.append(dict(sym=sym, day=rd, i=i, ok=ok, why=why, w=pead.weight(o, pc, sp, p) if p else w))
+            ps = (pmap or {}).get(sym, p)
+            cw = pead.weight(o, pc, sp, ps) if ps else w
+            cands.append(dict(sym=sym, day=rd, i=i, ok=ok and cw > 0, why=why if cw > 0 else "weak event (strong-only sleeve)", w=cw,
+                              rank=(rank or {}).get(sym, 0)))
     out = []
-    for cd in sorted(cands, key=lambda x: (x["day"], x["sym"])):
+    for cd in sorted(cands, key=lambda x: (x["day"], x["rank"], x["sym"])):
         if not cd["ok"]: continue
         n_open = sum(1 for t in out if t["i_in"] <= cd["i"] < t["i_out"])
         if n_open >= max_open: continue
@@ -54,7 +62,7 @@ def trades(O, C, releases, start=START, gap=0.05, w=0.10, max_open=5, hold=40, b
 
 
 def report(px=None, releases=None, start=START, log=lambda *a: None):
-    syms, p = live_params()
+    syms, p, pmap, rank = live_params()
     if releases is None:
         today = pd.Timestamp.now(tz="America/New_York").date()
         lb = max(6, (today - pd.Timestamp(start).date()).days + 3)
@@ -65,10 +73,10 @@ def report(px=None, releases=None, start=START, log=lambda *a: None):
                          auto_adjust=False, progress=False)
     O, C = px["Open"], px["Close"]
     t, cands = trades(O, C, releases, start, float(p.get("gap", 0.05)), float(p.get("w", 0.10)),
-                      int(p.get("max_open", 5)), int(p.get("hold", 40)), p=p)
+                      int(p.get("max_open", 5)), int(p.get("hold", 40)), p=p, pmap=pmap, rank=rank)
     if C.index[-1] < pd.Timestamp(start):
         return f"PEAD shadow (EOD): starts {start} (no data yet)."
-    s = (f"PEAD shadow (EOD, 107 names) since {start}: {len(cands)} reaction days seen, {len(t)} trades "
+    s = (f"PEAD shadow (EOD, {len(syms)} names) since {start}: {len(cands)} reaction days seen, {len(t)} trades "
          f"({int(t['exit'].notna().sum()) if len(t) else 0} closed)")
     if len(t):
         s += (f", P&L {t['usd'].sum():+,.0f} USD on 50k, mean excess vs SPY {t['excess'].mean()*100:+.2f}%/trade.\n\n"

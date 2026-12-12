@@ -427,3 +427,9 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## ROT + dollar (UUP) / EFA / IWM candidates (12 Dec 2026 pm, worker) - keep live - m3_rot_uup.*
 - Engine Sharpe 08-15 / 16-26: live 0.95 / 1.44; +UUP top1 0.90 / 1.54; +UUP top2 0.94 / 1.50; +EFA/IWM 0.82 / 1.46. None +0.05 in both.
+
+## peadw sleeve LIVE ON PAPER (12 Dec 2026 pm, worker) - correction to the 'not added' note above
+- Timing worry was wrong: earnings load happens once at job start (>= 14:07 NY) and is now parallel (346 names ~61 s, was 107 names ~60 s).
+- Pre-set rule of pead_widen_sim.py (better in all 3 periods) PASSED -> added: kind pead, id peadw, 239 names, w_weak 0 (strong only), shares max_open 5 with pead (live names first).
+- Engine: load_pead merges all pead sleeves; shared max_open; bar_syms(): 5-min bars only for non-PEAD names + PEAD names with a fresh release + held (was all 107 every 5 min). tests/test_pead_wide.py 11 PASS, in CI; all CI tests pass locally.
+- Shadow 2026 YTD with both sleeves: 21 trades, +1,930 USD on 50k, +3.4% vs SPY per trade (pead only: 18, +1,433).

@@ -48,17 +48,20 @@ def signal(today, release_ts, trading_days, open_, prev_close, price, surprise, 
     return True, f"gap {gap*100:+.1f}%, held, surprise {surprise:+.1f}%"
 
 
-def load_releases(symbols, today, log=print, lookback_days=6):
+def load_releases(symbols, today, log=print, lookback_days=6, workers=8):
     """yfinance earnings dates -> {sym: [(release_ts, surprise%), ...]} for releases in the last `lookback_days`.
-    Never raises: a ticker that fails is skipped (logged)."""
+    Never raises: a ticker that fails is skipped (logged). 12 Dec 2026 pm: fetched in parallel (346 names ~1 min -> seconds)
+    so the engine's 15:50 steps are never delayed by the earnings download."""
     import yfinance as yf
     import pandas as pd
-    out, bad = {}, 0
-    for s in symbols:
+    from concurrent.futures import ThreadPoolExecutor
+    errs = []
+
+    def one(s):
         try:
             e = yf.Ticker(s).get_earnings_dates(limit=8)
             if e is None or not len(e):
-                continue
+                return s, None
             rows = []
             for ts, r in e.iterrows():
                 ts = pd.Timestamp(ts)
@@ -67,13 +70,23 @@ def load_releases(symbols, today, log=print, lookback_days=6):
                 if 0 <= age <= lookback_days:
                     sp = r.get("Surprise(%)")
                     rows.append((ts.to_pydatetime(), float(sp) if sp == sp and sp is not None else None))
-            if rows:
-                out[s] = rows
+            return s, rows or None
         except Exception as ex:
-            bad += 1
-            if bad <= 3:
-                log(f"PEAD earnings fetch failed {s}: {ex}")
-    log(f"PEAD earnings: {len(out)} of {len(symbols)} symbols reported in the last {lookback_days} days ({bad} fetch errors)")
+            errs.append((s, ex))
+            return s, None
+
+    out = {}
+    try:
+        with ThreadPoolExecutor(max_workers=max(1, int(workers))) as ex:
+            res = list(ex.map(one, symbols))
+    except Exception as ex:                       # thread pool trouble -> plain loop
+        log(f"PEAD parallel fetch failed ({ex}), sequential")
+        res = [one(s) for s in symbols]
+    for s, rows in res:
+        if rows: out[s] = rows
+    for s, ex in errs[:3]:
+        log(f"PEAD earnings fetch failed {s}: {ex}")
+    log(f"PEAD earnings: {len(out)} of {len(symbols)} symbols reported in the last {lookback_days} days ({len(errs)} fetch errors)")
     return out
 
 

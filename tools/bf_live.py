@@ -122,6 +122,16 @@ class Engine:
             except Exception as e:
                 log("daily fetch failed", feed, e)
 
+    def bar_syms(self):
+        """12 Dec 2026 pm: 5-min bars only where a strategy can use them today: every non-PEAD symbol, PEAD symbols with a
+        fresh earnings release, and anything held (price fallback). PEAD has 300+ names; fetching all of them every 5 min is waste."""
+        kinds = {}
+        for st in self.cfg["strategies"]:
+            for x in st["symbols"]: kinds.setdefault(x, set()).add(st["kind"])
+        rel = getattr(self, "releases", {}) or {}
+        keep = [x for x in self.syms if kinds.get(x, {"?"}) != {"pead"} or x in rel or x in self.open]
+        return keep or self.syms
+
     def fetch_bars(self):
         from alpaca.data.requests import StockBarsRequest
         from alpaca.data.timeframe import TimeFrame, TimeFrameUnit
@@ -129,7 +139,7 @@ class Engine:
         now = datetime.now(NY)
         start = datetime.combine(self.today, dtime(9, 30), NY)
         try:
-            df = self.dc.get_stock_bars(StockBarsRequest(symbol_or_symbols=self.syms, timeframe=TimeFrame(5, TimeFrameUnit.Minute),
+            df = self.dc.get_stock_bars(StockBarsRequest(symbol_or_symbols=self.bar_syms(), timeframe=TimeFrame(5, TimeFrameUnit.Minute),
                                                          start=start, end=now, feed=DataFeed.IEX)).df
         except Exception as e:
             log("bar fetch failed", e); return False
@@ -418,7 +428,8 @@ class Engine:
         if not sts: return
         try:
             import pead
-            self.releases = pead.load_releases(sts[0]["symbols"], self.today, log=log)
+            syms = list(dict.fromkeys(x for st in sts for x in st["symbols"]))   # 12 Dec 2026 pm: all pead sleeves (pead + pead_wide)
+            self.releases = pead.load_releases(syms, self.today, log=log)
         except Exception as e:
             log("PEAD load failed (strategy idle today)", e)
 
@@ -428,7 +439,8 @@ class Engine:
         rel = getattr(self, "releases", {}).get(sym)
         if not rel: self.done.add((st["id"], sym)); return
         import pead
-        n_open = sum(1 for r in self.ledger.get("open_daily", {}).values() if r.get("sid") == st["id"])
+        pead_ids = {x["id"] for x in self.cfg["strategies"] if x["kind"] == "pead"}   # 12 Dec 2026 pm: one shared max_open
+        n_open = sum(1 for r in self.ledger.get("open_daily", {}).values() if r.get("sid") in pead_ids)
         px = self.price(sym); o = float(g.open.iloc[0]); pc = self.prev_close.get(sym)
         for ts, sp in rel:
             ok, why = pead.signal(self.today, ts, self.trading_days(), o, pc, px, sp, float(p.get("gap", 0.05)))
@@ -436,6 +448,7 @@ class Engine:
             if not ok: continue
             if n_open >= int(p.get("max_open", 5)): log(f"PEAD {sym}: max_open {p.get('max_open', 5)} reached, skip"); break
             st2 = dict(st); st2["frac"] = pead.weight(o, pc, sp, p)
+            if st2["frac"] <= 0: log(f"PEAD {sym}: weak event, sleeve {st['id']} trades strong events only -> no"); break
             self.enter(st2, sym, 1, exit_tm=None, daily=True, why=why)
             if sym in self.open: self.ledger.setdefault("open_daily", {})[sym] = {"sid": st["id"], "since": str(self.today), "days": 0}
             break

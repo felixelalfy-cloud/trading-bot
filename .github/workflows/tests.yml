@@ -43,3 +43,4 @@ jobs:
       - run: python tests/test_pead_missed.py
       - run: python tests/test_core_shadow.py
       - run: python tests/test_pead_shadow.py
+      - run: python tests/test_pead_wide.py
