@@ -763,20 +763,21 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 12 Dec 23:53 tme placebo (m3_tme_placebo.md, 1986-2026, 490 months): last-3-days t -6.45 (5y) / -5.25 (10y); the next best of 16 other fixed 3-day positions is only t -1.10 / -1.19. The month-end window is a 5+ sigma outlier, not a lucky pick among many windows.
 - 12 Dec 23:59 tme instrument by tenor at similar risk (m4_tme_tenor_etf.md): engine Sharpe TLT 0.5 (live) 1.21/1.60, IEF 1.0 1.20/1.64, IEI 1.5 1.20/1.63, mix 1.20/1.62 (2006-15 / 2016-26). Intermediate better only since 2016 (sleeve Sharpe 0.91-0.96 vs 0.62) -> fails +0.05-in-both; keep VGLT 0.5. Revisit if VGLT window stays weak in 2027.
 
-## Buyback blackout calendar (12 Dec 2026 22:55 Berlin, worker) - FAIL - m3_buyback_window.*
+## Buyback blackout calendar (12 Dec 2026 22:37 Berlin, worker) - FAIL - m3_buyback_window.*
 - Open window (quarter day 15-45) vs blackout (last 10 + first 14 days) on SPY/QQQ/RSP, 1995-2010 / 2011-26: no cell |t| > 1.6; 2011-26 blackout even slightly better (SPY +6.8 vs +4.8 bp, t 0.6). Open-window-only SPY Sharpe 0.48 vs b&h 0.82. Closed.
 
-## Insider purchases, SEC Form 4 (12 Dec 2026 22:50 Berlin, worker) - FAIL on large caps - m3_insider.*, insider_fetch.py
+## Insider purchases, SEC Form 4 (12 Dec 2026 22:41 Berlin, worker) - FAIL on large caps - m3_insider.*, insider_fetch.py
 - NEW data source: SEC 'Insider Transactions Data Sets' (sec.gov/files/structureddata/data/insider-transactions-data-sets/<YYYYqN>_form345.zip, User-Agent header needed), 2006q1-2026q1 (2026q2+ not posted yet). 833k purchase lines (code P). Rebuild with insider_fetch.py (~1 min; file 16 MB, not committed).
 - Large caps (346 PEAD + 79 unseen): 60d excess vs SPY 2006-15 +3.4% (t 4.9), clusters +6.4%, CEO/CFO +6.8% -> 2016-26 +0.85% (t 1.3), clusters t -0.4, CEO/CFO t 1.1. 20d: t 1.95 / 0.73. Faded -> FAIL. Next: small/mid caps (where the literature finds it), with survivorship caveat.
 
-## CPI / jobs days with exact release dates (12 Dec 2026 22:47 Berlin, worker) - FAIL - m3_macro_days.*, macro_release_dates.*
+## CPI / jobs days with exact release dates (12 Dec 2026 22:44 Berlin, worker) - FAIL - m3_macro_days.*, macro_release_dates.*
 - NEW data: exact US CPI and jobs-report release dates 2000-2026 from ALFRED vintages (alfredgraph.csv returns max 12 vintage columns per call, named by requested date). macro_release_dates.csv kept for later tests.
 - CPI day, day before CPI, jobs day, day before jobs on SPY/QQQ/TLT/IEF, 2001-13 vs 2014-26: 0 cells with same sign and |t| >= 2. Pre-CPI day flipped (QQQ t -2.0 -> +1.8). QQQ CPI day +15/+18 bp (t 0.95/0.95) consistent but weak. Closed.
 
-## VIX expiry cycle (12 Dec 2026 22:58 Berlin, worker) - FAIL - m3_vix_expiry.*
+## VIX expiry cycle (12 Dec 2026 22:51 Berlin, worker) - FAIL - m3_vix_expiry.*
 - VIXY/SVXY by trading days to VIX expiry (Wed 30 days before next month's 3rd Friday), 2012-18 / 2019-26: no bucket |t| >= 2; SVXY last-5-days-before-expiry t 0.93/0.71 only. Closed.
-- 12 Dec 22:55 full CI suite locally (37 test files from tests.yml, with alpaca-py installed): all pass.
+- 12 Dec 22:50 full CI suite locally (37 test files from tests.yml, with alpaca-py installed): all pass.
 
-## FOMC cycle even/odd weeks (12 Dec 2026 22:55 Berlin, worker) - FAIL - m3_fomc_cycle.*
+## FOMC cycle even/odd weeks (12 Dec 2026 22:52 Berlin, worker) - FAIL - m3_fomc_cycle.*
 - Cieslak-Morse-Vissing-Jorgensen: 2005-16 even-week premium real (SPY +8.8 vs -2.3 bp/day, t 2.5; QQQ t 2.9); 2017-26 reversed (SPY +3.0 vs +9.1, t -1.3). Gone after publication. Closed.
+- 12 Dec 22:58 PEAD x prior insider buying (pead_insider.md, wide events, SEC data): with buys >= 50k in prior 120d 40d excess +1.0/+1.1% vs +1.5/+0.2% without (diff t -0.33 / +0.52) -> no PEAD filter.
