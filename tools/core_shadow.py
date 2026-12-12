@@ -7,6 +7,7 @@ Compare with the real paper equity in the scorecard: a gap = missed runs or exec
 import sys, numpy as np, pandas as pd
 START = "2026-12-14"
 MRD = ["QQQ", "SMH", "XLK"]; ROT = ["TLT", "IAU"]; COST = 0.0003
+TME = "VGLT"   # 13 Dec 2026: month-end Treasury sleeve (0.5, last 3 trading days), shown as its own line; NOT in the frozen M4 band
 
 
 def rsi2(c):
@@ -56,13 +57,25 @@ def band_status(r):
     return f"M4 band: {months:.1f} months, max DD {dd*100:.1f}% vs limit {lim*100:.1f}% -> {tag}. Pass check mid-March 2027."
 
 
+def tme_run(C, start=START, w=0.5, n=3):
+    """13 Dec 2026: 'tme' sleeve from EOD data: hold VGLT (weight w) for the return of the last n trading days of each month.
+    Month length from the index (a month still running counts only the days so far, so the shadow may enter late in a
+    live month; fine for a record that is read after month end)."""
+    if TME not in C.columns: return pd.Series(dtype=float)
+    c = C[TME].dropna(); idx = c.index; ym = idx.to_period("M")
+    rank = pd.Series(1, index=idx).groupby(ym).cumsum(); cnt = pd.Series(1, index=idx).groupby(ym).transform("sum")
+    win = ((cnt - rank) < n).astype(float)
+    r = w * win * c.pct_change().fillna(0) - w * win.diff().abs().fillna(0) * COST
+    return r[r.index > pd.Timestamp(start)]
+
+
 LAST_R = None   # daily core returns of the last report() (for the combined engine shadow)
 
 
 def report(px=None, start=START):
     if px is None:
         import yfinance as yf
-        px = yf.download(MRD + ROT, start="2025-06-01", auto_adjust=True, progress=False)
+        px = yf.download(MRD + ROT + [TME], start="2025-06-01", auto_adjust=True, progress=False)
     C, H, L = px["Close"], px["High"], px["Low"]
     r, w = run(C, H, L, start)
     global LAST_R
@@ -72,7 +85,15 @@ def report(px=None, start=START):
     now = {k: round(v, 2) for k, v in w.iloc[-1].items() if v}
     return (f"Core shadow (MRD + 0.5 ROT, EOD, no PEAD) since {start} ({len(r)} days): {(eq.iloc[-1]-1)*100:+.2f}% "
             f"= {50000*(eq.iloc[-1]-1):+,.0f} USD on 50k (QQQ {(qe.iloc[-1]-1)*100:+.2f}%), max DD {((eq/eq.cummax())-1).min()*100:.1f}%. "
-            f"Holding after last close: {now or 'cash'}\n\n" + band_status(r))
+            f"Holding after last close: {now or 'cash'}\n\n" + band_status(r) + tme_line(C, start))
+
+
+def tme_line(C, start=START):
+    t = tme_run(C, start)
+    if len(t) == 0: return ""
+    done = t[t.index.to_period("M") < t.index[-1].to_period("M")]   # only finished months are exact
+    return (f"\n\nTME shadow (VGLT 0.5, last 3 trading days of each finished month, separate from the band): "
+            f"{((1 + done).prod() - 1) * 100:+.2f}% = {50000 * ((1 + done).prod() - 1):+,.0f} USD on 50k over {done.index.to_period('M').nunique()} month(s).")
 
 
 if __name__ == "__main__":
