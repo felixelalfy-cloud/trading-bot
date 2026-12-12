@@ -625,3 +625,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - Sharpe before -> now: 1.14->1.17 (2005-12), 1.56->1.67 (13-19), 1.50->1.54 (20-26); DD -22.5/-20.4->-19.5/-25.8->-23.9. auct alone Sharpe 0.41/0.61/0.35, +1.3..2%/yr of the account, 14 of 21 years positive, corr with engine 0.02, 2022 +3.9%.
 - Monthly yardstick (2005-26): p10 -3.2%, median +2.4%, p90 +8.5%, 72% up. ~62 short days/yr (~13 trades).
 - PEAD price cache rebuilt at /tmp/claude-0/pead_oc.pkl (347 tickers).
+
+## TIPS pre-auction window (12 Dec 2026 21:50 Berlin, worker) - WEAK, not added - m3_auction_tips.*
+- 249 TIPS auctions since 2003, days -4..0 vs days outside TIPS/30y windows: TIP diff t -4.1/-1.45/-1.47 (2004-12/13-19/20-26), SCHP -1.2/-1.4/-1.6, LTPZ -1.2/-1.3/-1.4. Sign always negative, but t < 2 since 2013 and TIP-minus-IEF flips positive (0.9/1.8) -> no real-yield-specific supply effect left; just general duration weakness. ~0.5%/yr at best. Not added.
