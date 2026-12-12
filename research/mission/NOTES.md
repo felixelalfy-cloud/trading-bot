@@ -194,3 +194,8 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - Gross cap 1.9x. MRD lev 1.0 + 0.5 ROT: 2006-15 14.7%/yr, Sharpe 1.01, DD -19% | 2016-26 27.5%, 1.44, -20% -> already ABOVE QQQ's return (11.7% / 18.1%) with ~half the drawdown (-53% / -35%).
 - lev 1.5: 18.4% / 38.6%, Sharpe 0.96 / 1.44, DD -24 / -29%; lev 2.0: Sharpe 0.94 / 1.39, DD -25 / -35%. With 6% margin interest Sharpe drops further (0.89 / 0.86 unseen).
 - Keep lev 1.0 on paper (best Sharpe, avg gross ~0.75x). Leverage is a later choice after the forward test, not now.
+
+## M7: MRD after real IBKR costs by account size (12 Dec 2026, worker) - m7_cost_size.py/.md
+- IBKR Tiered Xetra: max(1.35 EUR, 0.05%) + half-spread 0.02-0.04%. MRD cost/side: 1k EUR 0.43%, 3k 0.16%, 5k 0.10%, >=10k 0.07-0.09%.
+- MRD + 0.5 ROT unseen 2006-15 Sharpe: 1k -1.7 | 3k ~0.1 | 5k 0.4-0.5 | >=10k 0.59-0.73 (QQQ 0.62). 2016-26: 1k -0.8 | 5k 0.9-1.0 | >=10k 1.1-1.2.
+- VERDICT: the daily MRD edge does NOT survive IBKR EU costs at any realistic size for Felix (needs ~0.03%/side = zero-commission US ETFs). Real money: only low-turnover (option D / buy & hold). MRD stays a paper strategy unless Felix gets a zero-commission broker with US ETFs (check: EU rules usually block US ETFs).
