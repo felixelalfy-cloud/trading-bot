@@ -609,3 +609,10 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - TLT return days -4..0 into the auction close vs other days: -7.7/-6.8/-5.7 bp vs +4.4/+4.8/+2.4 (2006-12/13-19/20-26), diff t -1.9/-2.8/-1.4. Post-auction +1..+3 not consistent.
 - Short TLT 0.5 on those days (cost 0.03%/side, borrow 0.5%/yr) next to core + tme: Sharpe +0.05/+0.17/+0.06; alone 0.42/0.61/0.35. Placebo -9..-5: -0.11/-0.11/+0.02. Windows -5..0 ... -2..0 all >= 0 in every period.
 - Literature: Lou, Yan, Zhang (2013, RFS) supply effect. Engine needs future dates: TreasuryDirect TA_WS 'announced' / 'upcoming' (30y announced Thu, auction next Thu = exactly day -5 -> entry possible at 15:50 on the announcement day).
+
+## Pre-auction short LIVE ON PAPER as sleeve 'auct' (12 Dec 2026 20:30 Berlin, worker) - m3_auction_sptl.*
+- ETF check: window -4..0 vs other days, diff t 2008-12/13-19/20-26: TLT -2.3/-3.1/-1.1, SPTL -2.0/-3.2/-1.1, VGLT -2.0/-3.2/-1.1, EDV -2.8/-3.2/-1.3; SPTL corr 0.993 with TLT.
+- Engine: kind auct, SHORT SPTL (SCHQ fallback; TLT=ROT, VGLT=tme) 50%, enter 15:50 on trading day -5, cover 15:50 on the auction day; catch-up inside the window; one trade per auction (ledger auct_last); overlapping windows (Feb bond 11th + 30y TIPS 18th) roll instead of cover+re-short; Alpaca asset shortable+ETB check. max_open 10 -> 11, last in config.
+- Dates: research/brute/auctions_30y.json from Treasury's tentative schedule PDF (tools/auction_dates.py; needs pdftotext). Now through 13 Apr 2027; engine logs a WARNING when < 3 weeks of dates are left -> re-run the tool monthly.
+- Next trades: short 6 Jan 2027 -> cover 13 Jan; 4 Feb -> roll 11 Feb -> 18 Feb; 4 Mar -> 11 Mar; 6 Apr -> 13 Apr.
+- tests/test_auct.py (31 checks) + 5 new checks in test_monthend_smoke.py (real config, 6 Jan / 13 Jan); test_pead_wide bar_syms counts updated. test_kill_stale.py hangs locally also before this change (old claude_bot, network) - not caused here.

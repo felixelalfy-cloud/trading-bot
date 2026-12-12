@@ -1,0 +1,14 @@
+{
+ "source": "https://home.treasury.gov/system/files/221/Tentative-Auction-Schedule.pdf",
+ "updated": "2026-12-12",
+ "note": "30-year Treasury bond + 30y TIPS auction dates (incl. reopenings), same set as research/mission/auction_dates_30y.csv",
+ "dates": [
+  "2026-11-12",
+  "2026-12-10",
+  "2027-01-13",
+  "2027-02-11",
+  "2027-02-18",
+  "2027-03-11",
+  "2027-04-13"
+ ]
+}

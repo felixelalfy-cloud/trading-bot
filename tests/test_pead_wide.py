@@ -64,8 +64,8 @@ e = engine(); e.releases = {W2: [(rel_ts, 3.0)]}; e.open = {"AAPL": dict(sid="pe
 b = set(e.bar_syms())
 check("bar_syms has MRD/ROT names", {"QQQ", "SMH", "XLK", "TLT", "IAU"} <= b)
 check("bar_syms has the PEAD name with a release and the held one", W2 in b and "AAPL" in b)
-check("bar_syms drops the other PEAD names", W1 not in b and len(b) == 8)
+check("bar_syms drops the other PEAD names", W1 not in b and len(b) == 10)
 asked.clear(); e.fetch_bars(); check("fetch_bars asks only bar_syms", set(asked[-1]) == b)
 e.releases = {}; e.open = {}
-check("no releases -> 6 core names", set(e.bar_syms()) == {"QQQ", "SMH", "XLK", "TLT", "IAU", "VGLT"})
+check("no releases -> 8 core names", set(e.bar_syms()) == {"QQQ", "SMH", "XLK", "TLT", "IAU", "VGLT", "SPTL", "SCHQ"})
 print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)

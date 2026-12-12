@@ -240,6 +240,9 @@ class Engine:
         k, p = st["kind"], st.get("p", {})
         if k == "xsec":
             return self.s_xsec(st, nowm, p)
+        if k == "auct":
+            try: return self.s_auct(st, nowm, p)
+            except Exception as e: log("strategy error", st["id"], e); self.done.add((st["id"], "*")); return
         if k == "rot":
             try: return self.s_rot(st, nowm, p)
             except Exception as e: log("strategy error", st["id"], e); self.done.add((st["id"], "*")); return
@@ -431,13 +434,78 @@ class Engine:
         cfg_by = {s["id"]: s for s in self.cfg["strategies"]}
         for sym, rec in list(self.ledger.get("open_daily", {}).items()):
             st = cfg_by.get(rec["sid"])
-            if not st or st["kind"] != "tom" or rec.get("since") == str(self.today): continue
+            if not st or st["kind"] not in ("tom", "auct") or rec.get("since") == str(self.today): continue
             at = self.hm(st.get("p", {}).get("at", "15:50"))
             if not (at <= nowm <= at + 6): continue
             if rec.get("exit") and str(self.today) >= rec["exit"]:
+                if st["kind"] == "auct":     # 12 Dec 2026: next auction's window starts today (e.g. Feb bond + TIPS) -> roll, no cover+reshort
+                    try: go, a, _ = self.auct_window(self.today, self.trading_days(), self.auction_dates(st.get("p", {})), int(st.get("p", {}).get("pre", 5)))
+                    except Exception: go, a = False, None
+                    if go and str(a) > rec["exit"]:
+                        log(f"AUCT {sym}: next auction {a} window starts today -> keep the short"); rec["exit"] = str(a)
+                        self.ledger.setdefault("auct_last", {})[rec["sid"]] = str(a); self.done.add((rec["sid"], sym)); continue
                 if sym not in self.open: self.open[sym] = dict(sid=rec["sid"], side=1, qty=0, exit_tm=None, daily=True)
                 self.close(sym, f"TOM exit ({st['id']}, planned {rec['exit']})"); self.ledger["open_daily"].pop(sym, None)
             self.done.add((rec["sid"], sym))
+
+    # ------------------------------------------------------------ 12 Dec 2026: pre-auction Treasury short (research/mission/m3_auction_*.md)
+    def auct_window(self, today, tdays, dates, pre=5):
+        """(enter_today, auction_date, late): the short is held over return days -4..0 of each 30-year auction, i.e. entered at the
+        close of trading day -pre (= -5) and closed at the close of the auction day. late=True when today is inside the window
+        after the entry day (catch-up). Only auctions inside the known calendar count."""
+        for a in sorted(dates):
+            if a <= today or a not in tdays: continue      # auction day itself is never an entry (a later auction may be)
+            i = tdays.index(a)
+            if i - pre < 0: return False, None, False
+            ent = tdays[i - pre]
+            if today == ent: return True, a, False
+            if ent < today < a: return True, a, True
+            return False, None, False
+        return False, None, False
+
+    def auction_dates(self, p):
+        if getattr(self, "_auct", None) is None:
+            try:
+                from datetime import date as _d
+                raw = json.load(open(os.path.join(ROOT, p.get("dates_file", "research/brute/auctions_30y.json"))))["dates"]
+                self._auct = [_d.fromisoformat(x) for x in raw]
+            except Exception as e:
+                log("auction dates missing", e); self._auct = []
+            if not [d for d in self._auct if d > self.today + timedelta(days=21)]:
+                log("WARNING auction date list runs out within 3 weeks -> run tools/auction_dates.py")
+        return self._auct
+
+    def s_auct(self, st, nowm, p):
+        """Short long Treasuries (w of equity, default 0.5) from ~15:50 on trading day -5 to ~15:50 on the auction day of each
+        30-year Treasury auction (new supply pushes prices down before the auction; Lou, Yan, Zhang 2013). Backtest next to
+        core + tme: Sharpe +0.05/+0.17/+0.06 (2006-12/13-19/20-26), placebo windows negative. Catch-up: a missed entry day
+        is made up on a later window day before the auction day. One trade per auction (ledger auct_last)."""
+        key = (st["id"], "*")
+        if key in self.done: return
+        at = self.hm(p.get("at", "15:50"))
+        if not (at <= nowm <= at + 6): return
+        self.done.add(key)
+        tdays = self.trading_days()
+        go, a, late = self.auct_window(self.today, tdays, self.auction_dates(p), int(p.get("pre", 5)))
+        held = [s for s, r in self.ledger.get("open_daily", {}).items() if r.get("sid") == st["id"]]
+        if not go: log(f"AUCT: no window today (held {held or 'none'})"); return
+        if held or self.ledger.get("auct_last", {}).get(st["id"]) == str(a):
+            log(f"AUCT: auction {a} already traded/held"); return
+        if late and not p.get("catchup", True): return
+        st2 = dict(st); st2["frac"] = float(p.get("w", 0.5))
+        for sym in st["symbols"]:                    # first symbol that is free and shortable (SPTL, else SCHQ)
+            if sym in self.open: continue
+            if not DRY:
+                try:
+                    asset = self.tc.get_asset(sym)
+                    if not (asset.shortable and asset.easy_to_borrow): log(f"AUCT: {sym} not shortable/ETB"); continue
+                except Exception as e:
+                    log("AUCT asset check failed", sym, e); continue
+            self.enter(st2, sym, -1, exit_tm=None, daily=True, why=f"pre-auction short, auction {a}{' (catch-up)' if late else ''}")
+            if sym in self.open:
+                self.ledger.setdefault("open_daily", {})[sym] = {"sid": st["id"], "since": str(self.today), "exit": str(a)}
+                self.ledger.setdefault("auct_last", {})[st["id"]] = str(a)
+            return
 
     # ------------------------------------------------------------ 12 Dec 2026: PEAD (post-earnings drift), see tools/pead.py
     def load_pead(self):
@@ -625,7 +693,7 @@ class Engine:
         for pos in self.tc.get_all_positions():
             s = pos.symbol; sid = sid_of.get(s) or self.ledger.get("open_daily", {}).get(s, {}).get("sid")
             if not sid: continue
-            st = cfg_by.get(sid, {}); daily = st.get("kind") in ("ibs", "mrd", "tom", "pead", "rot")
+            st = cfg_by.get(sid, {}); daily = st.get("kind") in ("ibs", "mrd", "tom", "pead", "rot", "auct")
             self.open[s] = dict(sid=sid, side=1 if float(pos.qty) > 0 else -1, qty=abs(int(float(pos.qty))),
                                 exit_tm=None if daily else st.get("p", {}).get("exit", "15:50"), daily=daily)
         log("adopted open", self.open)
@@ -633,7 +701,7 @@ class Engine:
     def time_exits(self, nowm):
         for sym, o in list(self.open.items()):
             if o.get("daily"):
-                if {x["id"]: x["kind"] for x in self.cfg["strategies"]}.get(o["sid"]) in ("mrd", "tom", "pead", "rot"): continue
+                if {x["id"]: x["kind"] for x in self.cfg["strategies"]}.get(o["sid"]) in ("mrd", "tom", "pead", "rot", "auct"): continue
                 since = self.ledger.get("open_daily", {}).get(sym, {}).get("since")
                 if since and since != str(self.today) and nowm >= self.hm("15:50"):
                     self.close(sym, "daily exit (next day close)"); self.ledger["open_daily"].pop(sym, None)
@@ -719,7 +787,7 @@ class Engine:
         except Exception as e: log("late pass bar fetch failed", e)
         kinds = {st["kind"] for st in sts}
         if "mrd" in kinds: self.mrd_exits(nowm)
-        if "tom" in kinds: self.tom_exits(nowm)
+        if kinds & {"tom", "auct"}: self.tom_exits(nowm)
         if "pead" in kinds: self.pead_exits(nowm)
         for st in sts: self.run_strategy(st, nowm)
 
