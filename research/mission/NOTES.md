@@ -555,3 +555,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## FOMC day in bonds/gold (13 Dec 2026, worker) - WEAK - m3_fomc_bonds.*
 - FOMC-day mean above other days in 9/9 cells but diff t 0.0-2.1 (TLT 0.03/1.07/1.70, IEF 0.70/0.78/2.07, GLD 0.2-0.9). ~8 days/yr -> <0.6%/yr at 50%. Not added.
+
+## tme placebo (13 Dec 2026, worker) - m3_tme_placebo.*
+- Same TLT 0.5 sleeve on 9 other 3-day windows: dSharpe -0.21..+0.09 (2006-15), -0.15..+0.03 (2016-26); month-end +0.13/+0.06 is best in both. Not just 'more bonds'. Month-start days 1-5 are the worst (possible reversal; not tested as a short, would be a new search).
