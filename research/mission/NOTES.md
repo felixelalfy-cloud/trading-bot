@@ -224,3 +224,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 ## Scorecard: MRD live-vs-rule check (12 Dec 2026, worker)
 - bf_scorecard parses the engine's "MRD SYM: IBS .. RSI2 .. -> BUY/no" lines and recomputes the end-of-day rule (yfinance). Flags mismatches (bugs or late-day moves).
 - First 4 live days (7-11 Dec): 12/12 symbol-days agree; live IBS/RSI2 within ~0.05 / 1 of end-of-day except 9 Dec (late rally, IBS 0.50 -> 0.88, still "no"). Engine data path looks correct.
+
+## Crypto trend / dip on BTC, ETH (12 Dec 2026, worker) - FAIL - m3_crypto.*
+- Costs 0.30%/side (Alpaca crypto taker + spread). Train 2015-20 picks SMA20 -> unseen 2021-26 BTC Sharpe 0.17 vs B&H 0.43; ETH 0.54 vs 0.53. MRD dip on crypto: Sharpe -0.4..-1.1. SMA50 good in test (0.85) only in hindsight, DD -59%. Not added.
