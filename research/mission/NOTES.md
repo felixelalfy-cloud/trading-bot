@@ -628,3 +628,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## TIPS pre-auction window (12 Dec 2026 21:50 Berlin, worker) - WEAK, not added - m3_auction_tips.*
 - 249 TIPS auctions since 2003, days -4..0 vs days outside TIPS/30y windows: TIP diff t -4.1/-1.45/-1.47 (2004-12/13-19/20-26), SCHP -1.2/-1.4/-1.6, LTPZ -1.2/-1.3/-1.4. Sign always negative, but t < 2 since 2013 and TIP-minus-IEF flips positive (0.9/1.8) -> no real-yield-specific supply effect left; just general duration weakness. ~0.5%/yr at best. Not added.
+
+## auct vs the 1.9x gross cap (12 Dec 2026 22:00 Berlin, worker) - check, no change
+- Core (MRD+ROT) gross on auct entry days 2005-26: mean 0.75, median 0.50, p90 1.50. With 0.5 auct: cap 1.9 binds in ~21% of entries (core alone), ~33% if PEAD is full (0.5). auct is last in config -> it is the one shrunk (partial size); if room is 0 the entry is skipped and the catch-up retries on the next window days (auct_last only set after a fill). Expect live auct P&L ~20-30% below the full-size backtest. No change: MRD/PEAD have higher value per unit of gross.
