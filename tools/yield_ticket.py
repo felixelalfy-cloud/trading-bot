@@ -2,7 +2,7 @@
 by hand IF he decides to (research/mission/m7_auct_micro_yield.md, m7_tme_micro_yield.md). Paper versions run in the engine
 (auct from 6 Jan 2027, tme from 28 Dec 2026); real money only after they show it live.
   auct: BUY 1 yield future (bet: 30y yield rises) at ~15:50 New York on trading day -5 before each 30y auction, SELL at ~15:50 on the auction day.
-  tme : SELL 1 yield future (bet: 30y yield falls) at ~15:50 NY on the 4th-last trading day of the month, BUY back at ~15:50 on the last trading day.
+  tme : SELL 1 Micro 10-Year Yield future (10y moves more at month-end: -2.4 bp t -4.4 vs 30y -2.1 bp, m7_yield_tenor.md) (bet: 30y yield falls) at ~15:50 NY on the 4th-last trading day of the month, BUY back at ~15:50 on the last trading day.
 Times are printed in Berlin time (DST-safe). Usage: python tools/yield_ticket.py [n]"""
 import os, sys, json
 from datetime import date, datetime, time, timedelta
@@ -38,9 +38,10 @@ def tickets(today, n=6):
 
 
 FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS30"
+FRED10 = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10"
 
 
-def shadow(yields, start="2026-12-14", cost=3.7):
+def shadow(yields, start="2026-12-14", cost=3.7, y10=None):
     """Forward record (no orders): P&L in USD of 1 contract per finished window from daily 30y yields (pd.Series, percent).
     Window close-to-close in the yield series; yields missing on a window day -> that window is skipped."""
     import pandas as pd
@@ -50,8 +51,9 @@ def shadow(yields, start="2026-12-14", cost=3.7):
     last = y.index[-1].date()
     for k, o, c, s1, _ in tickets(pd.Timestamp(start).date() - timedelta(days=0), 200):
         if c > last or o < pd.Timestamp(start).date(): continue
-        if pd.Timestamp(o) not in y.index or pd.Timestamp(c) not in y.index: continue
-        dy = (y[pd.Timestamp(c)] - y[pd.Timestamp(o)]) * 100
+        yy = y10.dropna() if (k == "tme" and y10 is not None) else y
+        if pd.Timestamp(o) not in yy.index or pd.Timestamp(c) not in yy.index: continue
+        dy = (yy[pd.Timestamp(c)] - yy[pd.Timestamp(o)]) * 100
         res.append((k, o, c, round((dy if s1 == "BUY" else -dy) * 10 - cost, 1)))
     return res
 
@@ -60,9 +62,10 @@ def shadow_line(start="2026-12-14"):
     try:
         import pandas as pd
         y = pd.read_csv(FRED, index_col=0, parse_dates=True).iloc[:, 0].apply(pd.to_numeric, errors="coerce")
+        y10 = pd.read_csv(FRED10, index_col=0, parse_dates=True).iloc[:, 0].apply(pd.to_numeric, errors="coerce")
     except Exception as e:
         return f"Yield-futures shadow: no FRED data ({e})."
-    r = shadow(y, start)
+    r = shadow(y, start, y10=y10)
     if not r: return f"Yield-futures shadow (1 contract per trade, after 3.7 USD costs) since {start}: no finished window yet."
     return (f"Yield-futures shadow (1 contract per trade, after costs) since {start}: {sum(x[3] for x in r):+.0f} USD over {len(r)} windows ("
             + ", ".join(f"{k} {c:%d %b} {p:+.0f}" for k, o, c, p in r[-6:]) + ").")
@@ -73,7 +76,8 @@ def report(today=None, n=6):
     rows = ["| trade | open (Berlin) | close (Berlin) | contract |", "|---|---|---|---|"]
     for k, o, c, s1, s2 in tickets(today, n):
         what = "auction short" if k == "auct" else "month-end long bonds"
-        rows.append(f"| {what} | {s1} 1 @ market, {berlin(o)} | {s2} 1 @ market, {berlin(c)} | CME Micro 30-Year Yield, front month |")
+        con = "CME Micro 30-Year Yield" if k == "auct" else "CME Micro 10-Year Yield"
+        rows.append(f"| {what} | {s1} 1 @ market, {berlin(o)} | {s2} 1 @ market, {berlin(c)} | {con}, front month |")
     note = ("\n\nRisk per contract: 10 USD per 0.01% of yield; a 20 bp move = 200 USD. Check at IBKR first: futures permission, "
             "contract expiry (do not hold into expiry), margin. If an auct and a tme window overlap, they offset (net 0).")
     return "\n".join(rows) + note + "\n\n" + shadow_line()
