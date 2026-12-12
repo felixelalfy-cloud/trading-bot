@@ -639,3 +639,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Earnings announcement premium (12 Dec 2026 22:40 Berlin, worker) - FAIL (faded) - m3_earn_premium.*
 - 28.9k events, 346 large caps, excess vs SPY minus same-stock baseline. Days -5..-1: +0.28% (t 3.9) / -0.06% (-0.4) / +0.10% (1.2); through the reaction day -5..0: +0.65% (6.0) / +0.28% (3.1) / +0.10% (0.4). Cost 0.10% eats the rest since 2013. Dead.
+
+## auct unseen pre-2006 check with VUSTX (12 Dec 2026 22:50 Berlin, worker) - same sign, weak - m3_auction_1980s.*
+- Window -4..0 minus other days (month-end/start days dropped for fund dividends): 1987-95 -7.2 bp/day (t -1.5, 30 auctions), 1996-2005 -1.2 bp (t -0.2, 20 auctions; 30y paused 2001-06), 2006-15 -7.4 (t -1.8), 2016-26 -7.4 (t -1.9). Sign holds in all 4 periods; few events before 2006. Keep auct; no size change.
