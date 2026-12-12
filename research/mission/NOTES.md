@@ -675,3 +675,9 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 ## Long-Treasury big-move continuation (12 Dec 2026 20:54 Berlin, worker) - FAIL - m3_tlt_bigmove.*
 - After |TLT move| > 1.5 sd: next 1d/3d signed return VUSTX 1987-94 +9.8 bp (t 3.3; fund NAV staleness, not tradable), 1995-02 ~0; TLT 2003-26 slightly negative (t -0.9..-1.3). No convexity-hedging momentum; mild reversal not significant.
 - 12 Dec 20:55: live code = backtest check for auct (m3_auct_livecheck.*): engine auct_window + roll logic on real trading days 2009-Nov 2026, 254 auctions -> held days 1262 = backtest 1262, 0 mismatches (incl. overlapping Feb bond+TIPS windows).
+
+## M7: auction short with real money via CME Micro 30-Year Yield futures (12 Dec 2026 20:56 Berlin, worker) - CANDIDATE - m7_auct_micro_yield.*
+- Long 1 Micro 30Y yield future (10 USD/bp; long yield = short bonds) from the close of day -5 to the auction-day close. FRED DGS30, 264 windows 2006-26: yield +2.7 bp per window (t 4.1); per period +3.9/+2.7/+1.9 bp (t 2.5/3.1/1.7).
+- 1 contract after ~3.7 USD costs: +23 USD per window, sd 107, worst window -224; per year +292 USD avg (+320/+341/+215), worst year -266, 15 of 21 years up, yearly Sharpe 0.81.
+- On ~1,000 EUR that is ~+25%/yr expected but ~-25% in a bad year and -20% in one window: only with Felix's OK, after the paper sleeve (from 6 Jan) shows it live. Needs: futures permission at IBKR, Micro yield futures KID/availability for EU retail, margin (few hundred USD), exact contract month/expiry -> check in IBKR before anything.
+- Unlike ETFs, futures are not blocked by the PRIIPs ETF rule, fees are tiny vs the move (3.7 USD vs ~27 USD edge) -> first real-money route found where cost does not kill a small account.
