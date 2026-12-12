@@ -84,6 +84,12 @@ def load_releases(symbols, today, log=print, lookback_days=6, workers=8):
         res = [one(s) for s in symbols]
     for s, rows in res:
         if rows: out[s] = rows
+    if errs and len(errs) <= max(10, len(symbols) // 2):     # throttled / flaky: one slow retry of the failed names
+        import time as _t
+        failed = [s for s, _ in errs]; errs.clear()
+        for s in failed:
+            _t.sleep(0.5); s2, rows = one(s)
+            if rows: out[s2] = rows
     for s, ex in errs[:3]:
         log(f"PEAD earnings fetch failed {s}: {ex}")
     log(f"PEAD earnings: {len(out)} of {len(symbols)} symbols reported in the last {lookback_days} days ({len(errs)} fetch errors)")

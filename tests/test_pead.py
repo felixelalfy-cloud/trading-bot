@@ -76,4 +76,17 @@ check("weight: surprise 15% -> strong 10%", _pd.weight(106, 100, 15.0, P) == 0.1
 check("weight: gap 6%, surprise 4% -> weak 5%", _pd.weight(106, 100, 4.0, P) == 0.05)
 check("weight: no w_weak -> unchanged 10%", _pd.weight(106, 100, 4.0, {"w": 0.10}) == 0.10)
 check("weight: bad prices -> full w (never crashes)", _pd.weight(106, None, 4.0, P) == 0.10)
+# 12 Dec 2026 pm: load_releases retries failed names once (fake yfinance)
+import types as _ty, pandas as _pd2
+calls = {}
+class _T:
+    def __init__(s, sym): s.sym = sym
+    def get_earnings_dates(s, limit=8):
+        calls[s.sym] = calls.get(s.sym, 0) + 1
+        if s.sym == "FLAKY" and calls[s.sym] == 1: raise RuntimeError("429")
+        idx = _pd2.DatetimeIndex([_pd2.Timestamp("2027-01-11 16:00", tz="America/New_York")])
+        return _pd2.DataFrame({"Surprise(%)": [5.0]}, index=idx)
+sys.modules["yfinance"] = _ty.SimpleNamespace(Ticker=_T)
+r = _pd.load_releases(["OK1", "FLAKY"], date(2027, 1, 12), log=lambda *a: None)
+check("load_releases: flaky name retried and loaded", "FLAKY" in r and "OK1" in r and calls["FLAKY"] == 2)
 print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)
