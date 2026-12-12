@@ -603,10 +603,29 @@ class Engine:
                     self.mrd_exits(nowm); self.tom_exits(nowm); self.pead_exits(nowm)
                     if nowm < self.hm(self.cfg.get("last_entry", "15:52")):
                         for st in self.cfg["strategies"]: self.run_strategy(st, nowm)
+            self.late_pass(nowm)
             self.sync_closed(); self.time_exits(nowm)
             if time.time() - last_commit > 600: self.commit(f"bf_live {now:%H:%M}"); last_commit = time.time()
             time.sleep(15)
         self.report(); self.commit("bf_live day report"); return "done"
+
+    def late_pass(self, nowm):
+        """12 Dec 2026: optional extra pass close to the bell (cfg "late_pass": "15:58"), because the backtests trade AT the close
+        and a 15:50 MRD entry was ~9-13 bp worse than the close (research/mission/m1_exec_1550.md). Only strategies whose
+        p.at equals late_pass run here (once): fresh bars + latest trade, then that sleeve's exits and entries. Off when unset."""
+        lp = self.cfg.get("late_pass")
+        if not lp or getattr(self, "late_ran", False) or nowm < self.hm(lp) or nowm >= self.hm("16:00"): return
+        self.late_ran = True
+        sts = [st for st in self.cfg["strategies"] if st.get("p", {}).get("at") == lp]
+        if not sts: return
+        log(f"late pass {lp}: {[st['id'] for st in sts]}")
+        try: self.fetch_bars()
+        except Exception as e: log("late pass bar fetch failed", e)
+        kinds = {st["kind"] for st in sts}
+        if "mrd" in kinds: self.mrd_exits(nowm)
+        if "tom" in kinds: self.tom_exits(nowm)
+        if "pead" in kinds: self.pead_exits(nowm)
+        for st in sts: self.run_strategy(st, nowm)
 
     def report(self):
         from alpaca.trading.requests import GetOrdersRequest

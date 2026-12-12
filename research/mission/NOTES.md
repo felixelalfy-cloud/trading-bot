@@ -142,3 +142,4 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - Sensitivity: +5 bp per MRD entry -> unseen 2005-15 Sharpe 0.65 -> 0.44; +10 bp -> 0.24 (2016-26: 1.36 -> 1.20 / 1.05). ~50 entries/yr/symbol.
 - MOC (Alpaca tif=cls) is NOT a fix: paper fills cls as random partial fills (rest expires) and live CLS needs "contact sales"; cutoff 15:50.
 - Action: bf_scorecard now reports every fill vs the official close per sleeve (bp). If MRD entries cost > ~5 bp after ~4 weeks, move MRD to a late pass (~15:58 market order). No engine timing change yet (weak evidence, more miss risk).
+- Built (OFF by default): bf_live late_pass. Enable with cfg "late_pass": "15:58" and MRD p.at "15:58" -> MRD exits + entries once at 15:58 with fresh bars/latest trade (market DAY order, fills before 16:00). tests/test_late_pass.py 8 PASS; all 23 bf tests pass. Live config unchanged until the scorecard shows MRD entry slippage > ~5 bp.
