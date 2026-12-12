@@ -800,11 +800,12 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 12 Dec 23:14 MSCI quarterly review days (m3_msci_rebal.md): EEM/VWO day after rebalance +55-59 bp (t 2.7-2.8) in 2016-26 but negative in 2005-15; day 0 flips too -> FAIL.
 - 12 Dec 23:15 CPI/jobs days on GLD/UUP/SLV/IWM (m3_macro_days2.md): 0 of 16 hold in both 2007-16 and 2017-26 (UUP CPI day t -2.2 only recently) -> FAIL. Macro-day path closed.
 
-## NEXT (written 12 Dec 2026 23:17 Berlin, worker run B; adds to the 23:48/21:09 blocks)
+## NEXT (written 12 Dec 2026 23:15 Berlin, worker run B; adds to the 23:48/21:09 blocks)
 - New tools this run: tools/optd_ticket.py (IBKR option D ticket, also in the nightly scorecard), tools/watch_shadow.py (frozen near-miss rules: ung_thu, reit_me, tip_me; decide mid-2027). Both have tests in tests.yml; CI green.
 - New data: SEC insider data sets (insider_fetch.py, 2006q1-2026q1), exact CPI/jobs release dates (macro_release_dates.csv via ALFRED; alfredgraph.csv max 12 vintages per call).
 - Closed this run (do not redo): buyback blackout calendar, CPI/jobs days (8 ETFs), VIX expiry cycle, FOMC even weeks, insider buys (large/small/aggregate/PEAD filter), flight-to-quality reversal, bond-proxy month-end, EIA oil day, MSCI review days.
 - Watch: UNG on gas-storage day (weak day moved with the report in 2000-01 -> mechanism hint).
 - Ops: local main branch of the clone can be stale/diverged; work on a fresh branch from origin/main and push HEAD:main (git reset --hard was blocked by the permission guard).
 - Weekday runs: run tools/bf_scorecard.py and commit logs/bf_scorecard.md (shadows start 14 Dec); workflows are still OFF (Needs Felix).
-- 12 Dec 23:18 weekday/report-day for CORN/WEAT/SOYB/DBA/USO/GLD/CPER/UNG (m3_ag_weekday.md, 2011-18 / 2019-26): 0 of 40 cells same sign |t| >= 2 both -> FAIL.
+- 12 Dec 23:16 weekday/report-day for CORN/WEAT/SOYB/DBA/USO/GLD/CPER/UNG (m3_ag_weekday.md, 2011-18 / 2019-26): 0 of 40 cells same sign |t| >= 2 both -> FAIL.
+- 12 Dec 23:18 MRD dips on CPI/jobs/FOMC days (m3_mrd_newsday.md): next-day bounce smaller in 6/6 cells but |t| <= 1.4, 2016-26 gap 2-6 bp -> no filter, MRD unchanged.
