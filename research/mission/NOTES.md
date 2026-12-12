@@ -103,3 +103,8 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - Real average gross exposure of MRD (mean of the 3 legs' on-flags) = 33.6% (2005-15) / 32.1% (2016-26); any leg on 46% / 42% of days.
 - m1's "expo 65-69%" counted days with a non-zero return (incl. exit-cost days) -> overstated. qqq_same_expo in m3_mrd_alpha.md (QQQ x 0.33) is right.
 - So unseen 2005-15: MRD 7.3%/yr at 1/3 average exposure vs QQQ at the same exposure 3.9%/yr (Sharpe 0.62 vs 0.58). MRD leaves ~2/3 of capital idle -> room for ROT/PEAD on the same paper account; typical gross stays well below 2x.
+
+## Path 6: weekly short-term reversal (12 Dec 2026, worker) - FAIL - m3_reversal.py/.md
+- Worst 10 (or 20) 5-day losers of 346 large/mid caps, 1-week hold, SPY hedge, 0.03%/side.
+- 2005-15 Sharpe 0.80-0.93 (t 2.7-3.1) but driven by 2008 (+86%) and 2009 (+69%); 2016-26 Sharpe 0.24-0.25, alpha t ~0, DD -50..-56%.
+- With SPY>SMA200 filter: 0.67 / 0.09. Zero-cost version still only 0.49 in 2016-26. Survivorship bias helps this test and it still fails -> dead edge.
