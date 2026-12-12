@@ -45,6 +45,25 @@ def round_trips(fills):
     return pd.DataFrame(out, columns=["sleeve", "sym", "entry", "exit", "pnl"])
 
 
+def slippage(fills, closes=None):
+    """Signed bp of each fill vs that day's official close (yfinance unadjusted). closes: optional DataFrame day x sym (tests)."""
+    if not len(fills): return None
+    f = fills.copy(); f["sleeve"] = f["sid"]
+    if closes is None:
+        try:
+            import yfinance as yf
+            c = yf.download(sorted(f.sym.unique()), start=min(f.day), end=str(pd.Timestamp(max(f.day)) + pd.Timedelta(days=3))[:10],
+                            progress=False, auto_adjust=False)["Close"]
+            if isinstance(c, pd.Series): c = c.to_frame(f.sym.iloc[0])
+            c.index = c.index.strftime("%Y-%m-%d"); closes = c
+        except Exception as e:
+            print("close download failed", e); return None
+    f["close"] = [closes.at[d, s] if d in closes.index and s in closes.columns else np.nan for d, s in zip(f.day, f.sym)]
+    f = f.dropna(subset=["close"])
+    f["bp"] = np.where(f.side == "buy", 1, -1) * (f.px.astype(float) / f.close - 1) * 1e4
+    return f[["day", "sleeve", "sym", "side", "px", "close", "bp"]]
+
+
 def bench(start, days):
     try:
         import yfinance as yf
@@ -93,6 +112,14 @@ def main():
         lines.append("Last 15 trades:\n\n" + rt.tail(15).to_markdown(index=False) + "\n")
     else:
         lines.append("None yet.\n")
+    fills = load_fills(start)
+    lines.append("## Fill vs official close (the backtests trade AT the close)\n")
+    sl = slippage(fills)
+    if sl is not None and len(sl):
+        lines.append("bp > 0 = worse than the close (paid more on a buy / got less on a sell). 10 bp per MRD entry would cut the unseen Sharpe 0.65 -> 0.24 (research/mission/m1_exec_1550.md).\n")
+        lines.append(sl.groupby(["sleeve", "side"]).agg(fills=("bp", "size"), mean_bp=("bp", "mean"), median_bp=("bp", "median")).round(1).reset_index().to_markdown(index=False) + "\n")
+    else:
+        lines.append("No fills yet.\n")
     od = L.get("open_daily", {})
     lines.append("## Open positions (ledger)\n")
     lines.append((pd.DataFrame([dict(sym=k, **v) for k, v in od.items()]).to_markdown(index=False) if od else "None.") + "\n")

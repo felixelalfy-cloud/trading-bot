@@ -135,3 +135,10 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 ## Vol-target overlay on the whole engine (12 Dec 2026, worker) - FAIL - m3_engine_voltarget.*
 - Engine (MRD + 0.33 TOM + 0.5 ROT) no overlay: 2006-15 Sharpe 0.96, 2016-26 1.52. 12 overlay variants (10-15% target, 21/63d, cap 1/1.5): Sharpe 0.73-0.94 / 1.38-1.43 -> always worse.
 - Only effect: lower DD in 2016-26 (-17.8 -> -11%) for much less return. MRD already sizes risk (in only on dips). Do not add.
+
+## MRD execution: 15:50 entry vs close (12 Dec 2026, worker) - RISK FOUND - m1_exec_1550.py, m1_exec_15{45,50,55}.md
+- Last ~60 days, 5-min data, QQQ/SMH/XLK: signal agreement 15:45 91%, 15:50 94%, 15:55 97% (vs end-of-day signal).
+- On 15:50 signal days the close was on average 9-13 bp BELOW the 15:50 price (median -1..-3 bp; n ~55, t ~ -1.8, not significant yet).
+- Sensitivity: +5 bp per MRD entry -> unseen 2005-15 Sharpe 0.65 -> 0.44; +10 bp -> 0.24 (2016-26: 1.36 -> 1.20 / 1.05). ~50 entries/yr/symbol.
+- MOC (Alpaca tif=cls) is NOT a fix: paper fills cls as random partial fills (rest expires) and live CLS needs "contact sales"; cutoff 15:50.
+- Action: bf_scorecard now reports every fill vs the official close per sleeve (bp). If MRD entries cost > ~5 bp after ~4 weeks, move MRD to a late pass (~15:58 market order). No engine timing change yet (weak evidence, more miss risk).
