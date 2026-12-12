@@ -462,3 +462,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - From Tue 15 Dec: check ORCL (and 17-18 Dec: LEN, ACN, CTAS, KMX, GIS, MU, NKE, DRI) in the PEAD shadow; pead_watch_dec.md.
 - Price cache for PEAD research: rebuild with the download in m7_pead_ibkr / pead_stop docs (/tmp/claude-0/pead_oc.pkl from yfinance, 347 tickers, ~1 min).
 - Open: PEAD SPY hedge (m4_engine_hedge.md), Alpaca live for DE resident, IBKR KID check (Felix).
+
+## Late PEAD entries + engine catch-up (12 Dec 2026 pm, worker) - LIVE ON PAPER - pead_late.*
+- Entry 1 day late keeps most of the strong edge (after baseline): 107 2.2->1.7, 3.8->2.8, 2.5->1.8; 239 0.7->0.6, 1.0->0.2, 1.0->0.9. Weak events: not worth it late.
+- Engine: pead_catchup(): if the engine did not run on the previous trading day (no ledger day) and that day was the reaction day, judge it on that day's daily bar and buy today, strong only (10%). Config key p.catchup (default on). tests/test_pead_catchup.py 8 PASS, in CI. Matters because crons fired late/never on several days.

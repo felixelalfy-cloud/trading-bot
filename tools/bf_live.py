@@ -117,7 +117,10 @@ class Engine:
                 for s in df.index.get_level_values(0).unique():
                     x = df.xs(s, level=0)
                     x = x[x.index.tz_convert(NY).date < self.today]
-                    if len(x): self.prev_close[s] = float(x.close.iloc[-1]); self.daily_close[s] = x.close.astype(float).values
+                    if len(x):
+                        self.prev_close[s] = float(x.close.iloc[-1]); self.daily_close[s] = x.close.astype(float).values
+                        self.daily_open = getattr(self, "daily_open", {}); self.daily_open[s] = x.open.astype(float).values
+                        self.daily_last = getattr(self, "daily_last", {}); self.daily_last[s] = x.index[-1].tz_convert(NY).date()
                 log("prev closes", len(self.prev_close), "via", feed); return
             except Exception as e:
                 log("daily fetch failed", feed, e)
@@ -444,15 +447,40 @@ class Engine:
         px = self.price(sym); o = float(g.open.iloc[0]); pc = self.prev_close.get(sym)
         for ts, sp in rel:
             ok, why = pead.signal(self.today, ts, self.trading_days(), o, pc, px, sp, float(p.get("gap", 0.05)))
+            late = False
+            if not ok and "not today" in why:
+                ok, why, wl = self.pead_catchup(sym, ts, sp, p)
+                late = ok
             if ok or "not today" not in why: log(f"PEAD {sym}: {why} -> {'BUY' if ok else 'no'}")
             if not ok: continue
             if n_open >= int(p.get("max_open", 5)): log(f"PEAD {sym}: max_open {p.get('max_open', 5)} reached, skip"); break
-            st2 = dict(st); st2["frac"] = pead.weight(o, pc, sp, p)
+            st2 = dict(st); st2["frac"] = wl if late else pead.weight(o, pc, sp, p)
             if st2["frac"] <= 0: log(f"PEAD {sym}: weak event, sleeve {st['id']} trades strong events only -> no"); break
             self.enter(st2, sym, 1, exit_tm=None, daily=True, why=why)
             if sym in self.open: self.ledger.setdefault("open_daily", {})[sym] = {"sid": st["id"], "since": str(self.today), "days": 0}
             break
         self.done.add((st["id"], sym))
+
+    def pead_catchup(self, sym, ts, sp, p):
+        """12 Dec 2026 pm (research/mission/pead_late.md): the engine did NOT run on the previous trading day (no ledger day)
+        and that day was the reaction day -> judge the signal on that day's daily bar (open, close vs the close before) and buy
+        today, STRONG events only (1 day late keeps ~60-90% of the strong edge; weak events lose it). Returns (ok, why, weight)."""
+        try:
+            import pead
+            if not p.get("catchup", True): return False, "catch-up off", 0.0
+            tds = self.trading_days(); prev = max(d for d in tds if d < self.today)
+            if str(prev) in self.ledger.get("days", {}): return False, "reaction day was a run day, not today", 0.0
+            dc, do = self.daily_close.get(sym), getattr(self, "daily_open", {}).get(sym)
+            if dc is None or do is None or len(dc) < 2: return False, "no daily bars for catch-up, not today", 0.0
+            if getattr(self, "daily_last", {}).get(sym) != prev: return False, "daily bar of the reaction day missing, not today", 0.0
+            ok, why = pead.signal(prev, ts, tds, float(do[-1]), float(dc[-2]), float(dc[-1]), sp, float(p.get("gap", 0.05)))
+            if not ok: return False, f"catch-up {prev}: {why}", 0.0
+            q = dict(p); q["w_weak"] = 0.0
+            w = pead.weight(float(do[-1]), float(dc[-2]), sp, q)
+            if w <= 0: return False, f"catch-up {prev}: weak event, strong only when late", 0.0
+            return True, f"CATCH-UP (engine missed {prev}): {why}", w
+        except Exception as e:
+            return False, f"catch-up error {e}, not today", 0.0
 
     def held_tdays(self, since):
         """trading days after the entry day `since` (ISO date) up to today, from the Alpaca calendar; None on any error."""
