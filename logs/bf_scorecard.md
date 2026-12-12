@@ -22,8 +22,33 @@ No fills yet.
 
 None.
 
+## MRD live 15:50 decision vs end-of-day rule (bug / timing check)
+
+Agreement 100% over 3 symbol-days (research: ~94% expected at 15:50).
+
+| day        | sym   |   live_ibs |   eod_ibs |   live_rsi |   eod_rsi | live   | eod   | match   |
+|:-----------|:------|-----------:|----------:|-----------:|----------:|:-------|:------|:--------|
+| 2026-12-11 | QQQ   |       0.66 |      0.65 |         46 |        45 | no     | no    | True    |
+| 2026-12-11 | SMH   |       0.82 |      0.82 |         56 |        56 | no     | no    | True    |
+| 2026-12-11 | XLK   |       0.71 |      0.68 |         41 |        40 | no     | no    | True    |
+
+## IBKR option D shadow (no orders; the real-money candidate)
+
+Option D shadow: starts 2026-12-14 (no data yet).
+
+## MRD watch levels for the next session
+
+| sym | data to | last close | RSI2 now | RSI2<20 if 15:50 price below | SMA200 | RSI path possible |
+|---|---|---|---|---|---|---|
+| QQQ | 2026-12-11 | 640.57 | 45 | 626.80 (-2.2%) | 686.21 | no (below SMA200: only the IBS path can buy) |
+| SMH | 2026-12-11 | 427.03 | 56 | 399.51 (-6.4%) | 527.12 | no (below SMA200: only the IBS path can buy) |
+| XLK | 2026-12-11 | 156.07 | 40 | 152.83 (-2.1%) | 172.72 | no (below SMA200: only the IBS path can buy) |
+
+IBS path: buy also whenever the 15:50 price is in the bottom 30% of the day's high-low range (any trend).
+
 ## What the research expects
 
 - mrd: unseen 2005-15: Sharpe 0.62, ~7%/yr, ~65% exposure; 2016-26 fit: 23%/yr
-- tom: GLD turn-of-month, ~12 trades/yr
-- pead: +2.5..3.1% vs SPY per trade (40d hold), ~2-4 entries/month on 107 stocks
+- pead: 107 names: +2.5..3.1% vs SPY per trade (40d); unseen names only ~+0.5..1% -> expect the low end; ~2-4 entries/month
+- rot: TLT/IAU monthly momentum, 50%, ~2.4 switches/yr; alone Sharpe ~0.5-0.7, value = diversification
+- engine: backtest 1 month: p10 -3.4%, median +2.9%, p90 +8.7% (2016-26; discount the median ~half)

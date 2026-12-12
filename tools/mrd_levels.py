@@ -26,7 +26,7 @@ def levels(hist, thr=20.0):
     return dict(last=last, rsi_now=rsi2_last(hist), trigger=trig, trig_pct=(trig / last - 1) * 100 if trig else None,
                 sma200=sma, rsi_path_live=bool(trig and trig > sma))
 
-def main(out=None):
+def report():
     import yfinance as yf
     rows = []
     for s in ["QQQ", "SMH", "XLK"]:
@@ -37,7 +37,10 @@ def main(out=None):
     md = ["# MRD watch levels (next session)", "",
           "| sym | data to | last close | RSI2 now | RSI2<20 if 15:50 price below | SMA200 | RSI path possible |", "|---|---|---|---|---|---|---|", *rows, "",
           "IBS path: buy also whenever the 15:50 price is in the bottom 30% of the day's high-low range (any trend)."]
-    txt = "\n".join(md); print(txt)
+    return "\n".join(md)
+
+def main(out=None):
+    txt = report(); print(txt)
     if out: open(out, "w").write(txt + "\n")
 
 if __name__ == "__main__":

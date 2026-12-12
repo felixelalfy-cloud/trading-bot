@@ -180,6 +180,12 @@ def main():
         lines.append(optd_shadow.report() + "\n")
     except Exception as e:
         lines.append(f"shadow failed: {e}\n")
+    lines.append("## MRD watch levels for the next session\n")
+    try:
+        import mrd_levels
+        lines.append(mrd_levels.report().split("\n", 2)[2] + "\n")
+    except Exception as e:
+        lines.append(f"levels failed: {e}\n")
     lines.append("## What the research expects\n")
     for k, v in EXPECT.items(): lines.append(f"- {k}: {v}")
     open(OUT, "w").write("\n".join(lines) + "\n"); print("\n".join(lines))
