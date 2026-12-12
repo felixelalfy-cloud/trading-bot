@@ -169,3 +169,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 107 names, alpha t vs SPY by period (04-12 / 13-19 / 20-26): 20d x5 slots 0.00 / 2.77 / 2.41; 40d x5 (LIVE) 1.79 / 3.06 / -0.04.
 - 246 unseen names: all variants weak (alpha t -0.4..2.0, no variant good in all periods).
 - Ranking flips by period -> noise, no robust winner. Keep live 40d x5. Picking 20d now would be fitting 2020-26.
+
+## SPY/IWM dip sleeve next to MRD (12 Dec 2026, worker) - no change - m3_mrd_spyiwm.*
+- Corr with live MRD 0.79 / 0.75 -> little diversification. 1/5 x 5 ETFs: 06-15 0.70 -> 0.76 but 16-26 1.36 -> 1.20; adding on top: 0.75 / 1.27. With ROT: 1.07/1.29 and 1.02/1.37 vs live 1.01/1.44.
+- No variant better in both periods -> keep QQQ/SMH/XLK.
