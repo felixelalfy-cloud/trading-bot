@@ -352,3 +352,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## M7: Nasdaq unhedged vs EUR-hedged for Felix (12 Dec 2026, worker) - m7_hedge.*
 - Unhedged (EUR): 12.4%/17.6%, Sharpe 0.62/0.82, DD -47/-31. Hedged proxy: 10.5/15.5, 0.59/0.76, DD -52/-36. Keep unhedged UCITS (USD cushions crashes, no hedge cost).
+
+## M7: fee math for regular IBKR buys (12 Dec 2026, worker) - m7_dca_fees.*
+- ~1.40 EUR/order. Best: 50 EUR/mo -> buy quarterly (1.4% drag); 100-200 -> every 2 months (0.6-1.0%); 500 -> monthly (0.3%). Monthly 25-50 EUR orders cost 2.8-5.6%. Orders >= 150-300 EUR, one ETF per order.
