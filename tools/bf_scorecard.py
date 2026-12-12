@@ -66,6 +66,45 @@ def slippage(fills, closes=None):
     return f[["day", "sleeve", "sym", "side", "px", "close", "bp"]]
 
 
+def mrd_live_signals(start):
+    """Parse the engine's MRD decision lines: {(day, sym): (ibs, rsi, buy)} (first decision of the day)."""
+    import re
+    out = {}
+    pat = re.compile(r"MRD (\w+): IBS ([\d.]+) RSI2 (\d+) [<>]SMA200 -> (BUY|no)")
+    for f in sorted(glob.glob(os.path.join(ROOT, "logs/bf_live/*.log"))):
+        day = os.path.basename(f)[:10]
+        if day < start: continue
+        for line in open(f, errors="ignore"):
+            m = pat.search(line)
+            if m and (day, m.group(1)) not in out:
+                out[(day, m.group(1))] = (float(m.group(2)), float(m.group(3)), m.group(4) == "BUY")
+    return out
+
+
+def mrd_signal_check(live, daily=None):
+    """Compare live 15:50 MRD decisions with the end-of-day rule (what the backtest trades). daily: {sym: DataFrame Open/High/Low/Close}."""
+    if not live: return None
+    syms = sorted({s for _, s in live})
+    if daily is None:
+        import yfinance as yf
+        daily = {}
+        for s in syms:
+            d = yf.download(s, period="2y", auto_adjust=False, progress=False)
+            d.columns = d.columns.get_level_values(0); d.index = d.index.strftime("%Y-%m-%d"); daily[s] = d
+    rows = []
+    for (day, s), (ibs, rsi, buy) in sorted(live.items()):
+        d = daily.get(s)
+        if d is None or day not in d.index: continue
+        c = d["Close"].loc[:day]; h, l = float(d.at[day, "High"]), float(d.at[day, "Low"]); cl = float(c.iloc[-1])
+        e_ibs = (cl - l) / (h - l) if h > l else 0.5
+        dd = c.diff(); up = dd.clip(lower=0).ewm(alpha=0.5, adjust=False).mean(); dn = (-dd.clip(upper=0)).ewm(alpha=0.5, adjust=False).mean()
+        e_rsi = float(100 - 100 / (1 + up.iloc[-1] / dn.iloc[-1])) if dn.iloc[-1] > 0 else 100.0
+        e_buy = e_ibs < 0.3 or (e_rsi < 20 and cl > c.iloc[-200:].mean())
+        rows.append(dict(day=day, sym=s, live_ibs=ibs, eod_ibs=round(e_ibs, 2), live_rsi=rsi, eod_rsi=round(e_rsi), live=("BUY" if buy else "no"),
+                         eod=("BUY" if e_buy else "no"), match=buy == e_buy))
+    return pd.DataFrame(rows)
+
+
 def bench(start, days):
     try:
         import yfinance as yf
@@ -125,6 +164,16 @@ def main():
     od = L.get("open_daily", {})
     lines.append("## Open positions (ledger)\n")
     lines.append((pd.DataFrame([dict(sym=k, **v) for k, v in od.items()]).to_markdown(index=False) if od else "None.") + "\n")
+    lines.append("## MRD live 15:50 decision vs end-of-day rule (bug / timing check)\n")
+    try:
+        chk = mrd_signal_check(mrd_live_signals(start))
+        if chk is not None and len(chk):
+            lines.append(f"Agreement {chk.match.mean():.0%} over {len(chk)} symbol-days (research: ~94% expected at 15:50).\n")
+            lines.append(chk.tail(15).to_markdown(index=False) + "\n")
+        else:
+            lines.append("No MRD decisions logged yet.\n")
+    except Exception as e:
+        lines.append(f"check failed: {e}\n")
     lines.append("## IBKR option D shadow (no orders; the real-money candidate)\n")
     try:
         import optd_shadow

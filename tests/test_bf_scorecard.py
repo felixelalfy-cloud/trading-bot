@@ -21,4 +21,11 @@ cl = pd.DataFrame({"QQQ": [499.0, 506.0], "AAPL": [200.0, 201.0]}, index=["2026-
 q = sc.slippage(f.iloc[:3], cl)
 check("buy 500 vs close 499 -> +20.0 bp (paid more)", abs(q.iloc[0].bp - 20.04) < 0.05)
 check("sell 505 vs close 506 -> +19.8 bp (got less)", abs(q[q.side == "sell"].iloc[0].bp - 19.76) < 0.05)
+import numpy as np
+dd = pd.DataFrame({"Open": 100.0, "High": np.r_[np.full(209, 101.0), 101.0], "Low": np.r_[np.full(209, 99.0), 95.0],
+                   "Close": np.r_[np.linspace(90, 100, 209), 95.5]}, index=[f"d{i:03d}" for i in range(209)] + ["2026-12-14"])
+chk = sc.mrd_signal_check({("2026-12-14", "QQQ"): (0.10, 15.0, True)}, {"QQQ": dd})
+check("EOD IBS 0.08 -> BUY, matches live BUY", len(chk) == 1 and chk.iloc[0].eod == "BUY" and bool(chk.iloc[0].match))
+chk = sc.mrd_signal_check({("2026-12-14", "QQQ"): (0.50, 40.0, False)}, {"QQQ": dd})
+check("live no vs EOD BUY -> mismatch flagged", not bool(chk.iloc[0].match))
 print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)

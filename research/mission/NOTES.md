@@ -220,3 +220,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 ## MRD with VIX filters (12 Dec 2026, worker) - FAIL (opposite) - m3_mrd_vix.*
 - Skip entries when VIX > VIX3M (11% of days): Sharpe 0.71 -> 0.32 (07-15), 1.43 -> 1.01 (16-26). Skip when VIX > 30 (9% of days): 0.25 / 1.06.
 - => MRD earns a big share of its money on panic days (backwardation / VIX > 30). Never add a "risk-off" filter to MRD. Explains why the 10 Dec missed signal mattered.
+
+## Scorecard: MRD live-vs-rule check (12 Dec 2026, worker)
+- bf_scorecard parses the engine's "MRD SYM: IBS .. RSI2 .. -> BUY/no" lines and recomputes the end-of-day rule (yfinance). Flags mismatches (bugs or late-day moves).
+- First 4 live days (7-11 Dec): 12/12 symbol-days agree; live IBS/RSI2 within ~0.05 / 1 of end-of-day except 9 Dec (late rally, IBS 0.50 -> 0.88, still "no"). Engine data path looks correct.
