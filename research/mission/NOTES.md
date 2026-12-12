@@ -508,3 +508,4 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Basket MRD at ~1k EUR (12 Dec 2026 pm, worker) - FAIL - m7_mrd_basket_small.*
 - 2005-26 Sharpe: 1 stock 0.62, 2 stocks 0.44, 4 stocks 0.38 at realistic 1k costs. Route starts at ~5k USD.
+- Per year (m7_mrd_basket_years.md): 5 losing years of 22, beats QQQ in 8/22; 2008 +27.7% (QQQ -41.7), 2022 +1.3% (QQQ -32.6); 2026 YTD -5.6%.
