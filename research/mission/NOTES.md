@@ -143,3 +143,9 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - MOC (Alpaca tif=cls) is NOT a fix: paper fills cls as random partial fills (rest expires) and live CLS needs "contact sales"; cutoff 15:50.
 - Action: bf_scorecard now reports every fill vs the official close per sleeve (bp). If MRD entries cost > ~5 bp after ~4 weeks, move MRD to a late pass (~15:58 market order). No engine timing change yet (weak evidence, more miss risk).
 - Built (OFF by default): bf_live late_pass. Enable with cfg "late_pass": "15:58" and MRD p.at "15:58" -> MRD exits + entries once at 15:58 with fresh bars/latest trade (market DAY order, fills before 16:00). tests/test_late_pass.py 8 PASS; all 23 bf tests pass. Live config unchanged until the scorecard shows MRD entry slippage > ~5 bp.
+
+## M4 yardstick: backtest of the live paper config (12 Dec 2026, worker) - m4_engine_expect.py/.md
+- MRD + GLD TOM + PEAD(107) + ROT, 2006-15: 20.4%/yr, Sharpe 1.03, DD -20%, alpha t 2.62; 2016-26: 39.7%/yr, Sharpe 1.59, DD -24% (in-sample parts inflate this).
+- Per sleeve 2006-15 (unseen for MRD/TOM/ROT rules): MRD 0.70, PEAD 0.68 (in-universe), ROT 0.67, GLD TOM -0.04 (t -0.13!).
+- => GLD TOM REMOVED from the paper config (its 2016-26 Sharpe 0.91 was the brute-force fit period). No TOM position was open. Config now mrd+pead+rot.
+- Forward yardsticks (2016-26, rolling): 1 week p10 -2.3% / median +0.8% / p90 +3.5%; 1 month -3.4 / +2.9 / +8.7%; 3 months -1.8 / +8.5 / +20.6%. Discount the median by ~half (in-sample bias).

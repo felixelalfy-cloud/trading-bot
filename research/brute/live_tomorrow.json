@@ -1,12 +1,12 @@
 {
- "name": "mrd+gldtom+pead+rot-12dec",
+ "name": "mrd+pead+rot-12dec",
  "virtual_equity": 50000,
  "frac": 0.1,
  "max_open": 10,
  "liquidate_first": false,
  "last_entry": "15:57",
  "flatten": "15:58",
- "note": "Only the family that survived the 7 Dec brute force (903 variants): daily mean reversion on QQQ/SMH/XLK. 2016-2026 backtest 1x: CAGR 23.8%, Sharpe 1.39 (train 1.45 / test 1.07), max DD -19.3%, 73% winning months. Intraday families failed out of sample. | 11 Dec 2026: + GLD turn-of-month sleeve (33%): buy close of last trading day, sell close of 3rd trading day. MRD+GLD 2016-2026: CAGR 23.1->25.6%, Sharpe 1.35->1.47 (train 1.42->1.51, test 1.02->1.26), max DD -19.3->-16.8%, corr -0.01. Max gross 1.33x. | 12 Dec 2026: + PEAD sleeve (research/mission/pead_*.md): buy at 15:50 on the earnings reaction day if gap>=5%, gap held, EPS surprise>0; 10% each, max 5 open, hold 40 trading days. 2004-26 per-trade excess +2.5..3.1% (t 2.4-3.3 each period); portfolio alpha strong 2004-19, weak 2020-26 -> forward test. Max gross 1.33x+0.5x=1.83x. | 12 Dec 2026 (worker): + ROT sleeve (research/mission/m3_rot_engine.md): at the close of the last trading day of each month hold the better of TLT/IAU by 126-day return if > 0, else cash; 50% weight, ~2.4 switches/yr. Next to MRD+TOM: 2006-15 (MRD unseen) Sharpe 0.68->0.96, t 3.04, alpha t 2.42; 2016-26 1.47->1.52; lookbacks 63-252 all 0.87-0.96 unseen. IAU (not GLD) so it never clashes with the GLD TOM sleeve. Max gross ~2.3x if every sleeve is full (rare).",
+ "note": "Only the family that survived the 7 Dec brute force (903 variants): daily mean reversion on QQQ/SMH/XLK. 2016-2026 backtest 1x: CAGR 23.8%, Sharpe 1.39 (train 1.45 / test 1.07), max DD -19.3%, 73% winning months. Intraday families failed out of sample. | 11 Dec 2026: + GLD turn-of-month sleeve (33%): buy close of last trading day, sell close of 3rd trading day. MRD+GLD 2016-2026: CAGR 23.1->25.6%, Sharpe 1.35->1.47 (train 1.42->1.51, test 1.02->1.26), max DD -19.3->-16.8%, corr -0.01. Max gross 1.33x. | 12 Dec 2026: + PEAD sleeve (research/mission/pead_*.md): buy at 15:50 on the earnings reaction day if gap>=5%, gap held, EPS surprise>0; 10% each, max 5 open, hold 40 trading days. 2004-26 per-trade excess +2.5..3.1% (t 2.4-3.3 each period); portfolio alpha strong 2004-19, weak 2020-26 -> forward test. Max gross 1.33x+0.5x=1.83x. | 12 Dec 2026 (worker): + ROT sleeve (research/mission/m3_rot_engine.md): at the close of the last trading day of each month hold the better of TLT/IAU by 126-day return if > 0, else cash; 50% weight, ~2.4 switches/yr. Next to MRD+TOM: 2006-15 (MRD unseen) Sharpe 0.68->0.96, t 3.04, alpha t 2.42; 2016-26 1.47->1.52; lookbacks 63-252 all 0.87-0.96 unseen. IAU (not GLD) so it never clashes with the GLD TOM sleeve. Max gross ~2.3x if every sleeve is full (rare). | 12 Dec 2026 (worker): GLD TOM sleeve REMOVED: on the unseen period 2006-15 it made -0.1%/yr, Sharpe -0.04, t -0.13 (research/mission/m4_engine_expect.md); its 2016-26 result (Sharpe 0.91) was the brute-force fit period. Kept in code (kind tom) for research.",
  "strategies": [
   {
    "id": "mrd",
@@ -23,19 +23,6 @@
     "QQQ",
     "SMH",
     "XLK"
-   ]
-  },
-  {
-   "id": "tom",
-   "kind": "tom",
-   "p": {
-    "w": 0.33,
-    "pre": 1,
-    "post": 3,
-    "at": "15:50"
-   },
-   "symbols": [
-    "GLD"
    ]
   },
   {
