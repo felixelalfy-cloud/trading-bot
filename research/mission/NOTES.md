@@ -273,3 +273,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## QQQ during mega-cap earnings windows (12 Dec 2026, worker) - FAIL - m3_megacap_week.*
 - In-window 6.3 / 7.2 bp/day vs out 4.3 / 7.8 (diff t 0.36 / -0.10). No timing edge.
+
+## MRD entry by simple daily drop (12 Dec 2026, worker) - keep live - m3_mrd_dropentry.*
+- Down >= 1% / 1.5%: 0.25/0.61, 0.23/0.64; live OR drop: 0.56/1.19; live AND down 0.5%: 0.45/1.14 vs live 0.65/1.36. IBS is the key, not the size of the drop.
