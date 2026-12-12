@@ -486,3 +486,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Option D back-check Jul-Dec 2026 (12 Dec 2026 pm, worker)
 - optd_shadow from 1 Jul: -7.2% vs QQQ -12.9%, max DD -8.5% (paper core: -11.4%, DD -20%). The IBKR candidate held up better than the paper core in this sell-off; now 16% Nasdaq / 84% money market.
+
+## Dividend-month premium (12 Dec 2026 pm, worker) - FAIL - m3_div_month.*
+- 293 large-cap payers, predicted ex-div month vs all payers: +0.05 / -0.16 / -0.06 %/mo (t 0.7 / -2.8 / -0.8).
