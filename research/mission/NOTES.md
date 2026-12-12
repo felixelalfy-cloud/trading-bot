@@ -397,3 +397,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Pre-FOMC / FOMC-day drift (12 Dec 2026, worker) - FAIL - m3_fomc.*, fomc_dates.csv (175 dates)
 - SPY FOMC day vs other days: t 2.55 (2005-11, paper sample) -> 0.48 / 0.30 (2012-19 / 2020-26). QQQ 2.73 -> 0.67 / 1.22. Decayed after publication.
+
+## PEAD shadow from EOD data (12 Dec 2026 pm, worker) - tools/pead_shadow.py, tests/test_pead_shadow.py (8 PASS, in CI)
+- Same rules as the engine (gap >= 5%, close > open, beat, 10%, max 5, 40d), entry at the close; in the nightly scorecard from 14 Dec.
+- Back-check 2026 YTD (m4_pead_shadow_backcheck.md): 18 trades (16 closed), +1,404 USD on 50k, mean excess vs SPY +2.13%/trade. H2 2026 alone: 8 trades, -291 USD, -0.32%/trade. ~1.5 entries/month (not 2-4).

@@ -40,6 +40,10 @@ Option D shadow: starts 2026-12-14 (no data yet).
 
 Core shadow (MRD + 0.5 ROT, EOD): starts 2026-12-14 (no data yet).
 
+## PEAD shadow from end-of-day data (same rules as the engine; entry at the close)
+
+PEAD shadow (EOD): starts 2026-12-14 (no data yet).
+
 ## MRD watch levels for the next session
 
 | sym | data to | last close | RSI2 now | RSI2<20 if 15:50 price below | SMA200 | RSI path possible |

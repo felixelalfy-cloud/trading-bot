@@ -1,0 +1,42 @@
+"""12 Dec 2026: PEAD shadow (EOD) on synthetic prices."""
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import numpy as np, pandas as pd, pead_shadow as ps
+from datetime import datetime
+from zoneinfo import ZoneInfo
+NY = ZoneInfo("America/New_York")
+ok = True
+def check(n, c):
+    global ok; ok &= bool(c); print(("PASS " if c else "FAIL ") + n)
+idx = pd.bdate_range("2026-12-01", "2027-03-31")
+syms = ["AAA", "BBB", "CCC", "DDD", "SPY"]
+C = pd.DataFrame({s: np.full(len(idx), 100.0) for s in syms}, index=idx); O = C.copy()
+d = idx.get_loc(pd.Timestamp("2026-12-16"))
+# AAA: release 15 Dec after close -> reaction 16 Dec: gap +6%, close > open, beat -> trade
+O.iloc[d:, 0] = 106; C.iloc[d:, 0] = 108; O.iloc[d+1:, 0] = 108
+# BBB: gap +6% but faded (close < open) -> no trade
+O.iloc[d, 1] = 106; C.iloc[d, 1] = 104
+# CCC: gap +6%, held, but miss -> no trade
+O.iloc[d, 2] = 106; C.iloc[d, 2] = 107
+# DDD: release before the start -> ignored
+rel = {"AAA": [(datetime(2026, 12, 15, 16, 0, tzinfo=NY), 5.0)],
+       "BBB": [(datetime(2026, 12, 15, 16, 0, tzinfo=NY), 5.0)],
+       "CCC": [(datetime(2026, 12, 15, 16, 0, tzinfo=NY), -2.0)],
+       "DDD": [(datetime(2026, 12, 1, 16, 0, tzinfo=NY), 9.0)]}
+t, cands = ps.trades(O, C, rel, "2026-12-14")
+check("one trade (AAA)", len(t) == 1 and t.sym.iloc[0] == "AAA")
+check("entry on the reaction day", t.entry.iloc[0] == pd.Timestamp("2026-12-16").date())
+check("exit 40 trading days later", t.exit.iloc[0] == idx[d + 40].date())
+check("return = flat after entry minus 0.1% cost", abs(t.ret.iloc[0] - (-0.001)) < 1e-9)
+check("faded gap and miss are logged as no-trade", sum(1 for c in cands if not c["ok"]) == 2)
+# max_open: 6 qualifying names on one day -> only 5 trades
+C2 = pd.DataFrame({f"S{i}": np.full(len(idx), 100.0) for i in range(6)}, index=idx); C2["SPY"] = 100.0
+O2 = C2.copy()
+for i in range(6): O2.iloc[d:, i] = 106; C2.iloc[d:, i] = 108; O2.iloc[d+1:, i] = 108
+rel2 = {f"S{i}": [(datetime(2026, 12, 16, 8, 0, tzinfo=NY), 3.0)] for i in range(6)}
+t2, _ = ps.trades(O2, C2, rel2, "2026-12-14")
+check("max 5 open", len(t2) == 5)
+check("pre-noon release reacts the same day", (t2.entry == pd.Timestamp("2026-12-16").date()).all())
+px = pd.concat({"Open": O, "Close": C}, axis=1)
+check("report string", "PEAD shadow" in ps.report(px, rel, "2026-12-14"))
+print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)

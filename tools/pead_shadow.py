@@ -1,0 +1,87 @@
+"""12 Dec 2026 (mission M4): PEAD SHADOW from end-of-day data, so the PEAD forward test keeps a record even on days the
+paper engine does not run (workflows off, late crons). No orders, no keys. Rules frozen = live config (tools/pead.py):
+  reaction day = first session after the earnings release (same day if released before 12:00 NY)
+  enter at the reaction-day CLOSE if gap (open / prev close - 1) >= 5%, close > open (gap held), EPS surprise > 0
+  10% per trade, max 5 open, hold 40 trading days, exit at the close. Cost 0.05%/side. Excess vs SPY over the same days.
+The engine buys at 15:50 (price > open); the shadow uses close > open -> small timing differences are expected."""
+import os, sys, json
+import numpy as np, pandas as pd
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pead
+
+START = "2026-12-14"
+COST = 0.0005
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CFG = os.path.join(ROOT, "research/brute/live_tomorrow.json")
+
+
+def live_params():
+    cfg = json.load(open(CFG))
+    st = [s for s in cfg["strategies"] if s["kind"] == "pead"][0]
+    return st["symbols"], st.get("p", {})
+
+
+def trades(O, C, releases, start=START, gap=0.05, w=0.10, max_open=5, hold=40, bench="SPY"):
+    """O, C: DataFrames (dates x symbols, incl. bench). releases: {sym: [(ts, surprise%), ...]}.
+    Returns a DataFrame of trades (open ones have exit=None and are marked to the last close)."""
+    days = list(C.index.date)
+    cands = []
+    for sym, rels in releases.items():
+        if sym not in C.columns: continue
+        for ts, sp in rels:
+            rd = pead.reaction_day(pd.Timestamp(ts).to_pydatetime(), days)
+            if rd is None or rd < pd.Timestamp(start).date(): continue
+            i = days.index(rd)
+            if i == 0: continue
+            o, c, pc = O[sym].iloc[i], C[sym].iloc[i], C[sym].iloc[i - 1]
+            if not (o == o and c == c and pc == pc): continue
+            ok, why = pead.signal(rd, ts, days, o, pc, c, sp, gap)
+            cands.append(dict(sym=sym, day=rd, i=i, ok=ok, why=why))
+    out = []
+    for cd in sorted(cands, key=lambda x: (x["day"], x["sym"])):
+        if not cd["ok"]: continue
+        n_open = sum(1 for t in out if t["i_in"] <= cd["i"] < t["i_out"])
+        if n_open >= max_open: continue
+        i_in = cd["i"]; i_out = i_in + hold
+        done = i_out < len(days)
+        j = i_out if done else len(days) - 1
+        r = C[cd["sym"]].iloc[j] / C[cd["sym"]].iloc[i_in] - 1 - 2 * COST
+        b = C[bench].iloc[j] / C[bench].iloc[i_in] - 1 if bench in C.columns else np.nan
+        out.append(dict(sym=cd["sym"], entry=days[i_in], exit=days[i_out] if done else None, i_in=i_in,
+                        i_out=i_out if done else 10**9, ret=r, excess=r - b, usd=50000 * w * r, why=cd["why"]))
+    cols = ["sym", "entry", "exit", "i_in", "i_out", "ret", "excess", "usd", "why"]
+    return pd.DataFrame(out, columns=cols), cands
+
+
+def report(px=None, releases=None, start=START, log=lambda *a: None):
+    syms, p = live_params()
+    if releases is None:
+        today = pd.Timestamp.now(tz="America/New_York").date()
+        lb = max(6, (today - pd.Timestamp(start).date()).days + 3)
+        releases = pead.load_releases(syms, today, log=log, lookback_days=lb)
+    if px is None:
+        import yfinance as yf
+        px = yf.download(syms + ["SPY"], start=(pd.Timestamp(start) - pd.Timedelta(days=10)).date(),
+                         auto_adjust=False, progress=False)
+    O, C = px["Open"], px["Close"]
+    t, cands = trades(O, C, releases, start, float(p.get("gap", 0.05)), float(p.get("w", 0.10)),
+                      int(p.get("max_open", 5)), int(p.get("hold", 40)))
+    if C.index[-1] < pd.Timestamp(start):
+        return f"PEAD shadow (EOD): starts {start} (no data yet)."
+    s = (f"PEAD shadow (EOD, 107 names) since {start}: {len(cands)} reaction days seen, {len(t)} trades "
+         f"({int(t['exit'].notna().sum()) if len(t) else 0} closed)")
+    if len(t):
+        s += (f", P&L {t['usd'].sum():+,.0f} USD on 50k, mean excess vs SPY {t['excess'].mean()*100:+.2f}%/trade.\n\n"
+              + t[["sym", "entry", "exit", "ret", "excess", "usd"]].assign(
+                  ret=lambda d: (d.ret * 100).round(2), excess=lambda d: (d.excess * 100).round(2),
+                  usd=lambda d: d.usd.round(0)).to_markdown(index=False))
+    else:
+        s += "."
+    near = [c for c in cands if not c["ok"] and "not today" not in c["why"]]
+    if near:
+        s += "\n\nNo-trade reaction days: " + "; ".join(f"{c['sym']} {c['day']}: {c['why']}" for c in near[-8:])
+    return s
+
+
+if __name__ == "__main__":
+    print(report(start=sys.argv[1] if len(sys.argv) > 1 else START, log=print))

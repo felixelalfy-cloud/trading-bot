@@ -186,6 +186,12 @@ def main():
         lines.append(core_shadow.report() + "\n")
     except Exception as e:
         lines.append(f"core shadow failed: {e}\n")
+    lines.append("## PEAD shadow from end-of-day data (same rules as the engine; entry at the close)\n")
+    try:
+        import pead_shadow
+        lines.append(pead_shadow.report() + "\n")
+    except Exception as e:
+        lines.append(f"PEAD shadow failed: {e}\n")
     lines.append("## MRD watch levels for the next session\n")
     try:
         import mrd_levels
