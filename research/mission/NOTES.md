@@ -571,3 +571,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## tme outside the US (13 Dec 2026, worker) - CONFIRMS - m3_tme_intl.*
 - Window > other days in 12/12 cells: BNDX t 0.4/2.4, BWX 1.0/1.4, IGOV 1.8/1.3, Xetra EUR bond ETFs EUNH 0.7/2.4, EXHE 3.1/2.0, IS0L 2.7/2.5 (2008-15/2016-26). Global index-extension flow; per-day size small (2-7 bp) -> EUR version still too small for IBKR fees at 1k.
+
+## Post-split drift (13 Dec 2026, worker) - FAIL - m3_split_drift.*
+- 297 forward splits on the 346 large caps, buy ex-date close, 40d: edge after any-day baseline -0.75/-0.98/-3.26% (04-12/13-19/20-26), pooled t -2.3. Splits now come after run-ups and lag. Dead.
