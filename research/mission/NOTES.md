@@ -665,3 +665,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - auct: dates file research/brute/auctions_30y.json runs to 13 Apr 2027 -> re-run tools/auction_dates.py from ~Feb 2027 (Treasury posts the next quarter); engine also merges TreasuryDirect 'upcoming'.
 - Today's FAILs (do not redo): 5/7/10/20y + TIPS auction windows, Bund auctions, S&P additions (no announcement data), earnings announcement premium, Halloween switch, LQD/AGG month-end add-on, TGA liquidity timing. WATCH: Treasury buyback days (re-check mid-2027).
 - Reachable data sources found today: fiscaldata API (auctions, buybacks, DTS), TreasuryDirect TA_WS, home.treasury.gov PDFs, Finanzagentur xlsx, Wikipedia. Blocked: spglobal.
+
+## Credit-spread regime switch (12 Dec 2026 20:52 Berlin, worker) - FAIL - m3_credit_regime.*
+- FRED BAA10Y (reachable; full daily history since 1986). Stocks when spread <= 126d mean else long Treasuries. Monthly SPY: Sharpe 0.78 / 0.97 / 0.50 vs B&H 0.65 / 0.44 / 0.82 (1993-05 / 06-15 / 16-26); QQQ 0.38/0.87/0.56 vs 0.11/0.62/0.85. Great until 2015, worse than B&H since 2016 (2022 bonds). Same story as Halloween: bond hedges broke in 2016-26.
