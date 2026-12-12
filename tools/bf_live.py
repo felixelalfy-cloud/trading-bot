@@ -441,6 +441,17 @@ class Engine:
             break
         self.done.add((st["id"], sym))
 
+    def held_tdays(self, since):
+        """trading days after the entry day `since` (ISO date) up to today, from the Alpaca calendar; None on any error."""
+        try:
+            from alpaca.trading.requests import GetCalendarRequest
+            from datetime import date as _date
+            d0 = _date.fromisoformat(str(since))
+            cal = self.tc.get_calendar(GetCalendarRequest(start=d0, end=self.today))
+            return sum(1 for c in cal if d0 < c.date <= self.today)
+        except Exception:
+            return None
+
     def pead_exits(self, nowm):
         cfg_by = {s["id"]: s for s in self.cfg["strategies"]}
         for sym, rec in list(self.ledger.get("open_daily", {}).items()):
@@ -448,7 +459,11 @@ class Engine:
             if not st or st["kind"] != "pead" or rec.get("since") == str(self.today) or rec.get("checked") == str(self.today): continue
             at = self.hm(st.get("p", {}).get("at", "15:50"))
             if not (at <= nowm <= at + 6): continue
-            rec["checked"] = str(self.today); rec["days"] = rec.get("days", 0) + 1
+            rec["checked"] = str(self.today); n = rec.get("days", 0) + 1
+            cal_n = self.held_tdays(rec.get("since"))          # 12 Dec 2026: count missed run days too (engine off / late cron)
+            if cal_n is not None and cal_n > n:
+                log(f"PEAD {sym}: {cal_n - n} missed trading day(s) counted (since {rec.get('since')})"); n = cal_n
+            rec["days"] = n
             if rec["days"] >= int(st.get("p", {}).get("hold", 40)):
                 if sym not in self.open: self.open[sym] = dict(sid=rec["sid"], side=1, qty=0, exit_tm=None, daily=True)
                 self.close(sym, f"PEAD exit after {rec['days']} days"); self.ledger["open_daily"].pop(sym, None)

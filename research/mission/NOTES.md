@@ -279,3 +279,8 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## VIX-spike reversal sleeve (12 Dec 2026, worker) - FAIL - m3_vixspike.*
 - VIX > 1.2x 10d avg -> QQQ 5d: alone 0.26/0.30; core + sleeve 0.94-0.97 / 1.29-1.35 vs 1.01/1.44. MRD already covers panic days.
+
+## Engine fix: PEAD hold counts real trading days (12 Dec 2026, worker)
+- Bug: pead_exits counted engine RUNS, so missed days (workflows off since 12 Dec, late crons) would stretch the 40-day hold.
+- Fix: held_tdays(since) from the Alpaca calendar; days = max(counter+1, calendar days); falls back to the counter on any error; never lowers it.
+- tests/test_pead_missed.py 6 PASS (in CI); all 27 local tests pass (test_kill_stale skipped locally: network). MRD exits need no fix (max_hold 1 -> exits on the next run anyway).
