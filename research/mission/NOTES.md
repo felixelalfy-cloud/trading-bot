@@ -568,3 +568,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## tme in refunding months (13 Dec 2026, worker) - no sizing change - m3_tme_refunding.*
 - Feb/May/Aug/Nov window slightly bigger in 6/6 cells (TLT 46 vs 34, 40 vs 26 bp) but diff t 0.07-0.64. Keep flat 50%.
+
+## tme outside the US (13 Dec 2026, worker) - CONFIRMS - m3_tme_intl.*
+- Window > other days in 12/12 cells: BNDX t 0.4/2.4, BWX 1.0/1.4, IGOV 1.8/1.3, Xetra EUR bond ETFs EUNH 0.7/2.4, EXHE 3.1/2.0, IS0L 2.7/2.5 (2008-15/2016-26). Global index-extension flow; per-day size small (2-7 bp) -> EUR version still too small for IBKR fees at 1k.
