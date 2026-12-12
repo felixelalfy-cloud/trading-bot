@@ -807,3 +807,4 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - Watch: UNG on gas-storage day (weak day moved with the report in 2000-01 -> mechanism hint).
 - Ops: local main branch of the clone can be stale/diverged; work on a fresh branch from origin/main and push HEAD:main (git reset --hard was blocked by the permission guard).
 - Weekday runs: run tools/bf_scorecard.py and commit logs/bf_scorecard.md (shadows start 14 Dec); workflows are still OFF (Needs Felix).
+- 12 Dec 23:18 weekday/report-day for CORN/WEAT/SOYB/DBA/USO/GLD/CPER/UNG (m3_ag_weekday.md, 2011-18 / 2019-26): 0 of 40 cells same sign |t| >= 2 both -> FAIL.
