@@ -620,3 +620,8 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 ## Pre-auction window for other terms (12 Dec 2026 20:40 Berlin, worker) - no extension - m3_auction_terms.*
 - 10y: TLT -6.9/-3.9/-8.4 bp in window (t -2.5/-2.2/-1.5) BUT outside the 30y week it is gone (t -1.8/-0.4/+0.2) -> it is the same 30y supply week.
 - 20y (2020-26 only, own week): TLT -4.7 bp t -1.1, IEF t -1.5. 5y/7y: no effect after 2012. Sleeve stays 30y-only.
+
+## Whole engine with auct (12 Dec 2026 21:05 Berlin, worker) - m4_engine_auct.*
+- Sharpe before -> now: 1.14->1.17 (2005-12), 1.56->1.67 (13-19), 1.50->1.54 (20-26); DD -22.5/-20.4->-19.5/-25.8->-23.9. auct alone Sharpe 0.41/0.61/0.35, +1.3..2%/yr of the account, 14 of 21 years positive, corr with engine 0.02, 2022 +3.9%.
+- Monthly yardstick (2005-26): p10 -3.2%, median +2.4%, p90 +8.5%, 72% up. ~62 short days/yr (~13 trades).
+- PEAD price cache rebuilt at /tmp/claude-0/pead_oc.pkl (347 tickers).
