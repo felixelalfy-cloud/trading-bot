@@ -407,11 +407,24 @@ class Engine:
         if not (at <= nowm <= at + 6): return
         try: go, ex = self.tom_dates(self.today, self.trading_days(), int(p.get("pre", 1)), int(p.get("post", 3)))
         except Exception as e: log("TOM calendar failed", e); return
+        ym = f"{self.today.year}-{self.today.month:02d}"
+        if not go and int(p.get("post", 3)) <= 0 and p.get("catchup", False):
+            # 13 Dec 2026: month-end window catch-up. If the engine missed the entry day (late/missing cron), buy on a later
+            # window day except the last one (research: 2-day window still positive, m3_tlt_monthend_robust.md).
+            try:
+                md = [d for d in self.trading_days() if (d.year, d.month) == (self.today.year, self.today.month)]
+                pre = int(p.get("pre", 1))
+                late = len(md) >= pre and self.today in md[-pre + 1:-1]
+            except Exception: late = False
+            if late and self.ledger.get("tom_month", {}).get(st["id"]) != ym and sym not in self.ledger.get("open_daily", {}):
+                go, ex = True, md[-1]; log(f"TOM {sym} ({st['id']}): entry day was missed -> catch-up today")
         log(f"TOM {sym} ({st['id']}): entry day (pre={p.get('pre', 1)})={go} -> {'BUY, exit ' + str(ex) if go else 'no'}")
         if not go: self.done.add((st["id"], sym)); return
         st2 = dict(st); st2["frac"] = float(p.get("w", 0.33))
         self.enter(st2, sym, 1, exit_tm=None, daily=True, why="turn of month")
-        if sym in self.open: self.ledger.setdefault("open_daily", {})[sym] = {"sid": st["id"], "since": str(self.today), "exit": str(ex)}
+        if sym in self.open:
+            self.ledger.setdefault("open_daily", {})[sym] = {"sid": st["id"], "since": str(self.today), "exit": str(ex)}
+            self.ledger.setdefault("tom_month", {})[st["id"]] = ym
         self.done.add((st["id"], sym))
 
     def tom_exits(self, nowm):

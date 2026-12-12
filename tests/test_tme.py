@@ -27,7 +27,7 @@ cfg = json.load(open(os.path.join(ROOT, "research/brute/live_tomorrow.json")))
 tme = [s for s in cfg["strategies"] if s["id"] == "tme"]
 check("live config has tme", len(tme) == 1)
 st = tme[0]
-check("tme = kind tom, VGLT, pre 4, post 0, w 0.5", st["kind"] == "tom" and st["symbols"] == ["VGLT"] and st["p"]["pre"] == 4 and st["p"]["post"] == 0 and st["p"]["w"] == 0.5)
+check("tme = kind tom, VGLT, pre 4, post 0, w 0.5, catchup", st["kind"] == "tom" and st["symbols"] == ["VGLT"] and st["p"]["pre"] == 4 and st["p"]["post"] == 0 and st["p"]["w"] == 0.5 and st["p"].get("catchup") is True)
 rot_syms = {s for x in cfg["strategies"] if x["kind"] != "tom" for s in x["symbols"]}
 check("VGLT used by no other sleeve", "VGLT" not in rot_syms)
 n_slots = sum(len(x["symbols"]) for x in cfg["strategies"] if x["kind"] in ("mrd",)) + 5 + 1 + 1
@@ -50,4 +50,32 @@ check("closed on 31 Dec", "VGLT" not in e.ledger["open_daily"] and "VGLT" not in
 e.today = date(2026, 12, 21); e.done = set(); e.open = {}
 e.s_tom(st, "VGLT", None, 15 * 60 + 50, st["p"])
 check("no entry on 21 Dec", "VGLT" not in e.open)
+# catch-up: entry day 28 Dec missed
+def fresh(day, ledger=None):
+    e.today = day; e.done = set(); e.open = {}
+    e.ledger = ledger or {"start_equity": 50000.0, "baseline_equity": 50000.0, "days": {}, "open_daily": {}}
+    e.s_tom(st, "VGLT", None, 15 * 60 + 50, st["p"])
+fresh(date(2026, 12, 29))
+check("catch-up on 29 Dec (day -3) when 28 Dec was missed", "VGLT" in e.open and e.ledger["open_daily"]["VGLT"]["exit"] == "2026-12-31")
+check("tom_month marks Dec", e.ledger.get("tom_month", {}).get("tme") == "2026-12")
+L = e.ledger; e.today = date(2026, 12, 30); e.done = set()
+e.s_tom(st, "VGLT", None, 15 * 60 + 50, st["p"])
+check("no second buy on 30 Dec (already held)", e.ledger["open_daily"]["VGLT"]["since"] == "2026-12-29")
+fresh(date(2026, 12, 30))
+check("catch-up on 30 Dec (day -2)", "VGLT" in e.open)
+fresh(date(2026, 12, 31))
+check("never buy on the last day", "VGLT" not in e.open)
+fresh(date(2026, 12, 30), {"start_equity": 50000.0, "baseline_equity": 50000.0, "days": {}, "open_daily": {}, "tom_month": {"tme": "2026-12"}})
+check("no catch-up if this month's trade already happened (bought+sold or held)", "VGLT" not in e.open)
+fresh(date(2026, 12, 24))
+check("no catch-up before the window (24 Dec)", "VGLT" not in e.open)
+st_nc = dict(st); st_nc["p"] = dict(st["p"], catchup=False)
+e.today = date(2026, 12, 29); e.done = set(); e.open = {}; e.ledger = {"open_daily": {}, "days": {}}
+e.s_tom(st_nc, "VGLT", None, 15 * 60 + 50, st_nc["p"])
+check("catchup off -> no late buy", "VGLT" not in e.open)
+# GLD-style TOM (post 3) never catches up
+gst = {"id": "tom", "kind": "tom", "p": {"w": 0.33, "at": "15:50", "catchup": True}, "symbols": ["GLD"]}
+e.today = date(2027, 1, 4); e.done = set(); e.open = {}; e.ledger = {"open_daily": {}, "days": {}}
+e.s_tom(gst, "GLD", None, 15 * 60 + 50, gst["p"])
+check("post-3 TOM has no catch-up", "GLD" not in e.open)
 print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)

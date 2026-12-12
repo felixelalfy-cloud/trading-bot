@@ -551,3 +551,4 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Bond mid-month coupon window (13 Dec 2026, worker) - FAIL - m3_bond_midmonth.*
 - Days 14-17 vs other (ex month-end): t ~2.0-2.1 in 2008-15, 0.3-0.6 in 2016-26 for TLT/IEF/AGG. Faded; not added.
+- 13 Dec: tme catch-up (p.catchup, only for post<=0): missed entry day -> buy on day -3 or -2, never the last day; ledger tom_month[sid] blocks a 2nd trade per month. 9 new checks in tests/test_tme.py; all CI tests pass locally.
