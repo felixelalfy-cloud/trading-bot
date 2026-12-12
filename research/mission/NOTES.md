@@ -470,3 +470,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 ## Second check of today's engine diff (12 Dec 2026 19:00 Berlin, worker)
 - Read the full bf_live.py / pead.py diff since 106a133: no bug found. Edge cases accepted: (1) if the engine ran the reaction day but died before its end-of-day report (no ledger day), catch-up may buy a strong event that was rejected at 15:50 but held at the close (EOD rule); a position bought that day is never doubled (ledger open_daily -> skipped). (2) First run after weeks off: catch-up only looks one trading day back.
 - All CI tests pass locally and on GitHub (Bot tests green on each push).
+
+## PEAD strong-cut map (12 Dec 2026 pm, worker) - keep 10/10 - pead_strong_map.*
+- Gap cut 7/10/15 x surprise cut 5/10/20: unseen strong edge after baseline positive in all 27 cells (+0.4..+1.8%). Not a lucky pick.
