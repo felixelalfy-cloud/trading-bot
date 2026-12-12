@@ -54,7 +54,11 @@ check("13 normal day: MRD buys at 15:50", e.entered == ["QQQ"])
 e = engine(180); e.cfg = {"strategies": [st]}; e.bars = {"QQQ": pd.DataFrame({"high": [612.0], "low": [600.0], "close": [611.0]})}
 e.price = lambda s: 611.0                                 # IBS high -> exit
 e.ledger = {"open_daily": {"QQQ": {"sid": "mrd", "since": "2026-12-23", "days": 0}}}
-closed = []; e.close = lambda sym, why: closed.append(sym)
+closed = []
+def close(sym, why):
+    closed.append(sym)
+    e.finish_exit(sym)
+e.close = close
 e.mrd_exits(12 * 60 + 50)
 check("14 half day: yesterday's MRD position exits at 12:50", closed == ["QQQ"] and "QQQ" not in e.ledger["open_daily"], str(closed))
 

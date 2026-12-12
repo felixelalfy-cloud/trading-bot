@@ -75,8 +75,11 @@ class Engine:
 
     # ------------------------------------------------------------ ledger (virtual account)
     def load_ledger(self):
-        try: return json.load(open(LEDGER))
-        except Exception: return {"start_equity": self.cfg.get("virtual_equity"), "realized": 0.0, "days": {}, "open_daily": {}}
+        try:
+            with open(LEDGER) as f:
+                return json.load(f)
+        except FileNotFoundError:
+            return {"start_equity": self.cfg.get("virtual_equity"), "realized": 0.0, "days": {}, "open_daily": {}}
 
     def equity(self):
         """Virtual account: start 50,000 + (real paper equity now - real equity when the virtual account started).
@@ -152,7 +155,7 @@ class Engine:
         from alpaca.trading.requests import MarketOrderRequest, StopLossRequest, TakeProfitRequest
         from alpaca.trading.enums import OrderSide, TimeInForce, OrderClass
         key = (st["id"], sym)
-        if key in self.done or sym in self.open: return
+        if key in self.done or sym in self.open or sym in self.ledger.get("pending_exits", {}): return
         if len(self.open) >= self.cfg.get("max_open", 40): log("max_open reached, skip", st["id"], sym); return
         px = self.price(sym)
         if not px: return
@@ -178,24 +181,107 @@ class Engine:
             log("order failed", st["id"], sym, e)
 
     def close(self, sym, why):
+        """Track an exit until Alpaca confirms the order is terminal and the position is flat."""
+        if DRY:
+            log("CLOSE(dry)", sym, why)
+            self.finish_exit(sym)
+            return
+        pending = self.ledger.setdefault("pending_exits", {})
+        if sym not in pending:
+            position = self.open.get(sym, {})
+            daily = self.ledger.get("open_daily", {}).get(sym, {})
+            pending[sym] = {"sid": position.get("sid") or daily.get("sid") or "x", "why": why}
+            if not self.checkpoint_exit():
+                return
+        self.reconcile_exit(sym)
+
+    def finish_exit(self, sym):
+        self.open.pop(sym, None)
+        self.ledger.get("open_daily", {}).pop(sym, None)
+        self.ledger.get("pending_exits", {}).pop(sym, None)
+
+    def reconcile_exit(self, sym):
+        from alpaca.common.exceptions import APIError
         from alpaca.trading.requests import MarketOrderRequest, GetOrdersRequest
         from alpaca.trading.enums import OrderSide, TimeInForce, QueryOrderStatus
-        o = self.open.pop(sym, None)
-        if DRY: log("CLOSE(dry)", sym, why); return
+        exit_state = self.ledger["pending_exits"][sym]
+        sid = exit_state["sid"]
+        self.done.add((sid, sym))
         try:
-            for od in self.tc.get_orders(GetOrdersRequest(status=QueryOrderStatus.OPEN, symbols=[sym], nested=True)):
-                try: self.tc.cancel_order_by_id(od.id)
-                except Exception: pass
-            time.sleep(1.0)
-            try: pos = self.tc.get_open_position(sym)
-            except Exception: log("CLOSE", sym, "no position (stop/target already hit)", why); return
-            q = abs(int(float(pos.qty))); side = OrderSide.SELL if float(pos.qty) > 0 else OrderSide.BUY
-            sid = o["sid"] if o else "x"
-            self.tc.submit_order(MarketOrderRequest(symbol=sym, qty=q, side=side, time_in_force=TimeInForce.DAY,
-                                                    client_order_id=self.cid(sid, sym, "x")))
-            log("CLOSE", sym, q, why)
+            order = None
+            cid = exit_state.get("cid")
+            if cid:
+                try:
+                    order = self.tc.get_order_by_client_id(cid)
+                except APIError as e:
+                    if e.status_code != 404:
+                        raise
+
+            # A successful position snapshot is authoritative. A failed request is not a flat position.
+            qty = next((float(p.qty) for p in self.tc.get_all_positions() if p.symbol == sym), 0.0)
+            if qty:
+                position = self.open.setdefault(sym, {"sid": sid, "exit_tm": None,
+                                                     "daily": sym in self.ledger.get("open_daily", {})})
+                position.update(qty=abs(qty), side=1 if qty > 0 else -1)
+            if order is not None:
+                status = getattr(order.status, "value", order.status)
+                observation = [status, abs(qty)]
+                if exit_state.get("last_observation") != observation:
+                    exit_state["last_observation"] = observation
+                    log("EXIT status", sym, status, "remaining position", abs(qty), "client order", cid)
+                if status not in {"filled", "canceled", "expired", "rejected"}:
+                    return
+                # The order endpoint can reflect a fill before the positions endpoint does.
+                remaining = max(0, abs(exit_state["qty"]) - float(order.filled_qty or 0))
+                if abs(qty) > remaining + 1e-8:
+                    return
+            working = self.tc.get_orders(GetOrdersRequest(status=QueryOrderStatus.OPEN, symbols=[sym], nested=True))
+            if working:
+                for existing in working:
+                    if existing.client_order_id != cid:
+                        self.tc.cancel_order_by_id(existing.id)
+                return  # let cancellations settle before sizing another order
+            if qty == 0:
+                # If an uncertain submission is still missing, preserve its ID across polls.
+                if cid and order is None:
+                    return
+                self.finish_exit(sym)
+                self.save_ledger()
+                log("EXIT confirmed flat", sym, exit_state["why"])
+                return
+            if cid and qty * exit_state["qty"] < 0:
+                log("exit requires reconciliation: position reversed", sym)
+                return
+            if cid and order is None and qty != exit_state["qty"]:
+                log("exit requires reconciliation: position changed while order is unconfirmed", sym)
+                return
+
+            if cid is None or order is not None:
+                if cid:
+                    self.n_orders = max(self.n_orders, int(cid.rsplit("-x", 1)[1]))
+                cid = self.cid(sid, sym, "x")
+                exit_state.update(cid=cid, qty=qty)
+                exit_state.pop("last_observation", None)
+            if not self.checkpoint_exit():
+                return
+            side = OrderSide.SELL if qty > 0 else OrderSide.BUY
+            self.tc.submit_order(MarketOrderRequest(symbol=sym, qty=abs(qty), side=side,
+                                                    time_in_force=TimeInForce.DAY, client_order_id=cid))
+            log("EXIT submitted", sym, abs(qty), exit_state["why"])
         except Exception as e:
-            log("close failed", sym, e)
+            log("exit pending", sym, e)
+
+    def save_ledger(self):
+        if DRY:
+            return
+        tmp = LEDGER + ".tmp"
+        with open(tmp, "w") as f:
+            json.dump(self.ledger, f, indent=1)
+        os.replace(tmp, LEDGER)
+
+    def checkpoint_exit(self):
+        self.save_ledger()
+        return os.environ.get("GITHUB_ACTIONS") != "true" or self.commit("bf_live exit checkpoint")
 
     # ------------------------------------------------------------ strategies (evaluated on completed 5-min bars)
     def run_strategy(self, st, nowm):
@@ -203,7 +289,7 @@ class Engine:
         if k == "xsec":
             return self.s_xsec(st, nowm, p)
         for sym in st["symbols"]:
-            if (st["id"], sym) in self.done or sym in self.open: continue
+            if (st["id"], sym) in self.done or sym in self.open or sym in self.ledger.get("pending_exits", {}): continue
             g = self.bars.get(sym)
             if g is None or not len(g): continue
             try:
@@ -321,6 +407,7 @@ class Engine:
     def mrd_exits(self, nowm):
         cfg_by = {s["id"]: s for s in self.cfg["strategies"]}
         for sym, rec in list(self.ledger.get("open_daily", {}).items()):
+            if sym in self.ledger.get("pending_exits", {}): continue
             st = cfg_by.get(rec["sid"])
             if not st or st["kind"] != "mrd" or rec.get("since") == str(self.today) or rec.get("checked") == str(self.today): continue
             at = self.hm(st["p"].get("at", "15:50"))
@@ -334,7 +421,7 @@ class Engine:
                 self.done.add((rec["sid"], sym)); continue
             if m["ibs"] > st["p"]["exit_ibs"] or m["rsi"] > 70 or rec["days"] >= st["p"]["max_hold"]:
                 if sym not in self.open: self.open[sym] = dict(sid=rec["sid"], side=1, qty=0, exit_tm=None, daily=True)
-                self.close(sym, f"MRD exit: IBS {m['ibs']:.2f} RSI2 {m['rsi']:.0f} day {rec['days']}"); self.ledger["open_daily"].pop(sym, None)
+                self.close(sym, f"MRD exit: IBS {m['ibs']:.2f} RSI2 {m['rsi']:.0f} day {rec['days']}")
                 self.done.add((rec["sid"], sym))          # no same-day re-entry after an exit
             else:
                 log(f"MRD hold {sym}: IBS {m['ibs']:.2f} RSI2 {m['rsi']:.0f} day {rec['days']}")
@@ -374,13 +461,14 @@ class Engine:
     def tom_exits(self, nowm):
         cfg_by = {s["id"]: s for s in self.cfg["strategies"]}
         for sym, rec in list(self.ledger.get("open_daily", {}).items()):
+            if sym in self.ledger.get("pending_exits", {}): continue
             st = cfg_by.get(rec["sid"])
             if not st or st["kind"] != "tom" or rec.get("since") == str(self.today): continue
             at = self.hm(st.get("p", {}).get("at", "15:50"))
             if not (at <= nowm <= at + 6): continue
             if rec.get("exit") and str(self.today) >= rec["exit"]:
                 if sym not in self.open: self.open[sym] = dict(sid=rec["sid"], side=1, qty=0, exit_tm=None, daily=True)
-                self.close(sym, f"TOM exit (day 3 of month)"); self.ledger["open_daily"].pop(sym, None)
+                self.close(sym, "TOM exit (day 3 of month)")
             self.done.add((rec["sid"], sym))
 
     def s_ibs(self, st, sym, g, nowm, p):
@@ -416,29 +504,37 @@ class Engine:
                     if kd != "rsi5": self.done.add((sid, sym))
         cfg_by = {s["id"]: s for s in self.cfg["strategies"]}
         for pos in self.tc.get_all_positions():
-            s = pos.symbol; sid = sid_of.get(s) or self.ledger.get("open_daily", {}).get(s, {}).get("sid")
+            s = pos.symbol
+            sid = (self.ledger.get("pending_exits", {}).get(s, {}).get("sid")
+                   or sid_of.get(s) or self.ledger.get("open_daily", {}).get(s, {}).get("sid"))
             if not sid: continue
             st = cfg_by.get(sid, {}); daily = st.get("kind") in ("ibs", "mrd", "tom")
-            self.open[s] = dict(sid=sid, side=1 if float(pos.qty) > 0 else -1, qty=abs(int(float(pos.qty))),
+            self.open[s] = dict(sid=sid, side=1 if float(pos.qty) > 0 else -1, qty=abs(float(pos.qty)),
                                 exit_tm=None if daily else st.get("p", {}).get("exit", "15:50"), daily=daily)
         log("adopted open", self.open)
 
     def time_exits(self, nowm):
+        pending = set(self.ledger.get("pending_exits", {}))
+        for sym in pending:
+            self.reconcile_exit(sym)
         for sym, o in list(self.open.items()):
+            if sym in pending: continue
             if o.get("daily"):
                 if {x["id"]: x["kind"] for x in self.cfg["strategies"]}.get(o["sid"]) in ("mrd", "tom"): continue
                 since = self.ledger.get("open_daily", {}).get(sym, {}).get("since")
                 if since and since != str(self.today) and nowm >= self.hm("15:50"):
-                    self.close(sym, "daily exit (next day close)"); self.ledger["open_daily"].pop(sym, None)
+                    self.close(sym, "daily exit (next day close)")
                 continue
             if o.get("exit_tm") and nowm >= self.hm(o["exit_tm"]): self.close(sym, f"time exit {o['exit_tm']}")
         if nowm >= self.hm(self.cfg.get("flatten", "15:52")) and not getattr(self, "flattened", False):
             daily = set(self.ledger.get("open_daily", {}))
             for sym, o in list(self.open.items()):
-                if not o.get("daily"): self.close(sym, "end of day flatten")
+                if sym not in self.ledger.get("pending_exits", {}) and not o.get("daily"):
+                    self.close(sym, "end of day flatten")
             try:
                 for pos in self.tc.get_all_positions():          # safety net: anything left that is not a daily hold
-                    if pos.symbol not in daily and not (self.open.get(pos.symbol, {}).get("daily")):
+                    if (pos.symbol not in daily and pos.symbol not in self.ledger.get("pending_exits", {})
+                            and not self.open.get(pos.symbol, {}).get("daily")):
                         self.open.setdefault(pos.symbol, dict(sid="x", side=1, qty=0, exit_tm=None, daily=False)); self.close(pos.symbol, "safety flatten")
                 self.flattened = True
             except Exception as e:
@@ -450,18 +546,23 @@ class Engine:
         try: held = {p.symbol for p in self.tc.get_all_positions()}
         except Exception: return
         for sym in list(self.open):
+            if sym in self.ledger.get("pending_exits", {}): continue
             if sym not in held and time.time() - self.open[sym].setdefault("t", time.time()) > 45:
                 o = self.open.pop(sym); log("CLOSED by stop/target", sym, o["sid"])
         for sym in self.open: self.open[sym].setdefault("t", time.time())
 
     def commit(self, msg):
-        if os.environ.get("GITHUB_ACTIONS") != "true" or DRY: return
+        if os.environ.get("GITHUB_ACTIONS") != "true" or DRY: return True
         try:
-            json.dump(self.ledger, open(LEDGER, "w"), indent=1)
-            subprocess.run("git add logs/bf_live state/bf_ledger.json && git commit -qm \"%s\" && "
-                           "for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 3; done" % msg, shell=True, cwd=ROOT, timeout=90)
+            self.save_ledger()
+            subprocess.run("git add logs/bf_live state/bf_ledger.json && "
+                           "(git diff --cached --quiet || git commit -qm \"%s\") && "
+                           "for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 3; done; exit 1" % msg,
+                           shell=True, cwd=ROOT, timeout=90, check=True)
+            return True
         except Exception as e:
             log("commit failed", e)
+            return False
 
     def run(self):
         clock = self.tc.get_clock()

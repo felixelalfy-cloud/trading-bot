@@ -30,3 +30,4 @@ jobs:
       - run: python tests/test_carry_in.py
       - run: python tests/test_bf_ledger.py
       - run: python tests/test_bf_early_close.py
+      - run: python tests/test_bf_exits.py
