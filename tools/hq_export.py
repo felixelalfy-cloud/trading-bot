@@ -96,7 +96,7 @@ write("status.csv", [{
 # 4) open positions
 write("positions.csv", [{"symbol": p["symbol"], "qty": p["qty"], "avg": round(p["avg"], 2), "price": round(p["price"], 2),
                          "pnl": round(p["pnl"], 2)} for p in s.get("claude_positions", [])]
-      + [{"symbol": f"MRD {sym} (since {rec.get('since')})", "qty": None, "avg": None, "price": None, "pnl": None}
+      + [{"symbol": f"{str(rec.get('sid') or 'mrd').upper()} {sym} (since {rec.get('since')})", "qty": None, "avg": None, "price": None, "pnl": None}
          for sym, rec in sorted((bf.get("open_daily", {}) or {}).items())],
       ["symbol", "qty", "avg", "price", "pnl"])
 
