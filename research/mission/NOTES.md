@@ -794,6 +794,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 12 Dec 23:11 EIA report days (m3_eia_day.md): USO/XLE Wednesday flips -> nothing. UNG Thursday (gas storage) is the weekday outlier in both periods (-34/-27 bp, t -1.8/-1.7); short-UNG-Thursday after costs t 1.95/1.44, Sharpe 0.64/0.46 -> below rule, WATCH only.
 - 12 Dec 23:12 UNG Thursday on NG futures 2000-26 (m3_ung_thursday.md): the weakest weekday moves with the storage report (Wed in 2000-01 under AGA, Thu from 2002 under EIA: t -1.28 unseen 2002-06, -1.6, -1.23). Mechanism hint, still below rule (no period t 2, Sharpe ~0.5-0.6). WATCH mid-2027.
 
-## Watch-list shadow (12 Dec 2026 23:17 Berlin, worker) - BUILT - tools/watch_shadow.py, tests/test_watch_shadow.py
+## Watch-list shadow (12 Dec 2026 23:12 Berlin, worker) - BUILT - tools/watch_shadow.py, tests/test_watch_shadow.py
 - Frozen near-miss rules tracked forward from 14 Dec in the nightly scorecard (EOD, no orders): ung_thu (short UNG Wed->Thu close), reit_me (VNQ+PFF last 3 days), tip_me (TIP last 3 days). Gives a clean out-of-sample record to decide mid-2027.
 - Back-check Jun-Dec 2026 (in-sample of nothing, just a sanity look): ung_thu -6 bp/trade (27), reit_me -53 bp (6), tip_me -17 bp (6) -> all three weak lately; another reason not to add them now.
+- 12 Dec 23:15 MSCI quarterly review days (m3_msci_rebal.md): EEM/VWO day after rebalance +55-59 bp (t 2.7-2.8) in 2016-26 but negative in 2005-15; day 0 flips too -> FAIL.
