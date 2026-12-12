@@ -512,3 +512,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## M7: option D + basket MRD for 5-10k (12 Dec 2026 pm, worker) - m7_optd_basket.*
 - 10k: mix Sharpe 0.95 / 1.27, DD -11 / -13.5 vs D alone 1.05 / 1.00 (2005-15 / 2016-26). corr 0.28-0.37. Plan for >= 10k.
+
+## Basket route as a paper-engine sleeve? (12 Dec 2026 pm, worker) - NOT added (reasoned)
+- Built a 'signal symbol' option for MRD (trade AAPL/MSFT/AMZN/GOOGL on QQQ's signal), then reverted: the engine keys positions by symbol and these 4 names are also PEAD names (one sleeve would block the other), and 15:50-vs-close slippage is already measured on the QQQ/SMH/XLK MRD fills. Forward record of the route = EOD basket shadow in the scorecard. Revisit if Felix gets near ~5k USD.
