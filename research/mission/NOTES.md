@@ -241,3 +241,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Short-vol SVXY in contango (VIX/VIX3M < 0.95) (12 Dec 2026, worker) - FAIL - m3_svxy.*
 - 2012-18 Sharpe 0.90 (old -1x product), 2019-26 unseen -0.5x: 0.17, t 0.47. As 10-20% sleeve: core 1.50 -> 1.46/1.40 in 2019-26. Not added.
+
+## MRD watch levels tool (12 Dec 2026, worker) - tools/mrd_levels.py, logs/mrd_levels.md
+- Read-only: the 15:50 price below which RSI2 < 20 (engine formula) and the SMA200 per MRD ETF. tests/test_mrd_levels.py 4 PASS, in CI.
+- 11 Dec data: QQQ 640.57 (SMA200 686), SMH 427 (527), XLK 156 (173) -> all BELOW SMA200: the RSI path is off; MRD can only buy via IBS < 0.3 now.
