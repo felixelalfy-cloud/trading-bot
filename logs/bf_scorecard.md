@@ -14,6 +14,10 @@ Sharpe needs months of data; under ~60 days it is noise. Judge the trade counts 
 
 None yet.
 
+## Fill vs official close (the backtests trade AT the close)
+
+No fills yet.
+
 ## Open positions (ledger)
 
 None.
