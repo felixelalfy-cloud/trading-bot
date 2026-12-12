@@ -299,3 +299,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Option D in the dot-com crash (12 Dec 2026, worker) - m7_dotcom_optd.*
 - Proxies VUSTX/GC=F/VFISX (2005-15 check Sharpe 0.90 vs real 0.99). 2000-02: D +1.0%/yr, DD -11% (Nasdaq -83%, vol-managed Nasdaq alone -37%). 2000-04 +2.8%/yr.
+
+## ROT weekly vs monthly decisions (12 Dec 2026, worker) - keep monthly - m4_rot_freq.*
+- Weekly: 0.93 / 1.44 vs monthly 1.01 / 1.44. No gain.
