@@ -436,3 +436,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## PEAD exits (12 Dec 2026 pm, worker) - keep 40d - pead_stop.*
 - Gap-fill stop / pre-earnings-close stop / +15% take profit: none better in all 3 periods. Current sleeve (pead+peadw, tilt): Sharpe 0.57 / 1.48 / 0.68, alpha t 1.4 / 2.6 / 0.6 (2004-12 / 13-19 / 20-26).
+
+## Whole engine with new PEAD; SPY hedge for PEAD (12 Dec 2026 pm, worker) - m4_engine_full.*, m4_engine_hedge.*
+- core vs core+PEAD Sharpe: 1.16/1.03, 1.02/1.44, 1.52/1.47 (2005-12 / 13-19 / 20-26); CAGR 18.5/23.0, 11.1/22.5, 34.3/42.6; PEAD adds beta ~0.3, corr 0.35. Engine months: p10 -3.1%, median +2.1%, p90 +7.8%, 71% up.
+- PEAD hedged with short SPY: 1.19 / 1.39 / 1.61 vs current 1.03 / 1.44 / 1.47 -> fails one period by 0.05, not changed; better DD. Open path.
