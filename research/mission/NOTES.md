@@ -260,3 +260,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## ROT weight 0.5 vs 0.75 / 1.0 (12 Dec 2026, worker) - keep 0.5 - m4_rot_weight.*
 - 0.75: 17.5%/29.4%, Sharpe 1.03/1.40, DD -22; 1.0: 19.8/29.9, 1.02/1.31, DD -26/-29 vs live 14.7/27.5, 1.01/1.44, -19/-20.
+
+## MRD overnight vs next-day split (12 Dec 2026, worker) - keep live - m3_mrd_openexit.*
+- Gross per year: overnight 6.0 / 10.5%, next-day intraday 5.3 / 14.7% (05-15 / 16-26). Exit at next open: Sharpe 0.13 / 0.54. Keep close->close.
