@@ -777,3 +777,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 ## VIX expiry cycle (12 Dec 2026 22:58 Berlin, worker) - FAIL - m3_vix_expiry.*
 - VIXY/SVXY by trading days to VIX expiry (Wed 30 days before next month's 3rd Friday), 2012-18 / 2019-26: no bucket |t| >= 2; SVXY last-5-days-before-expiry t 0.93/0.71 only. Closed.
 - 12 Dec 22:55 full CI suite locally (37 test files from tests.yml, with alpaca-py installed): all pass.
+
+## FOMC cycle even/odd weeks (12 Dec 2026 22:55 Berlin, worker) - FAIL - m3_fomc_cycle.*
+- Cieslak-Morse-Vissing-Jorgensen: 2005-16 even-week premium real (SPY +8.8 vs -2.3 bp/day, t 2.5; QQQ t 2.9); 2017-26 reversed (SPY +3.0 vs +9.1, t -1.3). Gone after publication. Closed.
