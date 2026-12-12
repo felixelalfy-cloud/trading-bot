@@ -287,3 +287,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## IBS short side (fade bear rallies) (12 Dec 2026, worker) - WEAK - m3_ibs_short.*
 - Short IBS>0.9 & <SMA200: 0.47 / 0.28 alone; core +0.05 / +0.02 as 0.33 sleeve. Any trend: 0.13 / -0.29. Not added. (pead_week.py now runs from any folder.)
+
+## MRD in the dot-com crash 2000-04 (12 Dec 2026, worker) - RISK WARNING - m1_dotcom.*
+- New unseen period: 2000-02 Sharpe 0.04, -3.4%/yr, max DD -36% (-41% at 0.06%); 2002 -23%; 2003-04 Sharpe 1.52. QQQ -83%.
+- The -19% DD of 2005-26 is not the worst case. Budget -35..-40% for MRD alone in a grinding bear. M7 kill-switch idea: stop MRD at -25% paper DD.
