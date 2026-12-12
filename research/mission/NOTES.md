@@ -159,3 +159,8 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## PEAD short side (12 Dec 2026, worker) - FAIL - pead_short.py/.md
 - Gap <= -5%, not recovered, EPS miss -> short, 20/40d, after 0.10% + borrow. Both universes 2004-26: -0.37% / -0.51% per trade (t -0.9), edge vs baseline ~0. Sign flips by period. Short side has no edge (also: shorting on paper adds borrow/locate risk). Not added.
+
+## ROT variants (12 Dec 2026, worker) - keep live version - m3_rot_variants.*
+- Rule set in advance: change only if a variant beats live (TLT/IAU top-1) by >= 0.05 Sharpe in BOTH periods. None does.
+- MRD + 0.5 ROT (no TOM): live 1.01 / 1.44. +SHY cash 1.01/1.45; +IEF 1.05/1.45; +DBC 0.95/1.66 (helps only 2016-26, i.e. 2021-22 commodities); top-2 0.96/1.47.
+- Keep TLT/IAU top-1. Idle cash in SHY adds ~nothing (cash only ~18% of the time).
