@@ -36,6 +36,10 @@ Agreement 100% over 3 symbol-days (research: ~94% expected at 15:50).
 
 Option D shadow: starts 2026-12-14 (no data yet).
 
+## IBKR basket shadow (possible real-money MRD route from ~5k USD; research/mission/m7_mrd_basket.md)
+
+IBKR basket shadow (QQQ dip signal -> AAPL/MSFT/AMZN/GOOGL, 0.05%/side): starts 2026-12-14 (no data yet).
+
 ## Core shadow from end-of-day data (keeps the record when the engine misses days)
 
 Core shadow (MRD + 0.5 ROT, EOD): starts 2026-12-14 (no data yet).
