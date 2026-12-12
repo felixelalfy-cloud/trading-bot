@@ -20,6 +20,34 @@ def parse(text):
     return sorted(out)
 
 
+def nyse_days(start, end):
+    """Approximate NYSE trading days (federal holidays without Columbus/Veterans Day, plus Good Friday). For reports only;
+    the engine uses Alpaca's real calendar."""
+    import pandas as pd
+    from pandas.tseries.holiday import USFederalHolidayCalendar, GoodFriday
+    cal = USFederalHolidayCalendar()
+    hol = cal.holidays(start, end, return_name=True)
+    hol = set(hol[~hol.str.contains("Columbus|Veterans")].index.date)
+    hol |= set(GoodFriday.dates(start, end).date)
+    return [d.date() for d in pd.bdate_range(start, end) if d.date() not in hol]
+
+
+def next_windows(today, n=3, pre=5, path=OUT):
+    """Markdown table of the next n pre-auction short windows (entry day -5 at 15:50, cover on the auction day)."""
+    from datetime import date, timedelta
+    dates = [date.fromisoformat(x) for x in json.load(open(path))["dates"]]
+    td = nyse_days(today - timedelta(days=15), max(dates + [today]) + timedelta(days=5))
+    rows = ["| auction | short at 15:50 on | cover at 15:50 on |", "|---|---|---|"]
+    for a in sorted(dates):
+        if a < today or a not in td: continue
+        i = td.index(a)
+        rows.append(f"| {a:%a %d %b %Y} | {td[i - pre]:%a %d %b} | {a:%a %d %b} |")
+        if len(rows) - 2 >= n: break
+    left = [d for d in dates if d >= today]
+    note = "" if len(left) >= 2 else "\n\nWARNING: fewer than 2 future auction dates known -> run tools/auction_dates.py"
+    return "\n".join(rows) + note
+
+
 def main():
     if len(sys.argv) > 1: pdf = sys.argv[1]
     else:

@@ -16,6 +16,7 @@ EXPECT = {
     "m4_rule": "mid-March 2027: PASS if fill-vs-close slippage <= 5 bp, live = EOD rule >= 90%, drawdown inside the band (core shadow line); research/mission/m4_decision_rule.md",
     "rot": "TLT/IAU monthly momentum, 50%, ~2.4 switches/yr; alone Sharpe ~0.5-0.7, value = diversification",
     "tme": "VGLT 50% for the last 3 trading days of each month (from 28 Dec 2026): ~+10 bp/day in the window, ~+1.5..2%/yr of the account, 22 of 24 years positive but 2026 back-check negative; judge per year, not per month; research/mission/m3_tlt_monthend*.md",
+    "auct": "SHORT SPTL 50% from day -5 to the 30y auction day (from 6 Jan 2027), ~13 trades/yr: ~-6 bp/day for long bonds in the window vs ~+3 otherwise -> ~+0.5..1%/yr of the account, value = diversifier (Sharpe +0.05..0.17 next to core); research/mission/m3_auction_*.md",
     "engine": "MRD + 0.5 ROT + PEAD (pead+peadw) 2005-26 backtest: 1 month p10 -3.1%, median +2.1%, p90 +7.8%, 71% of months up; Sharpe 1.03 / 1.44 / 1.47 (2005-12 / 13-19 / 20-26); research/mission/m4_engine_full.md",
 }
 
@@ -222,6 +223,13 @@ def main():
         lines.append(pead_shadow.upcoming() + "\n")
     except Exception as e:
         lines.append(f"upcoming failed: {e}\n")
+    lines.append("## Treasury auction short (auct): next windows\n")
+    try:
+        import auction_dates
+        from datetime import date as _date
+        lines.append(auction_dates.next_windows(_date.today()) + "\n")
+    except Exception as e:
+        lines.append(f"auction windows failed: {e}\n")
     lines.append("## MRD watch levels for the next session\n")
     try:
         import mrd_levels

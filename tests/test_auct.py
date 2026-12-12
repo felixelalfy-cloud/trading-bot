@@ -88,4 +88,9 @@ check("SPTL busy -> fallback SCHQ", e.open.get("SCHQ", {}).get("side") == -1)
 e.done = set(); e.open = {}; e.today = date(2027, 1, 6); e.ledger = {"open_daily": {}, "days": {}}
 e.s_auct(st, 15 * 60 + 30, st["p"])
 check("not before 15:50", not e.open)
+# scorecard helper: approximate NYSE calendar + next windows
+nd = auction_dates.nyse_days(date(2027, 1, 1), date(2027, 4, 10))
+check("nyse_days: 1 Jan, 18 Jan, 15 Feb, Good Friday 26 Mar closed; Columbus-type days not removed", all(d not in nd for d in (date(2027, 1, 1), date(2027, 1, 18), date(2027, 2, 15), date(2027, 3, 26))) and date(2027, 1, 4) in nd)
+tab = auction_dates.next_windows(date(2026, 12, 12), n=2)
+check("next_windows: 13 Jan auction shorted on Wed 06 Jan", "| Wed 13 Jan 2027 | Wed 06 Jan | Wed 13 Jan |" in tab and tab.count("\n") == 3)
 print("ALL OK" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)
