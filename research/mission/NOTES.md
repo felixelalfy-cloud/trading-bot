@@ -149,3 +149,4 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - Per sleeve 2006-15 (unseen for MRD/TOM/ROT rules): MRD 0.70, PEAD 0.68 (in-universe), ROT 0.67, GLD TOM -0.04 (t -0.13!).
 - => GLD TOM REMOVED from the paper config (its 2016-26 Sharpe 0.91 was the brute-force fit period). No TOM position was open. Config now mrd+pead+rot.
 - Forward yardsticks (2016-26, rolling): 1 week p10 -2.3% / median +0.8% / p90 +3.5%; 1 month -3.4 / +2.9 / +8.7%; 3 months -1.8 / +8.5 / +20.6%. Discount the median by ~half (in-sample bias).
+- CORRECTION (m1_exec_exit.py/.md): counting only real trade days (first day of a signal = entry, first day off = exit; held days do not trade): entry cost +5.2 bp (median +0.5, t 0.88, n 34), exit cost 0.0 bp (n 34). The -9..-13 bp above included held days that never trade. -> Likely noise; ~0-5 bp. Keep watching in the scorecard; late pass stays off.
