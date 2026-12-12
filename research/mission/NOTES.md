@@ -518,3 +518,11 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Tax-loss reversal Dec->Jan (12 Dec 2026 pm, worker) - FAIL - m3_taxloss.*
 - Losers +4.1% (t 2.2) but winners +4.35% and survivorship bias -> no specific edge.
+
+## NEXT (written 12 Dec 2026 20:47 Berlin, worker; supersedes 18:30)
+- Paper: MRD + PEAD (tilt) + peadw (strong only, shared 5 slots, 1-day catch-up) + ROT. Workflows still off (Needs Felix).
+- Scorecard sections: core/PEAD/engine/basket/option D shadows + M4 band + next-8-days earnings. Run it each worker run and commit.
+- WARNING context: core in record drawdown since Jul 2026 (-20%). Do not tune rules on this; M4 rule from 14 Dec.
+- Real-money ladder (M7): 1k EUR = option D; >= ~5k USD = basket MRD (IBKR tiered, tools/basket_ticket.py); >= 10k = 50/50 mix.
+- Open ideas: PEAD SPY hedge (near miss), basket automation via IBKR API (after paper/forward proof), check PEAD shadow trades 15-22 Dec.
+- PEAD price cache: /tmp/claude-0/pead_oc.pkl from yfinance (see m7_pead_ibkr.py header) - rebuild if missing.
