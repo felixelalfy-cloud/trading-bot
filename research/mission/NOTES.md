@@ -254,3 +254,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Multi-asset trend (8 ETFs) as ROT replacement (12 Dec 2026, worker) - keep ROT - m3_tsmom.*
 - Next to MRD: TSMOM 126d/252d 1/8 each 0.79/1.41 and 0.74/1.38; top1 of 8 0.85/1.31 vs live ROT 0.95/1.44 (2008-15 / 2016-26). Keep.
+
+## Weekly dip rule for IBKR (12 Dec 2026, worker) - FAIL - m7_weekly_dip.*
+- QQQ weekly IBS/RSI2 signals, 1-week hold, ~3-10 round trips/yr: Sharpe 0.07-0.48 even at 0.03% cost (QQQ B&H 0.59/0.85). Dip edge is daily only; no low-fee MRD for IBKR.
