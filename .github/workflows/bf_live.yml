@@ -14,6 +14,11 @@ on:
     - cron: "20 20 * * 1-5"
     - cron: "35 17 24 12 *"   # 10 Dec 2026: half day 24 Dec (close 13:00 NY) -> MRD runs at 12:50 NY; start 12:35 NY
     - cron: "42 17 24 12 *"   # backup start for the half day
+    # 12 Dec 2026 (mission worker): the 20:35/20:42 crons fired 8-14 h LATE on 9-12 Dec (guard stopped them), so the only
+    # reliable start is Claude's 14:52 NY idea push. Extra cheap slots inside the window (public repo = free minutes; the guard
+    # stops anything outside 14:40-15:55 NY in ~2 s; concurrency queues duplicates and the guard stops them after 16:00).
+    - cron: "7,22,37,52 19 * * 1-5"    # 14:07-14:52 NY (winter)
+    - cron: "7,22,37 20 * * 1-5"       # 15:07-15:37 NY (winter)
   # 8 Dec 2026 (night worker): GitHub cron fired NOTHING on Mon 7 Dec (last scheduled run 5 Dec 04:21 UTC).
   # Fallback: Claude's 14:52 NY idea push (ideas/risk_x.json) starts this job ~14:56 NY; it waits for the 15:50 NY MRD window.
   # Pushes at 09:5x / 11:5x NY also start it, but the guard stops those in ~2 s.

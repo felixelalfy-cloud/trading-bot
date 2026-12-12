@@ -151,3 +151,8 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - Forward yardsticks (2016-26, rolling): 1 week p10 -2.3% / median +0.8% / p90 +3.5%; 1 month -3.4 / +2.9 / +8.7%; 3 months -1.8 / +8.5 / +20.6%. Discount the median by ~half (in-sample bias).
 - CORRECTION (m1_exec_exit.py/.md): counting only real trade days (first day of a signal = entry, first day off = exit; held days do not trade): entry cost +5.2 bp (median +0.5, t 0.88, n 34), exit cost 0.0 bp (n 34). The -9..-13 bp above included held days that never trade. -> Likely noise; ~0-5 bp. Keep watching in the scorecard; late pass stays off.
 - ROT now uses dividend-adjusted Alpaca daily closes (Adjustment.ALL, SIP then IEX) for the 126-day momentum, like the backtest; falls back to raw closes on any error. Test added (test_rot.py 14 PASS); all 23 tests pass.
+
+## bf_live start reliability (12 Dec 2026, worker)
+- GitHub crons for bf_live fired 8-14 h late on 9-12 Dec (e.g. Fri 20:35 UTC cron ran Sat 10:42 UTC); the guard stopped them. 10 Dec all jobs failed (billing limit while the repo was private; repo now public).
+- The only reliable daily start is still the market-watch 14:52 NY push (Claude task) -> keep it (M2).
+- Added 7 cheap extra cron slots 14:07-15:37 NY (guard stops those before 14:40 in ~2 s). If even one fires on time, the engine starts without Claude.
