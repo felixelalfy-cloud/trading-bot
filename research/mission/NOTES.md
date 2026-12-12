@@ -564,3 +564,4 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Month-end window on non-bond assets (13 Dec 2026, worker) - m3_monthend_cross.*
 - SPY/QQQ/IWM/GLD/UUP/DBC/EFA: diff t -1.4..+1.5, no consistent sign; only rate-sensitive VNQ positive in both (1.4/1.5). The tme effect is bond-specific -> fits index-extension flow.
+- 13 Dec: tests/test_monthend_smoke.py = real config through 28/29/31 Dec with a fake broker: tme buys VGLT 28 Dec, holds, sells 31 Dec; ROT decides on 31 Dec; no exceptions. In CI.
