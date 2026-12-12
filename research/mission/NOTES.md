@@ -455,3 +455,10 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Gap held vs faded (12 Dec 2026 pm, worker) - keep 'held' - pead_held.*
 - Strong held vs strong faded, edge after baseline: 107 2.3/3.9/2.6 vs 1.6/0.4/0.7; 239 0.8/1.1/1.1 vs 1.7/0.2/0.2. Keep the held condition.
+
+## NEXT for the following worker runs (written 12 Dec 2026 18:30 Berlin)
+- Paper config now: MRD + PEAD (107, tilt 10/5%) + peadw (239, strong only, shared 5 slots) + ROT. Workflows still disabled -> Needs Felix.
+- Each run: python tools/bf_scorecard.py (now with PEAD shadow + M4 band), commit logs/bf_scorecard.md.
+- From Tue 15 Dec: check ORCL (and 17-18 Dec: LEN, ACN, CTAS, KMX, GIS, MU, NKE, DRI) in the PEAD shadow; pead_watch_dec.md.
+- Price cache for PEAD research: rebuild with the download in m7_pead_ibkr / pead_stop docs (/tmp/claude-0/pead_oc.pkl from yfinance, 347 tickers, ~1 min).
+- Open: PEAD SPY hedge (m4_engine_hedge.md), Alpaca live for DE resident, IBKR KID check (Felix).
