@@ -476,8 +476,9 @@ class Engine:
             held = [s for s, r in self.ledger.get("open_daily", {}).items() if r.get("sid") == st["id"]]
             log(f"ROT: not month-end, hold {held or 'cash'}"); return
         lb = int(p.get("lb", 126)); mom = {}
+        adj = self.adjusted_closes(st["symbols"])           # total return (dividends) like the backtest; falls back to raw
         for sym in st["symbols"]:
-            h = self.daily_close.get(sym); px = self.price(sym)
+            h = adj.get(sym, self.daily_close.get(sym)); px = self.price(sym)
             if h is None or len(h) < lb or not px: log(f"ROT: no data for {sym} -> no decision today"); return
             mom[sym] = px / float(h[-lb]) - 1
         best = max(mom, key=mom.get); target = best if mom[best] > 0 else None
@@ -493,6 +494,30 @@ class Engine:
             if target in self.open: self.ledger.setdefault("open_daily", {})[target] = {"sid": st["id"], "since": str(self.today)}
             else: return                                  # order failed -> try again next run (rot_last not set)
         self.ledger["rot_last"] = f"{self.today:%Y-%m}" if is_last else prev_m
+
+    def adjusted_closes(self, syms):
+        """Dividend-adjusted daily closes (before today) for a few symbols; {} on any error (caller uses raw closes)."""
+        try:
+            from alpaca.data.requests import StockBarsRequest
+            from alpaca.data.timeframe import TimeFrame
+            from alpaca.data.enums import DataFeed, Adjustment
+            start = datetime.combine(self.today - timedelta(days=430), dtime(0, 0), NY); end = datetime.combine(self.today, dtime(0, 0), NY)
+            df = None
+            for feed in (DataFeed.SIP, DataFeed.IEX):
+                try:
+                    df = self.dc.get_stock_bars(StockBarsRequest(symbol_or_symbols=list(syms), timeframe=TimeFrame.Day, start=start, end=end,
+                                                                 feed=feed, adjustment=Adjustment.ALL)).df; break
+                except Exception as e:
+                    log("ROT adjusted fetch failed", feed, e)
+            if df is None: return {}
+            out = {}
+            for s in df.index.get_level_values(0).unique():
+                x = df.xs(s, level=0); x = x[x.index.tz_convert(NY).date < self.today]
+                if len(x) > 200: out[s] = x.close.astype(float).values
+            log(f"ROT adjusted closes: {sorted(out)}")
+            return out
+        except Exception as e:
+            log("ROT adjusted closes failed, using raw", e); return {}
 
     def s_ibs(self, st, sym, g, nowm, p):
         """daily: buy near the close if today's IBS < thr; exit next day near the close."""

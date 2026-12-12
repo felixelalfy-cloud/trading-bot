@@ -55,4 +55,15 @@ check("short history -> no trade, rot_last unset", e.ledger["rot_last"] is None 
 e.daily_close = hist(100.0, 50.0); day(date(2027, 2, 2))
 e.done = set(); e.bars = {}; e.mrd_exits(15 * 60 + 51); e.tom_exits(15 * 60 + 51); e.pead_exits(15 * 60 + 51)
 check("mrd/tom/pead exits leave IAU alone", "IAU" in e.ledger["open_daily"])
+# 9) adjusted closes (dividends) are used when the data client returns them
+import pandas as pd, types
+from zoneinfo import ZoneInfo
+days = pd.date_range("2026-01-02", periods=300, freq="B", tz=ZoneInfo("America/New_York"))
+def mk(sym, v): return pd.DataFrame({"close": np.full(300, v)}, index=pd.MultiIndex.from_product([[sym], days], names=["symbol", "timestamp"]))
+class DC:
+    def get_stock_bars(self, req): return types.SimpleNamespace(df=pd.concat([mk("TLT", 85.0), mk("IAU", 70.0)]))
+e.dc = DC(); e.ledger = {"start_equity": 50000.0, "baseline_equity": 50000.0, "days": {}, "open_daily": {}}; e.open = {}
+e.daily_close = hist(95.0, 70.0)          # raw: TLT 90/95-1 = -5% ; adjusted: 90/85-1 = +5.9% -> TLT
+day(date(2027, 2, 2))
+check("adjusted closes used: TLT +5.9% (raw would be -5.3%) -> TLT bought", "TLT" in e.ledger["open_daily"])
 print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)
