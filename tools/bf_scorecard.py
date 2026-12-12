@@ -165,7 +165,13 @@ def macro_regime(cpi, walcl):
     m, r = REGIME_SHARPE["mrd"], REGIME_SHARPE["rot"]
     return (f"macro regime: CPI y/y {yoy*100:.1f}% ({cl}), Fed balance sheet {bs*100:+.1f}% over 13 weeks ({bl}) -> historical Sharpe "
             f"MRD {m['cpi'][ci]:.2f}/{m['bs'][bi]:.2f}, ROT {r['cpi'][ci]:.2f}/{r['bs'][bi]:.2f} (by CPI / by balance sheet); "
-            f"tme works in every regime (t <= -2.4)")
+            f"tme works in every regime (t <= -2.4); engine core {ENGINE_REGIME.get((ci, bi), ENGINE_REGIME['all'])}")
+
+
+# 12 Dec 2026 (research/mission/m4_engine_regime.md): engine core (MRD + 0.5 ROT + 0.5 tme + 0.5 auct) Sharpe 2006-26 by regime
+ENGINE_REGIME = {"all": "Sharpe 1.42 over 2006-26 (no regime-specific number)",
+                 (2, 1): "Sharpe only 0.28 in this exact regime (CPI > 3% + flat balance sheet, ~2 yrs of days, month median +0.5%) -> weak months are normal here",
+                 (2, 0): "Sharpe ~1.1 with CPI > 3%", (2, 2): "Sharpe ~1.1 with CPI > 3%"}
 
 
 def main():
