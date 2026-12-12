@@ -245,3 +245,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 ## MRD watch levels tool (12 Dec 2026, worker) - tools/mrd_levels.py, logs/mrd_levels.md
 - Read-only: the 15:50 price below which RSI2 < 20 (engine formula) and the SMA200 per MRD ETF. tests/test_mrd_levels.py 4 PASS, in CI.
 - 11 Dec data: QQQ 640.57 (SMA200 686), SMH 427 (527), XLK 156 (173) -> all BELOW SMA200: the RSI path is off; MRD can only buy via IBS < 0.3 now.
+
+## MRD by trend regime (12 Dec 2026, worker) - keep live - m3_mrd_regime.*
+- Pooled per trade-day: below SMA200 +27 bp (05-15) / +66 bp (16-26) vs above +2 / +19 bp. All 6 ETF x period cells positive below SMA200.
+- Only-above-SMA200 version: Sharpe 0.64 -> 0.16 / 1.37 -> 1.08. The current bear regime (all 3 below SMA200) is MRD's best regime historically.
