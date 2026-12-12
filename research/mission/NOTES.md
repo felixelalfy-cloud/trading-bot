@@ -754,3 +754,9 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 12 Dec 23:25 auct by 63d yield trend (m3_auct_regime.md): excess yield rise in the window after falling yields +4.0/+5.2 bp (t 2.1/3.4), after rising +3.2/+1.2 (t 1.8/0.8) (2006-15 / 2016-26). Same direction as tme (both bond-calendar trades work best after bond rallies) but the 2006-15 gap is small -> no filter. Note: both sleeves may underperform while yields keep rising (as in 2026).
 - 12 Dec 23:33 scorecard: new 'bond regime' line (bf_scorecard.bond_regime, ^FVX 63d change) sets the expectation for tme/auct (falling yields -> strongest; rising -> weak). Now: 5y -6 bp over 63 days (falling). 3 new test checks in test_bf_scorecard.py, all pass.
 - 12 Dec 23:45 corporate tax days (15 Apr/Jun/Sep/Dec, m3_taxday.md): days -2..+2 for SPY/QQQ/TLT/IEF, 40 cells: no day with the same sign and |t| >= 2 in both 2003-14 and 2015-26 (SPY +1: t 2.6 then -0.5). FAIL.
+
+## NEXT (written 12 Dec 2026 23:48 Berlin, worker; adds to the 21:09 block)
+- M7 sizing is now path-based (m7_path_risk, m7_path_legs, m7_tme_regime_futures): 1k EUR is too small for any yield-futures leg; entry point tme on 5YY from ~2,600 USD (or ~2,200 with the falling-yield filter). No stops (m7_path_stops FAIL). No smaller CME contract.
+- Today's FAILs (do not redo): post-auction rebound, auction size/type/bid-to-cover splits, CFTC TFF + legacy COT timing, bond weekday, tax days, tme trend tilt in the engine, intl/MBS/TIPS month-end add-ons (real effect, below the +0.05 rule). Blocked: Nasdaq-100 reconstitution history.
+- New data source: publicreporting.cftc.gov (Socrata). fiscaldata auctions_query has offering_amt + bid_to_cover (auctions_30y_sizes.csv).
+- Watch: 30y TIPS auction windows (flat since 2016) -> mid-2027; scorecard 'bond regime' line for tme/auct expectations.
