@@ -808,4 +808,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - Ops: local main branch of the clone can be stale/diverged; work on a fresh branch from origin/main and push HEAD:main (git reset --hard was blocked by the permission guard).
 - Weekday runs: run tools/bf_scorecard.py and commit logs/bf_scorecard.md (shadows start 14 Dec); workflows are still OFF (Needs Felix).
 - 12 Dec 23:16 weekday/report-day for CORN/WEAT/SOYB/DBA/USO/GLD/CPER/UNG (m3_ag_weekday.md, 2011-18 / 2019-26): 0 of 40 cells same sign |t| >= 2 both -> FAIL.
-- 12 Dec 23:18 MRD dips on CPI/jobs/FOMC days (m3_mrd_newsday.md): next-day bounce smaller in 6/6 cells but |t| <= 1.4, 2016-26 gap 2-6 bp -> no filter, MRD unchanged.
+- 12 Dec 23:16 MRD dips on CPI/jobs/FOMC days (m3_mrd_newsday.md): next-day bounce smaller in 6/6 cells but |t| <= 1.4, 2016-26 gap 2-6 bp -> no filter, MRD unchanged.
+- 12 Dec 23:19 bond yields first 5 days of Jan/quarter/month (m3_bond_january.md, FRED 1986-2026): no new-year rally; month-start yield rise +2 bp (t ~2, 2006-26 only) = known month-start give-back -> FAIL.
