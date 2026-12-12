@@ -45,3 +45,4 @@ jobs:
       - run: python tests/test_pead_shadow.py
       - run: python tests/test_pead_wide.py
       - run: python tests/test_pead_catchup.py
+      - run: python tests/test_basket_shadow.py

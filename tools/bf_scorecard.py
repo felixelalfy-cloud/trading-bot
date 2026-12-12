@@ -191,6 +191,12 @@ def main():
         lines.append(optd_shadow.report() + "\n")
     except Exception as e:
         lines.append(f"shadow failed: {e}\n")
+    lines.append("## IBKR basket shadow (possible real-money MRD route from ~5k USD; research/mission/m7_mrd_basket.md)\n")
+    try:
+        import basket_shadow
+        lines.append(basket_shadow.report() + "\n")
+    except Exception as e:
+        lines.append(f"basket shadow failed: {e}\n")
     lines.append("## Core shadow from end-of-day data (keeps the record when the engine misses days)\n")
     try:
         import core_shadow
