@@ -541,3 +541,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Commodity roll window short (13 Dec 2026, worker) - FAIL - m3_roll_window.*
 - Short USO/UNG/DBC/DBO/GSG on business days 5-9: 2008-15 ~0, 2016-26 window days are BETTER (diff t +0.8..+1.8), short loses (Sharpe -0.4..-0.75). Dead.
+
+## Whole engine with tme (13 Dec 2026, worker) - m4_engine_tme.*
+- Sharpe before -> now: 1.03->1.14 (2005-12), 1.44->1.56 (13-19), 1.47->1.49 (20-26); DD unchanged (-22.5/-20.4/-25.8). Monthly p10 -3.1%, median +2.3%, p90 +8.1%, 69% up. tme per year ~+1..2% of the account, 2026 -2.0%.
+- PEAD price cache rebuilt at /tmp/claude-0/pead_oc.pkl (347 tickers, Open+Close).
