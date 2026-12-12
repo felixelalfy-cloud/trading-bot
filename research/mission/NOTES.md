@@ -548,3 +548,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## FX month-end hedge flow (13 Dec 2026, worker) - FAIL - m3_fx_monthend.*
 - UUP last 3 days, short if SPY up MTD else long: 2008-15 Sharpe 0.69 (t 1.96), 2016-26 -0.11. Faded.
+
+## Bond mid-month coupon window (13 Dec 2026, worker) - FAIL - m3_bond_midmonth.*
+- Days 14-17 vs other (ex month-end): t ~2.0-2.1 in 2008-15, 0.3-0.6 in 2016-26 for TLT/IEF/AGG. Faded; not added.
