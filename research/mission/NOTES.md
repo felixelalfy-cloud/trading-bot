@@ -323,3 +323,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - MRD + 0.5 ROT from daily closes since 14 Dec (rules frozen = live config, no PEAD), in the nightly scorecard. Keeps a forward record even when the engine does not run (all workflows off now) and shows execution gaps vs the real paper equity.
 - Back-check 2 Nov - 11 Dec 2026: +0.5% (+261 USD on 50k) vs QQQ -6.0%, max DD -10.5%.
 - tests/test_core_shadow.py 7 PASS, in CI.
+- Each worker run (while ledger.yml is off): run python tools/bf_scorecard.py and commit logs/bf_scorecard.md so the shadows stay current.
+
+## Options-expiration week (12 Dec 2026, worker) - FAIL - m3_opex.*
+- SPY in-week minus out: t 0.76 / 0.34 / -1.85 (1994-04 / 05-15 / 16-26); QQQ ~0 / -1.47. Effect gone, recently reversed.
