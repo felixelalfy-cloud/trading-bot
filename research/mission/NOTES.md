@@ -574,3 +574,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Post-split drift (13 Dec 2026, worker) - FAIL - m3_split_drift.*
 - 297 forward splits on the 346 large caps, buy ex-date close, 40d: edge after any-day baseline -0.75/-0.98/-3.26% (04-12/13-19/20-26), pooled t -2.3. Splits now come after run-ups and lag. Dead.
+
+## Dividend-increase drift (13 Dec 2026, worker) - FAIL - m3_divup_drift.*
+- 2,343 ex-dates with a >=10% raise: edge after baseline -0.21/-0.57/-0.83% per 40d, pooled t -2.5. Priced at announcement; nothing left at the ex-date.
