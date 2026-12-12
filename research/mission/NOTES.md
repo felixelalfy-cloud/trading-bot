@@ -671,3 +671,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## VIX term-structure filter (12 Dec 2026 20:53 Berlin, worker) - FAIL - m3_vix_ts.*
 - FRED VIXCLS/VXVCLS. Hold QQQ only when VIX < VIX3M: Sharpe 0.85 / 0.73 vs B&H 0.59 / 0.85 (2008-15 / 2016-26), DD 2016-26 worse (-40.9 vs -35.1; whipsaw 12 switches/yr). SPY 0.53/0.84 vs 0.39/0.82. No robust gain.
+
+## Long-Treasury big-move continuation (12 Dec 2026 20:54 Berlin, worker) - FAIL - m3_tlt_bigmove.*
+- After |TLT move| > 1.5 sd: next 1d/3d signed return VUSTX 1987-94 +9.8 bp (t 3.3; fund NAV staleness, not tradable), 1995-02 ~0; TLT 2003-26 slightly negative (t -0.9..-1.3). No convexity-hedging momentum; mild reversal not significant.
