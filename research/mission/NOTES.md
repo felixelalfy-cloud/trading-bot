@@ -238,3 +238,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 ## Month-end rebalancing flow (SPY vs TLT month-to-date) (12 Dec 2026, worker) - WEAK - m3_rebal_flow.*
 - Long SPY last 5 days of month if SPY MTD < TLT MTD: 2005-15 Sharpe 0.57 t 1.88; 2016-26 0.83 t 2.75. Conditional beats unconditional in 12/12 cells (+10..35 bp/month). Small, consistent. OPEN: combo test as idle-capital sleeve next to MRD+ROT.
 - Combo (m3_rebal_combo.*): core MRD+0.5ROT + 0.5 flow sleeve: k=5 Sharpe 1.01->1.07 / 1.44->1.50 (passes preset rule) but k=3,6,7 neighbours gain only -0.03..+0.06 -> fragile. NOT added. Path closed.
+
+## Short-vol SVXY in contango (VIX/VIX3M < 0.95) (12 Dec 2026, worker) - FAIL - m3_svxy.*
+- 2012-18 Sharpe 0.90 (old -1x product), 2019-26 unseen -0.5x: 0.17, t 0.47. As 10-20% sleeve: core 1.50 -> 1.46/1.40 in 2019-26. Not added.
