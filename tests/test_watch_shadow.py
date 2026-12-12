@@ -1,0 +1,27 @@
+"""12 Dec 2026: watch-list shadow (tools/watch_shadow.py) on synthetic prices: no network, no orders."""
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import numpy as np, pandas as pd, watch_shadow as w
+ok = True
+def check(n, c):
+    global ok; ok &= bool(c); print(("PASS " if c else "FAIL ") + n)
+idx = pd.bdate_range("2026-11-02", "2027-02-10")
+ung = pd.Series(100.0, index=idx)
+for i in range(1, len(idx)):                      # UNG falls 1% every Thursday, flat otherwise
+    ung.iloc[i] = ung.iloc[i - 1] * (0.99 if idx[i].weekday() == 3 else 1.0)
+flat = pd.Series(100.0, index=idx)
+ym = idx.to_period("M"); m = w.last_n_mask(idx)
+tip = pd.Series(np.cumprod(np.where(m, 1.002, 1.0)), index=idx) * 100   # +20 bp per window day
+C = pd.DataFrame({"UNG": ung, "VNQ": flat, "PFF": flat, "TIP": tip})
+T = w.trades(C, "2026-12-14")
+u = T["ung_thu"]
+check("ung_thu: one trade per Thursday after start", len(u) == sum(1 for d in idx if d.weekday() == 3 and d > pd.Timestamp("2026-12-14")))
+check("ung_thu: short earns ~+1% minus 6 bp", abs(u.mean() - (0.01 - 0.0006)) < 1e-9)
+t = T["tip_me"]
+check("tip_me: Dec + Jan finished, Feb running -> 2 trades", len(t) == 2)
+check("tip_me: 3 days x 20 bp minus costs", abs(t.iloc[0] - (1.002 ** 3 - 1 - 0.0006)) < 1e-9)
+check("reit_me: flat prices -> only costs", abs(T["reit_me"].mean() + 0.0006) < 1e-12)
+rep = w.report(C, "2026-12-14")
+check("report has 3 rule lines", rep.count("\n- ") == 3 and "ung_thu" in rep)
+check("before start -> no trades text", "no finished trade" in w.report(C, "2027-03-01"))
+print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)

@@ -1,0 +1,60 @@
+"""12 Dec 2026 (mission M3/M4): forward SHADOW of WATCH-list rules (research that came close but failed the pass rule).
+No orders, no keys, end-of-day data only. Each rule is frozen here so that 2027 data is a true out-of-sample check.
+  ung_thu : SHORT UNG from Wednesday close to Thursday close (gas storage report day; research/mission/m3_ung_thursday.md)
+  reit_me : LONG 50/50 VNQ + PFF over the last 3 trading days of each month (research/mission/m3_monthend_proxies.md)
+  tip_me  : LONG TIP over the last 3 trading days of each month (nearest-miss add-on, research/mission/m3_tme_tip_mbb.md)
+Cost 0.03% per side. Output: one line per rule (trades, mean bp per trade, total %), used by tools/bf_scorecard.py."""
+import sys, numpy as np, pandas as pd
+
+START = "2026-12-14"
+COST = 0.0003
+SYMS = ["UNG", "VNQ", "PFF", "TIP"]
+
+
+def last_n_mask(idx, n=3):
+    ym = idx.to_period("M")
+    rank = pd.Series(1, index=idx).groupby(ym).cumsum(); cnt = pd.Series(1, index=idx).groupby(ym).transform("sum")
+    return ((cnt - rank) < n).values
+
+
+def trades(C, start=START):
+    """dict rule -> Series of per-trade returns (indexed by exit day), only trades whose exit is after start.
+    Month-end rules only count FINISHED months (the last 3 days of a running month are unknown until it ends)."""
+    out = {}
+    R = C.pct_change()
+    if "UNG" in C:
+        u = R["UNG"].dropna(); thu = u[(u.index.weekday == 3)]
+        prev_is_wed = [u.index[u.index.get_loc(d) - 1].weekday() == 2 if u.index.get_loc(d) > 0 else False for d in thu.index]
+        out["ung_thu"] = (-thu[prev_is_wed] - 2 * COST)
+    for name, legs in (("reit_me", ["VNQ", "PFF"]), ("tip_me", ["TIP"])):
+        if not all(s in C for s in legs): continue
+        r = R[legs].mean(axis=1).dropna(); m = last_n_mask(r.index)
+        win = r[m]; g = win.groupby(win.index.to_period("M"))
+        tr = g.apply(lambda x: (1 + x).prod() - 1) - 2 * COST
+        tr.index = g.apply(lambda x: x.index[-1]).values
+        cur = r.index[-1].to_period("M")
+        tr = tr[[d.to_period("M") < cur or d == r.index[-1] and (r.index[-1] + pd.offsets.BDay(1)).month != r.index[-1].month for d in tr.index]]
+        out[name] = tr
+    return {k: v[v.index > pd.Timestamp(start)] for k, v in out.items()}
+
+
+EXPECT = {"ung_thu": "2007-26 ~ +21..28 bp/trade after costs, hit ~54%, ~50 trades/yr",
+          "reit_me": "2008-26 ~ +25 bp/month-end window (8.8-12 bp/day x 3) before costs",
+          "tip_me": "2006-26 ~ +15..20 bp/window before costs"}
+
+
+def report(px=None, start=START):
+    if px is None:
+        import yfinance as yf
+        px = yf.download(SYMS, start="2026-06-01", auto_adjust=True, progress=False)
+    C = px["Close"] if isinstance(px.columns, pd.MultiIndex) else px
+    T = trades(C, start); lines = []
+    for k in ("ung_thu", "reit_me", "tip_me"):
+        t = T.get(k, pd.Series(dtype=float))
+        if len(t) == 0: lines.append(f"- {k}: no finished trade since {start} yet (research: {EXPECT[k]})"); continue
+        lines.append(f"- {k}: {len(t)} trades, mean {t.mean()*1e4:+.1f} bp, total {((1 + t).prod() - 1)*100:+.2f}%, hit {(t > 0).mean()*100:.0f}% (research: {EXPECT[k]})")
+    return "Watch-list shadow (EOD, no orders; rules frozen 12 Dec 2026):\n" + "\n".join(lines)
+
+
+if __name__ == "__main__":
+    print(report(start=sys.argv[1] if len(sys.argv) > 1 else START))

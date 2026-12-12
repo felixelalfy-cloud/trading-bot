@@ -211,6 +211,12 @@ def main():
         lines.append(optd_ticket.report(1000.0, preview=True) + "\n")
     except Exception as e:
         lines.append(f"ticket preview failed: {e}\n")
+    lines.append("## Watch-list shadow (near-miss research rules, frozen 12 Dec 2026; out-of-sample record)\n")
+    try:
+        import watch_shadow
+        lines.append(watch_shadow.report() + "\n")
+    except Exception as e:
+        lines.append(f"watch shadow failed: {e}\n")
     lines.append("## IBKR basket shadow (possible real-money MRD route from ~5k USD; research/mission/m7_mrd_basket.md)\n")
     try:
         import basket_shadow
