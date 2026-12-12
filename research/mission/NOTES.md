@@ -308,3 +308,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Pair (relative dip) reversal QQQ/SPY, SMH/QQQ, XLK/SPY, IWM/SPY (12 Dec 2026, worker) - FAIL - m3_pair_rev.*
 - All pairs Sharpe 0.03 / 0.03. Dip effect is market-wide, not relative.
+
+## Option D preview for the 31 Dec rebalance (12 Dec 2026, worker)
+- Data to 11 Dec: QQQ 21d vol 41% -> Nasdaq part 18% (30 Nov: 16%); TLT 126d -2.4%, GLD -11.8% -> rotation stays in money market.
+- Change vs 30 Nov target is 2 pts < 10-pt band -> no IBKR ticket expected at end-Dec unless vol drops below ~25% or TLT/GLD momentum turns positive.
