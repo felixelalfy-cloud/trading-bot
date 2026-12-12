@@ -234,3 +234,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## MRD dip rule on single stocks, top-5 lowest RSI2 (12 Dec 2026, worker) - FAIL - m3_mrd_stocks.*
 - 0.05%/side. Unseen 239 names: Sharpe 0.26 / 0.12, alpha t 0.02 / -0.74. Live 107: 0.94 (05-15) / 0.17 (16-26). Dip effect = index ETFs only.
+
+## Month-end rebalancing flow (SPY vs TLT month-to-date) (12 Dec 2026, worker) - WEAK - m3_rebal_flow.*
+- Long SPY last 5 days of month if SPY MTD < TLT MTD: 2005-15 Sharpe 0.57 t 1.88; 2016-26 0.83 t 2.75. Conditional beats unconditional in 12/12 cells (+10..35 bp/month). Small, consistent. OPEN: combo test as idle-capital sleeve next to MRD+ROT.
