@@ -39,6 +39,7 @@ jobs:
       - run: python tests/test_late_pass.py
       - run: python tests/test_live_config_smoke.py
       - run: python tests/test_optd_shadow.py
+      - run: python tests/test_optd_ticket.py
       - run: python tests/test_mrd_levels.py
       - run: python tests/test_pead_missed.py
       - run: python tests/test_core_shadow.py

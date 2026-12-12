@@ -783,4 +783,9 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 12 Dec 22:53 PEAD x prior insider buying (pead_insider.md, wide events, SEC data): with buys >= 50k in prior 120d 40d excess +1.0/+1.1% vs +1.5/+0.2% without (diff t -0.33 / +0.52) -> no PEAD filter.
 - 12 Dec 22:54 aggregate insider buying (count z-score vs 24m) as SPY/IWM timing (m3_insider_aggregate.md): 3-month t -3.8 (2008-15, insiders bought too early into 2008) vs +0.7 (2016-26) -> sign flips, FAIL.
 - 12 Dec 22:55 flight-to-quality reversal (m3_flight_reversal.md): after SPY <= -2%/-1.5% days TLT/IEF fall next 1-3 days in all 16 cells, but 2015-26 |t| <= 1.4 -> FAIL; QQQ bounce = MRD's edge already.
-- 12 Dec 23:12 insider-buy clusters on ALL US names (m3_insider_small.md, 13.5k events, 4.9k names, excess vs IWM): 2016-26 60d +0.2% (t 0.0), >= 3 insiders t 1.05 - and this is biased UP (delisted names missing). FAIL. Insider path closed (large, small, aggregate, PEAD filter).
+- 12 Dec 23:03 insider-buy clusters on ALL US names (m3_insider_small.md, 13.5k events, 4.9k names, excess vs IWM): 2016-26 60d +0.2% (t 0.0), >= 3 insiders t 1.05 - and this is biased UP (delisted names missing). FAIL. Insider path closed (large, small, aggregate, PEAD filter).
+
+## IBKR option D order-ticket tool (12 Dec 2026 23:05 Berlin, worker) - BUILT - tools/optd_ticket.py, tests/test_optd_ticket.py
+- Prints the real-money ticket for option D in the UCITS twins (LYMS, SXRC priced via IS04.DE, 4GLD, XEON): whole shares, 10-pt band per leg, XEON absorbs, fee reserve 4 x 1.40 EUR, limit = close +/- 0.3%. Places nothing. --held/--cash for an existing portfolio, --preview = today's signal.
+- Preview on 11 Dec close (m7_optd_ticket_preview.md): Nasdaq part only ~18% (QQQ 21d vol 41% -> vol scaling 15/41), rotation in cash (126d mom TLT -2.4%, GLD -11.8%, both < 0) -> 1 LYMS + 5 XEON, 2 orders ~2.80 EUR. Not advice; Felix decides after M4.
+- Test added to tests.yml (13 checks pass).
