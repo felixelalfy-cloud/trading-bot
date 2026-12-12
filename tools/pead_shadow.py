@@ -91,5 +91,37 @@ def report(px=None, releases=None, start=START, log=lambda *a: None):
     return s
 
 
+def upcoming_table(rows, trading_days):
+    """rows: [(release_ts, sym, sleeve), ...] -> markdown with the reaction day. Pure (tested)."""
+    if not rows: return "No PEAD-universe earnings in the next days."
+    out = ["| release (NY) | sym | sleeve | reaction day |", "|---|---|---|---|"]
+    for ts, sym, sid in sorted(rows):
+        rd = pead.reaction_day(pd.Timestamp(ts).to_pydatetime(), trading_days)
+        out.append(f"| {pd.Timestamp(ts):%a %d %b %H:%M} | {sym} | {sid} | {rd:%a %d %b} |" if rd else f"| {pd.Timestamp(ts)} | {sym} | {sid} | ? |")
+    return "\n".join(out)
+
+
+def upcoming(days=8, workers=8):
+    """next `days` calendar days of earnings releases in all PEAD sleeves (yfinance). Never raises."""
+    try:
+        import yfinance as yf
+        from concurrent.futures import ThreadPoolExecutor
+        cfg = json.load(open(CFG)); now = pd.Timestamp.now(tz="America/New_York")
+        pairs = [(x, st["id"]) for st in cfg["strategies"] if st["kind"] == "pead" for x in st["symbols"]]
+        def one(a):
+            try:
+                e = yf.Ticker(a[0]).get_earnings_dates(limit=4)
+                e = e[(e.index >= now.normalize()) & (e.index < now.normalize() + pd.Timedelta(days=days))]
+                return [(t, a[0], a[1]) for t in e.index]
+            except Exception:
+                return []
+        with ThreadPoolExecutor(workers) as ex:
+            rows = [r for l in ex.map(one, pairs) for r in l]
+        tdays = [d.date() for d in pd.bdate_range(now.normalize().tz_localize(None), periods=15)]
+        return upcoming_table(rows, tdays)
+    except Exception as e:
+        return f"upcoming earnings failed: {e}"
+
+
 if __name__ == "__main__":
     print(report(start=sys.argv[1] if len(sys.argv) > 1 else START, log=print))

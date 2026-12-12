@@ -193,6 +193,12 @@ def main():
         lines.append(pead_shadow.report() + "\n")
     except Exception as e:
         lines.append(f"PEAD shadow failed: {e}\n")
+    lines.append("## PEAD: earnings in the next 8 days (both sleeves; holidays not removed from reaction days)\n")
+    try:
+        import pead_shadow
+        lines.append(pead_shadow.upcoming() + "\n")
+    except Exception as e:
+        lines.append(f"upcoming failed: {e}\n")
     lines.append("## MRD watch levels for the next session\n")
     try:
         import mrd_levels

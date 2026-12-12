@@ -44,6 +44,20 @@ Core shadow (MRD + 0.5 ROT, EOD): starts 2026-12-14 (no data yet).
 
 PEAD shadow (EOD): starts 2026-12-14 (no data yet).
 
+## PEAD: earnings in the next 8 days (both sleeves; holidays not removed from reaction days)
+
+| release (NY) | sym | sleeve | reaction day |
+|---|---|---|---|
+| Mon 14 Dec 16:00 | ORCL | pead | Tue 15 Dec |
+| Wed 16 Dec 16:00 | LEN | peadw | Thu 17 Dec |
+| Thu 17 Dec 08:00 | ACN | peadw | Thu 17 Dec |
+| Thu 17 Dec 08:00 | CTAS | peadw | Thu 17 Dec |
+| Thu 17 Dec 08:00 | GIS | pead | Thu 17 Dec |
+| Thu 17 Dec 08:00 | KMX | peadw | Thu 17 Dec |
+| Thu 17 Dec 16:00 | MU | pead | Fri 18 Dec |
+| Thu 17 Dec 16:00 | NKE | pead | Fri 18 Dec |
+| Fri 18 Dec 08:00 | DRI | peadw | Fri 18 Dec |
+
 ## MRD watch levels for the next session
 
 | sym | data to | last close | RSI2 now | RSI2<20 if 15:50 price below | SMA200 | RSI path possible |
@@ -56,8 +70,8 @@ IBS path: buy also whenever the 15:50 price is in the bottom 30% of the day's hi
 
 ## What the research expects
 
-- mrd: unseen 2005-15: Sharpe 0.62, ~7%/yr, ~65% exposure; 2016-26 fit: 23%/yr
-- pead: 107 names: +2.5..3.1% vs SPY per trade (40d); unseen names only ~+0.5..1% -> expect the low end; ~1-1.5 entries/month (2026 shadow: 18 in 11.5 months); size 10% strong (gap>=10% or beat>=10%), 5% weak
+- mrd: unseen 2005-15: Sharpe 0.62, ~7%/yr, ~33% average exposure; 2016-26 fit: 23%/yr
+- pead: 107 names: +2.5..3.1% vs SPY per trade (40d); unseen names only ~+0.5..1% -> expect the low end; ~1-1.5 entries/month (2026 shadow: 18 in 11.5 months); size 10% strong (gap>=10% or beat>=10%), 5% weak; peadw (239 more names) strong only, shared 5 slots
 - m4_rule: mid-March 2027: PASS if fill-vs-close slippage <= 5 bp, live = EOD rule >= 90%, drawdown inside the band (core shadow line); research/mission/m4_decision_rule.md
 - rot: TLT/IAU monthly momentum, 50%, ~2.4 switches/yr; alone Sharpe ~0.5-0.7, value = diversification
-- engine: backtest 1 month: p10 -3.4%, median +2.9%, p90 +8.7% (2016-26; discount the median ~half)
+- engine: MRD + 0.5 ROT + PEAD (pead+peadw) 2005-26 backtest: 1 month p10 -3.1%, median +2.1%, p90 +7.8%, 71% of months up; Sharpe 1.03 / 1.44 / 1.47 (2005-12 / 13-19 / 20-26); research/mission/m4_engine_full.md
