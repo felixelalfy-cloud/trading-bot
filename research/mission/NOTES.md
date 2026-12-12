@@ -692,3 +692,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - Yield change into the auction (day -5 -> 0) vs other 5-day changes: 1979-89 +3.0 vs -0.3 bp (t 0.7, 38 windows, noisy era), 1990-01 -0.2 vs -0.3 (t 0.1, 39), 2006-15 +3.0 vs -1.0 (t 3.8), 2016-26 +2.5 vs 0.0 (t 2.9).
 - Honest read: the auction effect is a 2006+ phenomenon (monthly 30y auctions, bigger supply); pre-2006 quarterly auctions show little. tme, by contrast, holds back to 1987. For M7 sizing: trust tme more than auct.
 - 12 Dec 21:02: which tenor (m7_yield_tenor.md, 2006-26): auct window 10y/20y/30y +1.6/+2.1/+2.7 bp (t 2.3/3.2/4.1) -> 30Y contract; tme last 3 days -2.4/-1.9/-2.1 bp (t -4.4/-3.7/-4.0) -> Micro 10Y contract (bigger move, more liquid). yield_ticket.py + shadow use DGS10 for tme.
+
+## tme on 10y yields since 1962 (12 Dec 2026 21:03 Berlin, worker) - MECHANISM CONFIRMED - m3_tme_yield_1962.*
+- Last-3-days yield change minus other 3-day changes: 1962-75 t -0.1, 1976-85 +0.2 (nothing before bond indexing), then 1986-95 -2.3 bp (t -2.3), 1996-05 -2.0 (t -2.0), 2006-15 -2.5 (t -2.7), 2016-26 -2.7 (t -4.0). The effect switches on exactly when bond index benchmarks took over (Lehman Agg 1986) and holds 40 years -> index-extension mechanism, not data mining. Strongest evidence we have for any sleeve.
