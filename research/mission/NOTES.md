@@ -603,3 +603,9 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - tme first trade Mon 28 Dec 15:50, exit Thu 31 Dec. Tests: test_tme.py, test_monthend_smoke.py. Evidence files m3_tlt_monthend*, m3_bond_monthend_wide, m3_tme_*.
 - Today's FAILs (do not redo): PEAD beat streak, commodity roll window, FX month-end, bond mid-month, bond month-start, FOMC bonds (weak), split drift, dividend-raise drift, non-earnings gaps, window dressing, MAX effect (biased sample), jobs day.
 - Open ideas: Treasury auction cycle (needs auction dates; fiscaldata API not reachable from the shell), tme weight 1.0 (do NOT tune without a new reason), point-in-time universe for cross-sectional stock tests.
+
+## Treasury auction cycle (13 Dec 2026, worker) - PASS as diversifier - m3_auction_cycle.*, m3_auction_sleeve.*, m3_auction_robust.*
+- Dates: fiscaldata.treasury.gov auctions_query (reachable from the shell with curl -g), all 30y bonds incl. reopenings, 341 since 1979 (auction_dates_30y.csv). TreasuryDirect TA_WS 'auctioned' only serves 250 records.
+- TLT return days -4..0 into the auction close vs other days: -7.7/-6.8/-5.7 bp vs +4.4/+4.8/+2.4 (2006-12/13-19/20-26), diff t -1.9/-2.8/-1.4. Post-auction +1..+3 not consistent.
+- Short TLT 0.5 on those days (cost 0.03%/side, borrow 0.5%/yr) next to core + tme: Sharpe +0.05/+0.17/+0.06; alone 0.42/0.61/0.35. Placebo -9..-5: -0.11/-0.11/+0.02. Windows -5..0 ... -2..0 all >= 0 in every period.
+- Literature: Lou, Yan, Zhang (2013, RFS) supply effect. Engine needs future dates: TreasuryDirect TA_WS 'announced' / 'upcoming' (30y announced Thu, auction next Thu = exactly day -5 -> entry possible at 15:50 on the announcement day).
