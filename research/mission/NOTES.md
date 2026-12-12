@@ -401,3 +401,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 ## PEAD shadow from EOD data (12 Dec 2026 pm, worker) - tools/pead_shadow.py, tests/test_pead_shadow.py (8 PASS, in CI)
 - Same rules as the engine (gap >= 5%, close > open, beat, 10%, max 5, 40d), entry at the close; in the nightly scorecard from 14 Dec.
 - Back-check 2026 YTD (m4_pead_shadow_backcheck.md): 18 trades (16 closed), +1,404 USD on 50k, mean excess vs SPY +2.13%/trade. H2 2026 alone: 8 trades, -291 USD, -0.32%/trade. ~1.5 entries/month (not 2-4).
+
+## M4 decision rule (12 Dec 2026 pm, worker) - m4_decision_rule.*
+- Bootstrap of unseen 2005-15 core days: after 12 months a dead strategy still shows Sharpe > 0.8 in 18% of paths (live: 61%). Paper test = execution check only.
+- Fixed rule: mid-March 2027 PASS if slippage <= 5 bp, live/EOD agreement >= 90%, drawdown inside the 5% band (-12.5% 3m / -15.7% 6m / -19.7% 12m). Break the band -> stop & review.
