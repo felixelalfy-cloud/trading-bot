@@ -136,6 +136,18 @@ def combined_shadow(core_r, pead_r, start=None):
             f"max DD {dd*100:.1f}%.")
 
 
+def bond_regime(yields, n=63):
+    """12 Dec 2026 (research/mission/m3_tme_regime2.md, m3_auct_regime.md): both bond-calendar sleeves (tme, auct) earned
+    about twice as much after the 5y yield FELL over the prior ~3 months. Not a trading filter (failed the engine test),
+    only the expectation for the next windows. yields: pd.Series of daily 5y yields in percent. -> (change_bp, text)."""
+    y = yields.dropna()
+    if len(y) <= n: return None, "bond regime: not enough data"
+    ch = float((y.iloc[-1] - y.iloc[-1 - n]) * 100)
+    if ch <= 0:
+        return ch, f"bond regime: 5y yield {ch:+.0f} bp over {n} days (falling) -> tme/auct historically strongest (~-5 bp per month-end window)"
+    return ch, f"bond regime: 5y yield {ch:+.0f} bp over {n} days (rising) -> expect a weak tme/auct edge (~-1..-3 bp per month-end window, like 2026)"
+
+
 def main():
     L = json.load(open(LEDGER))
     start = L.get("start_date") or "2026-12-11"; v0 = float(L.get("start_equity") or 50000)
@@ -231,6 +243,12 @@ def main():
         lines.append(auction_dates.next_windows(_date.today()) + "\n")
     except Exception as e:
         lines.append(f"auction windows failed: {e}\n")
+    try:
+        import yfinance as _yf
+        _fv = _yf.download("^FVX", period="9mo", progress=False, auto_adjust=False)["Close"].squeeze()
+        lines.append(bond_regime(_fv)[1] + "\n")
+    except Exception as e:
+        lines.append(f"bond regime failed: {e}\n")
     lines.append("## M7 candidate (NO orders): bond-calendar trades on Micro 30Y yield futures, next tickets\n")
     try:
         import yield_ticket
