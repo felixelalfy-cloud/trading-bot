@@ -1,6 +1,6 @@
 # Live scorecard (paper, Claude bot)
 
-_Updated 2026-12-11 00:20 UTC by tools/live_scorecard.py. Trades re-scored on yfinance 5-min prices (entry next bar, exit stop/target/15:35, original 2R targets). Planned risk in $, not real fills._
+_Updated 2026-12-12 00:18 UTC by tools/live_scorecard.py. Trades re-scored on yfinance 5-min prices (entry next bar, exit stop/target/15:35, original 2R targets). Planned risk in $, not real fills._
 
 ## By setup tag
 

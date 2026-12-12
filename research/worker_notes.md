@@ -539,10 +539,24 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
   matching long-run regime says ~0 for all widths. KEEP 40 pts. Stop-width family CLOSED (fixed and vol-scaled).
 - Scorecard: no Claude/swing trades (both off). Shadow 165 scored -0.30R (10 Dec +1.0R: shorts green on the -3.9% day). Coach stores empty (no eval log since 4 Dec).
 
-## 2a. Open paths (ranked, 11 Dec) - NEW SYSTEM
-0. GitHub Actions DOWN since 10 Dec 05:12 UTC (billing). Each night: check a run started; if still down, say so. When back: verify bf_live + evening jobs,
-   re-dispatch hq_data/ledger; consider cutting eval_signal wait (~100 min/day for a log-only result) if repo stays private.
-0a. Score the MISSED 10 Dec MRD buy (QQQ/SMH/XLK at 15:50 Thu -> exit Fri 15:50 unless signal repeats) as a shadow day.
+12 Dec 2026 night (Sat 01:17) - GITHUB BACK + ORB STREAK PERSISTENCE / FADE (research/worker/orb_streak_fade.py; ~12 cells; total own+inherited ~877):
+- Systems: Actions back since 11 Dec 11:23 UTC (repo now PUBLIC); every run since green (Bot tests, HQ data 21:02, bf_live push runs, ledger, eval forward, nq_log, audit).
+  bf_live 11 Dec: fresh 50k ledger on new Alpaca acct PA3VPPQ6W; MRD QQQ/SMH/XLK IBS 0.66/0.82/0.71 -> no; TOM GLD not month-end. regime_score.json current (21:02 UTC).
+- PATH 0a DONE: missed 10 Dec MRD buy, 15:45 Thu -> 15:45 Fri: QQQ +0.85%, SMH +2.07%, XLK +0.65% -> ~+1.19% x 50k = ~+$595 (~+$575 after costs). Shadow only.
+- Scorecard: Claude bot off (real last 20d -$370). Swing off. Shadow 174 scored -2.78R (11 Dec ~-2.5R: oil-theme shorts + dip-buys). No tag decision (bots off).
+- ORB his rule: 11 Dec with-gap long stopped -> 11 stops in a row; last20 n15 -0.76R (P 1.5%), 50d +0.27R.
+- NEW CELL (10-yr NQ 2015-Jul 2025, 2,306 ORB trades; recent 60d): PERSISTENCE: after trailing-15 <= -4/-6/-8R next trade +0.12/+0.26/+0.46R (all -0.01R),
+  -6R bucket positive 10/11 yrs (halves +0.44/+0.19); after >= 8 losses in a row +0.55R (n44). FADE (opposite side, 40-pt stop): 10-yr 1R/2R/3R -0.03/-0.04/-0.02,
+  after bad runs -0.15..-0.41R; recent last 15 fade +0.17..+0.30R (= mirror of the streak, n15). => NO pause, NO flip, NO streak rule. Streak family CLOSED.
+  (No size-up after losses either: earlier sims say fixed size; overlapping windows, ~25-64 episodes.)
+- Eval: no new eval/days since 4 Dec; est. 758 ~$48,450 if 6/3/6/6 MNQ on 8-11 Dec (room ~$450). Coach: log balance, max 5 MNQ or practice size.
+- Data: rebuilt /home/claude/data/nq5_rth.parquet from HF (container was fresh). Next week: Oracle Mon AMC, PPI Tue, retail sales Wed, ECB/BoE + Micron Thu, quad witching Fri.
+
+## 2a. Open paths (ranked, 12 Dec) - NEW SYSTEM
+0. DONE 12 Dec: Actions back (public repo). Keep checking each night that bf_live + evening jobs ran (public = free minutes).
+0a. DONE 12 Dec: missed MRD buy ~+$575.
+0b. GLD TOM sleeve: verify first buy Thu 31 Dec 15:50 NY and sell on the 3rd trading day of Jan (log "TOM GLD: last trading day of month=True").
+0c. 758 balance: unknown since 4 Dec; each night read eval/days; if room < $1,000 say so.
 A. Verify Tue 8 Dec: bf_live started by the 14:52 NY push (or cron), "MRD <sym>: IBS .. RSI2 .." lines at 15:50, ledger days/equity_close written,
    evening jobs started by bf_live. Wed: eval_signal started by the 09:52 push and sent the ORB push.
 B. Live IBS (IEX 5-min range + last trade) vs SIP daily IBS: compare the logged MRD values with yfinance daily bars each night; flag mismatched signals.
@@ -577,6 +591,7 @@ Claude bot: total -$428 (6 Nov -$85: ABNB gapfade_S -$78, ISRG weak_S ~-$7). Swi
 event_risk calls: 6 Nov 0.2 'down' -> no policy hit -> OK. 9 Nov 0.25 (CPI) -> CPI hot but NQ range normal (574 pts) -> OK. 10 Nov 0.35 (CoreWeave AMC, NVDA probe) -> NQ +~1% overnight -> too cautious (swing at x0.65). Running 2/3 (judge after 10+ days). X calls: 0.25 all day 6 Nov (no score yet; need rule for scoring X).
 
 ## 4. Usefulness log
+- 2026-12-12 (Sat): systems back (GitHub running since Fri, all green; MRD no signal Fri; missed Thu buy scored ~+$575). ACTIONABLE (stop a dead path): ORB streak test 10 yrs -> after bad runs the next trades are BETTER (+0.26R, 10/11 yrs), fading is worse (-0.15R) -> no pause/flip; 758 room est. ~$450 -> coach max 5 MNQ. Weekly news brief + events. Changed approach: none needed.
 - 2026-12-11 (Fri): FOUND: all GitHub jobs stopped 10 Dec 05:12 UTC (billing/spending limit) -> MRD missed its first buy (IBS 0.05-0.12 Thu), no HQ data/logs; cannot fix (his account) -> told him + minute math (eval_signal ~100 min/day log-only). ACTIONABLE (stop a dead path): ORB stop width vol-scaled 10 yrs in a high-vol regime = ~0R for all widths -> keep 40 pts, family closed. 758 est. room ~$940 -> coach. Changed approach: none needed.
 - 2026-12-10 (Thu): systems green; MRD day 2 no signal. ACTIONABLE: fixed 24 Dec half-day miss in the MRD system (+14 tests, dry run); corrected last night's wrong "half size on CPI" brief row (own 10-yr tests say no cut); 758 7-day odds into coach. Shadow ideas -9R in 3 days (bot off, no action). Changed approach: none needed.
 - 2026-12-09 (Wed): systems green; MRD day 1 ran clean (no signal), live IBS = daily bars. ACTIONABLE: HQ now shows the MRD system (commit 014924a); Path F closed (train-only params give same test Sharpe 1.43 vs 1.41 -> no change); ORB rule last20 now -0.23R (8 stops in a row) -> coach rows: Fed day 3 MNQ, fixed size, log balance. Found: eval_signal is log-only (no phone push) -> open path G.

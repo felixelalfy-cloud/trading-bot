@@ -1,8 +1,8 @@
 # Shadow score (skipped ideas, paper)
 
-_Updated 2026-12-11 00:20 UTC by tools/live_scorecard.py. Positive R = skipping COST money; negative = skipping SAVED money._
+_Updated 2026-12-12 00:19 UTC by tools/live_scorecard.py. Positive R = skipping COST money; negative = skipping SAVED money._
 
-Ideas: 180, scored 165, total -0.30R -> skipping saved 0.30R.
+Ideas: 189, scored 174, total -2.78R -> skipping saved 2.78R.
 
 | Day | Time | Symbol | Side | Tag | R | Exit | Why skipped |
 |---|---|---|---|---|---|---|---|
@@ -186,3 +186,12 @@ Ideas: 180, scored 165, total -0.30R -> skipping saved 0.30R.
 | 2026-12-10 | 14:52 | AMAT | sell | newsreact | +0.08 | 15:35 | too late + max 2 newsreact/day |
 | 2026-12-10 | 14:52 | COIN | sell | newsreact | -0.22 | 15:35 | too late + max 2 newsreact/day |
 | 2026-12-10 | 14:52 | DKNG | sell | newsreact | -0.10 | 15:35 | no fresh real news (analyst report) + too late |
+| 2026-12-11 | 09:52 | COP | sell | newsreact | -1.06 | stop | oil theme already used with XOM (one name per theme) |
+| 2026-12-11 | 09:52 | CVX | sell | newsreact | +0.29 | 15:35 | oil theme already used with XOM |
+| 2026-12-11 | 09:52 | OXY | sell | newsreact | -0.23 | 15:35 | oil theme already used with XOM; max 2 newsreact/day |
+| 2026-12-11 | 09:52 | DELL | buy | other | -0.91 | stop | -6% but bounced over VWAP; no clear headline; against the move |
+| 2026-12-11 | 09:52 | SNOW | sell | rs | +0.36 | 15:35 | no fresh own news; only 3.6% weaker |
+| 2026-12-11 | 11:52 | SNOW | sell | newsreact | -0.50 | 15:35 | max 2 newsreact used; no fresh own news found |
+| 2026-12-11 | 11:52 | SHOP | buy | newsreact | -0.38 | 15:35 | headline is an opinion piece not news; max 2 newsreact used |
+| 2026-12-11 | 11:52 | CVX | sell | newsreact | -0.01 | 15:35 | same oil theme as XOM; at VWAP; max 2 used |
+| 2026-12-11 | 14:52 | MU | buy | newsreact | -0.04 | 15:35 | max 2 newsreact used; 40 min to flatten; earnings run-up |
