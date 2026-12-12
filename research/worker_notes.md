@@ -556,6 +556,7 @@ pass in 10 days @ $750: v1 40%, v2 37%, random 2 trades/day 37%, 1 trade/day 26%
 0. DONE 12 Dec: Actions back (public repo). Keep checking each night that bf_live + evening jobs ran (public = free minutes).
 0a. DONE 12 Dec: missed MRD buy ~+$575.
 0b. GLD TOM sleeve: verify first buy Thu 31 Dec 15:50 NY and sell on the 3rd trading day of Jan (log "TOM GLD: last trading day of month=True").
+0d. SMALL BUG: running tests/ locally appends 16 lines to the real logs/bf_live/<today>.log (a test calls bf_live with the real log path). Point tests at a temp log dir.
 0c. 758 balance: unknown since 4 Dec; each night read eval/days; if room < $1,000 say so.
 A. Verify Tue 8 Dec: bf_live started by the 14:52 NY push (or cron), "MRD <sym>: IBS .. RSI2 .." lines at 15:50, ledger days/equity_close written,
    evening jobs started by bf_live. Wed: eval_signal started by the 09:52 push and sent the ORB push.
