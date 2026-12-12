@@ -594,3 +594,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## tme conditional on stocks-vs-bonds MTD (13 Dec 2026, worker) - no effect - m3_tme_conditional.*
 - Window sum when stocks beat bonds vs not: TLT 36.5 vs 40.1 / 32.0 vs 28.4 bp, IEF 16.6 vs 23.6 / 21.0 vs 26.7; diff t -0.6..+0.15. Unconditional flow (index extension), not pension rebalancing. Keep unconditional.
+
+## Jobs-report day premium (13 Dec 2026, worker) - FAIL - m3_jobs_day.*
+- First-Friday return vs other days: SPY t 0.4/0.2, QQQ -0.35/-0.47, TLT -1.9/-0.3, IEF -1.7/-0.8. No announcement premium to trade.
