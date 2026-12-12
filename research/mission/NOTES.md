@@ -722,3 +722,4 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - Bootstrap 1 year (resampled months): median +611, p5 -149, P(loss > 25%) 2.5%, P(loss > 50%) 0.5%.
 - 2020-26 weaker: +462/yr, daily Sharpe 0.75, DD -830.
 - Read: calendar-year numbers (worst year -236) hide the path; a 1k EUR account would have been down ~70% at the 2023 low. Rule for M7: 1 contract only from ~3,500 USD (DD <= ~25%), or tme-only 5YY (smaller) - see next check.
+- 12 Dec 21:36 per-leg path risk (m7_path_legs.md, 1 contract, 2006-26): tme 5YY +330 USD/yr, max DD -658 (needs ~2,600 USD for DD<=25%), Sharpe 0.98 = safest leg; auct 30Y +310, DD -721 (~2,900); tme 2YY DD -887, tme 10Y DD -1,029, auct 10Y weak. Combo (both) DD -830 -> ~3,300 USD. No single leg fits 1k EUR at DD<=25%. M7 order of entry if Felix ever grows to ~3k: tme 5YY first.
