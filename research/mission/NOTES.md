@@ -597,3 +597,9 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Jobs-report day premium (13 Dec 2026, worker) - FAIL - m3_jobs_day.*
 - First-Friday return vs other days: SPY t 0.4/0.2, QQQ -0.35/-0.47, TLT -1.9/-0.3, IEF -1.7/-0.8. No announcement premium to trade.
+
+## NEXT (written 12 Dec 2026 20:52 Berlin, worker; supersedes 20:47)
+- Paper: MRD + PEAD (tilt) + peadw (strong only) + ROT + tme (VGLT 0.5, last 3 trading days, catch-up). Workflows still off (Needs Felix).
+- tme first trade Mon 28 Dec 15:50, exit Thu 31 Dec. Tests: test_tme.py, test_monthend_smoke.py. Evidence files m3_tlt_monthend*, m3_bond_monthend_wide, m3_tme_*.
+- Today's FAILs (do not redo): PEAD beat streak, commodity roll window, FX month-end, bond mid-month, bond month-start, FOMC bonds (weak), split drift, dividend-raise drift, non-earnings gaps, window dressing, MAX effect (biased sample), jobs day.
+- Open ideas: Treasury auction cycle (needs auction dates; fiscaldata API not reachable from the shell), tme weight 1.0 (do NOT tune without a new reason), point-in-time universe for cross-sectional stock tests.
