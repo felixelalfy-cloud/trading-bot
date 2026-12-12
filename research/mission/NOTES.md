@@ -715,3 +715,4 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 12 Dec 21:14: pre-auction yield change for 2y/5y/7y/10y auctions on their own yields (m3_auction_yields_terms.md): 2y t 4.0/1.7/-1.7, 5y 3.0/1.0/-0.2 (2003-12/13-19/20-26) -> faded; 7y negative; 10y 0.5/2.6/1.9 (same week as 30y). No new futures leg; only 30Y auct.
 - 12 Dec 21:15: tme quarter-end vs other month-ends on 5y yields: -2.5 vs -3.2 bp (1986-2005, diff t 0.45), -3.3 vs -3.0 (2006-26, t -0.29). Same every month -> flat sizing stays.
 - 12 Dec 21:15: pre-holiday day in 10y yields (outside month-end windows): -1.3 bp (t -2.3) in 1986-2005 but +0.9 bp (t +2.1) in 2006-26 -> sign flipped, FAIL.
+- 12 Dec 21:16: full local CI suite (all tests except the old claude_bot kill_stale) PASS; scorecard expectation line for yield futures added.
