@@ -561,3 +561,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Bond month-start weakness (13 Dec 2026, worker) - FAIL - m3_bond_monthstart.*
 - Days 1-3 vs other: TLT t -2.95/-3.20 (03-07/08-15) but +0.55 in 2016-26; all 6 ETFs flip positive in 2016-26. Gone; no short sleeve.
+
+## Month-end window on non-bond assets (13 Dec 2026, worker) - m3_monthend_cross.*
+- SPY/QQQ/IWM/GLD/UUP/DBC/EFA: diff t -1.4..+1.5, no consistent sign; only rate-sensitive VNQ positive in both (1.4/1.5). The tme effect is bond-specific -> fits index-extension flow.
