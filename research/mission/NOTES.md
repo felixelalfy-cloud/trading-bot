@@ -114,3 +114,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 12-1 momentum top10 on all 346: Sharpe 1.09 / 0.97, excess vs EW t 2.73 / 1.98, but DD -57 / -48% and the universe is today's names (survivorship).
 - Robustness (24 variants x 2 universes): on the 107 live names (more later-losers) excess t only 0.8-1.4 in 2005-15; with an SPY>SMA200 filter 2016-26 excess t ~0. Swings -22% (2009), -14% (2021) vs EW.
 - Verdict: not proven after the bias; huge drawdowns; do not add. Would need point-in-time index members to test fairly.
+
+## PEAD split by volatility (12 Dec 2026, worker) - pead_split.py/.md
+- Vol terciles (60d, cut 21% / 31%): 107 live names edge +1.8%/trade in mid AND high vol (t 2.58 / 4.50); 246 others +0.43 (mid) / +0.17 (high, 2013-26 ~0).
+- Volatility does not explain the gap -> it is the universe (famous mega caps) or luck. No filter to add. Expectation for the paper sleeve stays ~+0.5..1%/trade.
