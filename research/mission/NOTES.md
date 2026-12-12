@@ -118,3 +118,8 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 ## PEAD split by volatility (12 Dec 2026, worker) - pead_split.py/.md
 - Vol terciles (60d, cut 21% / 31%): 107 live names edge +1.8%/trade in mid AND high vol (t 2.58 / 4.50); 246 others +0.43 (mid) / +0.17 (high, 2013-26 ~0).
 - Volatility does not explain the gap -> it is the universe (famous mega caps) or luck. No filter to add. Expectation for the paper sleeve stays ~+0.5..1%/trade.
+
+## MRD rule on bonds / gold / non-US equity (12 Dec 2026, worker) - FAIL - m3_mrd_tltgld.*
+- TLT/IEF/GLD/IAU: Sharpe -0.4..0.56, alpha vs own buy & hold <= 0 -> no dip effect in bonds/gold. Do not add to ROT symbols.
+- EFA/EEM: strong 2005-15 (Sharpe 0.78/0.98, alpha t 2.6/3.3) but 2016-26 only 0.46/0.40, alpha t ~0.5 -> decayed like the broad dip effect. DIA weak (0.40/0.28).
+- QQQ remains the best MRD market (2016-26 alpha t 3.0, 2005-15 1.1).
