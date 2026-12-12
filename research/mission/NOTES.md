@@ -643,7 +643,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 ## auct unseen pre-2006 check with VUSTX (12 Dec 2026 20:47 Berlin, worker) - same sign, weak - m3_auction_1980s.*
 - Window -4..0 minus other days (month-end/start days dropped for fund dividends): 1987-95 -7.2 bp/day (t -1.5, 30 auctions), 1996-2005 -1.2 bp (t -0.2, 20 auctions; 30y paused 2001-06), 2006-15 -7.4 (t -1.8), 2016-26 -7.4 (t -1.9). Sign holds in all 4 periods; few events before 2006. Keep auct; no size change.
 
-## German Bund pre-auction window (12 Dec 2026 20:55 Berlin, worker) - FAIL - m3_bund_auction.*
+## German Bund pre-auction window (12 Dec 2026 20:48 Berlin, worker) - FAIL - m3_bund_auction.*
 - Finanzagentur auction history since 1999 (bund_auctions_1999.csv; reachable from the shell: emissionshistorie_en.xlsx). ETFs DBXG.DE / EXHE.DE (Xetra, stale quotes dropped).
 - Long (15-30Y) Bund auction windows -4..0: diff t -0.9/+0.3 (DBXG), +0.2/-0.4 (EXHE); 10Y: -0.3/-1.0. Since 2016 long Bunds are tapped so often that ~40% of days are 'window'. No German supply effect -> no EUR version for IBKR.
 - Side note: the US 30y window shows in Bunds 2016-26 (DBXG t -1.6, EXHE -2.1) = global duration spillover; supports the US sleeve.
