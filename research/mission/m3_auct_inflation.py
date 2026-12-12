@@ -1,5 +1,5 @@
 """auct (30y yield change from day -5 close to auction-day close) by INFLATION regime (CPI y/y, 2-month lag) (12 Dec 2026, worker), vs the
-average 5-day change. WALCL 13-week change before the window. 2006-2026. Expectation-setting only."""
+average 5-day change. CPI y/y known before the window. 2006-2026. Expectation-setting only."""
 import numpy as np, pandas as pd
 rd = lambda p: pd.to_numeric(pd.read_csv(p, index_col=0, parse_dates=True).iloc[:, 0], errors='coerce').dropna()
 cpi = rd('/tmp/claude-0/fred_CPIAUCSL.csv').pct_change(12); cpi.index = cpi.index + pd.DateOffset(months=2)
