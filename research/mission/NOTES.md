@@ -674,3 +674,4 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Long-Treasury big-move continuation (12 Dec 2026 20:54 Berlin, worker) - FAIL - m3_tlt_bigmove.*
 - After |TLT move| > 1.5 sd: next 1d/3d signed return VUSTX 1987-94 +9.8 bp (t 3.3; fund NAV staleness, not tradable), 1995-02 ~0; TLT 2003-26 slightly negative (t -0.9..-1.3). No convexity-hedging momentum; mild reversal not significant.
+- 12 Dec 20:55: live code = backtest check for auct (m3_auct_livecheck.*): engine auct_window + roll logic on real trading days 2009-Nov 2026, 254 auctions -> held days 1262 = backtest 1262, 0 mismatches (incl. overlapping Feb bond+TIPS windows).
