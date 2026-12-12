@@ -333,3 +333,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## MRD on Xetra Nasdaq-100 ETFs (EXXT/EQQQ/SXRV.DE) (12 Dec 2026, worker) - FAIL - m7_xetra_mrd.*
 - 2016-26 Sharpe -0.08..-0.13 even at 0.03%/side (Xetra closes mid US session). MRD only on US closes.
+
+## M6: MRD in a futures eval (12 Dec 2026, worker) - FAIL - m6_eval_mrd.*
+- Evals must be flat at 15:55 -> only the next-day part of MRD. MNQ sim, Topstep-style rules, 10 days: pass 1-2% (2016-26) vs 7-9% for "long every day". No MRD-based eval; do not buy another eval.
