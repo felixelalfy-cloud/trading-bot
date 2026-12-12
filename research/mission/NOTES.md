@@ -589,3 +589,4 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## MAX effect (13 Dec 2026, worker) - FAIL / not testable here - m3_max_effect.*
 - Low-minus-high MAX quintile: -1.1/-0.7/-1.3%/month (t -2.0..-2.4), i.e. reversed. Today's large caps that were wild in the past are the survivors that won -> the sample is biased exactly against this effect. No conclusion without a point-in-time universe.
+- 13 Dec: live code = backtest check for tme: engine tom_dates(pre 4, post 0) on the real NYSE days 2016-Nov 2026 -> held days equal the backtest window on 100% of days (133 trades, 0 mismatches).
