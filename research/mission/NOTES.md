@@ -765,3 +765,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Buyback blackout calendar (12 Dec 2026 22:55 Berlin, worker) - FAIL - m3_buyback_window.*
 - Open window (quarter day 15-45) vs blackout (last 10 + first 14 days) on SPY/QQQ/RSP, 1995-2010 / 2011-26: no cell |t| > 1.6; 2011-26 blackout even slightly better (SPY +6.8 vs +4.8 bp, t 0.6). Open-window-only SPY Sharpe 0.48 vs b&h 0.82. Closed.
+
+## Insider purchases, SEC Form 4 (12 Dec 2026 22:50 Berlin, worker) - FAIL on large caps - m3_insider.*, insider_fetch.py
+- NEW data source: SEC 'Insider Transactions Data Sets' (sec.gov/files/structureddata/data/insider-transactions-data-sets/<YYYYqN>_form345.zip, User-Agent header needed), 2006q1-2026q1 (2026q2+ not posted yet). 833k purchase lines (code P). Rebuild with insider_fetch.py (~1 min; file 16 MB, not committed).
+- Large caps (346 PEAD + 79 unseen): 60d excess vs SPY 2006-15 +3.4% (t 4.9), clusters +6.4%, CEO/CFO +6.8% -> 2016-26 +0.85% (t 1.3), clusters t -0.4, CEO/CFO t 1.1. 20d: t 1.95 / 0.73. Faded -> FAIL. Next: small/mid caps (where the literature finds it), with survivorship caveat.
