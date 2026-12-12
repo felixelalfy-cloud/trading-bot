@@ -668,3 +668,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Credit-spread regime switch (12 Dec 2026 20:52 Berlin, worker) - FAIL - m3_credit_regime.*
 - FRED BAA10Y (reachable; full daily history since 1986). Stocks when spread <= 126d mean else long Treasuries. Monthly SPY: Sharpe 0.78 / 0.97 / 0.50 vs B&H 0.65 / 0.44 / 0.82 (1993-05 / 06-15 / 16-26); QQQ 0.38/0.87/0.56 vs 0.11/0.62/0.85. Great until 2015, worse than B&H since 2016 (2022 bonds). Same story as Halloween: bond hedges broke in 2016-26.
+
+## VIX term-structure filter (12 Dec 2026 20:53 Berlin, worker) - FAIL - m3_vix_ts.*
+- FRED VIXCLS/VXVCLS. Hold QQQ only when VIX < VIX3M: Sharpe 0.85 / 0.73 vs B&H 0.59 / 0.85 (2008-15 / 2016-26), DD 2016-26 worse (-40.9 vs -35.1; whipsaw 12 switches/yr). SPY 0.53/0.84 vs 0.39/0.82. No robust gain.
