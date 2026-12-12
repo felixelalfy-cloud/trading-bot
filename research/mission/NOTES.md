@@ -367,3 +367,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Idle-cash fill with QQQ/SPY (12 Dec 2026, worker) - keep cash - m4_idle_fill.*
 - F1 QQQ if >SMA200: 1.03/1.31 (DD -24 in 16-26); F2 SPY: 0.93/1.40; F3 QQQ always: 0.91/1.07 vs core 1.01/1.44. No.
+
+## MRD universe leave-one-out (12 Dec 2026, worker) - m1_universe_loo.*
+- QQQ alone: Sharpe 0.79 / 0.63 / 1.24 (2000-04 / 05-15 / 16-26), DD -29/-17/-16 -> steadiest. SMH, XLK alone: DD ~-50% in 2000-04. Paper universe unchanged.
