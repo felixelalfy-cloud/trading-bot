@@ -446,3 +446,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## PEAD survivorship check (12 Dec 2026 pm, worker) - pead_surv.*
 - Any-day 40d excess of today's large caps: +0.1..1.6% (survivorship). Strong events after that: +2.3/3.9/2.6% (107), +0.8/1.1/1.1% (239), steady. Weak on 239 negative 2013-26 -> peadw strong-only confirmed.
+
+## PEAD slots 5/7/10 (12 Dec 2026 pm, worker) - keep 5 - pead_slots.*
+- Engine Sharpe 5: 1.03/1.44/1.47; 7: 1.08/1.47/1.35; 10: 1.11/1.52/1.25 (2005-12 / 13-19 / 20-26). More slots fail 2020-26.
