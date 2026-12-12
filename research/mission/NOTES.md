@@ -47,3 +47,11 @@ Verdict: out of sample MRD is mostly low-beta QQQ exposure with small, unproven 
 - (b) Overnight vs intraday: gross overnight 3-6 bp/day, but 0.06% daily round trip kills it (all CAGR negative). FAIL.
 - (c) Pre-holiday day: QQQ +16/+11 bp vs 5/8 bp normal, t 1.6/1.1; SPY t 1.1/1.9. Consistent sign, ~9 days/yr, too small to matter. WEAK, not traded.
 - (d) Weekly sector momentum top-3 of 9: below SPY in both periods (excess t -0.26 / -1.28). FAIL.
+
+## PEAD (12 Dec 2026, chat) - files m3_pead.md, m3_gapheld.md
+- Earnings dataset (65 large caps, 2020-26): gap>3% & held -> 20d excess vs SPY +2.42%, t 3.56, positive in both halves (t 1.97 / 2.97); with surprise>0: +2.72%, t 3.83.
+  BUT baseline (all events) is +0.64% (survivorship: tickers picked in 2026), so true edge ~+1.8%/event.
+- Price-only proxy 2005-2026 (gap>=3% on 2x volume, held, same 65 stocks): edge vs same-stock baseline +1.05 / +0.23 / +0.61% per period, month-clustered t 0.14 -> NOT robust without real earnings dates.
+- Verdict: INCONCLUSIVE, most promising lead so far. Next: real earnings dates back to ~2010 (yfinance Ticker.get_earnings_dates(limit=60)) for a broader universe (S&P 100), then test gap>3 & held & surprise>0, 20d hold, vs same-stock baseline, with cost 0.1% round trip. If t >= 2 in 2010-19 AND 2020-26 -> add to Alpaca paper engine as a daily-close entry.
+## IBKR plan draft: Google Doc "IBKR – Real-money plan (draft)" in Drive/investing (not in repo: personal amounts).
+## M6 eval: ~5 US trading days left (14-18 Dec). TREND1030 = +0.10R/trade, ~30% pass over a FULL 30 days -> far lower with 5 days left. Signals keep coming via workflow at no extra cost. Do not buy a new eval until a strategy passes paper forward test.
