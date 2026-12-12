@@ -492,3 +492,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## PEAD third sample: 47 high-vol names (12 Dec 2026 pm, worker) - NO EDGE - pead_third.*
 - 191 strong events 2010-26: edge after any-day baseline -0.2% (t 0.4), median -4.1%. PEAD strong rule = large caps only. No change.
+
+## PEAD third sample: 80 mid/large caps (12 Dec 2026 pm, worker) - pead_third_lc.*
+- Strong +1.28% (t 1.5, n 255), weak -1.05% after baseline. Same shape as peadw's 239 -> supports strong-only; not added (t < 2).
