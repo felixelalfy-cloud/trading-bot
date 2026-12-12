@@ -379,3 +379,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - The non-US live page: onboarding by country of tax residence + W-8BEN, commission-free US-listed securities, $30k minimum lifted; no country list, no word on US ETFs/PRIIPs for EU residents.
 - => Only Alpaca support can answer. One-line question for Felix (only after the paper test passes): "Can a German tax resident open an individual live account and buy US ETFs like QQQ?"
 - Sources: https://alpaca.markets/blog/alpaca-completes-eea-passporting-to-29-countries-expanding-access-to-regulated-investment-services-across-europe.md , https://alpaca.markets/learn/live-trading-account-non-us
+
+## M7: which Nasdaq-100 UCITS tracks best (12 Dec 2026, worker) - m7_ucits_tracking.*
+- Gap vs QQQ in EUR per year (5y / 8y): LYMS -0.11 / -0.25 (best), XNAS -0.18 / n.a., SXRV -0.29 / -0.32, EQQQ -0.28 / -0.29, EXXT -0.42 / -0.44, NQSE (EUR-hedged) -3.99 / -3.53. Keep LYMS.
