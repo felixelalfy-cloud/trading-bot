@@ -408,3 +408,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Halloween / Sell in May (12 Dec 2026 pm, worker) - FAIL - m7_halloween.*
 - Winter-summer t SPY 1.21 / 0.94 / -0.24, QQQ 0.25 / 0.04 / -0.55 (1994-04 / 05-15 / 16-26). 2016-26 Halloween SPY 6.5%/yr vs hold 13.8%. Not for IBKR.
+
+## Dip-timed savings buys (12 Dec 2026 pm, worker) - NO GAIN - m7_dip_dca.*
+- First IBS<0.3/RSI2<20 day in the 1/2/3-month block vs the first day: -44..+50 bp, |t| <= 1.1, mostly negative 2005-26. Buy on a fixed day.
+- Side check: yfinance EPS surprise missing for 5 of 1,279 releases 2024-26 (0.4%) -> PEAD data gaps negligible.
