@@ -780,4 +780,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## FOMC cycle even/odd weeks (12 Dec 2026 22:52 Berlin, worker) - FAIL - m3_fomc_cycle.*
 - Cieslak-Morse-Vissing-Jorgensen: 2005-16 even-week premium real (SPY +8.8 vs -2.3 bp/day, t 2.5; QQQ t 2.9); 2017-26 reversed (SPY +3.0 vs +9.1, t -1.3). Gone after publication. Closed.
-- 12 Dec 22:58 PEAD x prior insider buying (pead_insider.md, wide events, SEC data): with buys >= 50k in prior 120d 40d excess +1.0/+1.1% vs +1.5/+0.2% without (diff t -0.33 / +0.52) -> no PEAD filter.
+- 12 Dec 22:53 PEAD x prior insider buying (pead_insider.md, wide events, SEC data): with buys >= 50k in prior 120d 40d excess +1.0/+1.1% vs +1.5/+0.2% without (diff t -0.33 / +0.52) -> no PEAD filter.
+- 12 Dec 23:00 aggregate insider buying (count z-score vs 24m) as SPY/IWM timing (m3_insider_aggregate.md): 3-month t -3.8 (2008-15, insiders bought too early into 2008) vs +0.7 (2016-26) -> sign flips, FAIL.
