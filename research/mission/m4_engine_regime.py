@@ -42,3 +42,12 @@ print(pd.DataFrame(out).to_markdown(index=False))
 tm = ((inf > 0.03) & (bs.abs() <= 0.01)).fillna(False)
 x = r[tm]; print('\nToday-regime days by year:', x.groupby(x.index.year).size().to_dict())
 print('Today-regime return by year (%):', ((1 + x).groupby(x.index.year).prod().sub(1).mul(100).round(1)).to_dict())
+# per sleeve in today's regime vs all
+print('\nPer sleeve (annualized % of the account / Sharpe):')
+sl = {'MRD': ['QQQ', 'SMH', 'XLK'], 'ROT 0.5': ['TLT', 'GLD'], 'tme 0.5': ['TLTme'], 'auct 0.5': ['TLTau']}
+rows = []
+for k, cols in sl.items():
+    x = ((W[cols].shift(1) * Rx[cols]).sum(axis=1) - W[cols].diff().abs().sum(axis=1) * 0.0003).loc['2006':]
+    for nm, m in [('all', pd.Series(True, index=x.index)), ('today regime', tm.reindex(x.index).fillna(False))]:
+        y = x[m]; rows.append(dict(sleeve=k, sample=nm, ret_pct_yr=round(y.mean() * 252 * 100, 1), sharpe=round(y.mean() / y.std() * np.sqrt(252), 2) if y.std() > 0 else np.nan))
+print(pd.DataFrame(rows).to_markdown(index=False))
