@@ -1,0 +1,77 @@
+"""12 Dec 2026 - PEAD (post-earnings drift) helper for the bf_live paper engine. PAPER ONLY.
+
+Rule (research/mission/pead_real.md, pead_portfolio.md; 110 large caps, real earnings dates 2004-2026):
+  reaction day = the first session after the earnings release (same day if released before noon NY, else next session)
+  BUY at ~15:50 NY on the reaction day if  gap (today's open / previous close - 1) >= 5%
+                                      and  price now > today's open   (the gap held)
+                                      and  EPS surprise > 0
+  HOLD 40 trading days, then sell at ~15:50 NY.
+Evidence (after 0.10% round trip, excess vs SPY per trade): 2004-12 +2.8% (t 2.9), 2013-19 +3.1% (t 3.3), 2020-26 +2.5% (t 2.4).
+Portfolio (10%/trade, max 10 open): alpha +5.2%/yr in 2004-12 and 2013-19 (t 1.9 / 2.6) but only +1.0%/yr (t 0.27) in 2020-26
+-> the edge looks weaker lately. That is why this runs on PAPER as a forward test, not with money.
+"""
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
+
+NY = ZoneInfo("America/New_York")
+
+
+def reaction_day(release_ts, trading_days):
+    """release_ts: tz-aware (or naive = NY) timestamp of the earnings release. trading_days: sorted list of dates.
+    Released before 12:00 NY -> that session (if it is a trading day, else the next one); otherwise the next session."""
+    ts = release_ts if getattr(release_ts, "tzinfo", None) else release_ts.replace(tzinfo=NY)
+    ts = ts.astimezone(NY)
+    d = ts.date()
+    after = ts.hour >= 12
+    for td in trading_days:
+        if (td > d) if after else (td >= d):
+            return td
+    return None
+
+
+def signal(today, release_ts, trading_days, open_, prev_close, price, surprise, gap_min=0.05):
+    """Return (ok, why). Pure function -> unit tested in tests/test_pead.py."""
+    rd = reaction_day(release_ts, trading_days)
+    if rd != today:
+        return False, f"reaction day {rd}, not today"
+    if surprise is None or not surprise == surprise:           # NaN check
+        return False, "no EPS surprise yet"
+    if surprise <= 0:
+        return False, f"surprise {surprise:+.1f}% <= 0"
+    if not prev_close or not open_ or not price:
+        return False, "missing prices"
+    gap = open_ / prev_close - 1
+    if gap < gap_min:
+        return False, f"gap {gap*100:+.1f}% < {gap_min*100:.0f}%"
+    if price <= open_:
+        return False, f"gap faded (price {price:.2f} <= open {open_:.2f})"
+    return True, f"gap {gap*100:+.1f}%, held, surprise {surprise:+.1f}%"
+
+
+def load_releases(symbols, today, log=print, lookback_days=6):
+    """yfinance earnings dates -> {sym: [(release_ts, surprise%), ...]} for releases in the last `lookback_days`.
+    Never raises: a ticker that fails is skipped (logged)."""
+    import yfinance as yf
+    import pandas as pd
+    out, bad = {}, 0
+    for s in symbols:
+        try:
+            e = yf.Ticker(s).get_earnings_dates(limit=8)
+            if e is None or not len(e):
+                continue
+            rows = []
+            for ts, r in e.iterrows():
+                ts = pd.Timestamp(ts)
+                ts = ts.tz_convert(NY) if ts.tzinfo else ts.tz_localize(NY)
+                age = (today - ts.date()).days
+                if 0 <= age <= lookback_days:
+                    sp = r.get("Surprise(%)")
+                    rows.append((ts.to_pydatetime(), float(sp) if sp == sp and sp is not None else None))
+            if rows:
+                out[s] = rows
+        except Exception as ex:
+            bad += 1
+            if bad <= 3:
+                log(f"PEAD earnings fetch failed {s}: {ex}")
+    log(f"PEAD earnings: {len(out)} of {len(symbols)} symbols reported in the last {lookback_days} days ({bad} fetch errors)")
+    return out

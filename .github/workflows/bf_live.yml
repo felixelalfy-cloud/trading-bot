@@ -41,7 +41,7 @@ jobs:
       - uses: actions/setup-python@v5
         if: steps.win.outputs.go == 'true'
         with: {python-version: "3.12"}
-      - run: pip install alpaca-py pandas tabulate
+      - run: pip install alpaca-py pandas tabulate yfinance
         if: steps.win.outputs.go == 'true'
       - name: Engine
         if: steps.win.outputs.go == 'true'

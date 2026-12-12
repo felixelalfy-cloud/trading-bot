@@ -10,6 +10,7 @@ import os, sys, json, time, math, subprocess, traceback
 from datetime import datetime, timedelta, time as dtime
 from zoneinfo import ZoneInfo
 import pandas as pd, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 NY = ZoneInfo("America/New_York")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -383,6 +384,51 @@ class Engine:
                 self.close(sym, f"TOM exit (day 3 of month)"); self.ledger["open_daily"].pop(sym, None)
             self.done.add((rec["sid"], sym))
 
+    # ------------------------------------------------------------ 12 Dec 2026: PEAD (post-earnings drift), see tools/pead.py
+    def load_pead(self):
+        self.releases = {}
+        sts = [s for s in self.cfg["strategies"] if s["kind"] == "pead"]
+        if not sts: return
+        try:
+            import pead
+            self.releases = pead.load_releases(sts[0]["symbols"], self.today, log=log)
+        except Exception as e:
+            log("PEAD load failed (strategy idle today)", e)
+
+    def s_pead(self, st, sym, g, nowm, p):
+        at = self.hm(p.get("at", "15:50"))
+        if not (at <= nowm <= at + 6): return
+        rel = getattr(self, "releases", {}).get(sym)
+        if not rel: self.done.add((st["id"], sym)); return
+        import pead
+        n_open = sum(1 for r in self.ledger.get("open_daily", {}).values() if r.get("sid") == st["id"])
+        px = self.price(sym); o = float(g.open.iloc[0]); pc = self.prev_close.get(sym)
+        for ts, sp in rel:
+            ok, why = pead.signal(self.today, ts, self.trading_days(), o, pc, px, sp, float(p.get("gap", 0.05)))
+            if ok or "not today" not in why: log(f"PEAD {sym}: {why} -> {'BUY' if ok else 'no'}")
+            if not ok: continue
+            if n_open >= int(p.get("max_open", 5)): log(f"PEAD {sym}: max_open {p.get('max_open', 5)} reached, skip"); break
+            st2 = dict(st); st2["frac"] = float(p.get("w", 0.10))
+            self.enter(st2, sym, 1, exit_tm=None, daily=True, why=why)
+            if sym in self.open: self.ledger.setdefault("open_daily", {})[sym] = {"sid": st["id"], "since": str(self.today), "days": 0}
+            break
+        self.done.add((st["id"], sym))
+
+    def pead_exits(self, nowm):
+        cfg_by = {s["id"]: s for s in self.cfg["strategies"]}
+        for sym, rec in list(self.ledger.get("open_daily", {}).items()):
+            st = cfg_by.get(rec["sid"])
+            if not st or st["kind"] != "pead" or rec.get("since") == str(self.today) or rec.get("checked") == str(self.today): continue
+            at = self.hm(st.get("p", {}).get("at", "15:50"))
+            if not (at <= nowm <= at + 6): continue
+            rec["checked"] = str(self.today); rec["days"] = rec.get("days", 0) + 1
+            if rec["days"] >= int(st.get("p", {}).get("hold", 40)):
+                if sym not in self.open: self.open[sym] = dict(sid=rec["sid"], side=1, qty=0, exit_tm=None, daily=True)
+                self.close(sym, f"PEAD exit after {rec['days']} days"); self.ledger["open_daily"].pop(sym, None)
+            else:
+                log(f"PEAD hold {sym}: day {rec['days']}/{st.get('p', {}).get('hold', 40)}")
+            self.done.add((rec["sid"], sym))
+
     def s_ibs(self, st, sym, g, nowm, p):
         """daily: buy near the close if today's IBS < thr; exit next day near the close."""
         if not (self.hm(p.get("at", "15:50")) <= nowm <= self.hm(p.get("at", "15:50")) + 6): return
@@ -418,7 +464,7 @@ class Engine:
         for pos in self.tc.get_all_positions():
             s = pos.symbol; sid = sid_of.get(s) or self.ledger.get("open_daily", {}).get(s, {}).get("sid")
             if not sid: continue
-            st = cfg_by.get(sid, {}); daily = st.get("kind") in ("ibs", "mrd", "tom")
+            st = cfg_by.get(sid, {}); daily = st.get("kind") in ("ibs", "mrd", "tom", "pead")
             self.open[s] = dict(sid=sid, side=1 if float(pos.qty) > 0 else -1, qty=abs(int(float(pos.qty))),
                                 exit_tm=None if daily else st.get("p", {}).get("exit", "15:50"), daily=daily)
         log("adopted open", self.open)
@@ -426,7 +472,7 @@ class Engine:
     def time_exits(self, nowm):
         for sym, o in list(self.open.items()):
             if o.get("daily"):
-                if {x["id"]: x["kind"] for x in self.cfg["strategies"]}.get(o["sid"]) in ("mrd", "tom"): continue
+                if {x["id"]: x["kind"] for x in self.cfg["strategies"]}.get(o["sid"]) in ("mrd", "tom", "pead"): continue
                 since = self.ledger.get("open_daily", {}).get(sym, {}).get("since")
                 if since and since != str(self.today) and nowm >= self.hm("15:50"):
                     self.close(sym, "daily exit (next day close)"); self.ledger["open_daily"].pop(sym, None)
@@ -475,6 +521,7 @@ class Engine:
                 except Exception as e: log("liquidate failed", pos.symbol, e)
             self.cfg["liquidate_first"] = False
         self.fetch_daily(); self.adopt_open()
+        self.load_pead()
         last_commit = time.time()
         while True:
             now = datetime.now(NY); nowm = now.hour * 60 + now.minute
@@ -488,7 +535,7 @@ class Engine:
             if slot != self.last_fetch_slot and now.second >= 4:
                 if self.fetch_bars():
                     self.last_fetch_slot = slot
-                    self.mrd_exits(nowm); self.tom_exits(nowm)
+                    self.mrd_exits(nowm); self.tom_exits(nowm); self.pead_exits(nowm)
                     if nowm < self.hm(self.cfg.get("last_entry", "15:52")):
                         for st in self.cfg["strategies"]: self.run_strategy(st, nowm)
             self.sync_closed(); self.time_exits(nowm)

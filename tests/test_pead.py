@@ -1,0 +1,71 @@
+"""12 Dec 2026: PEAD strategy in bf_live (DRY): signal rules, entry size, 40-day hold, protection from same-day/next-day exits."""
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+os.environ.setdefault("ALPACA_KEY", "x"); os.environ.setdefault("ALPACA_SECRET", "y")
+os.environ["BF_DRY"] = "true"
+import bf_live, pead
+import pandas as pd
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
+NY = ZoneInfo("America/New_York")
+
+ok = True
+def check(name, cond):
+    global ok; ok &= bool(cond); print(("PASS " if cond else "FAIL ") + name)
+
+td = [date(2027, 1, d) for d in (4, 5, 6, 7, 8, 11, 12, 13, 14, 15)]
+amc = datetime(2027, 1, 5, 16, 5, tzinfo=NY)      # after close Tue -> reacts Wed 6 Jan
+bmo = datetime(2027, 1, 6, 7, 0, tzinfo=NY)       # before open Wed -> reacts Wed 6 Jan
+check("after-close release reacts next session", pead.reaction_day(amc, td) == date(2027, 1, 6))
+check("pre-open release reacts same session", pead.reaction_day(bmo, td) == date(2027, 1, 6))
+check("weekend release reacts Monday", pead.reaction_day(datetime(2027, 1, 9, 10, 0, tzinfo=NY), td) == date(2027, 1, 11))
+T = date(2027, 1, 6)
+check("buy: gap 6%, held, surprise +4", pead.signal(T, amc, td, 106, 100, 108, 4.0)[0])
+check("no: gap 4%", not pead.signal(T, amc, td, 104, 100, 108, 4.0)[0])
+check("no: gap faded", not pead.signal(T, amc, td, 106, 100, 105, 4.0)[0])
+check("no: negative surprise", not pead.signal(T, amc, td, 106, 100, 108, -2.0)[0])
+check("no: surprise missing (NaN)", not pead.signal(T, amc, td, 106, 100, 108, float("nan"))[0])
+check("no: wrong day", not pead.signal(date(2027, 1, 7), amc, td, 106, 100, 108, 4.0)[0])
+
+# engine flow
+cfg = {"name": "t", "virtual_equity": 50000, "max_open": 40,
+       "strategies": [{"id": "pead", "kind": "pead", "p": {"gap": 0.05, "w": 0.10, "hold": 3, "max_open": 1, "at": "15:50"}, "symbols": ["AAA", "BBB"]}]}
+e = bf_live.Engine.__new__(bf_live.Engine)
+e.cfg = cfg; e.today = T; e.ledger = {"start_equity": 50000.0, "baseline_equity": 50000.0, "days": {}, "open_daily": {}}
+e.done = set(); e.open = {}; e.n_orders = 0; e.tag = "bf0106"; e.shift = 0; e._tdays = td
+e.equity = lambda: 50000.0; e.price = lambda s: 108.0
+e.prev_close = {"AAA": 100.0, "BBB": 100.0}
+e.releases = {"AAA": [(amc, 4.0)], "BBB": [(bmo, 9.0)]}
+g = pd.DataFrame({"open": [106.0], "high": [109.0], "low": [105.0], "close": [108.0]})
+st = cfg["strategies"][0]
+e.s_pead(st, "AAA", g, 15 * 60 + 30, st["p"])
+check("nothing before 15:50", "AAA" not in e.open)
+e.s_pead(st, "AAA", g, 15 * 60 + 50, st["p"])
+check("AAA entered 46 shares (10% of 50k / 108)", e.open.get("AAA", {}).get("qty") == 46)
+check("ledger open_daily has AAA as pead", e.ledger["open_daily"].get("AAA", {}).get("sid") == "pead")
+e.s_pead(st, "BBB", g, 15 * 60 + 51, st["p"])
+check("BBB skipped: max_open 1", "BBB" not in e.open)
+e.time_exits(15 * 60 + 55)
+check("time_exits keeps AAA on entry day", "AAA" in e.open)
+for i, d in enumerate([date(2027, 1, 7), date(2027, 1, 8)], 1):
+    e.today = d; e.done = set(); e.pead_exits(15 * 60 + 50); e.time_exits(15 * 60 + 55)
+    check(f"day {i}: still held", "AAA" in e.ledger["open_daily"] and "AAA" in e.open)
+e.today = date(2027, 1, 11); e.done = set(); e.pead_exits(15 * 60 + 50)
+check("day 3 (= hold): closed", "AAA" not in e.ledger["open_daily"] and "AAA" not in e.open)
+# safety flatten at end of day must keep a PEAD hold but close a stray position
+class P:  # fake position
+    def __init__(s, sym, q): s.symbol, s.qty = sym, q
+class TC:
+    def get_all_positions(self): return [P("AAA", "46"), P("ZZZ", "10")]
+e.today = date(2027, 1, 12); e.done = set(); e.flattened = False
+e.ledger["open_daily"]["AAA"] = {"sid": "pead", "since": "2027-01-11", "days": 0}
+e.open = {"AAA": dict(sid="pead", side=1, qty=46, exit_tm=None, daily=True)}
+closed = []; e.close = lambda sym, why: (closed.append(sym), e.open.pop(sym, None))
+e.tc = TC(); e.cfg["flatten"] = "15:58"
+e.time_exits(15 * 60 + 59)
+check("safety flatten closes stray ZZZ", "ZZZ" in closed)
+check("safety flatten keeps PEAD hold AAA", "AAA" not in closed and "AAA" in e.open)
+# load_pead without pead strategy is a no-op
+e2 = bf_live.Engine.__new__(bf_live.Engine); e2.cfg = {"strategies": [{"id": "m", "kind": "mrd", "symbols": ["QQQ"]}]}; e2.today = T
+e2.load_pead(); check("no pead strategy -> no earnings fetch", e2.releases == {})
+print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)
