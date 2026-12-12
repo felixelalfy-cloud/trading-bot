@@ -466,3 +466,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 ## Late PEAD entries + engine catch-up (12 Dec 2026 pm, worker) - LIVE ON PAPER - pead_late.*
 - Entry 1 day late keeps most of the strong edge (after baseline): 107 2.2->1.7, 3.8->2.8, 2.5->1.8; 239 0.7->0.6, 1.0->0.2, 1.0->0.9. Weak events: not worth it late.
 - Engine: pead_catchup(): if the engine did not run on the previous trading day (no ledger day) and that day was the reaction day, judge it on that day's daily bar and buy today, strong only (10%). Config key p.catchup (default on). tests/test_pead_catchup.py 8 PASS, in CI. Matters because crons fired late/never on several days.
+
+## Second check of today's engine diff (12 Dec 2026 19:00 Berlin, worker)
+- Read the full bf_live.py / pead.py diff since 106a133: no bug found. Edge cases accepted: (1) if the engine ran the reaction day but died before its end-of-day report (no ledger day), catch-up may buy a strong event that was rejected at 15:50 but held at the close (EOD rule); a position bought that day is never doubled (ledger open_daily -> skipped). (2) First run after weeks off: catch-up only looks one trading day back.
+- All CI tests pass locally and on GitHub (Bot tests green on each push).
