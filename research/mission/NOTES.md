@@ -816,4 +816,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 12 Dec 23:25 tme by Fed balance-sheet regime (m3_tme_qe.md, WALCL 13w change, 2003-26): 5y month-end drop -2.4 / -2.3 / -3.4 bp (t -2.6 / -2.4 / -3.3) for growing / flat / shrinking -> works in QE and QT. Robustness PASS, no change.
 - 12 Dec 23:26 auct by Fed balance-sheet regime (m3_auct_qe.md, 2006-26): pre-auction excess 30y yield rise +3.1 / +2.4 / +2.4 bp (t 3.0 / 2.1 / 1.9) for growing / flat / shrinking -> robust, no change.
 - 12 Dec 23:26 tme by inflation regime (m3_tme_inflation.md, CPI y/y with 2-month lag, 1986-2026): 5y -2.4 / -2.6 / -3.8 bp (t -3.2 / -3.1 / -4.8) for < 2% / 2-3% / > 3% -> robust in every inflation regime.
-- 12 Dec 23:28 FX carry / momentum with CurrencyShares ETFs (m3_fx_carry.md): carry pair Sharpe -0.16/0.22, 3m momentum 0.03/-0.49 (2008-16/2017-26) -> FAIL.
+- 12 Dec 23:27 FX carry / momentum with CurrencyShares ETFs (m3_fx_carry.md): carry pair Sharpe -0.16/0.22, 3m momentum 0.03/-0.49 (2008-16/2017-26) -> FAIL.
+- 12 Dec 23:29 MRD by macro regime (m3_mrd_macro_regime.md, 2000-26): positive in all; Sharpe 0.80 / 1.28 / 0.55 for CPI < 2 / 2-3 / > 3%, 1.36 / 0.64 / 1.13 for Fed BS growing / flat / shrinking. Current regime -> expect the low end (~0.6), same as unseen 2005-15.
