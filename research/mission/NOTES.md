@@ -687,3 +687,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 1 contract: +324/+213/+80 USD/yr (2006-12/13-19/20-26), worst month -324.
 - auct + tme, 1 contract each: +499 USD/yr avg, sd 494, worst year -289, 18 of 21 years up, yearly Sharpe 1.01. 2026 YTD -289 (both sleeves had a bad 2026).
 - Same caveats as auct-futures: Felix's IBKR futures permission/KID/margin, paper proof first (tme from 28 Dec, auct from 6 Jan).
+
+## auct on 30y yields 1979-2001 (12 Dec 2026 21:00 Berlin, worker) - pre-2006 weak - m3_auction_yield_1979.*
+- Yield change into the auction (day -5 -> 0) vs other 5-day changes: 1979-89 +3.0 vs -0.3 bp (t 0.7, 38 windows, noisy era), 1990-01 -0.2 vs -0.3 (t 0.1, 39), 2006-15 +3.0 vs -1.0 (t 3.8), 2016-26 +2.5 vs 0.0 (t 2.9).
+- Honest read: the auction effect is a 2006+ phenomenon (monthly 30y auctions, bigger supply); pre-2006 quarterly auctions show little. tme, by contrast, holds back to 1987. For M7 sizing: trust tme more than auct.
