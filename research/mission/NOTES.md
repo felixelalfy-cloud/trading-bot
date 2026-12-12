@@ -716,3 +716,9 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 12 Dec 21:15: tme quarter-end vs other month-ends on 5y yields: -2.5 vs -3.2 bp (1986-2005, diff t 0.45), -3.3 vs -3.0 (2006-26, t -0.29). Same every month -> flat sizing stays.
 - 12 Dec 21:15: pre-holiday day in 10y yields (outside month-end windows): -1.3 bp (t -2.3) in 1986-2005 but +0.9 bp (t +2.1) in 2006-26 -> sign flipped, FAIL.
 - 12 Dec 21:16: full local CI suite (all tests except the old claude_bot kill_stale) PASS; scorecard expectation line for yield futures added.
+
+## M7 daily path risk of the yield-futures plan (12 Dec 2026 21:30 Berlin, worker) - SIZE WARNING - m7_path_risk.*
+- auct(30Y long yield) + tme(5YY short yield), 1 contract each, daily mark-to-market 2006-26, fixed size on 1,150 USD: +625 USD/yr, but max account DD -830 USD (-72%, bottom Nov 2023), worst rolling 12 months -736 (-64%), worst trade mark-to-market -574 (auct), worst day -314 (6 Mar 2020). Legs never overlap (max 1 contract open... 2 in theory, 0% of days both).
+- Bootstrap 1 year (resampled months): median +611, p5 -149, P(loss > 25%) 2.5%, P(loss > 50%) 0.5%.
+- 2020-26 weaker: +462/yr, daily Sharpe 0.75, DD -830.
+- Read: calendar-year numbers (worst year -236) hide the path; a 1k EUR account would have been down ~70% at the 2023 low. Rule for M7: 1 contract only from ~3,500 USD (DD <= ~25%), or tme-only 5YY (smaller) - see next check.
