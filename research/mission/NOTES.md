@@ -206,3 +206,8 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - Rule frozen 12 Dec (same as m5_ibkr_mix.py, US proxies QQQ/TLT/GLD/SHY, 1.40 EUR/ticket on 1k + 0.05%). No orders anywhere.
 - Shown nightly in logs/bf_scorecard.md from 14 Dec vs QQQ. Back-check 2 Nov-11 Dec 2026: D -2.25% vs QQQ -7.23%, DD -5.0%. Current weights QQQ 16% / SHY 84%.
 - tests/test_optd_shadow.py 5 PASS, in CI.
+
+## ALERT 12 Dec 2026 12:08 Berlin (worker): all workflows except tests.yml are disabled_manually
+- Disabled at 11:23 (audit, eval_forward, market_alert, nq_log) and 11:54:59-11:55:07 (bf_live, eval_signal, ledger, hq_data, ...) by someone else (not this worker). Reason unknown.
+- Not re-enabled (may be deliberate). Without bf_live the paper engine will not run Mon 14 Dec. Logged as Needs Felix + inbox (high).
+- To enable (only if Felix wants): gh api -X PUT repos/felixelalfy-cloud/trading-bot/actions/workflows/bf_live.yml/enable (same for ledger.yml for the nightly scorecard).
