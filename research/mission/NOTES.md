@@ -184,3 +184,8 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 ## PEAD watch 14-22 Dec (12 Dec 2026, worker) - pead_week.py/.md
 - Of the 107 paper names: ORCL (Mon 14 after close -> reacts Tue 15), GIS (Thu 17 pre-open), MU and NKE (Thu 17 after close -> Fri 18). So the PEAD sleeve can trade at most ~4 names this week; most likely 0-1 (needs gap >= +5% held + beat).
 - Re-run weekly: python research/mission/pead_week.py 10
+
+## Bootstrap of Sharpe (12 Dec 2026, worker) - m4_bootstrap.py/.md
+- 21-day block bootstrap, 2000 paths. 2006-15 (unseen): MRD 0.31 / 0.71 / 1.11 (p5/median/p95), MRD+0.5ROT 0.53 / 0.99 / 1.45, QQQ 0.12 / 0.61 / 1.12.
+- Chance MRD+0.5ROT has a higher Sharpe than QQQ on a random path: 85% (2006-15), 97% (2016-26). MRD alone: 65% / 95%.
+- Sharpe < 0 in under 0.2% of paths. => The combo's risk-adjusted edge over QQQ is fairly robust; the absolute return edge is not (lower beta).
