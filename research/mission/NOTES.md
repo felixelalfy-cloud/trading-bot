@@ -773,3 +773,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 ## CPI / jobs days with exact release dates (12 Dec 2026 22:47 Berlin, worker) - FAIL - m3_macro_days.*, macro_release_dates.*
 - NEW data: exact US CPI and jobs-report release dates 2000-2026 from ALFRED vintages (alfredgraph.csv returns max 12 vintage columns per call, named by requested date). macro_release_dates.csv kept for later tests.
 - CPI day, day before CPI, jobs day, day before jobs on SPY/QQQ/TLT/IEF, 2001-13 vs 2014-26: 0 cells with same sign and |t| >= 2. Pre-CPI day flipped (QQQ t -2.0 -> +1.8). QQQ CPI day +15/+18 bp (t 0.95/0.95) consistent but weak. Closed.
+
+## VIX expiry cycle (12 Dec 2026 22:58 Berlin, worker) - FAIL - m3_vix_expiry.*
+- VIXY/SVXY by trading days to VIX expiry (Wed 30 days before next month's 3rd Friday), 2012-18 / 2019-26: no bucket |t| >= 2; SVXY last-5-days-before-expiry t 0.93/0.71 only. Closed.
+- 12 Dec 22:55 full CI suite locally (37 test files from tests.yml, with alpaca-py installed): all pass.
