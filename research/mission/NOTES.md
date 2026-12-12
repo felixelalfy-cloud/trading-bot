@@ -424,3 +424,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 ## Widen PEAD to 246 unseen names, strong events only? (12 Dec 2026 pm, worker) - pead_strong_wide.md, pead_widen_sim.md
 - Unseen strong: +2.61 / +1.82 / +1.24% per 40d (clustered t 3.42 / 1.91 / 1.01), pooled t 3.62.
 - Capacity sim (max 5 open): +0.4..+0.7%/yr extra vs paper now in all 3 periods. Small; not added (246 extra earnings fetches at 15:50 = engine timing risk). Open path.
+
+## ROT + dollar (UUP) / EFA / IWM candidates (12 Dec 2026 pm, worker) - keep live - m3_rot_uup.*
+- Engine Sharpe 08-15 / 16-26: live 0.95 / 1.44; +UUP top1 0.90 / 1.54; +UUP top2 0.94 / 1.50; +EFA/IWM 0.82 / 1.46. None +0.05 in both.
