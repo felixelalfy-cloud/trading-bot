@@ -57,6 +57,7 @@ IBS path: buy also whenever the 15:50 price is in the bottom 30% of the day's hi
 ## What the research expects
 
 - mrd: unseen 2005-15: Sharpe 0.62, ~7%/yr, ~65% exposure; 2016-26 fit: 23%/yr
-- pead: 107 names: +2.5..3.1% vs SPY per trade (40d); unseen names only ~+0.5..1% -> expect the low end; ~2-4 entries/month
+- pead: 107 names: +2.5..3.1% vs SPY per trade (40d); unseen names only ~+0.5..1% -> expect the low end; ~1-1.5 entries/month (2026 shadow: 18 in 11.5 months); size 10% strong (gap>=10% or beat>=10%), 5% weak
+- m4_rule: mid-March 2027: PASS if fill-vs-close slippage <= 5 bp, live = EOD rule >= 90%, drawdown inside the band (core shadow line); research/mission/m4_decision_rule.md
 - rot: TLT/IAU monthly momentum, 50%, ~2.4 switches/yr; alone Sharpe ~0.5-0.7, value = diversification
 - engine: backtest 1 month: p10 -3.4%, median +2.9%, p90 +8.7% (2016-26; discount the median ~half)
