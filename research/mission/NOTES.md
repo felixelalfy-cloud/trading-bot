@@ -315,3 +315,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Sector momentum monthly (9 SPDR, top 3) (12 Dec 2026, worker) - FAIL - m3_sector_mom_monthly.*
 - Excess vs EW t -1.33..0.28 in 2000-04 / 05-15 / 16-26. Sector and country rotation both dead.
+
+## MRD rule on SPY/DIA 1994-2004 (12 Dec 2026, worker) - WEAK - m1_spy_1990s.*
+- SPY 0.50 / 0.31, DIA 0.12 / 0.36 (1994-99 / 2000-04, 0.03%). MRD edge is time-varying: weak pre-2005, OK 05-15, strong 16-26. Plan on 05-15-like results.
