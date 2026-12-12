@@ -11,8 +11,9 @@ OUT = os.path.join(ROOT, "logs/bf_scorecard.md")
 # what the research says each sleeve should do (research/mission/NOTES.md), to judge the forward test against
 EXPECT = {
     "mrd": "unseen 2005-15: Sharpe 0.62, ~7%/yr, ~65% exposure; 2016-26 fit: 23%/yr",
-    "tom": "GLD turn-of-month, ~12 trades/yr",
-    "pead": "+2.5..3.1% vs SPY per trade (40d hold), ~2-4 entries/month on 107 stocks",
+    "pead": "107 names: +2.5..3.1% vs SPY per trade (40d); unseen names only ~+0.5..1% -> expect the low end; ~2-4 entries/month",
+    "rot": "TLT/IAU monthly momentum, 50%, ~2.4 switches/yr; alone Sharpe ~0.5-0.7, value = diversification",
+    "engine": "backtest 1 month: p10 -3.4%, median +2.9%, p90 +8.7% (2016-26; discount the median ~half)",
 }
 
 
