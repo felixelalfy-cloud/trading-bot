@@ -440,3 +440,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 ## Whole engine with new PEAD; SPY hedge for PEAD (12 Dec 2026 pm, worker) - m4_engine_full.*, m4_engine_hedge.*
 - core vs core+PEAD Sharpe: 1.16/1.03, 1.02/1.44, 1.52/1.47 (2005-12 / 13-19 / 20-26); CAGR 18.5/23.0, 11.1/22.5, 34.3/42.6; PEAD adds beta ~0.3, corr 0.35. Engine months: p10 -3.1%, median +2.1%, p90 +7.8%, 71% up.
 - PEAD hedged with short SPY: 1.19 / 1.39 / 1.61 vs current 1.03 / 1.44 / 1.47 -> fails one period by 0.05, not changed; better DD. Open path.
+
+## PEAD strong-only for the 1k IBKR account (12 Dec 2026 pm, worker) - FAIL - m7_pead_ibkr.*
+- K=2-3 slots, 0.25%/side: CAGR 15-16% (SPY 10.4%), Sharpe 0.70-0.73, alpha t ~2.0 over 2004-26, but DD -46..-50% and 2020-26 Sharpe 0.62-0.70 < SPY 0.73. Next-open entry ~= close entry.
