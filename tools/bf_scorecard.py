@@ -17,7 +17,7 @@ EXPECT = {
     "rot": "TLT/IAU monthly momentum, 50%, ~2.4 switches/yr; alone Sharpe ~0.5-0.7, value = diversification",
     "tme": "VGLT 50% for the last 3 trading days of each month (from 28 Dec 2026): ~+10 bp/day in the window, ~+1.5..2%/yr of the account, 22 of 24 years positive but 2026 back-check negative; judge per year, not per month; research/mission/m3_tlt_monthend*.md",
     "auct": "SHORT SPTL 50% from day -5 to the 30y auction day (from 6 Jan 2027), ~13 trades/yr: ~-6 bp/day for long bonds in the window vs ~+3 otherwise -> ~+0.5..1%/yr of the account, value = diversifier (Sharpe +0.05..0.17 next to core); research/mission/m3_auction_*.md",
-    "yield_futures": "M7 shadow, no orders: auct on 30Y + tme on 5YY yield futures, 1 contract each: 2006-26 ~+620 USD/yr, ~+25 USD per window on average, sd ~100 per window, 20/21 years up, worst year -236 (contract picked after looking -> expect less); judge after ~3 months of windows",
+    "yield_futures": "M7 shadow, no orders: auct on 30Y + tme on 5YY yield futures, 1 contract each: 2006-26 ~+620 USD/yr, ~+25 USD per window on average, sd ~100 per window, 20/21 years up, worst year -236 (contract picked after looking -> expect less); judge after ~3 months of windows; daily path max DD -830 USD (Nov 2023), so 1 contract each needs ~3,300 USD, 5YY month-end alone ~2,600 (research/mission/m7_path_risk.md)",
     "engine": "MRD + 0.5 ROT + PEAD (pead+peadw) + tme + auct 2005-26 backtest: 1 month p10 -3.2%, median +2.4%, p90 +8.5%, 72% of months up; Sharpe 1.17 / 1.67 / 1.54 (2005-12 / 13-19 / 20-26; 2016-26 MRD is fit period -> expect less); research/mission/m4_engine_auct.md",
 }
 
