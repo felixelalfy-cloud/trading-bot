@@ -653,3 +653,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## IG/aggregate month-end add-on to tme (12 Dec 2026 20:53 Berlin, worker) - not added - m3_tme_lqd.*
 - Same last-3-days window, next to core+tme+auct: LQD 0.25/0.5 dSharpe +0.02/+0.03 (2006-15), +0.01/+0.02 (2016-26); AGG +0.02/+0.05, +0.01/+0.02; DD slightly worse 2016-26. Below the +0.05-in-both rule. AGG window alone Sharpe 1.10/0.76 (low vol) but adds little next to VGLT.
+
+## Treasury long-end buyback days (12 Dec 2026 20:56 Berlin, worker) - WEAK, watch - m3_buyback.*
+- fiscaldata buybacks_operations (reachable; treasury_buybacks.csv), 77 long-end (10-30Y) operations since 2024. TLT on the operation day +11.1 bp vs -0.6 (t 1.34, 53% up); IEF +3.1 (t 0.4); days before ~0. Too few events; re-check mid-2027 (~+50 ops). Not added.
