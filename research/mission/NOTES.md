@@ -227,3 +227,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Crypto trend / dip on BTC, ETH (12 Dec 2026, worker) - FAIL - m3_crypto.*
 - Costs 0.30%/side (Alpaca crypto taker + spread). Train 2015-20 picks SMA20 -> unseen 2021-26 BTC Sharpe 0.17 vs B&H 0.43; ETH 0.54 vs 0.53. MRD dip on crypto: Sharpe -0.4..-1.1. SMA50 good in test (0.85) only in hindsight, DD -59%. Not added.
+
+## MRD exit variants (12 Dec 2026, worker) - keep live - m3_mrd_exit.*
+- Live (next close unless re-signal): 0.65 / 1.36. Close>prev high (max 5d): 0.80 / 1.07; RSI2>70: 0.76/1.03; >SMA5: 0.71/1.03; fixed 3d 0.68/1.17; 5d 0.58/1.13.
+- None beats live by 0.05 in both periods. A is better unseen (fit-period bias favours live in 16-26) -> candidate to re-check later, not switched.
