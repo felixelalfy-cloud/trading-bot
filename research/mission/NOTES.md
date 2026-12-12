@@ -583,3 +583,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Quarter-end window dressing (13 Dec 2026, worker) - FAIL - m3_window_dressing.*
 - Top-30 YTD stocks vs equal weight, last 5 days of quarter: +0.12/-0.02/+0.11% (t <= 0.6), no reversal after; control month-ends similar. Nothing.
+
+## tme cost sensitivity (13 Dec 2026, worker) - m3_tme_cost.*
+- dSharpe next to core at 0.03/0.05/0.10/0.20%/side: +0.13/+0.11/+0.07/-0.01 (2006-15), +0.06/+0.05/+0.02/-0.05 (2016-26). Fine on Alpaca (VGLT spread ~1-2 bp); dead above ~0.15%/side (IBKR 1k).
