@@ -312,3 +312,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 ## Option D preview for the 31 Dec rebalance (12 Dec 2026, worker)
 - Data to 11 Dec: QQQ 21d vol 41% -> Nasdaq part 18% (30 Nov: 16%); TLT 126d -2.4%, GLD -11.8% -> rotation stays in money market.
 - Change vs 30 Nov target is 2 pts < 10-pt band -> no IBKR ticket expected at end-Dec unless vol drops below ~25% or TLT/GLD momentum turns positive.
+
+## Sector momentum monthly (9 SPDR, top 3) (12 Dec 2026, worker) - FAIL - m3_sector_mom_monthly.*
+- Excess vs EW t -1.33..0.28 in 2000-04 / 05-15 / 16-26. Sector and country rotation both dead.
