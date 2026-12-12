@@ -68,4 +68,12 @@ check("safety flatten keeps PEAD hold AAA", "AAA" not in closed and "AAA" in e.o
 # load_pead without pead strategy is a no-op
 e2 = bf_live.Engine.__new__(bf_live.Engine); e2.cfg = {"strategies": [{"id": "m", "kind": "mrd", "symbols": ["QQQ"]}]}; e2.today = T
 e2.load_pead(); check("no pead strategy -> no earnings fetch", e2.releases == {})
+# 12 Dec 2026 pm: sizing tilt (strong = gap >= 10% or surprise >= 10%)
+import pead as _pd
+P = {"w": 0.10, "w_weak": 0.05, "strong_gap": 0.10, "strong_sp": 10.0}
+check("weight: gap 12% -> strong 10%", _pd.weight(112, 100, 2.0, P) == 0.10)
+check("weight: surprise 15% -> strong 10%", _pd.weight(106, 100, 15.0, P) == 0.10)
+check("weight: gap 6%, surprise 4% -> weak 5%", _pd.weight(106, 100, 4.0, P) == 0.05)
+check("weight: no w_weak -> unchanged 10%", _pd.weight(106, 100, 4.0, {"w": 0.10}) == 0.10)
+check("weight: bad prices -> full w (never crashes)", _pd.weight(106, None, 4.0, P) == 0.10)
 print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)

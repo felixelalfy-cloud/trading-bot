@@ -61,6 +61,8 @@ except Exception as ex:
 check("15:50 steps run without exceptions", not crashed)
 check("MRD bought QQQ/SMH/XLK", all(s in e.open and e.open[s]["sid"] == "mrd" for s in ("QQQ", "SMH", "XLK")))
 check("PEAD bought AAPL (gap +8%, held, beat)", e.open.get("AAPL", {}).get("sid") == "pead")
+aq = e.open.get("AAPL", {}).get("qty", 0); apx = last["AAPL"]
+check("PEAD AAPL sized 5% (gap 8%, surprise 4.2% = weak event)", 0.04 * 50000 < aq * apx <= 0.05 * 50000)
 rot_held = [s for s, r in e.ledger["open_daily"].items() if r["sid"] == "rot"]
 check("ROT decided (IAU up-trend, TLT down) -> IAU", rot_held == ["IAU"] and e.ledger.get("rot_last") == "2026-11")
 check("no GLD TOM sleeve any more", "GLD" not in e.open and "tom" not in kinds)

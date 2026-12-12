@@ -2,7 +2,7 @@
 paper engine does not run (workflows off, late crons). No orders, no keys. Rules frozen = live config (tools/pead.py):
   reaction day = first session after the earnings release (same day if released before 12:00 NY)
   enter at the reaction-day CLOSE if gap (open / prev close - 1) >= 5%, close > open (gap held), EPS surprise > 0
-  10% per trade, max 5 open, hold 40 trading days, exit at the close. Cost 0.05%/side. Excess vs SPY over the same days.
+  10% per trade (5% if gap < 10% and surprise < 10%, since 12 Dec pm), max 5 open, hold 40 trading days, exit at the close. Cost 0.05%/side. Excess vs SPY over the same days.
 The engine buys at 15:50 (price > open); the shadow uses close > open -> small timing differences are expected."""
 import os, sys, json
 import numpy as np, pandas as pd
@@ -21,7 +21,7 @@ def live_params():
     return st["symbols"], st.get("p", {})
 
 
-def trades(O, C, releases, start=START, gap=0.05, w=0.10, max_open=5, hold=40, bench="SPY"):
+def trades(O, C, releases, start=START, gap=0.05, w=0.10, max_open=5, hold=40, bench="SPY", p=None):
     """O, C: DataFrames (dates x symbols, incl. bench). releases: {sym: [(ts, surprise%), ...]}.
     Returns a DataFrame of trades (open ones have exit=None and are marked to the last close)."""
     days = list(C.index.date)
@@ -36,7 +36,7 @@ def trades(O, C, releases, start=START, gap=0.05, w=0.10, max_open=5, hold=40, b
             o, c, pc = O[sym].iloc[i], C[sym].iloc[i], C[sym].iloc[i - 1]
             if not (o == o and c == c and pc == pc): continue
             ok, why = pead.signal(rd, ts, days, o, pc, c, sp, gap)
-            cands.append(dict(sym=sym, day=rd, i=i, ok=ok, why=why))
+            cands.append(dict(sym=sym, day=rd, i=i, ok=ok, why=why, w=pead.weight(o, pc, sp, p) if p else w))
     out = []
     for cd in sorted(cands, key=lambda x: (x["day"], x["sym"])):
         if not cd["ok"]: continue
@@ -48,8 +48,8 @@ def trades(O, C, releases, start=START, gap=0.05, w=0.10, max_open=5, hold=40, b
         r = C[cd["sym"]].iloc[j] / C[cd["sym"]].iloc[i_in] - 1 - 2 * COST
         b = C[bench].iloc[j] / C[bench].iloc[i_in] - 1 if bench in C.columns else np.nan
         out.append(dict(sym=cd["sym"], entry=days[i_in], exit=days[i_out] if done else None, i_in=i_in,
-                        i_out=i_out if done else 10**9, ret=r, excess=r - b, usd=50000 * w * r, why=cd["why"]))
-    cols = ["sym", "entry", "exit", "i_in", "i_out", "ret", "excess", "usd", "why"]
+                        i_out=i_out if done else 10**9, ret=r, excess=r - b, usd=50000 * cd["w"] * r, w=cd["w"], why=cd["why"]))
+    cols = ["sym", "entry", "exit", "i_in", "i_out", "ret", "excess", "usd", "w", "why"]
     return pd.DataFrame(out, columns=cols), cands
 
 
@@ -65,14 +65,14 @@ def report(px=None, releases=None, start=START, log=lambda *a: None):
                          auto_adjust=False, progress=False)
     O, C = px["Open"], px["Close"]
     t, cands = trades(O, C, releases, start, float(p.get("gap", 0.05)), float(p.get("w", 0.10)),
-                      int(p.get("max_open", 5)), int(p.get("hold", 40)))
+                      int(p.get("max_open", 5)), int(p.get("hold", 40)), p=p)
     if C.index[-1] < pd.Timestamp(start):
         return f"PEAD shadow (EOD): starts {start} (no data yet)."
     s = (f"PEAD shadow (EOD, 107 names) since {start}: {len(cands)} reaction days seen, {len(t)} trades "
          f"({int(t['exit'].notna().sum()) if len(t) else 0} closed)")
     if len(t):
         s += (f", P&L {t['usd'].sum():+,.0f} USD on 50k, mean excess vs SPY {t['excess'].mean()*100:+.2f}%/trade.\n\n"
-              + t[["sym", "entry", "exit", "ret", "excess", "usd"]].assign(
+              + t[["sym", "entry", "exit", "w", "ret", "excess", "usd"]].assign(
                   ret=lambda d: (d.ret * 100).round(2), excess=lambda d: (d.excess * 100).round(2),
                   usd=lambda d: d.usd.round(0)).to_markdown(index=False))
     else:

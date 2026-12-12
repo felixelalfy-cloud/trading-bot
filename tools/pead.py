@@ -75,3 +75,16 @@ def load_releases(symbols, today, log=print, lookback_days=6):
                 log(f"PEAD earnings fetch failed {s}: {ex}")
     log(f"PEAD earnings: {len(out)} of {len(symbols)} symbols reported in the last {lookback_days} days ({bad} fetch errors)")
     return out
+
+
+def weight(open_, prev_close, surprise, p):
+    """12 Dec 2026 (research/mission/pead_filters*.md): position size. Strong events (gap >= strong_gap OR surprise >= strong_sp)
+    get p['w']; weaker ones get p['w_weak'] (defaults to p['w'] = no change). Unseen 246 names: strong +1.9%/40d (t 3.6)
+    vs weak +0.3%; weekly-clustered diff t 1.9 (unseen) / 2.2 (live 107)."""
+    w = float(p.get("w", 0.10)); ww = float(p.get("w_weak", w))
+    try:
+        gap = open_ / prev_close - 1
+        strong = gap >= float(p.get("strong_gap", 0.10)) or (surprise is not None and surprise >= float(p.get("strong_sp", 10.0)))
+    except Exception:
+        return w
+    return w if strong else ww

@@ -415,3 +415,8 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## MRD volume filter (12 Dec 2026 pm, worker) - FAIL - m3_mrd_volume.*
 - High-vol-only Sharpe 1.04 / 0.41 / 1.02, volume sizing 0.81 / 0.55 / 1.20 vs live 0.41 / 0.65 / 1.36 (2000-04 / 05-15 / 16-26). Helps only in the dot-com crash. Keep live.
+
+## PEAD filters + sizing tilt (12 Dec 2026 pm, worker) - LIVE ON PAPER - pead_filters*.md
+- 4 filters fixed in advance (SPY>SMA200, gap>=10%, surprise>=10%, QQQ 20d<0). Only gap>=10% (B) and surprise>=10% (C) beat their complement in all 3 periods on both the 107 live and 246 unseen names. QQQ falling (D) hurts in 2020-26 (t -2.4).
+- B-or-C ("strong"): unseen 246 +1.91%/40d (t 3.6, 693 ev) vs weak +0.27% (325 ev); live 107 +3.64 vs +1.56; weekly-clustered diff t 1.93 / 2.15. Mild snooping (B|C chosen after B, C seen).
+- Engine: pead.weight() -> strong 10%, weak 5% (config w_weak/strong_gap/strong_sp; default = no change). Tests: test_pead (5 new), smoke test checks the 5% AAPL size. All CI tests pass locally. Shadow uses the same sizing (2026 YTD +1,433 USD).

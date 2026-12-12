@@ -435,7 +435,7 @@ class Engine:
             if ok or "not today" not in why: log(f"PEAD {sym}: {why} -> {'BUY' if ok else 'no'}")
             if not ok: continue
             if n_open >= int(p.get("max_open", 5)): log(f"PEAD {sym}: max_open {p.get('max_open', 5)} reached, skip"); break
-            st2 = dict(st); st2["frac"] = float(p.get("w", 0.10))
+            st2 = dict(st); st2["frac"] = pead.weight(o, pc, sp, p)
             self.enter(st2, sym, 1, exit_tm=None, daily=True, why=why)
             if sym in self.open: self.ledger.setdefault("open_daily", {})[sym] = {"sid": st["id"], "since": str(self.today), "days": 0}
             break
