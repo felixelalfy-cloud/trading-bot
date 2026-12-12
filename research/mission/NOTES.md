@@ -336,3 +336,8 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## M6: MRD in a futures eval (12 Dec 2026, worker) - FAIL - m6_eval_mrd.*
 - Evals must be flat at 15:55 -> only the next-day part of MRD. MNQ sim, Topstep-style rules, 10 days: pass 1-2% (2016-26) vs 7-9% for "long every day". No MRD-based eval; do not buy another eval.
+
+## M7 note: MRD via MNQ micro futures at IBKR (12 Dec 2026, worker) - math only
+- Futures trade at the US close and overnight (no KID problem for EU clients, usually). Cost ~1 USD/side per MNQ on ~52k USD notional (NQ ~ 41 x QQQ 640 x $2) = ~0.002%/side -> fees no problem.
+- But 1 MNQ = ~52k USD exposure. MRD runs 1/3 per ETF -> needs ~150k account for one MNQ per leg at 1x, or ~50k for a QQQ-only leg. 1,000 EUR: impossible (52x leverage).
+- Open path for later (account >= ~50k): MRD on QQQ only via 1 MNQ.
