@@ -108,3 +108,9 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - Worst 10 (or 20) 5-day losers of 346 large/mid caps, 1-week hold, SPY hedge, 0.03%/side.
 - 2005-15 Sharpe 0.80-0.93 (t 2.7-3.1) but driven by 2008 (+86%) and 2009 (+69%); 2016-26 Sharpe 0.24-0.25, alpha t ~0, DD -50..-56%.
 - With SPY>SMA200 filter: 0.67 / 0.09. Zero-cost version still only 0.49 in 2016-26. Survivorship bias helps this test and it still fails -> dead edge.
+
+## New path: 52-week-high and 12-1 momentum on large caps (12 Dec 2026, worker) - FAIL / too weak - m3_52wh.*, m3_mom_robust.*
+- 52wH top10/30 monthly: below the equal-weight universe in both periods (excess t -2.35 / -0.97). FAIL.
+- 12-1 momentum top10 on all 346: Sharpe 1.09 / 0.97, excess vs EW t 2.73 / 1.98, but DD -57 / -48% and the universe is today's names (survivorship).
+- Robustness (24 variants x 2 universes): on the 107 live names (more later-losers) excess t only 0.8-1.4 in 2005-15; with an SPY>SMA200 filter 2016-26 excess t ~0. Swings -22% (2009), -14% (2021) vs EW.
+- Verdict: not proven after the bias; huge drawdowns; do not add. Would need point-in-time index members to test fairly.
