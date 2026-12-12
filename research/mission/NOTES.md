@@ -394,3 +394,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - Tue 15 Dec: ORCL PEAD candidate (gap >= 5% held + beat?) - check by hand from daily data if the engine is off; log what the engine WOULD have done.
 - After 19 Dec: eval over -> list eval workflows/tasks for Felix to remove (M2), no action by worker.
 - Research space for daily ETF anomalies is largely exhausted (~40 families). Better use of time: forward-test monitoring, IBKR deliverables when Felix sets up Flex (M5), and only genuinely new data sources (e.g. FOMC dates, short interest) if available.
+
+## Pre-FOMC / FOMC-day drift (12 Dec 2026, worker) - FAIL - m3_fomc.*, fomc_dates.csv (175 dates)
+- SPY FOMC day vs other days: t 2.55 (2005-11, paper sample) -> 0.48 / 0.30 (2012-19 / 2020-26). QQQ 2.73 -> 0.67 / 1.22. Decayed after publication.
