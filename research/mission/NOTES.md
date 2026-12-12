@@ -267,3 +267,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## Year-end seasonals (Santa rally, mid-Dec to mid-Jan, small-cap January) (12 Dec 2026, worker) - FAIL - m3_yearend.*
 - Santa faded after 2009 (SPY +0.35%, QQQ +0.09%). Mid-Dec->mid-Jan SPY +1.5/+1.8% vs +0.95% any 21d. IWM-SPY t 1.3. Too small.
+
+## M4 yardsticks in today's regime (QQQ < SMA200) (12 Dec 2026, worker) - m4_regime_yardstick.*
+- Core MRD+0.5ROT, starts below SMA200: 1 month p10 -4.0..-4.2 / median +1.3..3.0 / p90 +9.9..10.8%; 3 months median +4.3..7.6%. Beats QQQ in 43-61% of months. Judge after >= 3 months.
