@@ -55,3 +55,11 @@ Verdict: out of sample MRD is mostly low-beta QQQ exposure with small, unproven 
 - Verdict: INCONCLUSIVE, most promising lead so far. Next: real earnings dates back to ~2010 (yfinance Ticker.get_earnings_dates(limit=60)) for a broader universe (S&P 100), then test gap>3 & held & surprise>0, 20d hold, vs same-stock baseline, with cost 0.1% round trip. If t >= 2 in 2010-19 AND 2020-26 -> add to Alpaca paper engine as a daily-close entry.
 ## IBKR plan draft: Google Doc "IBKR – Real-money plan (draft)" in Drive/investing (not in repo: personal amounts).
 ## M6 eval: ~5 US trading days left (14-18 Dec). TREND1030 = +0.10R/trade, ~30% pass over a FULL 30 days -> far lower with 5 days left. Signals keep coming via workflow at no extra cost. Do not buy a new eval until a strategy passes paper forward test.
+
+## PEAD with REAL earnings dates (12 Dec 2026, chat) - LIVE ON PAPER
+- Files: pead_real.py/.md, pead_portfolio.py/.md, pead_events.csv (9,691 events, 107 large caps, 2003-2026).
+- Rule gap>=5% & held & surprise>0, hold 40d, excess vs SPY after 0.10% cost: 2004-12 +2.80% (t 2.91), 2013-19 +3.13% (t 3.28), 2020-26 +2.47% (t 2.41). Baseline all events +0.14..0.53%.
+- Quarter-clustered t: 2.06 / 3.25 / 1.64. Portfolio (10%/trade, max 10): alpha +5.2%/yr (t 1.89) / +5.2% (t 2.56) / +1.0% (t 0.27) -> weaker lately.
+- Implemented: tools/pead.py + bf_live.py kind "pead" (load_pead, s_pead, pead_exits; protected from safety flatten), config research/brute/live_tomorrow.json (w 10%, max 5, hold 40), yfinance in bf_live.yml.
+- Checks: tests/test_pead.py (signal rules, size, 40d hold, flatten protection) PASS locally + CI; live earnings fetch 107 symbols 60 s, 0 errors (2 runs); live code vs backtest on 191 real events Jul-Nov 2026: 191/191 agree, 13 buys.
+- First live run: Mon 14 Dec 2026 15:35 NY. Next: watch logs/bf_live/2026-12-14.log for "PEAD earnings: N of 107"; weekly forward scorecard vs QQQ.
