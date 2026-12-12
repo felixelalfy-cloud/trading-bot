@@ -291,3 +291,4 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 ## MRD in the dot-com crash 2000-04 (12 Dec 2026, worker) - RISK WARNING - m1_dotcom.*
 - New unseen period: 2000-02 Sharpe 0.04, -3.4%/yr, max DD -36% (-41% at 0.06%); 2002 -23%; 2003-04 Sharpe 1.52. QQQ -83%.
 - The -19% DD of 2005-26 is not the worst case. Budget -35..-40% for MRD alone in a grinding bear. M7 kill-switch idea: stop MRD at -25% paper DD.
+- With ROT (proxies VUSTX + gold futures, validated on 2006-15: 0.97): core 2000-02 +1.9%/yr, DD -31.5%; 2000-04 +8.9%/yr vs QQQ -15%/yr. Worst-case core DD ~-30%. (m1_dotcom_rot.*)
