@@ -44,6 +44,10 @@ Core shadow (MRD + 0.5 ROT, EOD): starts 2026-12-14 (no data yet).
 
 PEAD shadow (EOD): starts 2026-12-14 (no data yet).
 
+## Engine shadow = core + PEAD shadows (what the whole paper engine would have made from EOD data)
+
+Engine shadow: no data yet.
+
 ## PEAD: earnings in the next 8 days (both sleeves; holidays not removed from reaction days)
 
 | release (NY) | sym | sleeve | reaction day |
