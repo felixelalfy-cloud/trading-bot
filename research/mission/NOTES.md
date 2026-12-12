@@ -250,3 +250,4 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - Pooled per trade-day: below SMA200 +27 bp (05-15) / +66 bp (16-26) vs above +2 / +19 bp. All 6 ETF x period cells positive below SMA200.
 - Only-above-SMA200 version: Sharpe 0.64 -> 0.16 / 1.37 -> 1.08. The current bear regime (all 3 below SMA200) is MRD's best regime historically.
 - SMA200 gate variants (m3_mrd_nosma.*): RSI path without gate 0.56/1.39, RSI path only below SMA 0.47/1.32, IBS only 0.55/1.29 vs live 0.65/1.36 -> keep live.
+- Sizing by dip depth / regime (m3_mrd_sizing.*): best S2 +0.05/-0.07, S3 +0.04/-0.03 -> keep equal 1/3.
