@@ -616,3 +616,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - Dates: research/brute/auctions_30y.json from Treasury's tentative schedule PDF (tools/auction_dates.py; needs pdftotext). Now through 13 Apr 2027; engine logs a WARNING when < 3 weeks of dates are left -> re-run the tool monthly.
 - Next trades: short 6 Jan 2027 -> cover 13 Jan; 4 Feb -> roll 11 Feb -> 18 Feb; 4 Mar -> 11 Mar; 6 Apr -> 13 Apr.
 - tests/test_auct.py (31 checks) + 5 new checks in test_monthend_smoke.py (real config, 6 Jan / 13 Jan); test_pead_wide bar_syms counts updated. test_kill_stale.py hangs locally also before this change (old claude_bot, network) - not caused here.
+
+## Pre-auction window for other terms (12 Dec 2026 20:40 Berlin, worker) - no extension - m3_auction_terms.*
+- 10y: TLT -6.9/-3.9/-8.4 bp in window (t -2.5/-2.2/-1.5) BUT outside the 30y week it is gone (t -1.8/-0.4/+0.2) -> it is the same 30y supply week.
+- 20y (2020-26 only, own week): TLT -4.7 bp t -1.1, IEF t -1.5. 5y/7y: no effect after 2012. Sleeve stays 30y-only.
