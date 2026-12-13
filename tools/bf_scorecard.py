@@ -186,6 +186,20 @@ def bond_regime(yields, n=63):
     return ch, f"bond regime: 5y yield {ch:+.0f} bp over {n} days (rising) -> expect a weak tme/auct edge (~-1..-3 bp per month-end window, like 2026)"
 
 
+def mrd_autocorr(closes, n=252):
+    """13 Dec 2026 (research/mission/m1_ndx_1986.md): the dip rule only works when daily index returns mean-revert. Nasdaq-100
+    lag-1 autocorrelation was +0.1..+0.3 in 1986-94 (MRD lost 10-38%/yr) and <= 0 in most years since 1998 (MRD positive);
+    same-year corr(autocorr, MRD result) -0.79. As a GATE it failed (2016-26 Sharpe 1.14 -> 0.86), so this is an alarm only.
+    closes: daily QQQ closes (pd.Series). -> (autocorr or None, text)."""
+    r = closes.dropna().pct_change().dropna()
+    if len(r) < n: return None, "MRD autocorr: not enough data"
+    ac = float(r.iloc[-n:].autocorr(1))
+    if ac > 0.10: verdict = "ALARM: trending like 1986-94 (MRD lost money then) -> review MRD"
+    elif ac > 0.0: verdict = "slightly positive -> expect a weak MRD year"
+    else: verdict = "mean-reverting -> normal MRD conditions"
+    return ac, f"MRD autocorr: QQQ lag-1 daily autocorrelation over {n} days {ac:+.2f} -> {verdict}"
+
+
 def auct_horizon(dates, today, warn_days=45):
     """13 Dec 2026: the auct sleeve trades only auctions in research/brute/auctions_30y.json (+ TreasuryDirect 'upcoming',
     which lists a 30y auction only ~1 week ahead = too late for the day -5 entry). Warn early so a worker refreshes the file
@@ -438,6 +452,11 @@ def main():
         lines.append(bond_regime(_fv)[1] + "\n")
     except Exception as e:
         lines.append(f"bond regime failed: {e}\n")
+    try:   # 13 Dec 2026: MRD regime alarm (daily autocorrelation)
+        import yfinance as _yf2
+        lines.append(mrd_autocorr(_yf2.download("QQQ", period="2y", progress=False, auto_adjust=True)["Close"].squeeze())[1] + "\n")
+    except Exception as e:
+        lines.append(f"MRD autocorr failed: {e}\n")
     try:   # 12 Dec 2026: macro regime expectation line (FRED CPI + Fed balance sheet)
         import io as _io, urllib.request as _u
         _f = lambda sid: pd.read_csv(_io.StringIO(_u.urlopen(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}", timeout=30).read().decode()), index_col=0).iloc[:, 0].apply(pd.to_numeric, errors="coerce")
