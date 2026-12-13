@@ -205,6 +205,25 @@ def run_coverage(recorded_days, start, today, holidays=()):
     return len(miss), txt
 
 
+def cap_trims(log_lines):
+    """13 Dec 2026 (research/mission/m4_gross_cap*.md): entries shrunk by the 1.9x gross cap, parsed from bf_live log lines
+    'gross cap 1.9x: <sid> <sym> notional A -> B'. Research 2006-26: the cap costs ~3%/yr in 2006-15, ~0 since 2016,
+    mostly by trimming MRD. -> (table DataFrame or None, text)."""
+    import re
+    rx = re.compile(r"gross cap [0-9.]+x: (\S+) (\S+) notional ([0-9,]+) -> ([0-9,]+)")
+    rows = []
+    for ln in log_lines:
+        m = rx.search(ln)
+        if m:
+            a, b = float(m.group(3).replace(",", "")), float(m.group(4).replace(",", ""))
+            rows.append(dict(sleeve=m.group(1), sym=m.group(2), wanted=a, got=b, cut=a - b, skipped=b <= 0))
+    if not rows: return None, "gross cap: no entry trimmed so far"
+    d = pd.DataFrame(rows)
+    t = d.groupby("sleeve").agg(trims=("cut", "size"), skipped=("skipped", "sum"), cut_usd=("cut", "sum"), wanted_usd=("wanted", "sum")).reset_index()
+    t["cut_pct"] = (100 * t.cut_usd / t.wanted_usd).round(0)
+    return t, f"gross cap: {len(d)} entries trimmed ({int(d.skipped.sum())} skipped), {d.cut.sum():,.0f} USD of {d.wanted.sum():,.0f} wanted (research: ~3%/yr cost 2006-15, mostly MRD)"
+
+
 def main():
     L = json.load(open(LEDGER))
     start = L.get("start_date") or "2026-12-11"; v0 = float(L.get("start_equity") or 50000)
@@ -251,6 +270,15 @@ def main():
         lines.append(sl.groupby(["sleeve", "side"]).agg(fills=("bp", "size"), mean_bp=("bp", "mean"), median_bp=("bp", "median")).round(1).reset_index().to_markdown(index=False) + "\n")
     else:
         lines.append("No fills yet.\n")
+    try:
+        ll = []
+        for f in sorted(glob.glob(os.path.join(ROOT, "logs/bf_live/*.log"))):
+            if os.path.basename(f)[:10] >= start: ll += open(f).read().splitlines()
+        ct, ctxt = cap_trims(ll)
+        lines.append(ctxt + "\n")
+        if ct is not None: lines.append(ct.round(0).to_markdown(index=False) + "\n")
+    except Exception as e:
+        lines.append(f"gross cap check failed: {e}\n")
     od = L.get("open_daily", {})
     lines.append("## Open positions (ledger)\n")
     lines.append((pd.DataFrame([dict(sym=k, **v) for k, v in od.items()]).to_markdown(index=False) if od else "None.") + "\n")

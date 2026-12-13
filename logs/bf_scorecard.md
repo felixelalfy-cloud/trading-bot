@@ -20,6 +20,8 @@ None yet.
 
 No fills yet.
 
+gross cap: no entry trimmed so far
+
 ## Open positions (ledger)
 
 None.

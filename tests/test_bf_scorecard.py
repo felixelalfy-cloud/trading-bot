@@ -55,4 +55,8 @@ check("auct_horizon none left", sc.auct_horizon(["2026-12-10"], _dd(2026, 12, 13
 _m, _t = sc.run_coverage(["2026-12-11", "2026-12-14"], "2026-12-11", "2026-12-16", sc.NYSE_HOLIDAYS)
 check("run_coverage counts missed weekdays", _m == 2 and "2026-12-15" in _t and "2026-12-16" in _t and "3 of 5"[0] == "3")
 check("run_coverage skips Christmas", sc.run_coverage(["2026-12-24", "2026-12-28"], "2026-12-24", "2026-12-28", sc.NYSE_HOLIDAYS)[0] == 0)
+_ct, _cx = sc.cap_trims(["15:50:03 gross cap 1.9x: mrd SMH notional 16,667 -> 10,000 (gross now 85,000, equity 50,000)",
+                          "15:50:04 gross cap 1.9x: auct SPTL notional 25,000 -> 0 (gross now 95,000, equity 50,000)", "15:50:05 MRD QQQ: IBS 0.20"])
+check("cap_trims parses 2 trims, 1 skipped", _ct is not None and len(_ct) == 2 and "2 entries trimmed (1 skipped)" in _cx and "31,667 USD" in _cx)
+check("cap_trims none", sc.cap_trims(["x"])[0] is None)
 print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)
