@@ -50,6 +50,7 @@ def trades(O, C, releases, start=START, gap=0.05, w=0.10, max_open=5, hold=40, b
         if not cd["ok"]: continue
         n_open = sum(1 for t in out if t["i_in"] <= cd["i"] < t["i_out"])
         if n_open >= max_open: continue
+        if any(t["sym"] == cd["sym"] and t["i_in"] <= cd["i"] < t["i_out"] for t in out): continue   # 13 Dec 2026: engine never doubles a held name
         i_in = cd["i"]; i_out = i_in + hold
         done = i_out < len(days)
         j = i_out if done else len(days) - 1
