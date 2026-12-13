@@ -906,3 +906,4 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - Closed this run: refunding-announcement day (watch only), earnings repeat, MRD breadth sizing, ROT lookback blend, TMF for bond legs.
 - New data: TreasuryDirect TA_WS securities/search (announcementDate per security).
 - Still Needs Felix: enable 'BF live engine (paper)' workflow (+ 'Trade ledger').
+- 13 Dec 07:05 tools/optd_shadow.py back-run 2006-26 (the nightly IBKR option D shadow code itself): Sharpe 0.97 / 0.85, CAGR 10.1 / 9.3%, DD -15.5 / -17.9% (06-15 / 16-26) = exactly the research numbers (m7_optd_bondcfd.md). Shadow code = research rule. Option D stays the 1k EUR plan.
