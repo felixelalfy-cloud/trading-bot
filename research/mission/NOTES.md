@@ -993,3 +993,4 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 13 Dec 08:50 PEAD late entry k=0..10 days (pead_late_entry.md, 1,419 live-rule events): strong events keep ~80% at k=1-3, ~70% at k=5-10 -> confirms pead_late.md; keep 1-day catch-up, no multi-day catch-up code (run F).
 - 13 Dec 08:58 MRD sizing by trailing autocorr bucket (m1_ndx_1986.md): not monotonic inside 2001-26 -> no sizing rule, alarm only (run F).
 - 13 Dec 09:05 gold calendar-month seasonality (m3_gold_season.md; gold monthly avg 1975-2026 + GLD): best months of 1975-2000 (Jan/Sep/Oct) on GLD 2005-26 diff t 0.75/1.89, faded since 2016 -> FAIL (run F).
+- 13 Dec 09:10 tme refunding months vs others (m3_tme_refund.md): no difference (t +0.8/-0.5, flips) -> no month-type sizing (run F).
