@@ -388,6 +388,8 @@ def main():
     try:   # 12 Dec 2026: what Felix would type into IBKR if today were month-end (fresh 1,000 EUR; tools/optd_ticket.py)
         import optd_ticket
         lines.append(optd_ticket.report(1000.0, preview=True) + "\n")
+        # 13 Dec 2026 (run G): same with IBKR fractional shares (XNAS/IS04/4GLD/XEON) - on target, ~no idle cash
+        lines.append("Fractional version (needs IBKR 'Trade in Fractions' permission):\n\n" + optd_ticket.report(1000.0, preview=True, frac=True) + "\n")
     except Exception as e:
         lines.append(f"ticket preview failed: {e}\n")
     lines.append("## IBKR CFD engine shadow (M7 candidate from ~3k USD; research/mission/m7_cfd_engine.md)\n")
