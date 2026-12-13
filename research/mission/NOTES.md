@@ -1,6 +1,6 @@
 # Trading Mission – working notes (public repo: no account numbers / personal data)
 
-## CURRENT STATE (updated 13 Dec 2026 ~05:00 Berlin, worker run D) - read this first
+## CURRENT STATE (updated 13 Dec 2026 ~07:20 Berlin, worker run E) - read this first
 - Paper engine (tools/bf_live.py + research/brute/live_tomorrow.json): mrd (QQQ/SMH/XLK), pead + peadw (346 names), rot (TLT/IAU),
   tme (VGLT month-end, first 28 Dec), auct (SPTL short before 30y auctions, first 6 Jan). Gross cap 1.9x. MOC option built, OFF.
 - BLOCKER: all GitHub workflows except tests are disabled_manually -> engine does not run until Felix enables 'BF live engine (paper)'.
@@ -12,6 +12,8 @@
   forward-data reviews, and only genuinely new data sources.
 - Market now (13 Dec): QQQ 21d vol ~41-48% -> core swings ~2x, M4 3-month band breaks ~32% of the time from such starts (m4_band_highvol.md):
   a winter band break = review, not proof. Option D now = ~16% Nasdaq + money market (vol cut), median 3-month +1.6% from such starts.
+- Run E (13 Dec 05:17-07:30 Berlin): PEAD data path hardened (yfinance silent-None retry; 15:50 re-fetch of today's release without EPS surprise);
+  PEAD 15:50 decision = EOD rule on 292 real recent events (99.7%); new data sources tested and closed: analyst ratings, share buybacks.
 - Time stamps: use `TZ=Europe/Berlin date` (earlier runs guessed stamps that ran hours ahead).
 
 ## M1 – verify MRD (12 Dec 2026, chat) – DONE
