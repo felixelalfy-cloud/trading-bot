@@ -191,6 +191,8 @@ class Engine:
         from alpaca.trading.enums import OrderSide, TimeInForce, OrderClass
         key = (st["id"], sym)
         if key in self.done or sym in self.open: return
+        if st.get("off"):          # 13 Dec 2026 (run G): sleeve wound down by config; its exits still run as normal
+            log(f"sleeve {st['id']} is OFF in the config -> no new entry {sym}"); return
         if len(self.open) >= self.cfg.get("max_open", 40): log("max_open reached, skip", st["id"], sym); return
         px = self.price(sym)
         if not px: return
