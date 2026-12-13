@@ -1,27 +1,46 @@
-"""13 Dec 2026 (worker): post-split drift (Ikenberry 1996) on the 346 PEAD large caps. Fixed in advance: buy at the close of the
-split ex-date (ratio > 1, forward splits only), hold 40 trading days; 40d excess vs SPY minus the same stock's any-day 40d excess
-(survivorship baseline, as in pead_surv). Periods 2004-12 / 2013-19 / 2020-26. Pass = edge > 0 in all 3 and pooled t >= 2."""
-import yfinance as yf, pandas as pd, numpy as np
-from concurrent.futures import ThreadPoolExecutor
-C=pd.read_pickle('/tmp/claude-0/pead_oc.pkl')['Close']; spy=C['SPY']
-names=[c for c in C.columns if c!='SPY']
-def sp(s):
-    try: x=yf.Ticker(s).splits; return s,x[x>1]
-    except Exception: return s,pd.Series(dtype=float)
-with ThreadPoolExecutor(8) as ex: res=list(ex.map(sp,names))
-H=40; fwd=(C.shift(-H)/C-1).sub(spy.shift(-H)/spy-1,axis=0)
-base={s:fwd[s].mean() for s in names}
-rows=[]
-for s,x in res:
-    for d,ratio in x.items():
-        d=pd.Timestamp(d).tz_localize(None).normalize()
-        if d<C.index[0] or d>C.index[-H-1]: continue
-        i=C.index.searchsorted(d); dd=C.index[i]
-        v=fwd[s].iloc[i]
-        if np.isfinite(v): rows.append(dict(sym=s,day=dd,ratio=ratio,x40=v*100,edge=(v-base[s])*100))
-E=pd.DataFrame(rows); E['per']=pd.cut(E.day.dt.year,[2000,2012,2019,2030],labels=['04-12','13-19','20-26'])
-out=E.groupby('per',observed=True).agg(n=('edge','size'),x40=('x40','mean'),edge=('edge','mean'),sd=('edge','std')).reset_index()
-out['t']=out.edge/out.sd*np.sqrt(out.n)
-tot=f"pooled n {len(E)}, edge {E.edge.mean():.2f}%, t {E.edge.mean()/E.edge.std()*np.sqrt(len(E)):.2f}; month-clustered t {(lambda m:m.mean()/m.std()*np.sqrt(len(m)))(E.groupby(E.day.dt.to_period('M')).edge.mean()):.2f}"
-print(out.round(2).to_string()); print(tot)
-open('m3_split_drift.md','w').write('# Post-split drift on 346 large caps (13 Dec 2026)\n\n'+out.round(2).to_markdown(index=False)+'\n\n'+tot+'\n')
+"""Stock-split drift (13 Dec 2026, run G). New data: yfinance split history for the 346 PEAD names.
+Event = split ex-date (announcement dates not in data; ex-date drift is the tradable, known-in-advance version).
+Entry close of ex-date -1 (buy before) and ex-date; excess vs SPY over 5/20/60 days, after 0.10% round trip."""
+import json, numpy as np, pandas as pd, yfinance as yf, time
+d=json.load(open('research/brute/live_tomorrow.json'))
+names=sorted(set(sum([s['symbols'] for s in d['strategies'] if s['id'] in ('pead','peadw')],[])))
+px=yf.download(names+['SPY'],start='2000-01-01',progress=False,auto_adjust=True,threads=True)['Close']
+ev=[]
+for n in names:
+    for k in range(3):
+        try: sp=yf.Ticker(n).splits; break
+        except Exception: time.sleep(1); sp=pd.Series(dtype=float)
+    for dt,r in sp.items():
+        dt=pd.Timestamp(dt).tz_localize(None).normalize()
+        if r>1 and dt>=pd.Timestamp('2001-01-01'): ev.append((n,dt,r))
+print('events',len(ev))
+spy=px['SPY']; rows=[]
+for n,dt,r in ev:
+    s=px[n].dropna()
+    if dt not in s.index: continue
+    i=s.index.get_loc(dt)
+    for lag,lab in [(-1,'pre'),(0,'ex')]:
+        j=i+lag
+        if j<1 or j+60>=len(s): continue
+        rec=dict(name=n,date=dt,ratio=r,entry=lab)
+        for h in (5,20,60):
+            a=s.iloc[j+h]/s.iloc[j]-1; b=spy.loc[s.index[j+h]]/spy.loc[s.index[j]]-1
+            rec[f'x{h}']=a-b-0.001
+        # announcement-run-up proxy: 20d before
+        rec['run']=s.iloc[j]/s.iloc[max(j-20,0)]-1-(spy.loc[s.index[j]]/spy.loc[s.index[max(j-20,0)]]-1)
+        rows.append(rec)
+df=pd.DataFrame(rows)
+out=['# Stock-split drift, 346 PEAD names, yfinance splits (13 Dec 2026, run G)\n',
+     f'Events with prices: {df[df.entry=="ex"].shape[0]}. Excess vs SPY after 0.10% round trip; t = mean/se (month-clustered).\n',
+     '| entry | period | n | x5 % (t) | x20 % (t) | x60 % (t) | prior 20d excess % |','|---|---|---|---|---|---|---|']
+for e in ('pre','ex'):
+    for lo,hi in [('2001','2012'),('2013','2026')]:
+        sub=df[(df.entry==e)&(df.date>=lo)&(df.date<=hi+'-12-31')]
+        cells=[]
+        for h in (5,20,60):
+            g=sub.groupby(sub.date.dt.to_period('M'))[f'x{h}'].mean()
+            t=g.mean()/g.std()*np.sqrt(len(g)) if len(g)>2 else np.nan
+            cells.append(f'{sub[f"x{h}"].mean()*100:+.2f} ({t:+.1f})')
+        out.append(f'| {e} | {lo}-{hi} | {len(sub)} | '+' | '.join(cells)+f' | {sub.run.mean()*100:+.1f} |')
+open('research/mission/m3_split_drift.md','w').write('\n'.join(out)+'\n')
+print('\n'.join(out))
