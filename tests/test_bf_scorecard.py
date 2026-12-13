@@ -47,4 +47,9 @@ check("macro_regime high CPI + flat BS", "(high)" in _t and "(flat)" in _t and "
 _t2 = sc.macro_regime(pd.Series([100 * 1.015 ** (i / 12) for i in range(30)]), pd.Series([6000.0 * 1.002 ** i for i in range(30)]))
 check("macro_regime low CPI + growing BS", "(low)" in _t2 and "(growing)" in _t2 and "ROT 0.15/0.45" in _t2)
 check("macro_regime short data", "not enough" in sc.macro_regime(_c.iloc[:5], _w))
+from datetime import date as _dd
+_n, _h = sc.auct_horizon(["2026-12-10", "2027-01-13", "2027-04-13"], _dd(2026, 12, 13))
+check("auct_horizon OK far ahead", _n == 121 and "OK" in _h and "2 left" in _h)
+check("auct_horizon warns < 45 days", "WARNING" in sc.auct_horizon(["2027-01-13"], _dd(2026, 12, 13))[1])
+check("auct_horizon none left", sc.auct_horizon(["2026-12-10"], _dd(2026, 12, 13))[0] is None)
 print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)

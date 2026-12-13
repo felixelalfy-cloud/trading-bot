@@ -148,6 +148,18 @@ def bond_regime(yields, n=63):
     return ch, f"bond regime: 5y yield {ch:+.0f} bp over {n} days (rising) -> expect a weak tme/auct edge (~-1..-3 bp per month-end window, like 2026)"
 
 
+def auct_horizon(dates, today, warn_days=45):
+    """13 Dec 2026: the auct sleeve trades only auctions in research/brute/auctions_30y.json (+ TreasuryDirect 'upcoming',
+    which lists a 30y auction only ~1 week ahead = too late for the day -5 entry). Warn early so a worker refreshes the file
+    (tools/auction_dates.py / Treasury tentative schedule). dates: iterable of ISO strings. -> (days_ahead or None, text)."""
+    from datetime import date as _d
+    fut = sorted(_d.fromisoformat(x) for x in dates if _d.fromisoformat(x) > today)
+    if not fut: return None, "auct date list: NO future 30y auction dates -> sleeve idle; refresh research/brute/auctions_30y.json NOW"
+    n = (fut[-1] - today).days
+    txt = f"auct date list: last known 30y auction {fut[-1]} ({n} days ahead, {len(fut)} left)"
+    return n, txt + (" -> WARNING: refresh research/brute/auctions_30y.json from the Treasury tentative schedule" if n < warn_days else " -> OK")
+
+
 # 12 Dec 2026: sleeve Sharpe by macro regime (research/mission/m3_mrd_macro_regime.md, m3_rot_macro_regime.md, m3_tme_inflation.md,
 # m3_tme_qe.md). Expectation only, never a trading filter.
 REGIME_SHARPE = {"mrd": {"cpi": (0.80, 1.28, 0.55), "bs": (1.36, 0.64, 1.13)},
@@ -278,6 +290,7 @@ def main():
         import auction_dates
         from datetime import date as _date
         lines.append(auction_dates.next_windows(_date.today()) + "\n")
+        lines.append(auct_horizon(json.load(open(os.path.join(ROOT, "research/brute/auctions_30y.json")))["dates"], _date.today())[1] + "\n")
     except Exception as e:
         lines.append(f"auction windows failed: {e}\n")
     try:

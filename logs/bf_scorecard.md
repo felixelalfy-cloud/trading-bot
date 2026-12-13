@@ -92,6 +92,8 @@ Engine shadow: no data yet.
 | Thu 11 Feb 2027 | Thu 04 Feb | Thu 11 Feb |
 | Thu 18 Feb 2027 | Wed 10 Feb | Thu 18 Feb |
 
+auct date list: last known 30y auction 2027-04-13 (121 days ahead, 5 left) -> OK
+
 bond regime: 5y yield -6 bp over 63 days (falling) -> tme/auct historically strongest (~-5 bp per month-end window)
 
 macro regime: CPI y/y 3.7% (high), Fed balance sheet +0.0% over 13 weeks (flat) -> historical Sharpe MRD 0.55/0.64, ROT 0.58/0.46 (by CPI / by balance sheet); tme works in every regime (t <= -2.4); engine core Sharpe only 0.28 in this exact regime (CPI > 3% + flat balance sheet, ~2 yrs of days, month median +0.5%) -> weak months are normal here
