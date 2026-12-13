@@ -913,3 +913,4 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 13 Dec 07:55 tests/test_replay.py +1 check: tools/core_shadow.weights must equal the engine's mrd+rot holdings on all 440 synthetic days (pass). Engine, core shadow and PEAD shadow are now locked together by CI.
 - 13 Dec 08:05 tests/test_replay.py +2 checks: core_shadow.tme_run / auct_run windows = engine tme/auct holdings on synthetic data (finished months). All 7 checks pass.
 - 13 Dec 08:15 MRD single-ETF signals by ETF (m3_mrd_single.md): signal alone (other 2 not) next-day bp 2006-15 / 2016-26: QQQ +39 / +7, SMH +24 / +7, XLK -29 (t -2.2, n 73) / -9 (t -0.5, n 45); with others +13..15 / +28..46. 'Skip XLK when alone' = negative both halves but t < 2 in 2016-26 and post-hoc on small n -> no rule; watch.
+- 13 Dec 08:20 unseen 2001-05 check of 'XLK alone' (m3_mrd_single.md, now 3 periods): XLK alone +83 bp (t +3.0, n 47) = opposite sign. Noise on small n -> idea closed, no rule.
