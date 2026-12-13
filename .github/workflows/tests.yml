@@ -54,3 +54,4 @@ jobs:
       - run: python tests/test_auct.py
       - run: python tests/test_moc.py
       - run: python tests/test_cfd_shadow.py
+      - run: python tests/test_session_start.py

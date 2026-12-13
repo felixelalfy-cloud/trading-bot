@@ -42,7 +42,11 @@ jobs:
           t=$(TZ=America/New_York date +%H%M); d=$(TZ=America/New_York date +%F); go=true; lo=1440; hi=1555
           # half days (13:00 NY close): MRD at 12:50 -> window 11:40-12:55 (11:52 idea push or the 24 Dec crons start it)
           case "$d" in 2026-12-24|2027-11-26) lo=1140; hi=1255;; esac
-          if [ "${{ github.event_name }}" != "workflow_dispatch" ] && { [ "$t" -lt $lo ] || [ "$t" -gt $hi ]; }; then go=false; fi
+          # 13 Dec 2026 (mission worker): GitHub crons fire hours late (9-12 Dec: next morning 00:00-05:45 NY) and the Claude
+          # 14:52 NY idea push is switched off -> a SCHEDULED run may now start any time on a NY weekday before the window ends;
+          # the engine waits and hands over to fresh jobs (see BF_MAX_MIN below) until the 15:50 decisions. Weekends: stop.
+          if [ "${{ github.event_name }}" = "schedule" ]; then lo=0; [ "$(TZ=America/New_York date +%u)" -gt 5 ] && hi=-1; fi
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ] && { [ "$((10#$t))" -lt $lo ] || [ "$((10#$t))" -gt $hi ]; }; then go=false; fi
           echo "NY $t -> go=$go"; echo "go=$go" >> $GITHUB_OUTPUT
       - uses: actions/checkout@v4
         if: steps.win.outputs.go == 'true'
@@ -64,6 +68,11 @@ jobs:
           git config user.name "trading-bot"; git config user.email "bot@users.noreply.github.com"
           if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%Y-%m-%d)" = "2026-12-07" ]; then export BF_CONFIG=research/brute/live_today.json BF_FIRST=true; fi
           [ -f "$BF_CONFIG" ] || { echo "no config $BF_CONFIG"; exit 0; }
+          # 13 Dec 2026: early starts hand over by 15:00 NY (11:00 on half days) so the job that makes the 15:50 decisions
+          # starts fresh (fresh PEAD releases, no hand-over gap inside 15:20-16:02).
+          t=$(TZ=America/New_York date +%H%M); m=$((10#${t:0:2} * 60 + 10#${t:2:2})); mm=${BF_MAX_MIN%.*}; a=870; b=900
+          case "$(TZ=America/New_York date +%F)" in 2026-12-24|2027-11-26) a=630; b=660;; esac
+          if [ $m -lt $a ] && [ $((m + mm)) -gt $b ]; then export BF_MAX_MIN=$((b - m)); echo "early start $t NY -> hand over after $BF_MAX_MIN min"; fi
           python tools/bf_live.py
       - name: Hand over to a fresh job
         if: always() && steps.win.outputs.go == 'true'

@@ -772,9 +772,29 @@ class Engine:
         except Exception as e:
             log("commit failed", e)
 
+    def today_session(self):
+        """13 Dec 2026: (trading_day, close_minute_NY) from the Alpaca calendar; (None, None) if unknown.
+        Jobs may now start long before the open (late GitHub crons + hand-over chain), when clock.next_close says nothing
+        about today's early close, so the half-day shift and holidays come from the calendar."""
+        try:
+            from alpaca.trading.requests import GetCalendarRequest
+            cal = [c for c in self.tc.get_calendar(GetCalendarRequest(start=self.today, end=self.today)) if c.date == self.today]
+            if not cal: return False, None
+            c = cal[0].close
+            if getattr(c, "tzinfo", None) is not None: c = c.astimezone(NY)
+            return True, c.hour * 60 + c.minute
+        except Exception as e:
+            log("calendar check failed (continuing)", e); return None, None
+
     def run(self):
         clock = self.tc.get_clock()
         self.shift = close_shift(clock)
+        trading, close_m = self.today_session()
+        if trading is False and not clock.is_open:
+            log(f"market closed today {self.today} (calendar) -> nothing to do"); return "closed"
+        if not self.shift and close_m and not clock.is_open:
+            self.shift = max(0, min(390, 16 * 60 - close_m))
+            if self.shift: log(f"EARLY CLOSE today from the calendar: close {close_m // 60}:{close_m % 60:02d} NY")
         if self.shift: log(f"EARLY CLOSE today: close-anchored times move {self.shift} min earlier (MRD at {self.hm('15:50') // 60}:{self.hm('15:50') % 60:02d})")
         log(f"=== bf_live {self.cfg['name']} | {len(self.cfg['strategies'])} strategies, {len(self.syms)} symbols | market open={clock.is_open} | equity used {self.equity():,.0f} ===")
         if self.cfg.get("liquidate_first") and os.environ.get("BF_FIRST", "false") == "true" and not DRY:
