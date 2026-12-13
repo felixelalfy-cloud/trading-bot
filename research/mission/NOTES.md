@@ -18,6 +18,9 @@
   proof ranking of live sleeves: tme strongest (absent before 1986, strong since = index-rebalancing flow, t -2..-4.7) > MRD (real, weak) >
   PEAD (weak since 2013) > ROT (1975-2004 Sharpe 0.31, mostly a 2005-26 gold/falling-yield story) > auct (no effect 1979-2001, recent only).
   Option D holds 1975-2004 (Sharpe ~market, DD 1/3). Stock-level seasonality, low-vol, earnings peer spillover: FAIL.
+  Run F tool changes (no engine change): scorecard line mrd_autocorr (MRD alarm if QQQ 252d lag-1 autocorr > +0.10; MRD lost money
+  on NDX 1986-94 when it was +0.1..+0.3), cfd_shadow shows MRD+tme-only total, watch_shadow + fomc_safe (GLD+TLT into FOMC, 2027 dates).
+  New reachable data: fiscaldata API (auctions 1979+), Fed historical FOMC pages, github datasets/gold-prices, Ken French, Cboe P/C (frozen 2019).
 - Time stamps: use `TZ=Europe/Berlin date` (earlier runs guessed stamps that ran hours ahead).
 
 ## M1 – verify MRD (12 Dec 2026, chat) – DONE
