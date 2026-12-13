@@ -99,7 +99,8 @@ def report(px=None, releases=None, start=START, log=lambda *a: None):
     s = (f"PEAD shadow (EOD, {len(syms)} names) since {start}: {len(cands)} reaction days seen, {len(t)} trades "
          f"({int(t['exit'].notna().sum()) if len(t) else 0} closed)")
     if len(t):
-        s += (f", P&L {t['usd'].sum():+,.0f} USD on 50k, mean excess vs SPY {t['excess'].mean()*100:+.2f}%/trade.\n\n"
+        s += (f", P&L {t['usd'].sum():+,.0f} USD on 50k, mean excess vs SPY {t['excess'].mean()*100:+.2f}%/trade"
+              f"; {hedged_line(t)}.\n\n"
               + t[["sym", "entry", "exit", "w", "ret", "excess", "usd"]].assign(
                   ret=lambda d: (d.ret * 100).round(2), excess=lambda d: (d.excess * 100).round(2),
                   usd=lambda d: d.usd.round(0)).to_markdown(index=False))
@@ -109,6 +110,13 @@ def report(px=None, releases=None, start=START, log=lambda *a: None):
     if near:
         s += "\n\nNo-trade reaction days: " + "; ".join(f"{c['sym']} {c['day']}: {c['why']}" for c in near[-8:])
     return s
+
+
+def hedged_line(t):
+    """13 Dec 2026 (run G): forward check of open path 'PEAD hedged with short SPY' (research: better DD, wins 2 of 3 periods).
+    Same trades, each with a same-size SPY short -> P&L = 50k x w x excess. Pure (tested)."""
+    h = float((50000 * t["w"] * t["excess"]).sum())
+    return f"if hedged with a same-size SPY short: P&L {h:+,.0f} USD (judge vs unhedged after ~20 closed trades)"
 
 
 def upcoming_table(rows, trading_days):

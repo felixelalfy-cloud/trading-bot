@@ -1020,3 +1020,4 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 ## Primary-dealer Treasury positions (13 Dec 2026, worker run G) - FAIL - m3_dealer_pos.*, nyfed_pd_*.json
 - NEW data: NY Fed primary dealer statistics API (markets.newyorkfed.org/api/pd/get/<keyid>.json, free; total + 7-11y coupons weekly from 2013, >11y buckets only from 2022).
 - 4-week change in dealer net position (52w z) -> next 5 days TLT/IEF after the Thursday release: high-minus-low tercile +20.5 / -3.9 bp (TLT, 2013-19 / 2020-26, t 0.83 / -0.15); 7-11y bucket +23.9 / -1.4 (t 0.94 / -0.05). Nothing in 2020-26. Closed.
+- 13 Dec 07:55 UTC tools/pead_shadow.py: scorecard PEAD line now also shows 'if hedged with a same-size SPY short' P&L (forward check of open path 'PEAD hedged'); judge after ~20 closed trades; tests added (test_pead_shadow), PASS (run G).
