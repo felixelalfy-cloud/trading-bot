@@ -980,3 +980,4 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - Earnings-date timing (report >=8 days earlier / later than a year ago; event files 2004-26, ~30k events, x40 vs SPY): early minus same t -0.4 / -1.95 / +0.55, late minus same t 0.7 / 1.4 / 0.2 (04-12 / 13-19 / 20-26); 'late = bad news' not seen. Fired PEAD events by timing: early n 12-21, sign flips. FAIL, no filter.
 - 13 Dec 07:35 stock-level calendar-month seasonality on the 346 live names (m3_stock_season.md, top decile vs EW): excess +4.4/+3.4%/yr t 1.85/1.27 but beta 1.12; beta-adj alpha t 1.08/0.55 -> FAIL. Closed (run F).
 - 13 Dec 07:28 low-vol anomaly on the 346 live names (m3_lowvol_stocks.md, lowest 126d-vol quintile monthly): Sharpe 0.99/0.83 vs EW 0.89/1.03, alpha vs EW t 1.38/0.03 -> FAIL (run F).
+- 13 Dec 07:40 earnings spillover to 10 most-correlated peers (m3_peer_spill.md, 2,779 big-gap events): signed peer drift -0.22/+0.23/-0.00% over 20d, signs flip -> FAIL (run F).
