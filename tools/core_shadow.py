@@ -65,6 +65,12 @@ def tme_run(C, start=START, w=0.5, n=3):
     if TME not in C.columns: return pd.Series(dtype=float)
     c = C[TME].dropna(); idx = c.index; ym = idx.to_period("M")
     rank = pd.Series(1, index=idx).groupby(ym).cumsum(); cnt = pd.Series(1, index=idx).groupby(ym).transform("sum")
+    try:     # 13 Dec 2026: running month -> add the trading days still to come (same fix as cfd_shadow)
+        from cfd_shadow import NYSE_HOL
+        last = idx[-1]; left = [d for d in pd.bdate_range(last + pd.Timedelta(days=1), last + pd.offsets.MonthEnd(0)) if d.strftime("%Y-%m-%d") not in NYSE_HOL]
+        cnt[ym == last.to_period("M")] += len(left)
+    except Exception:
+        pass
     win = ((cnt - rank) < n).astype(float)
     r = w * win * c.pct_change().fillna(0) - w * win.diff().abs().fillna(0) * COST
     return r[r.index > pd.Timestamp(start)]
