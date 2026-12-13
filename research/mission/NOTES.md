@@ -10,6 +10,8 @@
   only from ~3.5-4k USD (m7_cfd_*.md, shadow tools/cfd_shadow.py). Yield futures from ~2.6-3.3k USD.
 - Research is saturated at daily ETF/large-cap level: ~150 families tested (see 'Closed' lists). Prefer engine/shadow checks,
   forward-data reviews, and only genuinely new data sources.
+- Market now (13 Dec): QQQ 21d vol ~41-48% -> core swings ~2x, M4 3-month band breaks ~32% of the time from such starts (m4_band_highvol.md):
+  a winter band break = review, not proof. Option D now = ~16% Nasdaq + money market (vol cut), median 3-month +1.6% from such starts.
 - Time stamps: use `TZ=Europe/Berlin date` (earlier runs guessed stamps that ran hours ahead).
 
 ## M1 – verify MRD (12 Dec 2026, chat) – DONE
