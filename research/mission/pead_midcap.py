@@ -37,7 +37,7 @@ for s in ok:
             if pos + H < len(idx): row[f'x{H}'] = ((C[s].iloc[pos+H]/c-1) - (spy.iloc[pos+H]/spy.iloc[pos]-1))*100
         rows.append(row)
 D = pd.DataFrame(rows).drop_duplicates(['sym', 'day']); D['day'] = pd.to_datetime(D['day'])
-D.to_csv(os.path.join(os.path.dirname(__file__), 'pead_events_wide.csv'), index=False)
+D.to_csv(os.path.join(os.path.dirname(__file__), 'pead_events_mid.csv'), index=False)
 P = [('2004-2012', '2004', '2012-12-31'), ('2013-2019', '2013', '2019-12-31'), ('2020-2026', '2020', '2026-12-31'), ('ALL', '2004', '2026-12-31')]
 def st(x):
     x = x.dropna(); n = len(x)
