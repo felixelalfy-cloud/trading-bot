@@ -18,7 +18,7 @@ CFG = os.path.join(ROOT, "research/brute/live_tomorrow.json")
 def live_params():
     """all PEAD sleeves (pead, peadw): symbols in config order, base params of the first sleeve, per-symbol params."""
     cfg = json.load(open(CFG))
-    sts = [s for s in cfg["strategies"] if s["kind"] == "pead"]
+    sts = [s for s in cfg["strategies"] if s["kind"] == "pead" and not s.get("off")]   # 13 Dec 2026: 'off' sleeves make no entries
     pmap, rank = {}, {}
     for k, st in enumerate(sts):
         for x in st["symbols"]:
@@ -100,7 +100,7 @@ def report(px=None, releases=None, start=START, log=lambda *a: None):
          f"({int(t['exit'].notna().sum()) if len(t) else 0} closed)")
     if len(t):
         s += (f", P&L {t['usd'].sum():+,.0f} USD on 50k, mean excess vs SPY {t['excess'].mean()*100:+.2f}%/trade"
-              f"; {hedged_line(t)}.\n\n"
+              f"; {hedged_line(t)}.\n\n{decision_line(t, rank)}\n\n"
               + t[["sym", "entry", "exit", "w", "ret", "excess", "usd"]].assign(
                   ret=lambda d: (d.ret * 100).round(2), excess=lambda d: (d.excess * 100).round(2),
                   usd=lambda d: d.usd.round(0)).to_markdown(index=False))
@@ -117,6 +117,24 @@ def hedged_line(t):
     Same trades, each with a same-size SPY short -> P&L = 50k x w x excess. Pure (tested)."""
     h = float((50000 * t["w"] * t["excess"]).sum())
     return f"if hedged with a same-size SPY short: P&L {h:+,.0f} USD (judge vs unhedged after ~20 closed trades)"
+
+
+def decision_line(t, rank):
+    """13 Dec 2026 (run G): status of the PEAD decision rules (research/mission/m4_engine_pit.md, pead_pit.md):
+    pead+peadw off if mean excess <= +1% after ~20 closed trades; peadw off if flat (<= 0) after ~30. Pure (tested)."""
+    if t is None or not len(t): return "PEAD decision rules: no trades yet (pead+peadw off if mean excess <= +1% after ~20 closed; peadw off if <= 0 after ~30)."
+    c = t[t["exit"].notna()].copy()
+    c["sleeve"] = [("peadw" if (rank or {}).get(x, 0) else "pead") for x in c["sym"]]
+    parts = []
+    for nm in ("pead", "peadw"):
+        g = c[c.sleeve == nm]
+        parts.append(f"{nm} {len(g)} closed" + (f", mean excess {g['excess'].mean()*100:+.2f}%" if len(g) else ""))
+    n = len(c); m = c["excess"].mean() * 100 if n else 0.0
+    w = c[c.sleeve == "peadw"]
+    verdict = []
+    if n >= 20: verdict.append("ALL PEAD: " + ("RULE HIT -> set off: true on pead+peadw" if m <= 1.0 else "keep"))
+    if len(w) >= 30: verdict.append("peadw: " + ("RULE HIT -> set off: true" if w["excess"].mean() <= 0 else "keep"))
+    return "PEAD decision rules: " + "; ".join(parts) + ". " + (" | ".join(verdict) if verdict else "too early (need 20 / 30 closed trades).")
 
 
 def upcoming_table(rows, trading_days):
