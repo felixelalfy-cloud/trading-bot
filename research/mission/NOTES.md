@@ -1,5 +1,17 @@
 # Trading Mission – working notes (public repo: no account numbers / personal data)
 
+## CURRENT STATE (updated 13 Dec 2026 ~05:00 Berlin, worker run D) - read this first
+- Paper engine (tools/bf_live.py + research/brute/live_tomorrow.json): mrd (QQQ/SMH/XLK), pead + peadw (346 names), rot (TLT/IAU),
+  tme (VGLT month-end, first 28 Dec), auct (SPTL short before 30y auctions, first 6 Jan). Gross cap 1.9x. MOC option built, OFF.
+- BLOCKER: all GitHub workflows except tests are disabled_manually -> engine does not run until Felix enables 'BF live engine (paper)'.
+- Engine code verified = research rules (m4_replay*.md, 100% on 2023-26); CI locks engine, core shadow, PEAD shadow together
+  (tests/test_replay.py, tests/test_pead_replay.py). Run all tests: bash tools/run_tests.sh (~2 min).
+- Real money: 1k EUR -> IBKR option D (tools/optd_ticket.py; shadow = research exactly). CFD engine (MRD-QQQ + tme/auct on TLT CFDs)
+  only from ~3.5-4k USD (m7_cfd_*.md, shadow tools/cfd_shadow.py). Yield futures from ~2.6-3.3k USD.
+- Research is saturated at daily ETF/large-cap level: ~150 families tested (see 'Closed' lists). Prefer engine/shadow checks,
+  forward-data reviews, and only genuinely new data sources.
+- Time stamps: use `TZ=Europe/Berlin date` (earlier runs guessed stamps that ran hours ahead).
+
 ## M1 – verify MRD (12 Dec 2026, chat) – DONE
 Files: m1_mrd_verify.py, m1_live_rule.md, m1_results_cost3bp.md, m1_results_cost10bp.md, m1_notrend.md
 - Live rule = IBS<0.3 OR (RSI2<20 AND close>SMA200), 1/3 capital per symbol QQQ/SMH/XLK, held while signal on.
