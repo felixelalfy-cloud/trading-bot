@@ -68,4 +68,15 @@ cw = core_shadow.weights(C, H, L, start=str(days[start]))
 bad = [D for D in live if {(("mrd" if s in core_shadow.MRD else "rot"), s) for s in cw.columns if cw.loc[pd.Timestamp(D), s] > 0}
        != {x for x in live[D] if x[0] in ("mrd", "rot")}]
 check(f"core_shadow weights = engine holdings (mrd+rot) on all days (mismatches {len(bad)}{' first ' + str(bad[0]) if bad else ''})", not bad)
+# tme / auct shadows: a return on day k means the engine held after the close of day k-1
+core_shadow.COST = 0.0   # cost term would mark the exit day as non-zero
+Cx = C.rename(columns={"VGLT": core_shadow.TME, "SPTL": core_shadow.AUCT})
+tr = core_shadow.tme_run(Cx, start=str(days[start - 1]), w=0.5); ar = core_shadow.auct_run(Cx, start=str(days[start - 1]), w=0.5, dates=[str(a) for a in auct])
+held_t = {days[days.index(d.date()) - 1] for d in tr.index if tr.loc[d] != 0 and d.date() in days}
+held_a = {days[days.index(d.date()) - 1] for d in ar.index if ar.loc[d] != 0 and d.date() in days}
+last_m = (days[-1].year, days[-1].month)
+eng_t = {D for D in live if ("tme", "VGLT") in live[D]}; eng_a = {D for D in live if ("auct", "SPTL") in live[D]}
+cut = lambda S: {D for D in S if (D.year, D.month) != last_m and D >= days[start]}
+check(f"tme shadow window = engine tme holdings (finished months; {len(cut(eng_t))} days)", cut(held_t) == cut(eng_t))
+check(f"auct shadow window = engine auct holdings ({len(cut(eng_a))} days)", cut(held_a) == cut(eng_a))
 print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)
