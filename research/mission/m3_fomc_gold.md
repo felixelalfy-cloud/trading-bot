@@ -28,3 +28,5 @@ VERDICT: WATCH (near miss). Safe assets rise / dollar falls into FOMC decisions:
 (IEF, SLV, FXE, FXY), but the GLD+TLT basket after costs is t 0.99 (2005-15) / 2.48 (2016-26), ~+1-2%/yr on the sleeve -> below the
 pass rule (unseen t >= 2). Frozen as 'fomc_safe' in tools/watch_shadow.py (2027 FOMC dates from the Fed calendar) for a clean 2027
 out-of-sample record; judge ~end 2027 (8 meetings/yr).
+
+Note: earlier m3_fomc_bonds.md (FOMC day only) was WEAK; this 2-day window is a variant -> treat as data-mined until the 2027 forward record.
