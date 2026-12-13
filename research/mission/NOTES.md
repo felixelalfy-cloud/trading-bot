@@ -992,3 +992,4 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 13 Dec 08:40 DEEPER CHECK MRD on ^NDX 1986-98 (m1_ndx_1986.md): Sharpe -0.85 (index autocorr +0.1..+0.3 then); yearly corr(autocorr, MRD) -0.79. Gate autocorr<0 FAILS (QQQ 16-26 1.14->0.86) -> scorecard ALARM line mrd_autocorr (>+0.10 = review), today -0.09 (run F).
 - 13 Dec 08:50 PEAD late entry k=0..10 days (pead_late_entry.md, 1,419 live-rule events): strong events keep ~80% at k=1-3, ~70% at k=5-10 -> confirms pead_late.md; keep 1-day catch-up, no multi-day catch-up code (run F).
 - 13 Dec 08:58 MRD sizing by trailing autocorr bucket (m1_ndx_1986.md): not monotonic inside 2001-26 -> no sizing rule, alarm only (run F).
+- 13 Dec 09:05 gold calendar-month seasonality (m3_gold_season.md; gold monthly avg 1975-2026 + GLD): best months of 1975-2000 (Jan/Sep/Oct) on GLD 2005-26 diff t 0.75/1.89, faded since 2016 -> FAIL (run F).
