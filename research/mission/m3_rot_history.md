@@ -17,3 +17,8 @@ VERDICT (deeper check of a live sleeve): ROT is much weaker on unseen 1975-2004:
 50/50 with the market adds +0.04 Sharpe (vs +0.22 in 2005-26). Corr with stocks ~0 in all periods (diversifier holds), but the return
 came mostly from the 2005-26 gold bull + falling yields. Keep on paper (not harmful, weight 0.5, crash role), but expect little;
 do NOT raise its weight and do not count it as proven alpha for real money.
+
+## TLT-like 30y bond leg (DGS30, 1978-2001), skip1
+ROT with 30y bond (TLT-like), skip1, 1978-1989: CAGR 18.8%, Sharpe 0.49, t 1.69
+ROT with 30y bond (TLT-like), skip1, 1990-2001: CAGR 3.8%, Sharpe -0.06, t -0.21
+Same picture with long duration: 1978-89 Sharpe 0.49, 1990-2001 -0.06 -> confirms F4 (ROT weak before 2005).
