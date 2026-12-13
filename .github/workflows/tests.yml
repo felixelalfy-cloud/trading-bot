@@ -62,3 +62,4 @@ jobs:
       - run: python tests/test_close_retry.py
       - run: python tests/test_pead_replay.py
       - run: python tests/test_startup_retry.py
+      - run: python tests/test_phantom.py

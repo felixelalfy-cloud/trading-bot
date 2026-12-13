@@ -762,13 +762,30 @@ class Engine:
                     sid_of[sym] = sid
                     if kd != "rsi5": self.done.add((sid, sym))
         cfg_by = {s["id"]: s for s in self.cfg["strategies"]}
-        for pos in self.tc.get_all_positions():
+        positions = list(self.tc.get_all_positions())
+        self.prune_phantoms({p.symbol for p in positions}, cfg_by)
+        for pos in positions:
             s = pos.symbol; sid = sid_of.get(s) or self.ledger.get("open_daily", {}).get(s, {}).get("sid")
             if not sid: continue
             st = cfg_by.get(sid, {}); daily = st.get("kind") in ("ibs", "mrd", "tom", "pead", "rot", "auct")
             self.open[s] = dict(sid=sid, side=1 if float(pos.qty) > 0 else -1, qty=abs(int(float(pos.qty))),
                                 exit_tm=None if daily else st.get("p", {}).get("exit", "15:50"), daily=daily)
         log("adopted open", self.open)
+
+    def prune_phantoms(self, held, cfg_by):
+        """13 Dec 2026 (run G): an entry can be accepted and then rejected/cancelled later (no buying power, short not
+        locatable). Its ledger record stayed: a phantom PEAD hold took one of the 5 shared slots for 40 days, and a
+        phantom auct short set auct_last, which blocked the catch-up. At startup, records from EARLIER days whose symbol
+        is not held at all are dropped (and auct_last cleared, so a later window day can retry). Live only (DRY tests
+        stub the broker without positions)."""
+        if DRY: return
+        od = self.ledger.get("open_daily", {})
+        for sym, rec in list(od.items()):
+            if sym in held or str(rec.get("since", "")) >= str(self.today): continue
+            od.pop(sym, None)
+            kd = cfg_by.get(rec.get("sid"), {}).get("kind")
+            if kd == "auct": self.ledger.get("auct_last", {}).pop(rec.get("sid"), None)
+            log(f"PHANTOM record dropped: {sym} ({rec.get('sid')}, since {rec.get('since')}) is not held")
 
     def time_exits(self, nowm):
         for sym, o in list(self.open.items()):
