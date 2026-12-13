@@ -996,3 +996,4 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 13 Dec 07:35 tme refunding months vs others (m3_tme_refund.md): no difference (t +0.8/-0.5, flips) -> no month-type sizing (run F).
 - 13 Dec 07:36 M7 decision from F7: if the CFD engine ever goes real, start with MRD-QQQ + tme only (leave-one-out 0.78/1.15 vs 0.81/1.24 with auct); auct has no pre-2003 support -> add it only after 2027 forward proof. cfd_shadow already reports legs separately, no code change (run F).
 - 13 Dec 07:36 tme quarter-end vs other months (m3_tme_qend.md): no difference, sign flips -> no change (run F).
+- 13 Dec 07:45 TIPS vs IEF by 3m breakeven momentum (m3_tips_rot.md, FRED T10YIE): +0.75/-0.26 %/yr vs 50/50, t 0.95/-0.44 -> FAIL (run F). Also: Cboe P/C file still frozen at Oct 2019; stooq blocks scripts (no delisted data).
