@@ -13,7 +13,7 @@ OUT = os.path.join(ROOT, "logs/bf_scorecard.md")
 EXPECT = {
     "mrd": "unseen 2005-15: Sharpe 0.62, ~7%/yr, ~33% average exposure; 2016-26 fit: 23%/yr",
     "pead": "107 names: +2.5..3.1% vs SPY per trade (40d); unseen names only ~+0.5..1% -> expect the low end; ~1-1.5 entries/month (2026 shadow: 18 in 11.5 months); size 10% strong (gap>=10% or beat>=10%), 5% weak; peadw (239 more names) strong only, shared 5 slots",
-    "m4_rule": "mid-March 2027: PASS if fill-vs-close slippage <= 5 bp, live = EOD rule >= 90%, drawdown inside the band (core shadow line); research/mission/m4_decision_rule.md",
+    "m4_rule": "mid-March 2027: PASS if fill-vs-close slippage <= 5 bp, live = EOD rule >= 90%, drawdown inside the band (core shadow line); research/mission/m4_decision_rule.md. Caveat (m4_band_highvol.md): starting with QQQ 21d vol > 35% (as on 13 Dec 2026, ~41-48%), 32% of 3-month windows broke -12.5% (8% overall) while the median 3-month return stayed +4% -> a band break this winter is a review, not proof the edge is gone",
     "rot": "TLT/IAU monthly momentum, 50%, ~2.4 switches/yr; alone Sharpe ~0.5-0.7, value = diversification",
     "tme": "VGLT 50% for the last 3 trading days of each month (from 28 Dec 2026): ~+10 bp/day in the window, ~+1.5..2%/yr of the account, 22 of 24 years positive but 2026 back-check negative; judge per year, not per month; research/mission/m3_tlt_monthend*.md",
     "auct": "SHORT SPTL 50% from day -5 to the 30y auction day (from 6 Jan 2027), ~13 trades/yr: ~-6 bp/day for long bonds in the window vs ~+3 otherwise -> ~+0.5..1%/yr of the account, value = diversifier (Sharpe +0.05..0.17 next to core); research/mission/m3_auction_*.md",
