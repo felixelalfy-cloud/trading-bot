@@ -21,6 +21,16 @@
   Run F tool changes (no engine change): scorecard line mrd_autocorr (MRD alarm if QQQ 252d lag-1 autocorr > +0.10; MRD lost money
   on NDX 1986-94 when it was +0.1..+0.3), cfd_shadow shows MRD+tme-only total, watch_shadow + fomc_safe (GLD+TLT into FOMC, 2027 dates).
   New reachable data: fiscaldata API (auctions 1979+), Fed historical FOMC pages, github datasets/gold-prices, Ken French, Cboe P/C (frozen 2019).
+- Run G (13 Dec 08:17-11:35 Berlin): ENGINE fixes (from an independent review, no logic bugs found): startup retry on transient Alpaca
+  errors (run_with_retry), phantom ledger records dropped at startup (prune_phantoms), per-sleeve config flag "off": true (no new entries,
+  exits unchanged). 50 tests (bash tools/run_tests.sh). KEY RESEARCH: PEAD point-in-time (S&P 500 membership from Wikipedia old revisions;
+  later-removed names added): ~0..+1%/trade since 2020, peadw ~0 -> expectation cut; engine honest base = WITHOUT PEAD (m4_engine_pit.md:
+  Sharpe 1.34/1.34/1.60). Decision rules printed nightly by the scorecard ('PEAD decision rules' line). IBKR: fraction-eligible Xetra twins
+  XNAS/IS04/4GLD/XEON -> optd_ticket.py --fractional (on target at 1k EUR). FAILs: intraday momentum, macro timing of GLD/TLT, FINRA short
+  interest, NY Fed dealer positions, S&P 500 adds/deletes, Nasdaq-100 recon, MRD x VIX9D (watch).
+  New reachable data: api.finra.org (short interest 2017+), markets.newyorkfed.org/api/pd, Wikipedia OLD revisions (w/index.php?oldid=...)
+  still hold the S&P 500 (oldid 1329075976) and Nasdaq-100 (oldid 1330182941) change tables, cdn.cboe.com index histories (VIX9D...),
+  www.ibkr.com/download/fracshare_stk.csv.
 - Time stamps: use `TZ=Europe/Berlin date` (earlier runs guessed stamps that ran hours ahead).
 
 ## M1 – verify MRD (12 Dec 2026, chat) – DONE
