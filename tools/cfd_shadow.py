@@ -6,6 +6,9 @@ Costs: USD 1 per order (min fee) / 3,000 + 1 bp half-spread per side; financing 
 (per calendar night; falls back to 4% when FRED is unreachable). Backtest yardstick: Sharpe 0.81 / 1.24 (2006-15 / 2016-26)."""
 import io, json, os, urllib.request, numpy as np, pandas as pd
 START = "2026-12-14"; ACCT = 3000.0
+NYSE_HOL = {"2026-01-01", "2026-01-19", "2026-02-16", "2026-04-03", "2026-05-25", "2026-06-19", "2026-07-03", "2026-09-07",
+            "2026-11-26", "2026-12-25", "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31", "2027-06-18",
+            "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24"}
 FIN = 0.025   # IBKR share CFD financing BM +/- 1.5% plus 1% for MiFID retail clients (ibkr-share-cfds page, 13 Dec 2026)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -25,6 +28,13 @@ def legs(C, H, L, auctions, ff=None, acct=ACCT):
     c = C["QQQ"]; ibs = (c - L["QQQ"]) / (H["QQQ"] - L["QQQ"]).replace(0, np.nan)
     m = ((ibs < 0.3) | ((rsi2(c) < 20) & (c > c.rolling(200).mean()))).astype(float).shift(1).fillna(0)
     pos = pd.Series(idx, index=idx).groupby([idx.year, idx.month]).transform(lambda g: np.arange(len(g))[::-1])
+    # 13 Dec 2026: in the month still running, add the trading days left after the last bar (else the last 3 bars of a
+    # running month always looked like the month-end window and the nightly shadow booked tme P&L mid-month)
+    if len(idx):
+        last = idx[-1]; me = last + pd.offsets.MonthEnd(0)
+        left = [d for d in pd.bdate_range(last + pd.Timedelta(days=1), me) if d.strftime("%Y-%m-%d") not in NYSE_HOL]
+        cur = (idx.year == last.year) & (idx.month == last.month)
+        pos[cur] = pos[cur] + len(left)
     tme = (pos < 3).astype(float)
     au = pd.Series(0.0, index=idx)
     for a in pd.to_datetime(list(auctions)):
