@@ -214,6 +214,8 @@ class Engine:
         try:
             self.tc.submit_order(MarketOrderRequest(**req))
             self.open[sym] = dict(sid=st["id"], side=side, qty=qty, exit_tm=exit_tm, daily=daily, t=time.time())
+            self.pending_gross = getattr(self, "pending_gross", {}); self.pending_gross[sym] = qty * px
+            getattr(self, "closed_syms", set()).discard(sym)
             if moc: self.open[sym]["tif"] = "cls"          # fills only at 16:00 -> sync_closed must not drop it
         except Exception as e:
             log("order failed", st["id"], sym, e)
@@ -224,7 +226,16 @@ class Engine:
         cap = float(self.cfg.get("max_gross", 1.9))
         try:
             acct = self.tc.get_account(); eq = float(acct.equity)
-            gross = sum(abs(float(p.market_value)) for p in self.tc.get_all_positions())
+            # 13 Dec 2026 (research/mission/m4_gross_cap.md): positions endpoint can lag our own orders by a moment.
+            # Exits sent this run (incl. queued MOC exits) no longer use room; entries sent this run that do not show
+            # as a position yet still do. Before: a month-end ROT switch or an MRD exit could shrink the next entry.
+            closed = getattr(self, "closed_syms", set()); pend = getattr(self, "pending_gross", {})
+            gross = 0.0; seen = set()
+            for p in self.tc.get_all_positions():
+                psym = getattr(p, "symbol", None); seen.add(psym)
+                if psym is not None and psym in closed: continue
+                gross += abs(float(p.market_value))
+            gross += sum(v for k, v in pend.items() if k not in seen)
         except Exception:
             return notional
         room = cap * eq - gross
@@ -250,6 +261,7 @@ class Engine:
             self.tc.submit_order(MarketOrderRequest(symbol=sym, qty=q, side=side, time_in_force=TimeInForce.CLS if moc else TimeInForce.DAY,
                                                     client_order_id=self.cid(sid, sym, "x")))
             log("CLOSE", sym, q, why, "(market-on-close)" if moc else "")
+            self.closed_syms = getattr(self, "closed_syms", set()) | {sym}; getattr(self, "pending_gross", {}).pop(sym, None)
             if moc: self.moc_exits = getattr(self, "moc_exits", set()) | {sym}   # safety flatten must not replace this order
         except Exception as e:
             log("close failed", sym, e)
