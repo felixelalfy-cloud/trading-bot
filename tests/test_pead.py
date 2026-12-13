@@ -84,9 +84,15 @@ class _T:
     def get_earnings_dates(s, limit=8):
         calls[s.sym] = calls.get(s.sym, 0) + 1
         if s.sym == "FLAKY" and calls[s.sym] == 1: raise RuntimeError("429")
+        if s.sym == "EMPTY" and calls[s.sym] == 1: return None          # 13 Dec 2026: yfinance's silent miss
+        if s.sym == "NONE": return None
         idx = _pd2.DatetimeIndex([_pd2.Timestamp("2027-01-11 16:00", tz="America/New_York")])
         return _pd2.DataFrame({"Surprise(%)": [5.0]}, index=idx)
 sys.modules["yfinance"] = _ty.SimpleNamespace(Ticker=_T)
 r = _pd.load_releases(["OK1", "FLAKY"], date(2027, 1, 12), log=lambda *a: None)
 check("load_releases: flaky name retried and loaded", "FLAKY" in r and "OK1" in r and calls["FLAKY"] == 2)
+calls.clear(); _logs = []
+r = _pd.load_releases(["OK1", "EMPTY", "NONE"], date(2027, 1, 12), log=lambda *a: _logs.append(" ".join(map(str, a))))
+check("load_releases: empty (None) result retried and loaded", "EMPTY" in r and calls["EMPTY"] == 2 and "OK1" in r)
+check("load_releases: always-empty name tried twice, skipped, counted", "NONE" not in r and calls["NONE"] == 2 and any("(1 fetch errors)" in l for l in _logs))
 print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)

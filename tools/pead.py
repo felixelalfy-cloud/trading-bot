@@ -61,6 +61,10 @@ def load_releases(symbols, today, log=print, lookback_days=6, workers=8):
         try:
             e = yf.Ticker(s).get_earnings_dates(limit=8)
             if e is None or not len(e):
+                # 13 Dec 2026: yfinance returns None (no exception) when Yahoo's page comes back without the table -
+                # seen for ~10 of 346 names under parallel load (all fine on a re-fetch). Count it as a fetch error so
+                # the slow retry below covers it; otherwise a reaction-day stock could be skipped silently.
+                errs.append((s, "empty earnings table"))
                 return s, None
             rows = []
             for ts, r in e.iterrows():
@@ -86,8 +90,10 @@ def load_releases(symbols, today, log=print, lookback_days=6, workers=8):
         if rows: out[s] = rows
     if errs and len(errs) <= max(10, len(symbols) // 2):     # throttled / flaky: one slow retry of the failed names
         import time as _t
-        failed = [s for s, _ in errs]; errs.clear()
-        for s in failed:
+        failed = [s for s, _ in errs]; errs.clear(); t_end = _t.time() + 90     # 13 Dec 2026: retry budget 90 s
+        for i, s in enumerate(failed):
+            if _t.time() > t_end:                                  # never delay the 15:50 steps much: rest counted as errors
+                errs.extend((x, "retry budget") for x in failed[i:]); break
             _t.sleep(0.5); s2, rows = one(s)
             if rows: out[s2] = rows
     for s, ex in errs[:3]:
