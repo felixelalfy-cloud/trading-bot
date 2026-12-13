@@ -1012,3 +1012,8 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 13 Dec 08:30 intraday momentum (m3_intraday_mom.md; 1h bars 730d, first hour -> last half hour 15:30-16:00, fits the engine window): 8 ETFs, gross <= 3 bp/day, SPY sign negative (t -2.4 = reversal), net of 0.06% all negative -> FAIL (run G). Also: full CI test list green locally after pip install (run G).
 - 13 Dec 08:36 macro-signal timing (m3_macro_signals.md; FRED DFII10 real yield, 10y-2y slope, 10y yield momentum; monthly, L=1/3/6): GLD when real yield fell Sharpe 0.41-0.54 vs B&H 0.58/0.65 (2004-14/2015-26); TLT on bull flattening or falling yields 0.16-0.48 / -0.33..0.16 vs 0.65/0.01. Never better than B&H in both halves -> FAIL; ROT (price momentum) stays (run G).
 - 13 Dec 08:50 scorecard rerun (Sunday, workflows still off): runs clean, fomc_safe watch line now shown, MRD autocorr -0.09 (normal) (run G).
+## FINRA short interest (13 Dec 2026, worker run G) - FAIL - pead_short_interest.*, m3_short_interest_xs.*, short_interest_finra.csv.gz
+- NEW data: api.finra.org consolidatedShortInterest (free, no key, POST with symbolCode filter; 2017-12 to 2026-11, twice a month; 73k rows for 346 names). Use settlement + 10 days as known date.
+- PEAD x short interest (rule-fired events, x40, quarter-clustered): high-minus-low days-to-cover live +4.2 / -4.4 pp (2018-22H1 / 22H2-26, t -0.5 / -1.7), wide +4.4 / -0.8 (t 2.35 / -0.45); SI % change also flips. No filter.
+- Cross-section (monthly quintiles, 0.05%/side): low-DTC minus EW -0.5 / +5.6 %/yr (t -0.2 / 2.0), high-DTC +3.6 / -1.2 (t 1.8 / -0.6), signs flip; SI-change Q1-Q5 -5.8 / +1.6. FAIL. Closed.
+- 13 Dec 07:35 UTC intraday-momentum + macro-signal tests above also run G.
