@@ -224,6 +224,31 @@ def cap_trims(log_lines):
     return t, f"gross cap: {len(d)} entries trimmed ({int(d.skipped.sum())} skipped), {d.cut.sum():,.0f} USD of {d.wanted.sum():,.0f} wanted (research: ~3%/yr cost 2006-15, mostly MRD)"
 
 
+def sleeve_calendar(today, auct_dates, holidays=(), n=30):
+    """13 Dec 2026: the next n trading days' planned calendar trades, from the engine's own date functions (bf_live.tom_dates /
+    auct_window): ROT decision (last trading day), tme buy (4th-last) / sell (last), auct short (day -5) / cover (auction day).
+    -> text lines. Holidays: NYSE list above (half days still trade)."""
+    from datetime import date as _d, timedelta as _td
+    import bf_live
+    e = bf_live.Engine.__new__(bf_live.Engine)
+    t0 = _d.fromisoformat(str(today))
+    tds = [d.date() for d in pd.bdate_range(t0 - _td(days=10), t0 + _td(days=n * 2 + 40)) if d.date() not in set(holidays)]
+    ad = sorted(_d.fromisoformat(str(x)) for x in auct_dates)
+    out = []
+    for d in [x for x in tds if x >= t0][:n]:
+        ev = []
+        md = [x for x in tds if (x.year, x.month) == (d.year, d.month)]
+        if d == md[-1]: ev.append("ROT month-end decision (TLT/IAU/cash)")
+        go, ex = e.tom_dates(d, tds, pre=4, post=0)
+        if go: ev.append(f"tme BUY VGLT (sell {ex})")
+        if md and d == md[-1]: ev.append("tme SELL VGLT")
+        g2, a, late = e.auct_window(d, tds, ad, 5)
+        if g2 and not late: ev.append(f"auct SHORT SPTL (30y auction {a})")
+        if d in ad: ev.append("auct COVER SPTL (auction day)" + (" -> rolls if the next window starts" if any(0 < (x - d).days <= 10 for x in ad) else ""))
+        if ev: out.append(f"- {d} ({d:%a}): " + "; ".join(ev))
+    return "\n".join(out) if out else "no calendar trades in the next %d trading days" % n
+
+
 def main():
     L = json.load(open(LEDGER))
     start = L.get("start_date") or "2026-12-11"; v0 = float(L.get("start_equity") or 50000)
@@ -339,6 +364,12 @@ def main():
         lines.append(combined_shadow(core_shadow.LAST_R, pead_shadow.LAST_DAILY) + "\n")
     except Exception as e:
         lines.append(f"combined shadow failed: {e}\n")
+    lines.append("## Calendar sleeves: planned trades in the next 30 trading days (engine date logic; MRD/PEAD are signal-driven)\n")
+    try:
+        _ad = json.load(open(os.path.join(ROOT, "research/brute/auctions_30y.json")))["dates"]
+        lines.append(sleeve_calendar(pd.Timestamp.now(tz="America/New_York").date(), _ad, NYSE_HOLIDAYS) + "\n")
+    except Exception as e:
+        lines.append(f"calendar failed: {e}\n")
     lines.append("## PEAD: earnings in the next 8 days (both sleeves; holidays not removed from reaction days)\n")
     try:
         import pead_shadow

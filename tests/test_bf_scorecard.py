@@ -59,4 +59,7 @@ _ct, _cx = sc.cap_trims(["15:50:03 gross cap 1.9x: mrd SMH notional 16,667 -> 10
                           "15:50:04 gross cap 1.9x: auct SPTL notional 25,000 -> 0 (gross now 95,000, equity 50,000)", "15:50:05 MRD QQQ: IBS 0.20"])
 check("cap_trims parses 2 trims, 1 skipped", _ct is not None and len(_ct) == 2 and "2 entries trimmed (1 skipped)" in _cx and "31,667 USD" in _cx)
 check("cap_trims none", sc.cap_trims(["x"])[0] is None)
+_cal = sc.sleeve_calendar("2026-12-14", ["2027-01-13", "2027-02-11", "2027-02-18"], sc.NYSE_HOLIDAYS, n=60)
+check("calendar: tme buy 28 Dec, sell + ROT 31 Dec", "2026-12-28 (Mon): tme BUY VGLT (sell 2026-12-31)" in _cal and "2026-12-31 (Thu): ROT month-end decision" in _cal and "tme SELL VGLT" in _cal)
+check("calendar: auct short 6 Jan, cover 13 Jan, Feb 11 rolls", "2027-01-06 (Wed): auct SHORT SPTL (30y auction 2027-01-13)" in _cal and "2027-01-13 (Wed): auct COVER" in _cal and "2027-02-11 (Thu): auct COVER SPTL (auction day) -> rolls" in _cal)
 print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)

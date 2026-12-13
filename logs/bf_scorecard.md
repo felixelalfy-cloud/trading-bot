@@ -78,6 +78,14 @@ PEAD shadow (EOD): starts 2026-12-14 (no data yet).
 
 Engine shadow: no data yet.
 
+## Calendar sleeves: planned trades in the next 30 trading days (engine date logic; MRD/PEAD are signal-driven)
+
+- 2026-12-28 (Mon): tme BUY VGLT (sell 2026-12-31)
+- 2026-12-31 (Thu): ROT month-end decision (TLT/IAU/cash); tme SELL VGLT
+- 2027-01-06 (Wed): auct SHORT SPTL (30y auction 2027-01-13)
+- 2027-01-13 (Wed): auct COVER SPTL (auction day)
+- 2027-01-26 (Tue): tme BUY VGLT (sell 2027-01-29)
+
 ## PEAD: earnings in the next 8 days (both sleeves; holidays not removed from reaction days)
 
 | release (NY) | sym | sleeve | reaction day |
