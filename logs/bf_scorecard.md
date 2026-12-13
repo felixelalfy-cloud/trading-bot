@@ -47,6 +47,10 @@ IBKR option D ticket (PREVIEW, signal at 2026-12-11; prices = last close)
 
 Orders: 2 -> fees ~2.80 EUR (0.28% of 1,000 EUR). Invested after orders ~856 EUR, left in cash ~144 EUR (whole shares). Sell orders first, then buys. Limit orders, Xetra, DAY. Check IBKR's fee preview; nothing is placed by Claude.
 
+## IBKR CFD engine shadow (M7 candidate from ~3k USD; research/mission/m7_cfd_engine.md)
+
+CFD engine shadow (3,000 USD, M7 candidate): starts 2026-12-14 (no data yet).
+
 ## Watch-list shadow (near-miss research rules, frozen 12 Dec 2026; out-of-sample record)
 
 Watch-list shadow (EOD, no orders; rules frozen 12 Dec 2026):

@@ -249,6 +249,12 @@ def main():
         lines.append(optd_ticket.report(1000.0, preview=True) + "\n")
     except Exception as e:
         lines.append(f"ticket preview failed: {e}\n")
+    lines.append("## IBKR CFD engine shadow (M7 candidate from ~3k USD; research/mission/m7_cfd_engine.md)\n")
+    try:   # 13 Dec 2026: MRD-QQQ + tme/auct on TLT as IBKR US-ETF CFDs, MOC fills, 3,000 USD
+        import cfd_shadow
+        lines.append(cfd_shadow.report() + "\n")
+    except Exception as e:
+        lines.append(f"cfd shadow failed: {e}\n")
     lines.append("## Watch-list shadow (near-miss research rules, frozen 12 Dec 2026; out-of-sample record)\n")
     try:
         import watch_shadow

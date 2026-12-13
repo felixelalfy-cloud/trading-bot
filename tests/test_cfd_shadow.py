@@ -1,0 +1,27 @@
+"""13 Dec 2026: CFD engine shadow (tools/cfd_shadow.py) on synthetic prices."""
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import numpy as np, pandas as pd, cfd_shadow as cf
+ok = True
+def check(n, c):
+    global ok; ok &= bool(c); print(("PASS " if c else "FAIL ") + n)
+idx = pd.bdate_range("2025-06-02", "2027-02-26"); n = len(idx); rng = np.random.default_rng(5)
+C = pd.DataFrame({"QQQ": 100 * np.exp(np.cumsum(rng.normal(0.0004, 0.012, n))), "TLT": 100 * np.exp(np.cumsum(rng.normal(0, 0.008, n)))}, index=idx)
+H = C * 1.01; L = C * 0.99
+d0 = pd.Timestamp("2027-01-05"); L.loc[d0, "QQQ"] = C.loc[d0, "QQQ"]; H.loc[d0, "QQQ"] = C.loc[d0, "QQQ"] * 1.02
+lg = cf.legs(C, H, L, ["2027-01-13"], None)
+d1 = idx[idx.get_loc(d0) + 1]
+check("MRD on the day after an IBS-0 close", lg.loc[d1, "mrd"] != 0)
+r_q = C["QQQ"].pct_change().loc[d1]
+check("MRD leg = QQQ return - financing - entry cost", abs(lg.loc[d1, "mrd"] - (r_q - (0.055 / 360) * (d1 - d0).days - (1 / 3000 + 0.0001))) < 1e-9)
+me = [d for d in idx if d.month == 1 and d.year == 2027][-3:]
+check("tme on the last 3 trading days of Jan 2027", all(lg.loc[d, "tme"] != 0 for d in me) and lg.loc[[d for d in idx if d.month == 1 and d.year == 2027][-4], "tme"] == 0)
+au_days = idx[(idx >= "2027-01-07") & (idx <= "2027-01-13")]
+check("auct short on days -4..0 of the 13 Jan auction", all(lg.loc[d, "auct"] != 0 for d in au_days) and lg.loc["2027-01-06", "auct"] == 0)
+check("auct sign = minus TLT return (+ short financing, - entry cost)",
+      abs(lg.loc[au_days[1], "auct"] - (-C["TLT"].pct_change().loc[au_days[1]] + (0.04 - 0.015) / 360 * (au_days[1] - au_days[0]).days)) < 1e-9)
+px = pd.concat({"Close": C, "High": H, "Low": L}, axis=1)
+rep = cf.report(px, "2026-12-14", ff=pd.Series(0.04, index=idx))
+check("report string", rep.startswith("CFD engine shadow") and "QQQ" in rep and "mrd" in rep)
+check("report before start", "no data yet" in cf.report(px, "2027-12-01", ff=pd.Series(0.04, index=idx)))
+print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)

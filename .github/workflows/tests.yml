@@ -53,3 +53,4 @@ jobs:
       - run: python tests/test_monthend_smoke.py
       - run: python tests/test_auct.py
       - run: python tests/test_moc.py
+      - run: python tests/test_cfd_shadow.py

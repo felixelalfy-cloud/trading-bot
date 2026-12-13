@@ -1,0 +1,62 @@
+"""13 Dec 2026 (mission M7): SHADOW forward test of the IBKR 'CFD engine' candidate (research/mission/m7_cfd_engine*.md).
+No orders, no keys. Rules frozen 13 Dec 2026, account 3,000 USD, all legs as IBKR US-ETF CFDs filled at the close (MOC):
+  MRD-QQQ: long 1x account when QQQ IBS < 0.3 or (RSI2 < 20 and close > SMA200), decided at the close, held while on.
+  tme: long 1x TLT over the last 3 trading days of each month.  auct: short 1x TLT over return days -4..0 of each 30y auction.
+Costs: USD 1 per order (min fee) / 3,000 + 1 bp half-spread per side; financing Fed funds (FRED DFF) +1.5% long, -1.5% short
+(per calendar night; falls back to 4% when FRED is unreachable). Backtest yardstick: Sharpe 0.81 / 1.24 (2006-15 / 2016-26)."""
+import io, json, os, urllib.request, numpy as np, pandas as pd
+START = "2026-12-14"; ACCT = 3000.0
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def rsi2(c):
+    d = c.diff(); up = d.clip(lower=0).ewm(alpha=0.5).mean(); dn = (-d.clip(upper=0)).ewm(alpha=0.5).mean()
+    return 100 - 100 / (1 + up / dn)
+
+
+def legs(C, H, L, auctions, ff=None, acct=ACCT):
+    """C/H/L: DataFrames with QQQ and TLT. auctions: list of dates. ff: Fed funds in decimals (Series) or None.
+    -> DataFrame of daily returns per leg (mrd, tme, auct) on the account, decisions at each close."""
+    idx = C.index; R = C[["QQQ", "TLT"]].pct_change().fillna(0)
+    ff = (ff.reindex(idx, method="ffill").fillna(0.04) if ff is not None else pd.Series(0.04, index=idx))
+    nights = pd.Series(idx, index=idx).diff().dt.days.fillna(1)
+    fl = (ff + 0.015) / 360 * nights; fs = -(ff - 0.015) / 360 * nights
+    c = C["QQQ"]; ibs = (c - L["QQQ"]) / (H["QQQ"] - L["QQQ"]).replace(0, np.nan)
+    m = ((ibs < 0.3) | ((rsi2(c) < 20) & (c > c.rolling(200).mean()))).astype(float).shift(1).fillna(0)
+    pos = pd.Series(idx, index=idx).groupby([idx.year, idx.month]).transform(lambda g: np.arange(len(g))[::-1])
+    tme = (pos < 3).astype(float)
+    au = pd.Series(0.0, index=idx)
+    for a in pd.to_datetime(list(auctions)):
+        i = idx.searchsorted(a)
+        if i < len(idx) and idx[i] == a: au.iloc[max(0, i - 4):i + 1] = 1.0
+    cs = 1.0 / acct + 0.0001
+    out = pd.DataFrame({"mrd": m * (R["QQQ"] - fl) - m.diff().abs().fillna(0) * cs,
+                        "tme": tme * (R["TLT"] - fl) - tme.diff().abs().fillna(0) * cs,
+                        "auct": au * (-R["TLT"] - fs) - au.diff().abs().fillna(0) * cs}, index=idx)
+    return out
+
+
+def report(px=None, start=START, ff=None):
+    if px is None:
+        import yfinance as yf
+        px = yf.download(["QQQ", "TLT"], start="2025-06-01", auto_adjust=True, progress=False)
+    if ff is None:
+        try:
+            raw = urllib.request.urlopen("https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFF", timeout=20).read().decode()
+            ff = pd.to_numeric(pd.read_csv(io.StringIO(raw), index_col=0, parse_dates=True).iloc[:, 0], errors="coerce") / 100
+        except Exception:
+            ff = None
+    dates = json.load(open(os.path.join(ROOT, "research/brute/auctions_30y.json")))["dates"]
+    L_ = legs(px["Close"], px["High"], px["Low"], dates, ff)
+    L_ = L_[L_.index > pd.Timestamp(start)]
+    if len(L_) == 0: return f"CFD engine shadow (3,000 USD, M7 candidate): starts {start} (no data yet)."
+    tot = L_.sum(axis=1); eq = (1 + tot).cumprod()
+    q = px["Close"]["QQQ"].pct_change().reindex(L_.index).fillna(0); qe = (1 + q).cumprod()
+    per = {k: f"{((1 + v).prod() - 1) * 100:+.2f}%" for k, v in L_.items()}
+    return (f"CFD engine shadow (3,000 USD, M7 candidate, EOD, no orders): {len(L_)} days since {start}: "
+            f"{(eq.iloc[-1] - 1) * 100:+.2f}% (= {ACCT * (eq.iloc[-1] - 1):+.0f} USD), max DD {((eq / eq.cummax()) - 1).min() * 100:.1f}%, "
+            f"QQQ {(qe.iloc[-1] - 1) * 100:+.2f}%; legs {per}. Yardstick: backtest Sharpe 0.81/1.24, ~+13-22%/yr, DD ~-17%.")
+
+
+if __name__ == "__main__":
+    print(report())
