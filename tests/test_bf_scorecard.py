@@ -28,6 +28,15 @@ chk = sc.mrd_signal_check({("2026-12-14", "QQQ"): (0.10, 15.0, True)}, {"QQQ": d
 check("EOD IBS 0.08 -> BUY, matches live BUY", len(chk) == 1 and chk.iloc[0].eod == "BUY" and bool(chk.iloc[0].match))
 chk = sc.mrd_signal_check({("2026-12-14", "QQQ"): (0.50, 40.0, False)}, {"QQQ": dd})
 check("live no vs EOD BUY -> mismatch flagged", not bool(chk.iloc[0].match))
+# 13 Dec 2026: PEAD live gap vs official open gap
+dp = pd.DataFrame({"Open": [100.0, 106.0], "Close": [100.0, 107.0]}, index=["2026-12-14", "2026-12-15"])
+pg = sc.pead_gap_check({("2026-12-15", "ORCL"): (4.8, False)}, {"ORCL": dp})
+check("pead gap: live 4.8 vs official 6.0 -> other side of 5% flagged", len(pg) == 1 and abs(pg.iloc[0].official_gap - 6.0) < 1e-6 and not bool(pg.iloc[0].same_side))
+import re as _re, tempfile as _tf
+_d = _tf.mkdtemp(); os.makedirs(os.path.join(_d, "logs/bf_live")); _old = sc.ROOT; sc.ROOT = _d
+open(os.path.join(_d, "logs/bf_live/2026-12-15.log"), "w").write("15:50:05 PEAD ORCL: gap +6.2%, held, surprise +4.0% -> BUY\n15:50:05 PEAD MU: gap +2.1% < 5% -> no\n15:50:05 PEAD NKE: no EPS surprise yet -> no\n")
+lg = sc.pead_live_gaps("2026-12-01"); sc.ROOT = _old
+check("pead gap parse: BUY and no lines with a gap", lg == {("2026-12-15", "ORCL"): (6.2, True), ("2026-12-15", "MU"): (2.1, False)})
 # 12 Dec 2026 pm: combined engine shadow
 import pandas as _p
 ix = _p.bdate_range("2026-12-15", periods=3)

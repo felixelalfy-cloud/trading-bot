@@ -969,3 +969,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - NEW data: yfinance get_shares_full (2015-26, 319 of 346 names), split-adjusted, 12m change lagged 1 month; long lowest-issuance decile (avg -8.9%/yr shares), monthly, 0.05%/side.
 - 2017-21 / 2022-26: low-issuance minus EW +1.1 / +1.2%/yr, t 0.34 / 0.47; high issuers did BETTER than buyback names (low-high t -0.76 / -0.23). No edge in today's large caps. Closed.
 - tools/pead_shadow.upcoming (scorecard 'upcoming earnings' table): same yfinance silent-None retry as pead.load_releases. Matches pead_week.md for 14-23 Dec. test_pead_shadow passes.
+- Scorecard: new 'PEAD live gap vs official open gap' section (bf_scorecard.pead_live_gaps / pead_gap_check). The engine's gap uses the first IEX 5-min bar open; research used the official open. Shows mean |diff| and how often both sit on the same side of 5%. Judge after ~10 PEAD decisions; if same-side < ~90%, take the open from the SIP daily bar instead. 2 test checks; scorecard run OK.
+- BLOCKED (permission guard, not retried): Wikipedia page-view attention test (Wikimedia REST + Wikidata ticker map were reachable). Path dropped.

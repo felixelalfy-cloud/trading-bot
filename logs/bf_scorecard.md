@@ -36,6 +36,10 @@ Agreement 100% over 3 symbol-days (research: ~94% expected at 15:50).
 | 2026-12-11 | SMH   |       0.82 |      0.82 |         56 |        56 | no     | no    | True    |
 | 2026-12-11 | XLK   |       0.71 |      0.68 |         41 |        40 | no     | no    | True    |
 
+## PEAD live gap (IEX first bar) vs official open gap (data check)
+
+No PEAD gap decisions logged yet.
+
 ## IBKR option D shadow (no orders; the real-money candidate)
 
 Option D shadow: starts 2026-12-14 (no data yet).

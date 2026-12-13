@@ -85,6 +85,44 @@ def mrd_live_signals(start):
     return out
 
 
+def pead_live_gaps(start):
+    """13 Dec 2026: parse the engine's PEAD decision lines that carry a gap: {(day, sym): (gap_pct, buy)} (first of the day).
+    The engine's gap = first IEX 5-min bar open / previous close; research used the official daily open."""
+    import re
+    out = {}
+    pat = re.compile(r"PEAD (\w+): (?:CATCH-UP \(engine missed [\d-]+\): )?gap ([+-][\d.]+)%.* -> (BUY|no)")
+    for f in sorted(glob.glob(os.path.join(ROOT, "logs/bf_live/*.log"))):
+        day = os.path.basename(f)[:10]
+        if day < start: continue
+        for line in open(f, errors="ignore"):
+            m = pat.search(line)
+            if m and "CATCH-UP" not in line and (day, m.group(1)) not in out:
+                out[(day, m.group(1))] = (float(m.group(2)), m.group(3) == "BUY")
+    return out
+
+
+def pead_gap_check(live, daily=None, gap_min=5.0):
+    """Live (IEX first bar) gap vs official open gap (yfinance, unadjusted); flags days where they fall on different sides of 5%."""
+    if not live: return None
+    syms = sorted({s for _, s in live})
+    if daily is None:
+        import yfinance as yf
+        daily = {}
+        for s in syms:
+            d = yf.download(s, period="6mo", auto_adjust=False, progress=False)
+            d.columns = d.columns.get_level_values(0); d.index = d.index.strftime("%Y-%m-%d"); daily[s] = d
+    rows = []
+    for (day, s), (g, buy) in sorted(live.items()):
+        d = daily.get(s)
+        if d is None or day not in d.index: continue
+        i = list(d.index).index(day)
+        if i < 1: continue
+        eg = (float(d["Open"].iloc[i]) / float(d["Close"].iloc[i - 1]) - 1) * 100
+        rows.append(dict(day=day, sym=s, live_gap=g, official_gap=round(eg, 2), diff_pp=round(g - eg, 2), live=("BUY" if buy else "no"),
+                         same_side=(g >= gap_min) == (eg >= gap_min)))
+    return pd.DataFrame(rows)
+
+
 def mrd_signal_check(live, daily=None):
     """Compare live 15:50 MRD decisions with the end-of-day rule (what the backtest trades). daily: {sym: DataFrame Open/High/Low/Close}."""
     if not live: return None
@@ -315,6 +353,16 @@ def main():
             lines.append(chk.tail(15).to_markdown(index=False) + "\n")
         else:
             lines.append("No MRD decisions logged yet.\n")
+    except Exception as e:
+        lines.append(f"check failed: {e}\n")
+    lines.append("## PEAD live gap (IEX first bar) vs official open gap (data check)\n")
+    try:
+        pg = pead_gap_check(pead_live_gaps(start))
+        if pg is not None and len(pg):
+            lines.append(f"{len(pg)} decisions; mean |diff| {pg.diff_pp.abs().mean():.2f} pp; same side of 5%: {pg.same_side.mean():.0%}.\n")
+            lines.append(pg.tail(15).to_markdown(index=False) + "\n")
+        else:
+            lines.append("No PEAD gap decisions logged yet.\n")
     except Exception as e:
         lines.append(f"check failed: {e}\n")
     lines.append("## IBKR option D shadow (no orders; the real-money candidate)\n")
