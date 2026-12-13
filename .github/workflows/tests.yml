@@ -56,3 +56,4 @@ jobs:
       - run: python tests/test_cfd_shadow.py
       - run: python tests/test_session_start.py
       - run: python tests/test_replay.py
+      - run: python tests/test_close_retry.py

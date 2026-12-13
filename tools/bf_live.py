@@ -258,8 +258,14 @@ class Engine:
             except Exception: log("CLOSE", sym, "no position (stop/target already hit)", why); return
             q = abs(int(float(pos.qty))); side = OrderSide.SELL if float(pos.qty) > 0 else OrderSide.BUY
             sid = o["sid"] if o else "x"
-            self.tc.submit_order(MarketOrderRequest(symbol=sym, qty=q, side=side, time_in_force=TimeInForce.CLS if moc else TimeInForce.DAY,
-                                                    client_order_id=self.cid(sid, sym, "x")))
+            for k in range(3):     # 13 Dec 2026: a just-cancelled order can still hold the shares for a moment (7 Dec log: 'insufficient qty')
+                try:
+                    self.tc.submit_order(MarketOrderRequest(symbol=sym, qty=q, side=side, time_in_force=TimeInForce.CLS if moc else TimeInForce.DAY,
+                                                            client_order_id=self.cid(sid, sym, "x")))
+                    break
+                except Exception as e2:
+                    if k == 2 or "insufficient qty" not in str(e2): raise
+                    log("CLOSE", sym, "shares still held by a cancelled order -> retry", k + 1); time.sleep(2.0)
             log("CLOSE", sym, q, why, "(market-on-close)" if moc else "")
             self.closed_syms = getattr(self, "closed_syms", set()) | {sym}; getattr(self, "pending_gross", {}).pop(sym, None)
             if moc: self.moc_exits = getattr(self, "moc_exits", set()) | {sym}   # safety flatten must not replace this order
