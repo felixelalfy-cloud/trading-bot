@@ -883,3 +883,4 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 
 ## 13 Dec 2026 run D (worker, from 03:17 Berlin)
 - 13 Dec 03:30 Treasury quarterly refunding announcement day (m3_refunding_day.md; dates = TreasuryDirect announcementDate of the refunding 10y, 88 events 2005-26; NEW: TreasuryDirect TA_WS securities/search JSON reachable): day +1 yields fall in both halves (30y -1.7 / -0.9 bp, t -1.7 / -1.1; TLT +21 / +17 bp t 1.2 / 1.1); day 0 flips sign (TLT -18 -> +17 bp). Below the t >= 2 rule -> FAIL, watch only (overlaps month start).
+- 13 Dec 03:40 earnings repeat (pead_repeat.md): prior-quarter surprise top quintile vs next report's gap: live 107 names top-minus-all t -0.6 / -0.7 (bottom quintile gaps MORE), unseen wide +0.14 / +0.12 pp t 1.2 / 0.9, mid caps t 0.9 / 1.9 (clustered <= 1.7). No 'hold over the next report' edge -> FAIL.
