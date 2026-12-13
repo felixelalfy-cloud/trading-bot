@@ -62,4 +62,10 @@ for sid in ("mrd", "rot", "tme", "auct"):
     bad = [D for D in live if {x for x in live[D] if x[0] == sid} != {x for x in ref[D] if x[0] == sid}]
     npos = sum(len([x for x in live[D] if x[0] == sid]) for D in live)
     check(f"{sid}: live code holdings = reference on all {len(live)} days ({npos} position-days, mismatches {len(bad)}{' first ' + str(bad[0]) if bad else ''})", not bad and npos > 20)
+# 13 Dec 2026: the EOD core shadow (tools/core_shadow.py) must hold what the engine holds (mrd + rot)
+import core_shadow
+cw = core_shadow.weights(C, H, L, start=str(days[start]))
+bad = [D for D in live if {(("mrd" if s in core_shadow.MRD else "rot"), s) for s in cw.columns if cw.loc[pd.Timestamp(D), s] > 0}
+       != {x for x in live[D] if x[0] in ("mrd", "rot")}]
+check(f"core_shadow weights = engine holdings (mrd+rot) on all days (mismatches {len(bad)}{' first ' + str(bad[0]) if bad else ''})", not bad)
 print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)
