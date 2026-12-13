@@ -994,3 +994,4 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 13 Dec 08:58 MRD sizing by trailing autocorr bucket (m1_ndx_1986.md): not monotonic inside 2001-26 -> no sizing rule, alarm only (run F).
 - 13 Dec 09:05 gold calendar-month seasonality (m3_gold_season.md; gold monthly avg 1975-2026 + GLD): best months of 1975-2000 (Jan/Sep/Oct) on GLD 2005-26 diff t 0.75/1.89, faded since 2016 -> FAIL (run F).
 - 13 Dec 09:10 tme refunding months vs others (m3_tme_refund.md): no difference (t +0.8/-0.5, flips) -> no month-type sizing (run F).
+- 13 Dec 09:15 M7 decision from F7: if the CFD engine ever goes real, start with MRD-QQQ + tme only (leave-one-out 0.78/1.15 vs 0.81/1.24 with auct); auct has no pre-2003 support -> add it only after 2027 forward proof. cfd_shadow already reports legs separately, no code change (run F).
