@@ -576,6 +576,7 @@ class Engine:
         rel = getattr(self, "releases", {}).get(sym)
         if not rel: self.done.add((st["id"], sym)); return
         import pead
+        rel = self.pead_refresh(sym, rel)
         pead_ids = {x["id"] for x in self.cfg["strategies"] if x["kind"] == "pead"}   # 12 Dec 2026 pm: one shared max_open
         n_open = sum(1 for r in self.ledger.get("open_daily", {}).values() if r.get("sid") in pead_ids)
         px = self.price(sym); o = float(g.open.iloc[0]); pc = self.prev_close.get(sym)
@@ -594,6 +595,26 @@ class Engine:
             if sym in self.open: self.ledger.setdefault("open_daily", {})[sym] = {"sid": st["id"], "since": str(self.today), "days": 0}
             break
         self.done.add((st["id"], sym))
+
+    def pead_refresh(self, sym, rel):
+        """13 Dec 2026: releases are loaded when the job starts (~15:00 NY after hand-overs, or earlier). A release whose reaction
+        day is today but that has no EPS surprise yet (Yahoo not updated at load time) is fetched once more at the decision
+        time, so a pre-open report is not skipped as 'no EPS surprise yet'. Any error -> keep the old rows."""
+        try:
+            import pead
+            tds = self.trading_days()
+            stale = [ts for ts, sp in rel if (sp is None or sp != sp) and pead.reaction_day(ts, tds) == self.today]
+            done = getattr(self, "_pead_refetched", set())
+            if not stale or sym in done: return rel
+            done.add(sym); self._pead_refetched = done
+            new = pead.load_releases([sym], self.today, log=log).get(sym)
+            if new:
+                log(f"PEAD {sym}: release without EPS surprise at load -> re-fetched: {[(str(t), sp) for t, sp in new]}")
+                self.releases[sym] = new
+                return new
+        except Exception as e:
+            log(f"PEAD {sym}: re-fetch failed ({e}), keeping loaded rows")
+        return rel
 
     def pead_catchup(self, sym, ts, sp, p):
         """12 Dec 2026 pm (research/mission/pead_late.md): the engine did NOT run on the previous trading day (no ledger day)
