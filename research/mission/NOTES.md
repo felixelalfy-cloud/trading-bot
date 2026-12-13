@@ -1017,3 +1017,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - PEAD x short interest (rule-fired events, x40, quarter-clustered): high-minus-low days-to-cover live +4.2 / -4.4 pp (2018-22H1 / 22H2-26, t -0.5 / -1.7), wide +4.4 / -0.8 (t 2.35 / -0.45); SI % change also flips. No filter.
 - Cross-section (monthly quintiles, 0.05%/side): low-DTC minus EW -0.5 / +5.6 %/yr (t -0.2 / 2.0), high-DTC +3.6 / -1.2 (t 1.8 / -0.6), signs flip; SI-change Q1-Q5 -5.8 / +1.6. FAIL. Closed.
 - 13 Dec 07:35 UTC intraday-momentum + macro-signal tests above also run G.
+## Primary-dealer Treasury positions (13 Dec 2026, worker run G) - FAIL - m3_dealer_pos.*, nyfed_pd_*.json
+- NEW data: NY Fed primary dealer statistics API (markets.newyorkfed.org/api/pd/get/<keyid>.json, free; total + 7-11y coupons weekly from 2013, >11y buckets only from 2022).
+- 4-week change in dealer net position (52w z) -> next 5 days TLT/IEF after the Thursday release: high-minus-low tercile +20.5 / -3.9 bp (TLT, 2013-19 / 2020-26, t 0.83 / -0.15); 7-11y bucket +23.9 / -1.4 (t 0.94 / -0.05). Nothing in 2020-26. Closed.
