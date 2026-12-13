@@ -65,6 +65,7 @@ Watch-list shadow (EOD, no orders; rules frozen 12 Dec 2026):
 - ung_thu: no finished trade since 2026-12-14 yet (research: 2007-26 ~ +21..28 bp/trade after costs, hit ~54%, ~50 trades/yr)
 - reit_me: no finished trade since 2026-12-14 yet (research: 2008-26 ~ +25 bp/month-end window (8.8-12 bp/day x 3) before costs)
 - tip_me: no finished trade since 2026-12-14 yet (research: 2006-26 ~ +15..20 bp/window before costs)
+- fomc_safe: no finished trade since 2026-12-14 yet (research: 2005-15 / 2016-26 ~ +13 / +27 bp per meeting after costs (t 1.0 / 2.5), 8 meetings/yr)
 
 ## IBKR basket shadow (possible real-money MRD route from ~5k USD; research/mission/m7_mrd_basket.md)
 
