@@ -43,3 +43,13 @@ Adversarial checks of the CFD engine (m7_cfd_engine.py), 3,000 USD (13 Dec 2026,
 |        0.025 |   2000 |           0.63 |          9.4 |           1.05 |         18   |
 |        0.025 |   3000 |           0.77 |         12   |           1.2  |         21.1 |
 |        0.025 |   6000 |           0.92 |         14.7 |           1.34 |         24.2 |
+
+
+## (i) MRD-QQQ CFD leg in the dot-com crash (3,000 USD, retail financing, MOC)
+
+| period        |   mrd_cfd_sharpe |   mrd_cfd_cagr |   mrd_cfd_dd |   qqq_cagr |   qqq_dd |
+|:--------------|-----------------:|---------------:|-------------:|-----------:|---------:|
+| 2000-02 crash |             0.47 |           10.7 |        -30.5 |      -35.8 |    -83   |
+| 2003-05       |             1.09 |           12.3 |         -9.9 |       18.9 |    -15.9 |
+
+Per year %: {1999: 10.7, 2000: 36.9, 2001: 18.1, 2002: -16.3, 2003: 49.9, 2004: 0.8, 2005: -6.3} (bond legs need TLT, which starts 2002)
