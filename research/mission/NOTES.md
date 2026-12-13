@@ -829,3 +829,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 12 Dec 23:35 time-OOS regime check on ^GSPC 1966-2005 with monetary base as balance-sheet proxy (m4_regime_history.md): dip-buy itself fails pre-2000 (1966-85 Sharpe ~-2, autocorrelated index), 1986-2005 in 0.01 vs out -0.11 -> no time-OOS support. Regime reading = 2006-26 expectation only, never a gate.
 - 12 Dec 23:35 NY Fed primary-dealer Treasury positions (m3_dealer_positions.md; NEW source markets.newyorkfed.org API, weekly 2013+): level / 4w change vs next 1-4w TLT/IEF: signs flip between 2013-19 and 2020-26 -> FAIL.
 - 12 Dec 23:37 tme vs repo funding (SOFR-EFFR at day -4, m3_tme_funding.md, 2018-26): yield drop in all terciles (5y -1.9 / -4.0 / -2.1 bp), not monotonic -> no filter.
+
+## 13 Dec 2026 run (worker, from 01:18 Berlin)
+- 13 Dec 01:25 same-calendar-month seasonality (Keloharju) on 30 ETFs (m3_seasonality.md): top3/top5 by same-month history UNDER equal weight in both halves (excess -3.0/-2.0 %/yr, t -1.2/-0.8), long-short 5-5 t -0.6/-0.6 -> FAIL. Closed.
