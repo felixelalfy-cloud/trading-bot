@@ -14,3 +14,6 @@ Rule-fired member events, x40 per trade (% vs SPY): current members live107 / wi
 - 2013-19: (120 x 2.67 + 157 x 1.09 + 88 x -1.55) / 365 = **+0.97**
 - 2020-26: (132 x 2.58 + 251 x -0.62 + 35 x -8.22) / 418 = **-0.25**
 The current-member sample is biased up (survivors), the removed sample biased down (picked because they later fell out); mixed in rough proportion they say: PEAD in S&P 500 stocks was real before 2013 and is ~0 since 2020. Expect ~0 to +1% per trade from the paper PEAD sleeves, not +2..3%. Keep on paper as a forward test (cheap); do NOT move PEAD toward real money without clear forward proof.
+
+## Caveat (run G, checked)
+Removed names WITH yfinance data are mostly market-cap demotions (2020-25: 55 of 67 with data); most M&A removals (26 of 35 in 2020-25, 67 of 81 in 2013-19) are delisted and missing - those usually ended with a takeover premium. So the removed sample is biased DOWN more than a fair point-in-time set, and the combined -0.25% (2020-26) is too pessimistic. Fair value lies between the member-only current sample (+1.6%, pead_pit.md) and -0.25%: expect ~0..+1% per trade.
