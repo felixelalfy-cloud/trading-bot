@@ -833,3 +833,4 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 ## 13 Dec 2026 run (worker, from 01:18 Berlin)
 - 13 Dec 01:25 same-calendar-month seasonality (Keloharju) on 30 ETFs (m3_seasonality.md): top3/top5 by same-month history UNDER equal weight in both halves (excess -3.0/-2.0 %/yr, t -1.2/-0.8), long-short 5-5 t -0.6/-0.6 -> FAIL. Closed.
 - 13 Dec 01:27 Russell June reconstitution (m3_russell_recon.md, IWM-SPY, 2001-13 / 2014-26, 13 events each): small caps beat into recon (-5..-1: +0.6/+0.5%, t 1.8/1.35) and lag after (+1..+5: -0.6/-0.8%, t -1.1/-1.9). Same sign both halves but t < 2 and only 1 event/yr (~+1%/yr on one sleeve) -> FAIL as a sleeve; note only.
+- 13 Dec 01:30 nightly scorecard run (weekend): OK, MRD live-vs-EOD 3/3 match, option D preview 1 LYMS + 5 XEON, shadows start 14 Dec. Workflows still all disabled_manually except tests (API check).

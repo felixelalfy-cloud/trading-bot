@@ -36,6 +36,24 @@ Agreement 100% over 3 symbol-days (research: ~94% expected at 15:50).
 
 Option D shadow: starts 2026-12-14 (no data yet).
 
+IBKR option D ticket (PREVIEW, signal at 2026-12-11; prices = last close)
+
+| sym   |   target_w |   now_w |   price_eur |   target_sh |   now_sh | order   |   limit |
+|:------|-----------:|--------:|------------:|------------:|---------:|:--------|--------:|
+| LYMS  |      0.183 |       0 |     100     |           1 |        0 | BUY 1   |  100.3  |
+| SXRC  |      0     |       0 |       2.864 |           0 |        0 | -       |  nan    |
+| 4GLD  |      0     |       0 |     110.63  |           0 |        0 | -       |  nan    |
+| XEON  |      0.817 |       0 |     151.102 |           5 |        0 | BUY 5   |  151.56 |
+
+Orders: 2 -> fees ~2.80 EUR (0.28% of 1,000 EUR). Invested after orders ~856 EUR, left in cash ~144 EUR (whole shares). Sell orders first, then buys. Limit orders, Xetra, DAY. Check IBKR's fee preview; nothing is placed by Claude.
+
+## Watch-list shadow (near-miss research rules, frozen 12 Dec 2026; out-of-sample record)
+
+Watch-list shadow (EOD, no orders; rules frozen 12 Dec 2026):
+- ung_thu: no finished trade since 2026-12-14 yet (research: 2007-26 ~ +21..28 bp/trade after costs, hit ~54%, ~50 trades/yr)
+- reit_me: no finished trade since 2026-12-14 yet (research: 2008-26 ~ +25 bp/month-end window (8.8-12 bp/day x 3) before costs)
+- tip_me: no finished trade since 2026-12-14 yet (research: 2006-26 ~ +15..20 bp/window before costs)
+
 ## IBKR basket shadow (possible real-money MRD route from ~5k USD; research/mission/m7_mrd_basket.md)
 
 IBKR basket shadow (QQQ dip signal -> AAPL/MSFT/AMZN/GOOGL, 0.05%/side): starts 2026-12-14 (no data yet).
@@ -75,6 +93,8 @@ Engine shadow: no data yet.
 | Thu 18 Feb 2027 | Wed 10 Feb | Thu 18 Feb |
 
 bond regime: 5y yield -6 bp over 63 days (falling) -> tme/auct historically strongest (~-5 bp per month-end window)
+
+macro regime: CPI y/y 3.7% (high), Fed balance sheet +0.0% over 13 weeks (flat) -> historical Sharpe MRD 0.55/0.64, ROT 0.58/0.46 (by CPI / by balance sheet); tme works in every regime (t <= -2.4); engine core Sharpe only 0.28 in this exact regime (CPI > 3% + flat balance sheet, ~2 yrs of days, month median +0.5%) -> weak months are normal here
 
 ## M7 candidate (NO orders): bond-calendar trades on Micro 30Y yield futures, next tickets
 
