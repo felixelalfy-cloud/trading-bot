@@ -968,3 +968,4 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 ## Net share issuance / buybacks (13 Dec 2026, worker run E) - FAIL - m3_net_issuance.*, shares_monthly.csv.gz
 - NEW data: yfinance get_shares_full (2015-26, 319 of 346 names), split-adjusted, 12m change lagged 1 month; long lowest-issuance decile (avg -8.9%/yr shares), monthly, 0.05%/side.
 - 2017-21 / 2022-26: low-issuance minus EW +1.1 / +1.2%/yr, t 0.34 / 0.47; high issuers did BETTER than buyback names (low-high t -0.76 / -0.23). No edge in today's large caps. Closed.
+- tools/pead_shadow.upcoming (scorecard 'upcoming earnings' table): same yfinance silent-None retry as pead.load_releases. Matches pead_week.md for 14-23 Dec. test_pead_shadow passes.

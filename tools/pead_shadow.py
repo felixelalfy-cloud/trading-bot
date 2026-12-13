@@ -131,6 +131,9 @@ def upcoming(days=8, workers=8):
         def one(a):
             try:
                 e = yf.Ticker(a[0]).get_earnings_dates(limit=4)
+                if e is None or not len(e):            # 13 Dec 2026: yfinance silent miss (None, no error) -> one retry
+                    import time as _t; _t.sleep(1); e = yf.Ticker(a[0]).get_earnings_dates(limit=4)
+                if e is None: return []
                 e = e[(e.index >= now.normalize()) & (e.index < now.normalize() + pd.Timedelta(days=days))]
                 return [(t, a[0], a[1]) for t in e.index]
             except Exception:
