@@ -25,6 +25,7 @@ T0 = time.time()
 def log(*a):
     s = f"{datetime.now(NY):%H:%M:%S} " + " ".join(str(x) for x in a)
     print(s, flush=True)
+    if os.environ.get("BF_NOLOG") == "1": return      # 13 Dec 2026: tests (tests.yml, tools/run_tests.sh) must not write log files
     try:
         d = os.path.join(ROOT, "logs/bf_live"); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, f"{datetime.now(NY):%Y-%m-%d}.log"), "a").write(s + "\n")

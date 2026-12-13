@@ -1,12 +1,14 @@
 name: Bot tests (fake broker)
 on:
   push:
-    paths: ["claude_bot.py", "swing_v3.py", "tests/**", "tools/regime.py", "tools/audit.py", "tools/swing_audit.py", "tools/mover_scan.py", "tools/bf_live.py"]
+    paths: ["claude_bot.py", "swing_v3.py", "tests/**", "tools/regime.py", "tools/audit.py", "tools/swing_audit.py", "tools/mover_scan.py", "tools/bf_live.py", "tools/**", "research/brute/live_tomorrow.json", ".github/workflows/tests.yml"]
   workflow_dispatch:
 jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      BF_NOLOG: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
