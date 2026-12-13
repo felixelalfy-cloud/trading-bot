@@ -2,10 +2,11 @@
 No orders, no keys. Rules frozen 13 Dec 2026, account 3,000 USD, all legs as IBKR US-ETF CFDs filled at the close (MOC):
   MRD-QQQ: long 1x account when QQQ IBS < 0.3 or (RSI2 < 20 and close > SMA200), decided at the close, held while on.
   tme: long 1x TLT over the last 3 trading days of each month.  auct: short 1x TLT over return days -4..0 of each 30y auction.
-Costs: USD 1 per order (min fee) / 3,000 + 1 bp half-spread per side; financing Fed funds (FRED DFF) +1.5% long, -1.5% short
+Costs: USD 1 per order (min fee) / 3,000 + 1 bp half-spread per side; financing Fed funds (FRED DFF) +2.5% long, -2.5% short (retail)
 (per calendar night; falls back to 4% when FRED is unreachable). Backtest yardstick: Sharpe 0.81 / 1.24 (2006-15 / 2016-26)."""
 import io, json, os, urllib.request, numpy as np, pandas as pd
 START = "2026-12-14"; ACCT = 3000.0
+FIN = 0.025   # IBKR share CFD financing BM +/- 1.5% plus 1% for MiFID retail clients (ibkr-share-cfds page, 13 Dec 2026)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -20,7 +21,7 @@ def legs(C, H, L, auctions, ff=None, acct=ACCT):
     idx = C.index; R = C[["QQQ", "TLT"]].pct_change().fillna(0)
     ff = (ff.reindex(idx, method="ffill").fillna(0.04) if ff is not None else pd.Series(0.04, index=idx))
     nights = pd.Series(idx, index=idx).diff().dt.days.fillna(1)
-    fl = (ff + 0.015) / 360 * nights; fs = -(ff - 0.015) / 360 * nights
+    fl = (ff + FIN) / 360 * nights; fs = -(ff - FIN) / 360 * nights
     c = C["QQQ"]; ibs = (c - L["QQQ"]) / (H["QQQ"] - L["QQQ"]).replace(0, np.nan)
     m = ((ibs < 0.3) | ((rsi2(c) < 20) & (c > c.rolling(200).mean()))).astype(float).shift(1).fillna(0)
     pos = pd.Series(idx, index=idx).groupby([idx.year, idx.month]).transform(lambda g: np.arange(len(g))[::-1])
@@ -55,7 +56,7 @@ def report(px=None, start=START, ff=None):
     per = {k: f"{((1 + v).prod() - 1) * 100:+.2f}%" for k, v in L_.items()}
     return (f"CFD engine shadow (3,000 USD, M7 candidate, EOD, no orders): {len(L_)} days since {start}: "
             f"{(eq.iloc[-1] - 1) * 100:+.2f}% (= {ACCT * (eq.iloc[-1] - 1):+.0f} USD), max DD {((eq / eq.cummax()) - 1).min() * 100:.1f}%, "
-            f"QQQ {(qe.iloc[-1] - 1) * 100:+.2f}%; legs {per}. Yardstick: backtest Sharpe 0.81/1.24, ~+13-22%/yr, DD ~-17%.")
+            f"QQQ {(qe.iloc[-1] - 1) * 100:+.2f}%; legs {per}. Yardstick: backtest Sharpe 0.77/1.20 (retail financing), ~+13-22%/yr, DD ~-17%.")
 
 
 if __name__ == "__main__":
