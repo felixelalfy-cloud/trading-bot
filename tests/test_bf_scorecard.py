@@ -52,4 +52,7 @@ _n, _h = sc.auct_horizon(["2026-12-10", "2027-01-13", "2027-04-13"], _dd(2026, 1
 check("auct_horizon OK far ahead", _n == 121 and "OK" in _h and "2 left" in _h)
 check("auct_horizon warns < 45 days", "WARNING" in sc.auct_horizon(["2027-01-13"], _dd(2026, 12, 13))[1])
 check("auct_horizon none left", sc.auct_horizon(["2026-12-10"], _dd(2026, 12, 13))[0] is None)
+_m, _t = sc.run_coverage(["2026-12-11", "2026-12-14"], "2026-12-11", "2026-12-16", sc.NYSE_HOLIDAYS)
+check("run_coverage counts missed weekdays", _m == 2 and "2026-12-15" in _t and "2026-12-16" in _t and "3 of 5"[0] == "3")
+check("run_coverage skips Christmas", sc.run_coverage(["2026-12-24", "2026-12-28"], "2026-12-24", "2026-12-28", sc.NYSE_HOLIDAYS)[0] == 0)
 print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)

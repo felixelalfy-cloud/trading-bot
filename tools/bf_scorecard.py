@@ -180,10 +180,29 @@ def macro_regime(cpi, walcl):
             f"tme works in every regime (t <= -2.4); engine core {ENGINE_REGIME.get((ci, bi), ENGINE_REGIME['all'])}")
 
 
+NYSE_HOLIDAYS = ["2026-12-25", "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31", "2027-06-18", "2027-07-05",
+                 "2027-09-06", "2027-11-25", "2027-12-24"]
+NYSE_HOLIDAYS = [__import__("datetime").date.fromisoformat(x) for x in NYSE_HOLIDAYS]
+
+
 # 12 Dec 2026 (research/mission/m4_engine_regime.md): engine core (MRD + 0.5 ROT + 0.5 tme + 0.5 auct) Sharpe 2006-26 by regime
 ENGINE_REGIME = {"all": "Sharpe 1.42 over 2006-26 (no regime-specific number)",
                  (2, 1): "Sharpe only 0.28 in this exact regime (CPI > 3% + flat balance sheet, ~2 yrs of days, month median +0.5%) -> weak months are normal here",
                  (2, 0): "Sharpe ~1.1 with CPI > 3%", (2, 2): "Sharpe ~1.1 with CPI > 3%"}
+
+
+def run_coverage(recorded_days, start, today, holidays=()):
+    """13 Dec 2026: NYSE weekdays since start (excl. given holidays, up to yesterday or today after 16:05 NY) on which the engine
+    did NOT record a day in the ledger -> missed runs (workflow off, late crons). -> (n_missed, text)."""
+    from datetime import date as _d
+    t = _d.fromisoformat(str(today)); s = _d.fromisoformat(str(start))
+    want = [d.date() for d in pd.bdate_range(s, t) if d.date() not in set(holidays)]
+    have = {_d.fromisoformat(str(x)) for x in recorded_days}
+    miss = [d for d in want if d not in have]
+    if not want: return 0, "engine runs: nothing to check yet"
+    txt = f"engine runs: {len(want) - len(miss)} of {len(want)} trading days recorded"
+    if miss: txt += f" -> MISSED {len(miss)}: {', '.join(str(d) for d in miss[-8:])}{' ...' if len(miss) > 8 else ''} (workflow off or late start; core shadow keeps the record)"
+    return len(miss), txt
 
 
 def main():
@@ -207,6 +226,13 @@ def main():
                 tab.append(dict(what=f"{s} buy & hold", ret_pct=round(r_, 2), max_dd_pct=round(d_, 2), sharpe=round(s_, 2) if s_ == s_ else None,
                                 last=round(float(b.iloc[-1] / b.iloc[0] * v0), 2)))
     lines.append(f"Trading days: {len(ec)} (last {days[-1]})\n")
+    try:   # 13 Dec 2026: missed engine days (NYSE holidays from Alpaca are not available here -> fixed list)
+        from datetime import datetime as _dt
+        from zoneinfo import ZoneInfo as _Z
+        _now = _dt.now(_Z("America/New_York")); _upto = _now.date() if _now.hour * 60 + _now.minute >= 16 * 60 + 5 else (_now - pd.Timedelta(days=1)).date()
+        lines.append(run_coverage(ec.index, start, _upto, NYSE_HOLIDAYS)[1] + "\n")
+    except Exception as e:
+        lines.append(f"run coverage failed: {e}\n")
     lines.append(pd.DataFrame(tab).to_markdown(index=False) + "\n")
     lines.append("Sharpe needs months of data; under ~60 days it is noise. Judge the trade counts and per-trade P&L first.\n")
     rt = round_trips(load_fills(start))

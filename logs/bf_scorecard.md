@@ -4,6 +4,8 @@ _Built by tools/bf_scorecard.py from the repo ledger + fill logs; benchmarks fro
 
 Trading days: 1 (last 2026-12-11)
 
+engine runs: 1 of 1 trading days recorded
+
 | what         |   ret_pct |   max_dd_pct | sharpe   |   last |
 |:-------------|----------:|-------------:|:---------|-------:|
 | Paper engine |         0 |            0 |          |  50000 |
