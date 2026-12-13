@@ -1,0 +1,15 @@
+# CFD engine: adversarial checks (13 Dec 2026)
+
+Adversarial checks of the CFD engine (m7_cfd_engine.py), 3,000 USD (13 Dec 2026, worker):
+(a) +5 bp slippage per MRD side (15:50 entry vs close) and +2 bp per bond side; (b) MRD-QQQ in 2000-05 (dot-com, before TLT);
+(c) month-block bootstrap of 2006-15: P(Sharpe < 0.5); (d) 2006-15 t-stat; (e) how many orders per year (manual workload).
+
+| case                         |   sharpe 06-15 |   cagr 06-15 |   t 06-15 |   sharpe 16-26 |   cagr 16-26 |   t 16-26 |
+|:-----------------------------|---------------:|-------------:|----------:|---------------:|-------------:|----------:|
+| base                         |           0.81 |         12.7 |      2.57 |           1.24 |         22   |      4.09 |
+| +5bp MRD, +2bp bond slippage |           0.46 |          6.4 |      1.45 |           0.88 |         14.8 |      2.92 |
+| +10bp MRD, +5bp bond         |           0.08 |         -0   |      0.25 |           0.5  |          7.4 |      1.66 |
+
+(b) MRD-QQQ CFD with slippage 2003-05 only (yfinance download starts 2003, so NOT a dot-com test): Sharpe 0.45, CAGR 4.4%, max DD -17.3% (QQQ b&h Sharpe 0.94, DD -15.9%)
+(c) bootstrap 2006-15 (with slippage), months resampled: median Sharpe 0.46, p5 0.08, P(Sharpe < 0.5) 56%, P(< 0) 2.4%
+(e) orders per year 2016-26: ~150 (MRD round trips ~51/yr, each needs an order at ~15:50 NY = 21:50 Berlin)
