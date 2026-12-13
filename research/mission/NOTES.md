@@ -866,3 +866,4 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - Closed 13 Dec (do not redo): calendar-month seasonality, Russell recon, ETF lead-lag, mid-month payday, S&P 400 index changes, ex-dividend days, post-holiday (GLD watch only), PEAD mid caps (+strong split), PEAD x 52w high, factor momentum (Ken French data reachable), HY/EM/muni month-end, deep-dip MRD for small accounts.
 - New data: Wikipedia S&P 400 changes table (curl + read_html), Ken French daily factors (mba.tuck.dartmouth.edu zips), mid-cap PEAD events (pead_events_mid.csv). Blocked: AAII (403), NAAIM (no table).
 - Workflows still disabled_manually (engine OFF) -> Needs Felix item stands.
+- 13 Dec 04:40 turn-of-month (last + first 3 days) on EFA/EEM/EWJ/EWG/IWM/GLD/SLV/USO/DBC/VNQ/XLE/XLF (m3_tom_wide.md, 2004-14 / 2015-26): 0 of 12 with t >= 2 in both; best EEM t 1.4/1.6, GLD only recently (-0.3 -> 1.9). FAIL - TOM closed for all asset classes.
