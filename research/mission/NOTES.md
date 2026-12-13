@@ -964,3 +964,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - Day-0 move +1.2..1.6% (up) / -1.2..-1.8% (down) -> timing right, the news is priced the same day.
 - Afterwards no drift: upgrades edge -0.29..+0.54% (t_cl -1.65..1.84, signs flip by period/universe); downgrades: live 2012-18 -0.23% at 5d (t_cl -2.5) but unseen names +0.2..+0.76% (reversal, t_cl <= 1.5). No rule passes in both periods and universes. Closed; no PEAD x analyst filter either (no standalone drift).
 - PEAD x same-day analyst change (pead_analyst.md; rule-fired events 2012-26, rating change known by 15:50): up>=1 minus none = -0.9 / +6.1 (live 12-19 / 19-26), -0.2 / +0.6 (wide); quarter-clustered t -1.1..1.0. No filter. Downgrade on the reaction day: x40 negative in 3 of 4 cells but only 12 events total -> watch only.
+
+## Net share issuance / buybacks (13 Dec 2026, worker run E) - FAIL - m3_net_issuance.*, shares_monthly.csv.gz
+- NEW data: yfinance get_shares_full (2015-26, 319 of 346 names), split-adjusted, 12m change lagged 1 month; long lowest-issuance decile (avg -8.9%/yr shares), monthly, 0.05%/side.
+- 2017-21 / 2022-26: low-issuance minus EW +1.1 / +1.2%/yr, t 0.34 / 0.47; high issuers did BETTER than buyback names (low-high t -0.76 / -0.23). No edge in today's large caps. Closed.
