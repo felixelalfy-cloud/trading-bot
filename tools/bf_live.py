@@ -845,6 +845,7 @@ class Engine:
             self.cfg["liquidate_first"] = False
         self.fetch_daily(); self.adopt_open()
         self.load_pead()
+        self.started = True        # 13 Dec 2026 (run G): past startup -> main() never re-runs this job
         last_commit = time.time()
         while True:
             now = datetime.now(NY); nowm = now.hour * 60 + now.minute
@@ -932,14 +933,29 @@ class Engine:
         self.ledger["realized"] = round(ve - float(self.ledger.get("start_equity") or base), 2)
 
 
+STARTUP_TRIES = 3          # 13 Dec 2026 (run G): a transient Alpaca error at startup (clock/account/positions) used to kill
+STARTUP_WAIT = (60, 180)   # the whole day (no hand-over -> no 15:50 decisions, due exits skipped). Retry startup only.
+
+
+def run_with_retry(make, tries=STARTUP_TRIES, waits=STARTUP_WAIT, sleep=time.sleep):
+    """Run Engine.run(); if it raises BEFORE the main loop started (e.started not set), build a fresh engine and try
+    again (max `tries`, waits between). A crash inside the loop is re-raised at once (orders may be out). Pure (tested)."""
+    for k in range(tries):
+        e = make()
+        try:
+            return e, e.run()
+        except Exception:
+            log("CRASH", traceback.format_exc())
+            if getattr(e, "started", False) or k == tries - 1:
+                e.commit("bf_live crash log"); raise
+            w = waits[min(k, len(waits) - 1)]
+            log(f"startup failed (try {k + 1}/{tries}) -> retry in {w}s"); sleep(w)
+
+
 def main():
     if not KEY or not SECRET: log("no keys"); sys.exit(1)
-    cfg = json.load(open(CFG_PATH))
-    e = Engine(cfg)
-    try:
-        r = e.run()
-    except Exception:
-        log("CRASH", traceback.format_exc()); e.commit("bf_live crash log"); raise
+    cfg_text = open(CFG_PATH).read()
+    e, r = run_with_retry(lambda: Engine(json.loads(cfg_text)))
     if r == "handover":
         open(os.path.join(ROOT, ".bf_handover"), "w").write(os.path.relpath(CFG_PATH, ROOT))
 
