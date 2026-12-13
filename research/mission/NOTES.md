@@ -14,6 +14,10 @@
   a winter band break = review, not proof. Option D now = ~16% Nasdaq + money market (vol cut), median 3-month +1.6% from such starts.
 - Run E (13 Dec 05:17-07:30 Berlin): PEAD data path hardened (yfinance silent-None retry; 15:50 re-fetch of today's release without EPS surprise);
   PEAD 15:50 decision = EOD rule on 292 real recent events (99.7%); new data sources tested and closed: analyst ratings, share buybacks.
+- Run F (13 Dec 07:20-08:30 Berlin) deeper checks on NEVER-USED history (FRED yields, gold since 1975, Ken French, fiscaldata auctions 1979+):
+  proof ranking of live sleeves: tme strongest (absent before 1986, strong since = index-rebalancing flow, t -2..-4.7) > MRD (real, weak) >
+  PEAD (weak since 2013) > ROT (1975-2004 Sharpe 0.31, mostly a 2005-26 gold/falling-yield story) > auct (no effect 1979-2001, recent only).
+  Option D holds 1975-2004 (Sharpe ~market, DD 1/3). Stock-level seasonality, low-vol, earnings peer spillover: FAIL.
 - Time stamps: use `TZ=Europe/Berlin date` (earlier runs guessed stamps that ran hours ahead).
 
 ## M1 – verify MRD (12 Dec 2026, chat) – DONE
