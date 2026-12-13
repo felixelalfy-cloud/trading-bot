@@ -170,6 +170,21 @@ class Engine:
         self.n_orders += 1
         return f"{self.tag}-{sid}-{sym}-{kind}{self.n_orders}"[:48]
 
+    def moc_ok(self, st):
+        """13 Dec 2026 (research/mission/m7_cfd_engine_check.md, m1_exec_1550.md): optional market-on-close orders (p.moc true).
+        The backtests trade AT the close; a 15:50 market order paid ~5-13 bp on signal days. Alpaca accepts 'cls' orders only
+        until ~15:50 NY, so MOC is used only when the clock is before 15:49 (shifted on half days); else a normal DAY order.
+        Default off: nothing changes for sleeves without p.moc."""
+        if not st.get("p", {}).get("moc"): return False
+        try: nowm = self.now_min()
+        except Exception: return False
+        return nowm <= self.hm("15:49")
+
+    def now_min(self):
+        from datetime import datetime as _dt
+        from zoneinfo import ZoneInfo as _Z
+        t = _dt.now(_Z("America/New_York")); return t.hour * 60 + t.minute
+
     def enter(self, st, sym, side, stop=None, target=None, exit_tm=None, daily=False, why=""):
         from alpaca.trading.requests import MarketOrderRequest, StopLossRequest, TakeProfitRequest
         from alpaca.trading.enums import OrderSide, TimeInForce, OrderClass
@@ -185,18 +200,21 @@ class Engine:
         if stop is not None and (side == 1 and stop >= px or side == -1 and stop <= px): log("stop on wrong side, skip", st["id"], sym); return
         if target is not None and (side == 1 and target <= px or side == -1 and target >= px): target = None
         self.done.add(key)
-        req = dict(symbol=sym, qty=qty, side=OrderSide.BUY if side == 1 else OrderSide.SELL, time_in_force=TimeInForce.DAY,
-                   client_order_id=self.cid(st["id"], sym, "e"))
+        moc = stop is None and target is None and self.moc_ok(st)
+        req = dict(symbol=sym, qty=qty, side=OrderSide.BUY if side == 1 else OrderSide.SELL,
+                   time_in_force=TimeInForce.CLS if moc else TimeInForce.DAY, client_order_id=self.cid(st["id"], sym, "e"))
         if stop is not None or target is not None:
             if stop is None: stop = px * (1 - side * 0.05)                      # far safety stop if only a target
             if target is None: target = px * (1 + side * 0.25)                  # far dummy target (bracket needs both)
             req.update(order_class=OrderClass.BRACKET, stop_loss=StopLossRequest(stop_price=round(stop, 2)),
                        take_profit=TakeProfitRequest(limit_price=round(target, 2)))
         log(f"ENTER {st['id']} {sym} {'LONG' if side == 1 else 'SHORT'} {qty} @~{px:.2f} stop={stop and round(stop, 2)} tgt={target and round(target, 2)} exit={exit_tm} {why}")
-        if DRY: self.open[sym] = dict(sid=st["id"], side=side, qty=qty, exit_tm=exit_tm, daily=daily); return
+        if moc: log(f"  {sym}: market-on-close order (cls)")
+        if DRY: self.open[sym] = dict(sid=st["id"], side=side, qty=qty, exit_tm=exit_tm, daily=daily, tif="cls" if moc else "day"); return
         try:
             self.tc.submit_order(MarketOrderRequest(**req))
             self.open[sym] = dict(sid=st["id"], side=side, qty=qty, exit_tm=exit_tm, daily=daily, t=time.time())
+            if moc: self.open[sym]["tif"] = "cls"          # fills only at 16:00 -> sync_closed must not drop it
         except Exception as e:
             log("order failed", st["id"], sym, e)
 
@@ -215,11 +233,11 @@ class Engine:
             return max(0.0, room)
         return notional
 
-    def close(self, sym, why):
+    def close(self, sym, why, moc=False):
         from alpaca.trading.requests import MarketOrderRequest, GetOrdersRequest
         from alpaca.trading.enums import OrderSide, TimeInForce, QueryOrderStatus
         o = self.open.pop(sym, None)
-        if DRY: log("CLOSE(dry)", sym, why); return
+        if DRY: log("CLOSE(dry)", sym, why, "(cls)" if moc else ""); self.last_close_tif = "cls" if moc else "day"; return
         try:
             for od in self.tc.get_orders(GetOrdersRequest(status=QueryOrderStatus.OPEN, symbols=[sym], nested=True)):
                 try: self.tc.cancel_order_by_id(od.id)
@@ -229,9 +247,10 @@ class Engine:
             except Exception: log("CLOSE", sym, "no position (stop/target already hit)", why); return
             q = abs(int(float(pos.qty))); side = OrderSide.SELL if float(pos.qty) > 0 else OrderSide.BUY
             sid = o["sid"] if o else "x"
-            self.tc.submit_order(MarketOrderRequest(symbol=sym, qty=q, side=side, time_in_force=TimeInForce.DAY,
+            self.tc.submit_order(MarketOrderRequest(symbol=sym, qty=q, side=side, time_in_force=TimeInForce.CLS if moc else TimeInForce.DAY,
                                                     client_order_id=self.cid(sid, sym, "x")))
-            log("CLOSE", sym, q, why)
+            log("CLOSE", sym, q, why, "(market-on-close)" if moc else "")
+            if moc: self.moc_exits = getattr(self, "moc_exits", set()) | {sym}   # safety flatten must not replace this order
         except Exception as e:
             log("close failed", sym, e)
 
@@ -378,7 +397,10 @@ class Engine:
                 self.done.add((rec["sid"], sym)); continue
             if m["ibs"] > st["p"]["exit_ibs"] or m["rsi"] > 70 or rec["days"] >= st["p"]["max_hold"]:
                 if sym not in self.open: self.open[sym] = dict(sid=rec["sid"], side=1, qty=0, exit_tm=None, daily=True)
-                self.close(sym, f"MRD exit: IBS {m['ibs']:.2f} RSI2 {m['rsi']:.0f} day {rec['days']}"); self.ledger["open_daily"].pop(sym, None)
+                why = f"MRD exit: IBS {m['ibs']:.2f} RSI2 {m['rsi']:.0f} day {rec['days']}"
+                if self.moc_ok(st): self.close(sym, why, moc=True)      # 13 Dec 2026: only when p.moc (old call otherwise)
+                else: self.close(sym, why)
+                self.ledger["open_daily"].pop(sym, None)
                 self.done.add((rec["sid"], sym))          # no same-day re-entry after an exit
             else:
                 log(f"MRD hold {sym}: IBS {m['ibs']:.2f} RSI2 {m['rsi']:.0f} day {rec['days']}")
@@ -723,6 +745,7 @@ class Engine:
                 if not o.get("daily"): self.close(sym, "end of day flatten")
             try:
                 for pos in self.tc.get_all_positions():          # safety net: anything left that is not a daily hold
+                    if pos.symbol in getattr(self, "moc_exits", set()): continue   # 13 Dec 2026: MOC exit already queued
                     if pos.symbol not in daily and not (self.open.get(pos.symbol, {}).get("daily")):
                         self.open.setdefault(pos.symbol, dict(sid="x", side=1, qty=0, exit_tm=None, daily=False)); self.close(pos.symbol, "safety flatten")
                 self.flattened = True
@@ -735,6 +758,7 @@ class Engine:
         try: held = {p.symbol for p in self.tc.get_all_positions()}
         except Exception: return
         for sym in list(self.open):
+            if self.open[sym].get("tif") == "cls": continue      # 13 Dec 2026: pending market-on-close entry
             if sym not in held and time.time() - self.open[sym].setdefault("t", time.time()) > 45:
                 o = self.open.pop(sym); log("CLOSED by stop/target", sym, o["sid"])
         for sym in self.open: self.open[sym].setdefault("t", time.time())
