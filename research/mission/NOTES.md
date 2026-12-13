@@ -898,3 +898,11 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 13 Dec 06:25 PEAD in the live-code replay, raw vs SPY-hedged (m4_replay_pead_excess.md): +10.5%/yr of the account raw, +4.8%/yr after removing SPY (t 1.8), beta 0.28, avg gross 0.32; hedged positive every year 2023-26 (+2.1 / +6.6 / +4.1 / +6.4%). Current-member names = survivor bias up -> expect less forward. Consistent with research (edge real but modest since 2020).
 - 13 Dec 06:45 scorecard: new 'Calendar sleeves' section (bf_scorecard.sleeve_calendar, uses the engine's own tom_dates/auct_window): planned ROT/tme/auct trades in the next 30 trading days. Now: 28 Dec tme buy VGLT, 31 Dec ROT decision + tme sell, 6 Jan auct short SPTL, 13 Jan cover, 26 Jan tme buy. 2 test checks; scorecard run OK.
 - 13 Dec 06:55 ROT lookback blend (m3_rot_blend.md): avg of 63/126/252-day returns: ROT alone Sharpe 0.61/0.39 vs live 126d 0.66/0.47; next to MRD 0.95/1.41 vs 0.98/1.45 (06-15 / 16-26). Blend worse in both -> keep 126. Closed.
+
+## NEXT (written 13 Dec 2026 ~07:00 Berlin, worker run D; adds to earlier blocks)
+- Engine verified: live code replay = rule reference 100% (m4_replay*.md); tests/test_replay.py guards it in CI. Two fixes pushed: fit_gross counts own orders of the run; close() retries 'insufficient qty'.
+- Gross cap 1.9x: costs ~3%/yr in 2006-15, ~0 since 2016; no better policy (reserve/TMF/weights all fail +0.05-in-both). Scorecard shows actual trims ('gross cap' line) -> judge after ~3 months.
+- Scorecard new: 'Calendar sleeves' (next 30 trading days), 'gross cap' trims.
+- Closed this run: refunding-announcement day (watch only), earnings repeat, MRD breadth sizing, ROT lookback blend, TMF for bond legs.
+- New data: TreasuryDirect TA_WS securities/search (announcementDate per security).
+- Still Needs Felix: enable 'BF live engine (paper)' workflow (+ 'Trade ledger').
