@@ -13,3 +13,11 @@ is ~41-48%. Question: how often did the core break -12.5% within 3 months when i
 | QQQ vol > 35%  |        154 |              31.8 |        -9.6 |    -19.1 |             4   |
 | QQQ vol 25-35% |        171 |              10.5 |        -5.6 |    -13.5 |             5.7 |
 | QQQ vol < 25%  |        968 |               3.7 |        -4.8 |     -8.8 |             4   |
+
+Core day-to-day risk and edge by volatility state (2001-26):
+
+| state         |   days |   core_daily_sd_pct |   core_worst_day_pct |   core_sharpe |   mrd_sharpe |
+|:--------------|-------:|--------------------:|---------------------:|--------------:|-------------:|
+| QQQ vol > 35% |    781 |                1.83 |                 -7.8 |          1.25 |         1.19 |
+| 25-35%        |    907 |                1.4  |                 -7.9 |          0.76 |         1.33 |
+| < 25%         |   4836 |                0.83 |                 -6.4 |          1.22 |         1.16 |

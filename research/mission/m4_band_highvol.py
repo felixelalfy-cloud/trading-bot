@@ -23,3 +23,12 @@ for nm, m in [('all starts', R.vol > 0), ('QQQ vol > 35%', R.vol > 0.35), ('QQQ 
                               p10_dd=round(x.dd.quantile(0.1) * 100, 1), median_3m_ret=round(x.ret.median() * 100, 1)))
 o = pd.DataFrame(rows).to_markdown(index=False); print(o)
 open('m4_band_highvol.md', 'w').write('# M4 band false-alarm rate in high volatility (13 Dec 2026)\n\n' + __doc__ + '\n\n2001-2026, starts every 5 days, 63-day horizon:\n\n' + o + '\n')
+# 13 Dec 2026 add-on: core day-to-day risk and MRD edge by volatility state (decided at the previous close)
+v = vol.shift(1).reindex(idx); rows2 = []
+mrd_r = (w[cs.MRD].shift(1) * C[cs.MRD].pct_change()).sum(axis=1).reindex(idx)
+for nm, m in [('QQQ vol > 35%', v > 0.35), ('25-35%', (v > 0.25) & (v <= 0.35)), ('< 25%', v <= 0.25)]:
+    x = r[m]; y = mrd_r[m]
+    rows2.append(dict(state=nm, days=int(m.sum()), core_daily_sd_pct=round(x.std() * 100, 2), core_worst_day_pct=round(x.min() * 100, 1),
+                      core_sharpe=round(x.mean() / x.std() * np.sqrt(252), 2), mrd_sharpe=round(y.mean() / y.std() * np.sqrt(252), 2)))
+o2 = pd.DataFrame(rows2).to_markdown(index=False); print(o2)
+open('m4_band_highvol.md', 'a').write('\nCore day-to-day risk and edge by volatility state (2001-26):\n\n' + o2 + '\n')
