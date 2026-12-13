@@ -23,6 +23,7 @@ check("auct sign = minus TLT return (+ short financing, - entry cost)",
 px = pd.concat({"Close": C, "High": H, "Low": L}, axis=1)
 rep = cf.report(px, "2026-12-14", ff=pd.Series(0.04, index=idx))
 check("report string", rep.startswith("CFD engine shadow") and "QQQ" in rep and "mrd" in rep)
+check("report shows the MRD+tme-only line", "MRD+tme only" in rep)
 check("report before start", "no data yet" in cf.report(px, "2027-12-01", ff=pd.Series(0.04, index=idx)))
 # 13 Dec 2026: a running month must not look like its own month-end window
 _ix = pd.bdate_range("2026-11-02", "2026-12-11")

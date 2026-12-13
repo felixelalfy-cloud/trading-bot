@@ -64,9 +64,11 @@ def report(px=None, start=START, ff=None):
     tot = L_.sum(axis=1); eq = (1 + tot).cumprod()
     q = px["Close"]["QQQ"].pct_change().reindex(L_.index).fillna(0); qe = (1 + q).cumprod()
     per = {k: f"{((1 + v).prod() - 1) * 100:+.2f}%" for k, v in L_.items()}
+    # 13 Dec 2026 (research/mission/m3_auct_1979.md): a real-money start would use MRD + tme only (auct unproven before 2003)
+    core = L_[[c for c in ("mrd", "tme") if c in L_]].sum(axis=1); ce = (1 + core).cumprod()
     return (f"CFD engine shadow (3,000 USD, M7 candidate, EOD, no orders): {len(L_)} days since {start}: "
             f"{(eq.iloc[-1] - 1) * 100:+.2f}% (= {ACCT * (eq.iloc[-1] - 1):+.0f} USD), max DD {((eq / eq.cummax()) - 1).min() * 100:.1f}%, "
-            f"QQQ {(qe.iloc[-1] - 1) * 100:+.2f}%; legs {per}. Yardstick: backtest Sharpe 0.77/1.20 (retail financing), ~+13-22%/yr, DD ~-17%.")
+            f"QQQ {(qe.iloc[-1] - 1) * 100:+.2f}%; legs {per}; MRD+tme only {(ce.iloc[-1] - 1) * 100:+.2f}% (max DD {((ce / ce.cummax()) - 1).min() * 100:.1f}%). Yardstick: backtest Sharpe 0.77/1.20 (retail financing), ~+13-22%/yr, DD ~-17%.")
 
 
 if __name__ == "__main__":
