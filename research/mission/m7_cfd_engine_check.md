@@ -13,3 +13,11 @@ Adversarial checks of the CFD engine (m7_cfd_engine.py), 3,000 USD (13 Dec 2026,
 (b) MRD-QQQ CFD with slippage 2003-05 only (yfinance download starts 2003, so NOT a dot-com test): Sharpe 0.45, CAGR 4.4%, max DD -17.3% (QQQ b&h Sharpe 0.94, DD -15.9%)
 (c) bootstrap 2006-15 (with slippage), months resampled: median Sharpe 0.46, p5 0.08, P(Sharpe < 0.5) 56%, P(< 0) 2.4%
 (e) orders per year 2016-26: ~150 (MRD round trips ~51/yr, each needs an order at ~15:50 NY = 21:50 Berlin)
+
+## (f) alpha vs QQQ, 3,000 USD, MOC fills
+
+| period   |   cagr |   sharpe |   maxdd |    t |   beta |   alpha_yr |   alpha_t |
+|:---------|-------:|---------:|--------:|-----:|-------:|-----------:|----------:|
+| 06-15    |   12.7 |     0.81 |   -17.5 | 2.57 |   0.42 |        7.7 |      1.79 |
+| 16-26    |   22   |     1.24 |   -16.2 | 4.09 |   0.41 |       13.4 |      3.05 |
+| 2020-26  |   22.7 |     1.17 |   -16.2 | 3.07 |   0.41 |       14.3 |      2.33 |

@@ -867,3 +867,4 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - New data: Wikipedia S&P 400 changes table (curl + read_html), Ken French daily factors (mba.tuck.dartmouth.edu zips), mid-cap PEAD events (pead_events_mid.csv). Blocked: AAII (403), NAAIM (no table).
 - Workflows still disabled_manually (engine OFF) -> Needs Felix item stands.
 - 13 Dec 04:40 turn-of-month (last + first 3 days) on EFA/EEM/EWJ/EWG/IWM/GLD/SLV/USO/DBC/VNQ/XLE/XLF (m3_tom_wide.md, 2004-14 / 2015-26): 0 of 12 with t >= 2 in both; best EEM t 1.4/1.6, GLD only recently (-0.3 -> 1.9). FAIL - TOM closed for all asset classes.
+- 13 Dec 04:45 CFD engine alpha vs QQQ (appended to m7_cfd_engine_check.md, 3,000 USD, MOC): beta 0.41-0.42; alpha +7.7%/yr t 1.79 (2006-15 unseen), +13.4% t 3.05 (2016-26), +14.3% t 2.33 (2020-26). Unseen alpha just under t 2 -> 'candidate', consistent with the earlier verdict.
