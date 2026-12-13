@@ -70,6 +70,7 @@ for sid in ('mrd', 'rot', 'tme', 'auct'):
         if a != b: mism.append((str(D), sid, sorted(a), sorted(b)))
     rows.append(dict(sleeve=sid, days=n, agree=agree, pct=round(100 * agree / n, 1), live_pos_days=nl, ref_pos_days=nr))
 o = pd.DataFrame(rows).to_markdown(index=False); print(o)
+pd.to_pickle(live_hold, '/tmp/claude-0/core_hold.pkl')
 mm = pd.DataFrame(mism, columns=['day', 'sleeve', 'live', 'ref'])
 print(mm.head(30).to_string())
 open('m4_replay.md', 'w').write('# Live engine code replay vs reference rules (13 Dec 2026)\n\n' + __doc__ + '\n\n' + o +

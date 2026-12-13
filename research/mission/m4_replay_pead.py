@@ -32,7 +32,11 @@ e.cfg = dict(cfg, strategies=sts); e.shift = 0; e.n_orders = 0; e.tag = 'bfrep'
 e.ledger = {'start_equity': 50000.0, 'baseline_equity': 50000.0, 'days': {}, 'open_daily': {}}
 e.equity = lambda: 50000.0; e.fit_gross = lambda n, sid, sym: n; e.moc_ok = lambda st: False
 e._tdays = days
-start = days.index(date(2023, 1, 3)); trades = []
+_enter = e.enter
+def enter2(st, *a, **k):
+    e._last_frac = st.get('frac'); return _enter(st, *a, **k)
+e.enter = enter2
+start = days.index(date(2023, 1, 3)); trades = []; hold_by_day = {}; wt = {}
 pos = {d: i for i, d in enumerate(C.index.date)}
 for i in range(start, len(days)):
     D = days[i]; e.today = D; e.done = set(); k = pos[D]
@@ -50,9 +54,10 @@ for i in range(start, len(days)):
     e.pead_exits(nowm)
     for st in sts: e.run_strategy(st, nowm)
     for s in set(e.ledger['open_daily']) - before:
-        trades.append(dict(day=D, sym=s, sid=e.ledger['open_daily'][s]['sid']))
+        trades.append(dict(day=D, sym=s, sid=e.ledger['open_daily'][s]['sid'])); wt[s] = e._last_frac
     e.ledger['days'][str(D)] = {}
-L = pd.DataFrame(trades)
+    hold_by_day[D] = {s: (r['sid'], wt.get(s)) for s, r in e.ledger['open_daily'].items()}
+L = pd.DataFrame(trades); pd.to_pickle(hold_by_day, '/tmp/claude-0/pead_hold.pkl')
 # reference: research capacity sim
 def evs(f, src):
     x = pd.read_csv(f, parse_dates=['day']); x = x[(x.gap >= 5) & (x.held) & (x.surprise > 0)].copy()
