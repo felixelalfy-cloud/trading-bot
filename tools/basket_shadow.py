@@ -21,8 +21,8 @@ def run(C, H, L, start=START):
 
 def report(px=None, start=START):
     if px is None:
-        import yfinance as yf
-        px = yf.download(BASKET + ["QQQ"], start="2025-06-01", auto_adjust=True, progress=False)
+        import yfdl   # 17 Dec 2026: retries if yfinance drops a symbol
+        px = yfdl.full(BASKET + ["QQQ"], start="2025-06-01")
     r, sig = run(px["Close"], px["High"], px["Low"], start)
     if len(r) == 0: return f"IBKR basket shadow (QQQ dip signal -> AAPL/MSFT/AMZN/GOOGL, 0.05%/side): starts {start} (no data yet)."
     eq = (1 + r).cumprod(); n = int((sig.diff() > 0).loc[start:].sum())

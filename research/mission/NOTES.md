@@ -1245,3 +1245,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run J) J12 NEW data real-time Sahm rule (FRED SAHMREALTIME, first-release unemployment = no look-ahead) as S&P/QQQ out-switch
   (m3_sahm.md): Sharpe 1960-92 0.50 -> 0.23/0.24, 1993-2026 0.63 -> 0.75 (DD -53 -> -25%), QQQ 2000-12 0.07 -> 0.20-0.25 but 2013-26
   1.06 -> 0.88-0.91 (-4%/yr). Works only in 2001/2008. FAIL. Now -0.03 (no recession signal).
+- 17 Dec (run J) J13 nightly-shadow robustness: new tools/yfdl.py (threads=False, retry until every symbol has Close data, raises
+  after 3 tries) now used by core_shadow, cfd_shadow, basket_shadow and optd_shadow/optd_ticket (same dropped-symbol risk as J1).
+  tests/test_yfdl.py added to tests.yml; full suite 50/50 green; live calls of all 4 shadows OK (core +2.48% since 14 Dec, optd +0.04%).
+  The engine (bf_live, Alpaca data) is NOT touched.

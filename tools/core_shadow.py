@@ -103,8 +103,8 @@ LAST_R = None   # daily core returns of the last report() (for the combined engi
 
 def report(px=None, start=START):
     if px is None:
-        import yfinance as yf
-        px = yf.download(MRD + ROT + [TME, AUCT], start="2025-06-01", auto_adjust=True, progress=False)
+        import yfdl   # 17 Dec 2026: retries if yfinance drops a symbol
+        px = yfdl.full(MRD + ROT + [TME, AUCT], start="2025-06-01")
     C, H, L = px["Close"], px["High"], px["Low"]
     r, w = run(C, H, L, start)
     global LAST_R

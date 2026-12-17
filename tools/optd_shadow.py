@@ -2,7 +2,8 @@
 month-end: Nasdaq part = 50% x min(1, 15% / 21d vol of QQQ), rest of it money market; rotation part = 50% in the better of
 TLT/GLD by 126d return if > 0, else money market; trade a weight only if it moved > 10 pts. US ETF proxies (QQQ, TLT, GLD, SHY)
 for the UCITS twins. Costs: 1.40 EUR per ticket on a 1,000 EUR account + 0.05% spread. Returns since START vs QQQ."""
-import sys, numpy as np, pandas as pd
+import sys, os, numpy as np, pandas as pd
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 START = "2026-12-14"
 
 
@@ -37,22 +38,9 @@ def run(px, start=START, band=0.10, acct=1000.0, fee=1.40, spread=0.0005):
 
 
 def download(syms, tries=3, **kw):
-    """17 Dec 2026 (run J): yfinance with retries. A threaded download can drop one symbol ('database is locked' in the
-    tz cache) -> the close frame lost SHY and optd_ticket crashed (IndexError). Retry until every symbol has data."""
-    import time, yfinance as yf
-    out = None
-    for i in range(tries):
-        try:
-            c = yf.download(list(syms), auto_adjust=True, progress=False, threads=False, **kw)["Close"]
-            if isinstance(c, pd.Series): c = c.to_frame(list(syms)[0])
-            if all(s in c.columns and c[s].notna().any() for s in syms): return c
-            out = c
-        except Exception as e:
-            print("download retry", i + 1, e)
-        time.sleep(2 * (i + 1))
-    if out is None: raise RuntimeError(f"no data for {list(syms)}")
-    return out
-
+    """17 Dec 2026 (run J): close prices via tools/yfdl.py (retries until every symbol has data; a dropped SHY crashed optd_ticket)."""
+    import yfdl
+    return yfdl.close(syms, tries=tries, **kw)
 
 def report(px=None, start=START):
     if px is None:

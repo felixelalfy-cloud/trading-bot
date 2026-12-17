@@ -49,8 +49,8 @@ def legs(C, H, L, auctions, ff=None, acct=ACCT):
 
 def report(px=None, start=START, ff=None):
     if px is None:
-        import yfinance as yf
-        px = yf.download(["QQQ", "TLT"], start="2025-06-01", auto_adjust=True, progress=False)
+        import yfdl   # 17 Dec 2026: retries if yfinance drops a symbol
+        px = yfdl.full(["QQQ", "TLT"], start="2025-06-01")
     if ff is None:
         try:
             raw = urllib.request.urlopen("https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFF", timeout=20).read().decode()
