@@ -1498,3 +1498,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run N) N8 NEW DATA Nasdaq earnings history (149k releases 2010-26, EPS/consensus/% surprise) -> broad SUE drift without the gap
   rule (m3_sue_broad.md): 44k liquid events; BEAT 60d excess -0.3% / -0.1%, BEAT-MISS t -0.05 / 0.9 (2011-18 / 2019-26). FAIL.
   Possible later use: point-in-time EPS surprises for the PEAD universe (yfinance-free) -> earn_fetch.py.
+- 17 Dec (run N) N9 PAPER ENGINE CHANGE: live PEAD rule re-tested on independent Nasdaq surprises (m3_pead_broad.md, causal close-to-close
+  proxy, 7.5k events): live list +0.84%/trade (t 2.0) 2011-18 -> -0.07% (t -0.8) 2019-26. Weak events on the live list -1.32%/trade since
+  2019 (t -3.6), strong +0.70%. -> pead w_weak 0.05 -> 0 (strong only, like peadw). Tests updated (smoke, pead_shadow, pead_refresh use
+  strong events; test_pead_wide asserts w_weak 0). Suite 52/52 green. Pushed 08:40 NY (engine workflow still OFF anyway).

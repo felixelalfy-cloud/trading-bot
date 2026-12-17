@@ -57,8 +57,8 @@ def fake_load(symbols, today, log=print, **k):
 pead.load_releases = fake_load
 nowm = 15 * 60 + 50
 pst = [st for st in cfg["strategies"] if st["id"] == "pead"][0]
-# case 1: pre-open release today, surprise missing at load -> re-fetch finds +6% -> BUY
-FAKE_SP = 6.0
+# case 1: pre-open release today, surprise missing at load -> re-fetch finds +12% -> BUY
+FAKE_SP = 12.0   # strong event (live pead trades strong events only since 17 Dec 2026)
 e.releases = {"AAPL": [(datetime(2026, 12, 14, 7, 0, tzinfo=NY), float("nan"))]}
 e.run_strategy(pst, nowm)
 check("refresh: re-fetched once for AAPL", calls == [("AAPL",)])
@@ -72,7 +72,7 @@ check("refresh: still no surprise -> no buy", "AAPL" not in e.open)
 check("refresh: at most one re-fetch per symbol", calls == [("AAPL",)])
 # case 3: release with a surprise already -> no re-fetch
 e.done.clear(); calls.clear(); e._pead_refetched = set()
-e.releases = {"AAPL": [(datetime(2026, 12, 14, 7, 0, tzinfo=NY), 3.0)]}
+e.releases = {"AAPL": [(datetime(2026, 12, 14, 7, 0, tzinfo=NY), 13.0)]}
 e.run_strategy(pst, nowm)
 check("refresh: surprise known -> no re-fetch", calls == [] and e.open.get("AAPL", {}).get("sid") == "pead")
 # case 4: old release (reaction day not today) without surprise -> no re-fetch

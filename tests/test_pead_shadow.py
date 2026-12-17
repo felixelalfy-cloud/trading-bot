@@ -19,7 +19,7 @@ O.iloc[d, 1] = 106; C.iloc[d, 1] = 104
 # CCC: gap +6%, held, but miss -> no trade
 O.iloc[d, 2] = 106; C.iloc[d, 2] = 107
 # DDD: release before the start -> ignored
-rel = {"AAA": [(datetime(2026, 12, 15, 16, 0, tzinfo=NY), 5.0)],
+rel = {"AAA": [(datetime(2026, 12, 15, 16, 0, tzinfo=NY), 12.0)],   # strong (>= 10%): the live pead sleeve trades strong events only since 17 Dec 2026
        "BBB": [(datetime(2026, 12, 15, 16, 0, tzinfo=NY), 5.0)],
        "CCC": [(datetime(2026, 12, 15, 16, 0, tzinfo=NY), -2.0)],
        "DDD": [(datetime(2026, 12, 1, 16, 0, tzinfo=NY), 9.0)]}
