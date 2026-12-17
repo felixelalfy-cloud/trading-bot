@@ -1562,3 +1562,4 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   n 24-41, t <= 1.5. No filter.
 - 17 Dec (run N) N36 first-5-days-of-January barometer (^GSPC 1951-2025, m3_jan_barometer.md): rest of year +11.7 vs +1.3% (t 2.0) then
   +12.6 vs +5.6% (t 1.2); 1 obs/year, still positive after a down start. Not tradable.
+- 17 Dec (run N) N37 grain harvest seasonality (short CORN/WEAT/SOYB Jul-Sep, m3_grain_season.md): -6..-9% in 2011-18, ~+1% in 2019-26. FAIL.
