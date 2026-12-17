@@ -1523,3 +1523,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   peadw weak -1.8% (t -1.8, not traded); peadw strong ~0 since 2019. Gap >= 10% leads on pead names (+5..+8%/trade, t ~1.7, small n).
 - 17 Dec (run N) N17 PEAD groups on the long research files 2004-26 (pead_gap10_long.md): gap >= 10% best on pead names every period
   (+5.4/+7.8/+5.4%, t 2.7/2.5/1.7), not on unseen peadw names; weak positive on pead names, negative on peadw since 2013. Tilt kept.
+- 17 Dec (run N) N18 PEAD release-timing cross-check Yahoo vs Nasdaq, 17 Dec - 5 Feb (pead_timing_check.py/.md): 197 names, 136 same date;
+  all mismatches are unconfirmed late-Jan/Feb dates, none before 5 Jan. OPEN: re-run ~12 Jan 2027 (confirmed dates, session check).
