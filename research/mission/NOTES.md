@@ -1472,3 +1472,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run M) M32 MRD IBS path on NEVER-USED S&P 500 history (^GSPC real high/low 1962+; m1_ibs_1962.md): next day after IBS < 0.3:
   1962-80 -28 vs +7 bp (t -9.0; old H/L data are rough, only 698 signals), 1981-98 -1 vs +8 (t -2.6), 1999-2026 +13 vs -1 (t +3.9);
   autocorr +0.22 / +0.04 / -0.10. Both MRD paths (IBS and RSI) are post-1999 phenomena -> same regime lesson (M22); keep the alarm.
+- 17 Dec (run M) M33 option D worst case in never-seen history (stock half only, rest T-bills; KF US 1927-98; m7_optd_1929.md): max DD
+  -40% (1929-32; static 50% stocks -57%), worst 12 months -22% (static -39%); 1946-72 -17%, 1973-98 -19%; CAGR ~0.3%/yr below static.
+  So in a 1929-type crash option D could lose ~40% even with vol targeting (the rotation half, untestable before 1975, may cushion).
+  Felix's 1k EUR: plan for a possible -40% (-400 EUR) in an extreme crash; typical bad case -15..-20%. Rule unchanged.
