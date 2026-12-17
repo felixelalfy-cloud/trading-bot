@@ -1513,3 +1513,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   agrees 94%, strong class 93%, corr 0.38 (Nasdaq often GAAP EPS). Keep Yahoo (adjusted EPS) in the engine; Nasdaq = cross-check only.
 - 17 Dec (run N) N13 aggregate earnings surprise (trailing 63d, Nasdaq data) -> next-month SPY/QQQ (m3_agg_surprise.md): |t| <= 1.5,
   mean-surprise slope flips sign. FAIL.
+- 17 Dec (run N) N14 early IPO drift (buy day 1 or 5 close, hold 20d vs IWM, m3_ipo_early.md): means +1..+7% from outliers, medians
+  ~-1%, t <= 1.5. FAIL.
