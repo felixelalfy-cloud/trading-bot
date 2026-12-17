@@ -1195,3 +1195,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run I) tme per window 2010-26 (m3_tme_windows.md, VGLT day -4 close -> last day close): mean +40 / +39 / +19 bp per window
   (2010-15 / 2016-21 / 2022-26, t 2.9 / 3.0 / 1.2), median +36 / +36 / +23, hit 65% / 68% / 58%; 2026 -37 bp (hit 5/11). Unlike auct, tme
   wins in most windows (median > 0) -> a run of losing windows is more telling for tme than for auct. Consistent with the H3 review rule.
+- 17 Dec (run I) MRD per trade (m1_mrd_trades.md; one leg's holding spell, after costs): ~150 leg-trades/yr (median 13/month), avg hold
+  1.6 days; mean +0.17 / +0.50 / +0.36% per trade, median +0.30 / +0.49 / +0.47%, hit 60 / 69 / 64% (2006-15 / 2016-21 / 2022-26);
+  avg win +1.2..1.6% vs avg loss -1.2..-1.8%, worst -12%. Paper yardstick: ~6 of 10 trades win; a month with hit < 50% is normal noise.
