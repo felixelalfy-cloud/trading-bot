@@ -1175,3 +1175,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run I) macro shock days (oil spike/crash, dollar spike/drop, rate spike; 5d z > 2, de-clustered) -> next 20d QQQ/SPY/TLT/GLD
   (m3_macro_shocks.md): 0 of 20 cells t >= 2 same sign in both 2008-16 and 2017-26 (best: dollar spike -> QQQ -0.9/-1.5%, t -0.8/-1.0).
   FAIL, closed.
+- 17 Dec (run I) bond 'hangover' on new-month days 1-3 (m3_bond_newmonth.md): TLT d1-3 -17 bp/day (t -3.5, 2003-05), -13 (t -3.0, 2006-15)
+  but +1.0 (t +0.5, 2016-26); 30y yields 1986-05 flat. Gone in the recent decade while tme (last 3 days) stays t +2.6..4.1. FAIL, no short add-on.
