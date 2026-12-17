@@ -1420,3 +1420,8 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   its vol leg is insurance. Expectation unchanged (yardstick ~0.8 Sharpe), rule unchanged.
 - 17 Dec (run M) M21 tests/test_calendars.py (CI): + Xetra closures list vs optd_ticket.XETRA_HOL, + tripwire that fails CI from 1 Jul 2028 so a
   worker extends all calendar copies (NYSE/half days/Xetra/fomc_safe) for 2029 in time. Green.
+- 17 Dec (run M) M22 MRD's RSI path on NEVER-USED US market history (Ken French daily 1927-98; m1_rsi2_1927.md): next-day excess after
+  RSI2<20 & >SMA200: 1927-46 -3 vs +3 bp (t -1.0), 1947-72 -6 vs +5 (t -4.7), 1973-98 -13 vs +5 (t -5.6); 1999-2026 +11 vs +2 (t +2.4).
+  Lag-1 autocorr +0.07 / +0.19 / +0.16 vs -0.08 since 1999. Dip-buying LOST money for 50 years when daily returns trended -> MRD is a
+  regime bet on negative autocorrelation. The scorecard's mrd_autocorr alarm (> +0.10) is the key guard; it stays. No rule change, but
+  real-money MRD (CFD route) must keep that alarm as a hard stop.
