@@ -1104,3 +1104,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec 06:32 Berlin (run H) unseen check of the COR1M watch (m3_rcorr_mrd.md): proxy = 21d realized avg correlation of 9 sector SPDRs (70%
   agreement with hiCOR1M). Beyond VIX: 2000-06 +0.8 bp t 0.06, 2007-16 t 0.78, 2017-26 t 1.02 -> no support before 2006 and the realized
   proxy is weak everywhere. COR1M stays watch-only, lower priority; no tilt.
+- 17 Dec 06:40 Berlin (run H) auct nominal vs 30y TIPS windows (m3_auct_tips30.md): nominal 2006-15 +27 bp t 1.4, 2016-26 +39 t 2.3 (130 windows);
+  TIPS 30y 2006-15 +44 t 1.1, 2016-26 +4 t 0.1, 2021-26 -18 (12 windows). Still flat -> keep the pre-registered mid-2027 decision (drop TIPS
+  dates from auctions_30y.json + auction_dates.py ROW/upcoming filter + test_auct if still flat). Not changed now: ~2 windows/yr, EV ~0, engine risk.
