@@ -1332,3 +1332,4 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   shadow now run correctly through 2028. Tests green.
 - 17 Dec (run K) K21 fomc_safe list + 26 Jan 2028 (first 2028 meeting, same Fed release); rest of 2028 when the Fed posts it (~Aug 2027).
 - 17 Dec (run K) K22 tests/test_calendars.py (in CI): official NYSE 2026-28 holidays/half days vs cfd_shadow, bf_scorecard, live_scorecard and the bf_live.yml half-day guard -> all in step; catches future drift between the copies.
+- 17 Dec (run K) K23 scorecard re-run (16 Dec data) and committed: option D ticket now IS04 with blank limits, watch list shows gld_posthol + tlt_buyback.

@@ -49,8 +49,8 @@ IBKR option D ticket (PREVIEW, signal at 2026-12-16; prices = last close)
 | sym   |   target_w |   now_w |   price_eur |   target_sh |   now_sh | order   |   limit |
 |:------|-----------:|--------:|------------:|------------:|---------:|:--------|--------:|
 | LYMS  |      0.184 |       0 |      98.62  |           1 |        0 | BUY 1   |   98.92 |
-| SXRC  |      0     |       0 |       2.875 |           0 |        0 | -       |  nan    |
-| 4GLD  |      0     |       0 |     110.54  |           0 |        0 | -       |  nan    |
+| IS04  |      0     |       0 |       2.875 |           0 |        0 | -       |         |
+| 4GLD  |      0     |       0 |     110.54  |           0 |        0 | -       |         |
 | XEON  |      0.816 |       0 |     151.119 |           5 |        0 | BUY 5   |  151.57 |
 
 Orders: 2 -> fees ~2.80 EUR (0.28% of 1,000 EUR). Invested after orders ~854 EUR, left in cash ~146 EUR (whole shares). Sell orders first, then buys. Limit orders, Xetra, DAY. Check IBKR's fee preview; nothing is placed by Claude.
@@ -62,8 +62,8 @@ IBKR option D ticket (PREVIEW, signal at 2026-12-16; prices = last close)
 | sym   |   target_w |   now_w |   price_eur |   target_sh |   now_sh | order     |   limit |
 |:------|-----------:|--------:|------------:|------------:|---------:|:----------|--------:|
 | XNAS  |      0.184 |       0 |      56.21  |       3.247 |        0 | BUY 3.247 |   56.38 |
-| IS04  |      0     |       0 |       2.875 |       0     |        0 | -         |  nan    |
-| 4GLD  |      0     |       0 |     110.54  |       0     |        0 | -         |  nan    |
+| IS04  |      0     |       0 |       2.875 |       0     |        0 | -         |         |
+| 4GLD  |      0     |       0 |     110.54  |       0     |        0 | -         |         |
 | XEON  |      0.816 |       0 |     151.119 |       5.372 |        0 | BUY 5.372 |  151.57 |
 
 Orders: 2 -> fees ~2.80 EUR (0.28% of 1,000 EUR). Invested after orders ~994 EUR, left in cash ~6 EUR (fractional shares, IBKR). Sell orders first, then buys. Limit orders, Xetra, DAY. Check IBKR's fee preview; nothing is placed by Claude.
@@ -79,6 +79,8 @@ Watch-list shadow (EOD, no orders; rules frozen 12 Dec 2026):
 - reit_me: no finished trade since 2026-12-14 yet (research: 2008-26 ~ +25 bp/month-end window (8.8-12 bp/day x 3) before costs)
 - tip_me: no finished trade since 2026-12-14 yet (research: 2006-26 ~ +15..20 bp/window before costs)
 - fomc_safe: no finished trade since 2026-12-14 yet (research: 2005-15 / 2016-26 ~ +13 / +27 bp per meeting after costs (t 1.0 / 2.5), 8 meetings/yr)
+- gld_posthol: no finished trade since 2026-12-14 yet (research: 1995-2010 / 2011-26 ~ +51 / +18 bp per day before costs (t 2.3 / 1.7), ~9-10 days/yr)
+- tlt_buyback: no finished trade since 2026-12-14 yet (research: 2024-26 ~ +11 bp per operation day before costs vs -0.6 other days (t 1.3, 77 ops), ~25-30 ops/yr)
 
 - mrd_cor1m (MRD entry days by COR1M vs 1y median): high 1 days, +350.4 bp / low 0 days (research 2007-26: high +16..21 bp/day more beyond VIX; watch only)
 
