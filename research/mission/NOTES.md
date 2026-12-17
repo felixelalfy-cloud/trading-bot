@@ -1404,3 +1404,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   higher in 12/12 cells (QQQ/SMH/XLK x US/EA CISS x 2000-12/2013-26), e.g. QQQ +31 vs +9 bp / +32-34 vs +15 bp; t 0.6-2.2 (EA CISS
   2013-26 all >= 2.0, 2000-12 <= 1.8). Same message as VVIX/COR1M: dips pay more in stressed markets (partly just bigger moves = more risk).
   WATCH (third independent confirmation), no sizing rule: a stress size-up would raise risk exactly in crashes; re-judge with forward data.
+- 17 Dec (run M) M17 deeper check of M16, RISK-ADJUSTED (next-day return / trailing 21d vol; m3_mrd_ciss_riskadj.md): high-stress edge
+  shrinks to t -0.1..1.5 (11/12 still positive). So the stress effect is mostly bigger moves, not a better edge per unit risk ->
+  MRD equal sizing stays; the VVIX/COR1M/CISS 'watch' is downgraded to 'explained by vol'.
