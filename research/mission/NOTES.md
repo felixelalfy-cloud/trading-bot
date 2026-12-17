@@ -1396,3 +1396,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run M) M13 option D equity leg swap (m7_optd_equity_leg.md; same frozen rule, live row reproduces 9.6/0.94 | 9.3/0.85):
   CAGR/Sharpe/DD 2005-15 | 2016-26: QQQ 9.6/0.94/-16 | 9.3/0.85/-18; SPY 8.5/0.87/-14 | 7.9/0.81/-16; 50/50 9.0/0.91/-15 | 8.8/0.85/-17;
   ACWI (2008-15) 3.5/0.40 | 6.7/0.67. Nasdaq leg best in both halves (vol targeting tames its extra risk) -> keep XNAS. No change.
+- 17 Dec (run M) M14 option D bond candidate (m7_optd_bond_leg.md): Sharpe 2005-15 | 2016-26: TLT 0.94 | 0.85 (live), IEF 0.84 | 0.91,
+  TLH (2007+) 0.85 | 0.87. No candidate wins both halves -> keep TLT/IS04. (2022 about the same for all: -15%.)
