@@ -1407,3 +1407,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run M) M17 deeper check of M16, RISK-ADJUSTED (next-day return / trailing 21d vol; m3_mrd_ciss_riskadj.md): high-stress edge
   shrinks to t -0.1..1.5 (11/12 still positive). So the stress effect is mostly bigger moves, not a better edge per unit risk ->
   MRD equal sizing stays; the VVIX/COR1M/CISS 'watch' is downgraded to 'explained by vol'.
+- 17 Dec (run M) M18 scorecard re-run (16 Dec data, ~6 min locally) and committed: option D previews now show 'decision Thu 31 Dec -> Xetra
+  Mon 04 Jan 2027'; core shadow +2.48% since 14 Dec (QQQ +1.13%), now cash; engine missed 14-16 Dec (workflow off).

@@ -44,27 +44,27 @@ No PEAD gap decisions logged yet.
 
 Option D shadow since 2026-12-14 (3 days): +0.04% (QQQ -0.25%), max DD -0.1%. Current weights: {'QQQ': 0.16, 'TLT': 0.0, 'GLD': 0.0, 'SHY': 0.84}
 
-IBKR option D ticket (PREVIEW, signal at 2026-12-16; prices = last close)
+IBKR option D ticket (PREVIEW, signal at 2026-12-16; prices = last close; coming decision Thu 31 Dec US close -> place on Xetra Mon 04 Jan 2027)
 
 | sym   |   target_w |   now_w |   price_eur |   target_sh |   now_sh | order   |   limit |
 |:------|-----------:|--------:|------------:|------------:|---------:|:--------|--------:|
-| LYMS  |      0.184 |       0 |      98.62  |           1 |        0 | BUY 1   |   98.92 |
-| IS04  |      0     |       0 |       2.875 |           0 |        0 | -       |         |
-| 4GLD  |      0     |       0 |     110.54  |           0 |        0 | -       |         |
-| XEON  |      0.816 |       0 |     151.119 |           5 |        0 | BUY 5   |  151.57 |
+| LYMS  |      0.184 |       0 |     101.74  |           1 |        0 | BUY 1   |  102.05 |
+| IS04  |      0     |       0 |       2.783 |           0 |        0 | -       |         |
+| 4GLD  |      0     |       0 |     110.67  |           0 |        0 | -       |         |
+| XEON  |      0.816 |       0 |     151.141 |           5 |        0 | BUY 5   |  151.59 |
 
-Orders: 2 -> fees ~2.80 EUR (0.28% of 1,000 EUR). Invested after orders ~854 EUR, left in cash ~146 EUR (whole shares). Sell orders first, then buys. Limit orders, Xetra, DAY. Check IBKR's fee preview; nothing is placed by Claude.
+Orders: 2 -> fees ~2.80 EUR (0.28% of 1,000 EUR). Invested after orders ~857 EUR, left in cash ~143 EUR (whole shares). Sell orders first, then buys. Limit orders, Xetra, DAY. Check IBKR's fee preview; nothing is placed by Claude.
 
 Fractional version (needs IBKR 'Trade in Fractions' permission):
 
-IBKR option D ticket (PREVIEW, signal at 2026-12-16; prices = last close)
+IBKR option D ticket (PREVIEW, signal at 2026-12-16; prices = last close; coming decision Thu 31 Dec US close -> place on Xetra Mon 04 Jan 2027)
 
 | sym   |   target_w |   now_w |   price_eur |   target_sh |   now_sh | order     |   limit |
 |:------|-----------:|--------:|------------:|------------:|---------:|:----------|--------:|
-| XNAS  |      0.184 |       0 |      56.21  |       3.247 |        0 | BUY 3.247 |   56.38 |
-| IS04  |      0     |       0 |       2.875 |       0     |        0 | -         |         |
-| 4GLD  |      0     |       0 |     110.54  |       0     |        0 | -         |         |
-| XEON  |      0.816 |       0 |     151.119 |       5.372 |        0 | BUY 5.372 |  151.57 |
+| XNAS  |      0.184 |       0 |      58.01  |       3.146 |        0 | BUY 3.146 |   58.18 |
+| IS04  |      0     |       0 |       2.783 |       0     |        0 | -         |         |
+| 4GLD  |      0     |       0 |     110.67  |       0     |        0 | -         |         |
+| XEON  |      0.816 |       0 |     151.141 |       5.371 |        0 | BUY 5.371 |  151.59 |
 
 Orders: 2 -> fees ~2.80 EUR (0.28% of 1,000 EUR). Invested after orders ~994 EUR, left in cash ~6 EUR (fractional shares, IBKR). Sell orders first, then buys. Limit orders, Xetra, DAY. Check IBKR's fee preview; nothing is placed by Claude.
 
