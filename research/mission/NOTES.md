@@ -1147,3 +1147,8 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run H) watch_shadow.etp_pc_line (+test): nightly scorecard logs ETF-option put/call spikes (z>1) and QQQ next 20d from 14 Dec 2026; fetches missing Cboe days into cboe_daily_volumes.csv.
 - 17 Dec (run H) MRD per leg (m1_mrd_legs.md): SMH ~43-45% of MRD P&L in every era (not a recent concentration), all 3 legs positive in
   2023-26 (leg Sharpe QQQ 1.34, SMH 1.09, XLK 1.02); leg correlation rising (0.55-0.7 -> 0.78-0.85 in 2022-26) = less diversification inside MRD. No change.
+- 17 Dec (run I) NEW data: Cboe option-strategy benchmark indices (data_cboe_strat/: PUT, BXM, BXMD, BXN, CNDR, PPUT, WPUT, CLL; cdn.cboe.com
+  daily_prices/<IDX>_History.csv, follow redirect) (m7_cboe_optstrat.md): is a covered-call / put-write income product a better IBKR holding?
+  Alpha vs S&P TR 2007-16 / 2017-26: PUT +1.4 (t 0.7) / -0.1, BXM -0.4 / -1.2, BXMD +0.3 / -0.8, WPUT +1.3 / -4.3 (t -2.5); BXN vs QQQ -1.9 / -1.0;
+  Sharpe 2017-26 PUT 0.84, BXM 0.72, BXN 0.79 vs S&P 0.96 / QQQ 1.03 (before ~0.35-0.6% ETF fees). Only less drawdown, same as holding less
+  stock. FAIL; option D unchanged. Closed.
