@@ -1385,3 +1385,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   last-3-day yield change (tme mechanism) 10y -0.44 vs -0.08 bp/day (t -1.7, 2004-14) / -0.27 vs +0.14 (t -2.0, 2015-26); 30y -0.94 vs 0.00
   (t -3.8) / -0.23 vs +0.12 (t -1.6) -> month-end extension flow CONFIRMED in euro bonds too (supports tme), weaker since 2015 like the US.
   ECB day -1 / day 0 in yields: |t| <= 1.9, signs flip. Research only (no euro long-bond route at 1k EUR).
+- 17 Dec (run M) M11 NEW data ECB CISS systemic-stress index (daily, EA 1980+ and US; saved ecb_ciss.csv; m3_ciss.md). Switch out when
+  CISS > trailing-3y 80th pct and rising (1-day lag, ~12-15% of days out): EA CISS on EZU Sharpe +0.03 / +0.18, on SPY +0.06 / +0.18
+  (2001-13 / 2014-26; DD 2014-26 -34 -> -19%); US CISS on SPY +0.06 / +0.02, QQQ -0.02 / -0.06. Needs +0.10 in both halves -> FAIL.
+  (EA CISS helped mainly in 2020/2022; same family as NFCI / credit spread / Sahm, all FAIL.)
