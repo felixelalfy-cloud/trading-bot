@@ -1584,3 +1584,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   Trade Republic (1 EUR/order, cash earns interest -> no XEON orders) 6.5 orders, 6.5 EUR/yr; Scalable FREE (0.99/order, Amundi/
   iShares/Xtrackers ETFs free from 250 EUR) ~2.4 EUR/yr. CAGR 10.7 / 11.1 / 11.2%. At Felix's size the broker choice is worth ~1%/yr
   of the account early on. Info for Felix (his decision; IBKR stays the plan unless he opens another depot). Re-check fees before acting.
+- 17 Dec (run O) O3 MRD via zero-commission neo-broker (Scalable PRIME+ 4.99/month, EIX orders >= 250 EUR free, evening quotes to 22:00
+  Berlin = can act at the 21:50 decision; m7_mrd_neobroker.md): unseen 2006-15 Sharpe never reaches QQQ b&h (0.62): best 0.71 at 10k
+  with a 0.02% half spread; 1k EUR 0.29 / 3k 0.60 / 5k 0.66. Trade Republic (1 EUR/order) worse. FAIL - no new real-money MRD route;
+  the CFD route (~3.5-4k USD, MOC fills) stays the only candidate.
