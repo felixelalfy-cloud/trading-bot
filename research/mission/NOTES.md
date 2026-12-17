@@ -1571,3 +1571,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   SEC EDGAR needs a real contact e-mail (blocked). (6) PEAD rule unchanged after a same-day revert (N9 -> N16): always re-test with
   the engine's own data (Yahoo + real opens) before touching a live rule. (7) 2026 facts: engine core +12% YTD with a -21.8% DD (MRD,
   Jul-Nov); option D -4.5% YTD with a -17.9% DD (gold leg).
+- 17 Dec (run N) N38 PEAD pre-open check answered (pead_preopen_check.md): at 08:22 NY nothing filled; at 08:41 NY Yahoo had GIS +13.35%
+  and KMX +46.24% (release times updated to the real 07:00 / 05:00); Nasdaq still empty. -> Yahoo fills pre-open surprises within
+  ~1-3 h, long before the engine's 15:50 decision (plus the 15:50 re-fetch). Open item CLOSED; keep the check on Jan report days.

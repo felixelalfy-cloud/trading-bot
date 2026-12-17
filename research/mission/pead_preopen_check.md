@@ -30,3 +30,8 @@ Engine decides at 15:50 NY. Pre-open reporters should show a surprise by then.
 | 2026-12-17 08:22 NY | KMX | 08:00 pre-open | MISSING | eps - vs $0.40, surprise - |
 | 2026-12-17 08:22 NY | MU | 16:00 after-close | MISSING | eps - vs $38.22, surprise - |
 | 2026-12-17 08:22 NY | NKE | 16:00 after-close | MISSING | eps - vs $0.36, surprise - |
+| 2026-12-17 08:41 NY | CTAS | 08:00 pre-open | MISSING | eps - vs $1.36, surprise - |
+| 2026-12-17 08:41 NY | GIS | 07:00 pre-open | +13.35% | eps - vs $0.95, surprise - |
+| 2026-12-17 08:41 NY | KMX | 05:00 pre-open | +46.24% | eps - vs $0.40, surprise - |
+| 2026-12-17 08:41 NY | MU | 16:00 after-close | MISSING | eps - vs $38.22, surprise - |
+| 2026-12-17 08:41 NY | NKE | 16:00 after-close | MISSING | eps - vs $0.36, surprise - |
