@@ -1280,3 +1280,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   fomc_safe list had Oct 27 as a decision day -> removed (7 decision days); test added in tests/test_watch_shadow.py. Green.
 - 17 Dec (run K) K6 live-config universe health: all 354 symbols of live_tomorrow.json (mrd 3, pead 107, peadw 239, rot 2, tme 1, auct 2)
   have Yahoo closes up to 16 Dec 2026 - no delisted/renamed/acquired name. No change.
+- 17 Dec (run K) K7 bf_live.yml summer-time coverage: from 14 Mar 2027 (US DST) all 20:xx UTC crons become 16:xx NY (guard stops them),
+  leaving only 19:07-19:52 UTC (15:07-15:52 NY). Added cron "7,22,37,52 18 * * 1-5" (14:07-14:52 NY summer; 13:07-13:52 winter -> waits,
+  hands over at 15:00 NY like any early start). Engine code untouched; yaml ok; early-close test green. Workflow still disabled (Felix).

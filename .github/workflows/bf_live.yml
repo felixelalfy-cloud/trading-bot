@@ -24,6 +24,10 @@ on:
     # stops anything outside 14:40-15:55 NY in ~2 s; concurrency queues duplicates and the guard stops them after 16:00).
     - cron: "7,22,37,52 19 * * 1-5"    # 14:07-14:52 NY (winter)
     - cron: "7,22,37 20 * * 1-5"       # 15:07-15:37 NY (winter)
+    # 17 Dec 2026 (mission run K): US summer time (from 14 Mar 2027) shifts NY by 1 h: the 20:xx UTC slots become 16:xx NY (guard
+    # stops them) and only 19:07-19:52 UTC stay. These 18:xx slots = 14:07-14:52 NY in summer (13:07-13:52 in winter: the engine
+    # waits and hands over at 15:00 NY as with any early start), so summer keeps ~8 starts before 15:50 like winter.
+    - cron: "7,22,37,52 18 * * 1-5"
     # 13 Dec 2026 (mission worker): late crons start the NEXT NY day's wait-and-hand-over chain; Friday's land on Saturday
     # (stopped by the guard), so Sunday slots are needed to cover Monday.
     - cron: "7,37 19,20,21 * * 0"
