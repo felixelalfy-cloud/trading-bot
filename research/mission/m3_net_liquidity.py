@@ -1,27 +1,42 @@
-"""'Fed net liquidity' (WALCL - TGA - ON RRP, FRED weekly/daily) as a timing signal (12 Dec 2026, worker). Popular market lore.
-H.4.1 data (Wednesday level) is published Thursday 16:30 ET -> use it from Friday's close. Signal: 1-week and 4-week % change of
-net liquidity. Forward: next week's SPY / QQQ return (Fri close -> Fri close). Periods 2009-17 / 2018-26. Also a rule:
-hold QQQ only after a positive 4-week change vs buy & hold. Pass = same sign t >= 2 both and rule Sharpe > QQQ in both."""
-import numpy as np, pandas as pd, yfinance as yf
-rd = lambda s: pd.to_numeric(pd.read_csv(f'/tmp/claude-0/fred_{s}.csv', index_col=0, parse_dates=True).iloc[:, 0], errors='coerce')
-w, t, r = rd('WALCL'), rd('WTREGEN'), rd('RRPONTSYD') * 1000
-r = r.reindex(w.index, method='ffill').fillna(0)
-nl = (w - t.reindex(w.index, method='ffill') - r).dropna()
-nl.index = nl.index + pd.Timedelta(days=2)                          # Wednesday level -> usable Friday
-px = yf.download(['SPY', 'QQQ'], start='2008-12-01', end='2026-12-12', auto_adjust=True, progress=False)['Close']
+"""'Net liquidity' = Fed balance sheet (WALCL) - Treasury General Account (WTREGEN) - reverse repo (RRPONTSYD) (17 Dec 2026, run I).
+Popular claim (2021-23): stocks follow net liquidity. NEW data (FRED, weekly Wednesday levels, published Thursday 16:30 ET -> use from
+Friday). Tests: (1) 4-week change of net liquidity (z vs 52w) -> next 4-week QQQ/SPY return, regression t; (2) in/out: hold QQQ when the
+4w change > 0, else T-bills, weekly, 0.03%/side (Alpaca ETF). Periods 2003-14 / 2015-26. Pass = t >= 2 same sign both periods and
+in/out Sharpe > buy & hold in both."""
+import os, subprocess, numpy as np, pandas as pd, yfinance as yf
+H = os.path.dirname(os.path.abspath(__file__))
+def fred(i):
+    p = os.path.join(H, f'fred_{i}.csv')
+    if not os.path.exists(p):
+        open(p, 'w').write(subprocess.run(['curl', '-sL', f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={i}'], capture_output=True, text=True).stdout)
+    d = pd.read_csv(p); d.columns = ['date', 'v']; d['date'] = pd.to_datetime(d['date'])
+    return pd.to_numeric(d.set_index('date')['v'], errors='coerce').dropna()
+walcl, tga, rrp, tb = fred('WALCL'), fred('WTREGEN'), fred('RRPONTSYD'), fred('DTB3')
+wk = walcl.index  # Wednesdays
+rr = rrp.reindex(rrp.index.union(wk)).ffill().reindex(wk).fillna(0)
+nl = (walcl - tga.reindex(wk).ffill() - rr * 1000).dropna()  # WALCL/WTREGEN in USD mn, RRP in USD bn
+nl.index = nl.index + pd.Timedelta(days=2)  # usable from Friday close
+px = yf.download(['QQQ', 'SPY'], start='2002-06-01', end='2026-12-17', auto_adjust=True, progress=False)['Close']
 fri = px.resample('W-FRI').last().dropna()
-sig1 = nl.reindex(fri.index, method='ffill').pct_change(1); sig4 = nl.reindex(fri.index, method='ffill').pct_change(4)
+sig = nl.reindex(nl.index.union(fri.index)).ffill().reindex(fri.index)
+d4 = sig.pct_change(4)
+z = (d4 - d4.rolling(52).mean()) / d4.rolling(52).std()
+cash = (tb.reindex(tb.index.union(fri.index)).ffill().reindex(fri.index) / 100 / 52)
 rows = []
-for s in ['SPY', 'QQQ']:
-    f = fri[s].shift(-1) / fri[s] - 1
-    for nm, sg in [('1w change', sig1), ('4w change', sig4)]:
-        for per, a, b in [('2009-17', '2009', '2017'), ('2018-26', '2018', '2026')]:
-            x = pd.DataFrame({'z': sg, 'f': f}).loc[a:b].dropna()
-            c = np.corrcoef(x.z, x.f)[0, 1]; tt = c * np.sqrt((len(x) - 2) / (1 - c * c))
-            rows.append(dict(sym=s, signal=nm, per=per, weeks=len(x), corr=round(c, 3), t=round(tt, 2), fwd_if_up_bp=round(x[x.z > 0].f.mean() * 1e4, 1), fwd_if_down_bp=round(x[x.z <= 0].f.mean() * 1e4, 1)))
-print(pd.DataFrame(rows).to_markdown(index=False))
-q = fri['QQQ'].pct_change().shift(-1); on = (sig4 > 0).astype(float); rule = (q * on - on.diff().abs().fillna(0) * 0.0003)
-print()
-for per, a, b in [('2009-17', '2009', '2017'), ('2018-26', '2018', '2026')]:
-    x, y = rule.loc[a:b].dropna(), q.loc[a:b].dropna()
-    print(per, f"QQQ only after 4w liquidity rise: Sharpe {x.mean()/x.std()*np.sqrt(52):.2f}, exposure {on.loc[a:b].mean():.2f} | QQQ b&h Sharpe {y.mean()/y.std()*np.sqrt(52):.2f}")
+for s in ['QQQ', 'SPY']:
+    r = fri[s].pct_change(); f4 = fri[s].shift(-4) / fri[s] - 1
+    for per, a, b in [('2003-14', '2003', '2014'), ('2015-26', '2015', '2026')]:
+        x = pd.DataFrame({'z': z, 'f': f4}).loc[a:b].dropna()
+        beta = np.polyfit(x.z, x.f, 1)[0]; res = x.f - np.polyval(np.polyfit(x.z, x.f, 1), x.z)
+        se = res.std() / (x.z.std() * np.sqrt(len(x) / 4))  # overlap-adjusted (n/4 independent obs)
+        pos = (d4.shift(1) > 0).astype(float).loc[a:b]; rt = r.loc[a:b]; c = cash.loc[a:b]
+        strat = pos * rt + (1 - pos) * c - pos.diff().abs().fillna(0) * 0.0006
+        sh = lambda q: (q - c).mean() / (q - c).std() * np.sqrt(52)
+        eqs = (1 + strat).cumprod(); eqb = (1 + rt.fillna(0)).cumprod()
+        rows.append(dict(sym=s, period=per, beta_per_z_pct=round(beta * 100, 2), t=round(beta / se, 2), time_in=round(pos.mean() * 100),
+                         sharpe_inout=round(sh(strat), 2), sharpe_bh=round(sh(rt.fillna(0)), 2), dd_inout=round((eqs / eqs.cummax() - 1).min() * 100, 1),
+                         dd_bh=round((eqb / eqb.cummax() - 1).min() * 100, 1)))
+T = pd.DataFrame(rows); o = T.to_markdown(index=False); print(o)
+print('now: net liq 4w change %.2f%%, z %.2f' % (d4.iloc[-1] * 100, z.iloc[-1]), fri.index[-1].date())
+open(os.path.join(H, 'm3_net_liquidity.md'), 'w').write('# Net liquidity (Fed balance sheet - TGA - RRP) and stocks (17 Dec 2026, run I)\n\n' + __doc__ + '\n\n' + o +
+     '\n\nnow: net liquidity 4w change %.2f%%, z %.2f\n' % (d4.iloc[-1] * 100, z.iloc[-1]))

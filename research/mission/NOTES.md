@@ -1157,3 +1157,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   and on QQQ it loses (0.89 vs 0.96 2013-26); claims 4w > 1.15x 52w low = out: 0.38/0.49, DD -30/-29 (halves DD), QQQ 0.20 vs -0.02 (2000-12)
   but 0.76 vs 0.96 (2013-26); curve < 0 = out: 0.70 (1983-99) / 0.34 vs 0.44. Inside option D (m7_optd_claims.md): claims rule 0.97->0.99 /
   0.85->0.78 (x0.5), DD same (vol sizing already does it). FAIL, option D unchanged. Now: all IN except NFCI trend (B).
+- 17 Dec (run I) NEW data FRED WALCL/WTREGEN/RRPONTSYD 'net liquidity' (m3_net_liquidity.md): 4w change z -> next 4w QQQ t -1.95 (2003-14) vs
+  +2.09 (2015-26), SPY -1.85 / +2.25 (sign FLIPS); weekly in/out on QQQ Sharpe 0.73/0.58 vs B&H 0.67/0.77. FAIL (the 2021-23 story is recent-only).

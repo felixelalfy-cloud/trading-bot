@@ -1,46 +1,16 @@
-# 'Fed net liquidity' (WALCL - TGA - RRP) as a timing signal (12 Dec 2026, worker) - FAIL after honest checks
+# Net liquidity (Fed balance sheet - TGA - RRP) and stocks (17 Dec 2026, run I)
 
-## Step 1: weekly correlation (looks strong)
+'Net liquidity' = Fed balance sheet (WALCL) - Treasury General Account (WTREGEN) - reverse repo (RRPONTSYD) (17 Dec 2026, run I).
+Popular claim (2021-23): stocks follow net liquidity. NEW data (FRED, weekly Wednesday levels, published Thursday 16:30 ET -> use from
+Friday). Tests: (1) 4-week change of net liquidity (z vs 52w) -> next 4-week QQQ/SPY return, regression t; (2) in/out: hold QQQ when the
+4w change > 0, else T-bills, weekly, 0.03%/side (Alpaca ETF). Periods 2003-14 / 2015-26. Pass = t >= 2 same sign both periods and
+in/out Sharpe > buy & hold in both.
 
-| sym   | signal    | per     |   weeks |   corr |    t |   fwd_if_up_bp |   fwd_if_down_bp |
-|:------|:----------|:--------|--------:|-------:|-----:|---------------:|-----------------:|
-| SPY   | 1w change | 2009-17 |     470 |  0.017 | 0.37 |           30.2 |             27.8 |
-| SPY   | 1w change | 2018-26 |     466 |  0.091 | 1.98 |           33.5 |             18.7 |
-| SPY   | 4w change | 2009-17 |     470 |  0.158 | 3.45 |           43.2 |              2   |
-| SPY   | 4w change | 2018-26 |     466 |  0.144 | 3.14 |           40.7 |             12.5 |
-| QQQ   | 1w change | 2009-17 |     470 |  0.048 | 1.04 |           46.2 |             31.7 |
-| QQQ   | 1w change | 2018-26 |     466 |  0.068 | 1.47 |           47.6 |             21.8 |
-| QQQ   | 4w change | 2009-17 |     470 |  0.119 | 2.59 |           54.1 |             12.7 |
-| QQQ   | 4w change | 2018-26 |     466 |  0.137 | 2.98 |           45.9 |             25.1 |
+| sym   | period   |   beta_per_z_pct |     t |   time_in |   sharpe_inout |   sharpe_bh |   dd_inout |   dd_bh |
+|:------|:---------|-----------------:|------:|----------:|---------------:|------------:|-----------:|--------:|
+| QQQ   | 2003-14  |            -0.78 | -1.95 |        66 |           0.73 |        0.67 |      -48.7 |   -51.4 |
+| QQQ   | 2015-26  |             0.84 |  2.09 |        52 |           0.58 |        0.77 |      -27   |   -35.1 |
+| SPY   | 2003-14  |            -0.64 | -1.85 |        66 |           0.56 |        0.53 |      -44.8 |   -54.6 |
+| SPY   | 2015-26  |             0.72 |  2.25 |        52 |           0.58 |        0.65 |      -32   |   -31.8 |
 
-2009-17 QQQ only after 4w liquidity rise: Sharpe 1.40, exposure 0.66 | QQQ b&h Sharpe 1.22
-2018-26 QQQ only after 4w liquidity rise: Sharpe 0.71, exposure 0.49 | QQQ b&h Sharpe 0.84
-
-## Step 2: not momentum; driven by the Fed balance sheet (WALCL), not TGA/RRP
-
-| component   | per     |   n |   t_signal |   t_past4w |   t_past1w |   corr_signal_past4w |
-|:------------|:--------|----:|-----------:|-----------:|-----------:|---------------------:|
-| netliq      | 2009-17 | 470 |       3.96 |      -2.32 |      -0.46 |                 0.19 |
-| netliq      | 2018-26 | 466 |       3.56 |      -0.12 |      -2.57 |                 0.01 |
-| walcl       | 2009-17 | 470 |       3.98 |      -2.64 |      -0.42 |                 0.28 |
-| walcl       | 2018-26 | 466 |       3.23 |      -0.19 |      -2.46 |                 0.02 |
-| minus_tga   | 2009-17 | 470 |       0.83 |      -1.71 |      -0.23 |                -0.03 |
-| minus_tga   | 2018-26 | 466 |       0.1  |      -0.35 |      -1.98 |                -0.13 |
-| minus_rrp   | 2009-17 | 470 |       0.86 |      -1.72 |      -0.22 |                -0.02 |
-| minus_rrp   | 2018-26 | 466 |      -0.01 |      -0.36 |      -1.98 |                 0.16 |
-
-## Step 3: robustness (year-block bootstrap; the signal is a persistent QE/QT regime)
-
-| per     | sample          |   weeks |   up_share |   diff_bp |   boot_p_le0 |
-|:--------|:----------------|--------:|-----------:|----------:|-------------:|
-| 2009-17 | all             |     470 |       0.66 |      41.2 |        0.058 |
-| 2009-17 | ex 2020         |     470 |       0.66 |      41.2 |        0.055 |
-| 2009-17 | ex big-QE weeks |     358 |       0.6  |      14.8 |        0.228 |
-| 2018-26 | all             |     466 |       0.49 |      28.2 |        0.096 |
-| 2018-26 | ex 2020         |     414 |       0.47 |      40.4 |        0.02  |
-| 2018-26 | ex big-QE weeks |     431 |       0.47 |      21.7 |        0.229 |
-
-2009-17 tilt 1.5/0.5: Sharpe 1.22, ret 22.1%/yr, avg weight 1.16 | SPY 1x: Sharpe 0.99, ret 15.2%/yr
-2018-26 tilt 1.5/0.5: Sharpe 0.76, ret 17.0%/yr, avg weight 0.99 | SPY 1x: Sharpe 0.75, ret 13.8%/yr
-
-Verdict: the naive weekly t (3.1-3.5 in both halves) is inflated by persistence: the 4-week change is a QE/QT regime variable with few independent episodes. Year-block bootstrap p = 0.06 / 0.10; without big-QE weeks p 0.23. A 1.5x/0.5x SPY tilt gives the same Sharpe as SPY in 2018-26 (0.76 vs 0.75; extra return only from extra risk); QQQ-only-when-rising Sharpe 0.71 < 0.84 b&h. Data are WALCL-dated Wednesday, used from Friday close (no look-ahead). FAIL; idea: the real driver is QE pace, which is announced (FOMC) - not a trading edge.
+now: net liquidity 4w change 0.87%, z 0.42
