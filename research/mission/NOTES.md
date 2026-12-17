@@ -1353,3 +1353,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   2017-26 0.78 -> 1.08 (+4.7%/yr t 2.1) but +1.6%/yr t 0.8 without 2021-22. FAIL (one-half, boom-driven), option D unchanged.
 - 17 Dec (run L) checked optd_shadow: weights() includes a running-month preview row, but run() shifts weights by 1 day, so it never
   touches realized returns or the 'Current weights' line. No bug, no change.
+- 17 Dec (run M) M1 Lunar New Year windows on Asia ETFs (EWH/EWT/EWS/EWY/FXI/EWM; 5 days before / after CNY, m3_lunar_newyear.md):
+  pre-CNY positive in all 12 ETF x half cells, but 0 pass; pooled basket net +216 bp t 2.7 (2000-12) -> +47 bp t 0.7 (2013-26). Faded. FAIL.
