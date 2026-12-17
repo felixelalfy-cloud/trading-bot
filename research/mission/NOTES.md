@@ -1556,3 +1556,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run N) N32 option D rotation with a mid-month SMA stop (m7_optd_rotstop.md): saves 2026 (+3.9/+7.2% vs -4.5%) but hurts 2006-15
   (Sharpe 0.97 -> 0.81/0.89, DD worse). FAIL; option D stays frozen.
 - 17 Dec (run N) N33 per-sleeve 2026 YTD (m4_dd2026.md): MRD +24.4, ROT -5.1, tme -2.9, auct +0.7 (2025: +28.8 / +27.8 / +1.6 / +3.4).
+- 17 Dec (run N) N34 scorecard re-run 12:45 UTC (tools/bf_scorecard.py, 3.5 min) with the new PEAD-shadow code: runs end to end; PEAD
+  shadow 0 trades so far (big-gap line appears with the first trade). logs/bf_scorecard.md committed.

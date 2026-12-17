@@ -48,12 +48,12 @@ IBKR option D ticket (PREVIEW, signal at 2026-12-16; prices = last close; coming
 
 | sym   |   target_w |   now_w |   price_eur |   target_sh |   now_sh | order   |   limit |
 |:------|-----------:|--------:|------------:|------------:|---------:|:--------|--------:|
-| LYMS  |      0.184 |       0 |     101.74  |           1 |        0 | BUY 1   |  102.05 |
-| IS04  |      0     |       0 |       2.783 |           0 |        0 | -       |         |
-| 4GLD  |      0     |       0 |     110.67  |           0 |        0 | -       |         |
+| LYMS  |      0.184 |       0 |     101.88  |           1 |        0 | BUY 1   |  102.19 |
+| IS04  |      0     |       0 |       2.784 |           0 |        0 | -       |         |
+| 4GLD  |      0     |       0 |     110.42  |           0 |        0 | -       |         |
 | XEON  |      0.816 |       0 |     151.141 |           5 |        0 | BUY 5   |  151.59 |
 
-Orders: 2 -> fees ~2.80 EUR (0.28% of 1,000 EUR). Invested after orders ~857 EUR, left in cash ~143 EUR (whole shares). Sell orders first, then buys. Limit orders, Xetra, DAY. Check IBKR's fee preview; nothing is placed by Claude.
+Orders: 2 -> fees ~2.80 EUR (0.28% of 1,000 EUR). Invested after orders ~858 EUR, left in cash ~142 EUR (whole shares). Sell orders first, then buys. Limit orders, Xetra, DAY. Check IBKR's fee preview; nothing is placed by Claude.
 
 Fractional version (needs IBKR 'Trade in Fractions' permission):
 
@@ -62,15 +62,15 @@ IBKR option D ticket (PREVIEW, signal at 2026-12-16; prices = last close; coming
 | sym   |   target_w |   now_w |   price_eur |   target_sh |   now_sh | order     |   limit |
 |:------|-----------:|--------:|------------:|------------:|---------:|:----------|--------:|
 | XNAS  |      0.184 |       0 |      58.01  |       3.146 |        0 | BUY 3.146 |   58.18 |
-| IS04  |      0     |       0 |       2.783 |       0     |        0 | -         |         |
-| 4GLD  |      0     |       0 |     110.67  |       0     |        0 | -         |         |
+| IS04  |      0     |       0 |       2.784 |       0     |        0 | -         |         |
+| 4GLD  |      0     |       0 |     110.42  |       0     |        0 | -         |         |
 | XEON  |      0.816 |       0 |     151.141 |       5.371 |        0 | BUY 5.371 |  151.59 |
 
 Orders: 2 -> fees ~2.80 EUR (0.28% of 1,000 EUR). Invested after orders ~994 EUR, left in cash ~6 EUR (fractional shares, IBKR). Sell orders first, then buys. Limit orders, Xetra, DAY. Check IBKR's fee preview; nothing is placed by Claude.
 
 ## IBKR CFD engine shadow (M7 candidate from ~3k USD; research/mission/m7_cfd_engine.md)
 
-CFD engine shadow (3,000 USD, M7 candidate, EOD, no orders): 2 days since 2026-12-14: +1.05% (= +31 USD), max DD 0.0%, QQQ +1.13%; legs {'mrd': '+1.05%', 'tme': '+0.00%', 'auct': '+0.00%'}; MRD+tme only +1.05% (max DD 0.0%). Yardstick: backtest Sharpe 0.77/1.20 (retail financing), ~+13-22%/yr, DD ~-17%.
+CFD engine shadow (3,000 USD, M7 candidate, EOD, no orders): 2 days since 2026-12-14: +1.05% (= +31 USD), max DD 0.0%, QQQ +1.13%; legs {'mrd': '+1.05%', 'tme': '+0.00%', 'auct': '+0.00%'}; MRD+tme only +1.05% (max DD 0.0%); MRD autocorr-insured +1.05% (scale now x1.0). Yardstick: backtest Sharpe 0.77/1.20 (retail financing), ~+13-22%/yr, DD ~-17%.
 
 ## Watch-list shadow (near-miss research rules, frozen 12 Dec 2026; out-of-sample record)
 
