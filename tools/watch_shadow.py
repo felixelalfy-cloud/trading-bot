@@ -5,12 +5,14 @@ No orders, no keys, end-of-day data only. Each rule is frozen here so that 2027 
   tip_me  : LONG TIP over the last 3 trading days of each month (nearest-miss add-on, research/mission/m3_tme_tip_mbb.md)
   fomc_safe: LONG 50/50 GLD + TLT from the close 2 days before an FOMC decision day to that day's close (added 13 Dec 2026,
              research/mission/m3_fomc_gold.md; dates = Fed calendar, federalreserve.gov/monetarypolicy/fomccalendars.htm)
-  tlt_buyback: LONG TLT close-to-close on Treasury long-end (10-30Y) buyback operation days (fiscaldata buybacks_operations, the
+  tlt_buyback: LONG TLT close-to-close on Treasury long-end buyback operation days (buckets 10-20Y, 20-30Y and the TIPS
+             buckets 10-30Y / 7.5-30Y, same set as the research) (fiscaldata buybacks_operations, the
              schedule is posted ahead), added 17 Dec 2026 (research/mission/m3_buyback.md: +11 bp vs -0.6, t 1.3, 77 ops 2024-26)
   gld_posthol: LONG GLD close-to-close on the first trading day after a weekday market closure (holiday), added 17 Dec 2026
              (research/mission/m3_postholiday.md: +51 / +18 bp vs +7 / +2 other days, t 2.3 / 1.7; WATCH since 13 Dec)
 Cost 0.03% per side. Output: one line per rule (trades, mean bp per trade, total %), used by tools/bf_scorecard.py."""
-import sys, numpy as np, pandas as pd
+import os, sys, numpy as np, pandas as pd
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 START = "2026-12-14"
 COST = 0.0003
@@ -51,7 +53,10 @@ def trades(C, start=START, buyback_days=None):
         out["fomc_safe"] = (r2.loc[days] - 2 * COST) if days else pd.Series(dtype=float, index=pd.DatetimeIndex([]))
     if "GLD" in C:
         g = C["GLD"].dropna(); rg = g.pct_change()
-        post = [d for p, d in zip(g.index[:-1], g.index[1:]) if len(pd.bdate_range(p, d)) > 2]   # a weekday missing in between
+        # a weekday missing in between that is a KNOWN NYSE holiday (a missing Yahoo row must not create a fake trade; review 17 Dec)
+        from cfd_shadow import NYSE_HOL
+        post = [d for p, d in zip(g.index[:-1], g.index[1:])
+                if any(x.strftime("%Y-%m-%d") in NYSE_HOL for x in pd.bdate_range(p, d)[1:-1])]
         out["gld_posthol"] = (rg.loc[post] - 2 * COST) if post else pd.Series(dtype=float, index=pd.DatetimeIndex([]))
     if "TLT" in C and buyback_days is not None:
         rt = C["TLT"].dropna().pct_change()

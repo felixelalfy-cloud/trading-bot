@@ -1322,3 +1322,8 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run K) CLOCK: always stamp log entries with `TZ=Europe/Berlin date` - runs J and K first wrote guessed times 1-3 h ahead (fixed
   for K in the doc: K1-K18 = 08:26-09:05 Berlin). pead_preopen_check run at 03:05 NY (before the releases): all 6 MISSING as expected;
   the real check still needs a run 15:00-21:50 Berlin today.
+- 17 Dec (run K) K19 independent review (fresh agent) of today's diffs (bf_live log guard, bf_live.yml crons, optd_ticket IS04,
+  ibkr_flex --optd, watch_shadow): no blocking bug; engine logging unaffected. Fixed its 3 findings: (1) ibkr_flex optd_args mixed
+  holdings (whole LYMS next to fractional lines) -> 'FIRST: SELL LYMS', its value counted as cash (no double Nasdaq leg); (2) docstring;
+  (3) gld_posthol now needs a KNOWN NYSE holiday in the gap (cfd_shadow.NYSE_HOL, runs to 2027 -> extend with 2028 holidays in 2027),
+  a missing Yahoo row no longer makes a fake trade; tlt_buyback doc says the TIPS buckets are included (same as research). Tests green.

@@ -39,4 +39,8 @@ t, _ = ot.ticket(w, px, 1000, {"XNAS": 3.247, "XEON": 5.372}, 2.0, frac=True)
 check("ticket from real fractional holdings on target -> no orders", (t.order == "-").all())
 t, _ = ot.ticket({"QQQ": 0.5, "TLT": 0.0, "GLD": 0.0, "SHY": 0.5}, px, 1000, {"XNAS": 3.247, "XEON": 5.372}, 2.0, frac=True)
 check("Nasdaq target 18% -> 50%: BUY XNAS, SELL XEON", t.set_index("sym").order["XNAS"].startswith("BUY") and t.set_index("sym").order["XEON"].startswith("SELL"))
+# review 17 Dec: whole LYMS next to fractional XEON -> LYMS sold, its value counted as cash
+Z = X.replace('symbol="DTLA" position="10" markPrice="4" positionValue="40" currency="USD" fxRateToBase="0.9"', 'symbol="XEON" position="5.372" markPrice="151" positionValue="811.17" currency="EUR" fxRateToBase="1"')
+z = f.optd_args(f.parse(Z))
+check("mixed LYMS + fractional XEON: frac on, LYMS converted, cash 864 + 100", z["frac"] and "LYMS" in z["convert"] and "LYMS" not in z["held"] and abs(z["cash"] - 964) < 1e-6)
 print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)

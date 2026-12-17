@@ -61,4 +61,7 @@ tc = pd.DataFrame({"TLT": np.linspace(80, 84, len(ixh))}, index=ixh)
 tb = w.trades(tc, "2026-12-14", ["2026-12-08", "2026-12-17", "2027-01-05", "2026-12-25"])["tlt_buyback"]
 check("tlt_buyback: only trading days after start (17 Dec, 5 Jan)", list(tb.index) == [pd.Timestamp("2026-12-17"), pd.Timestamp("2027-01-05")])
 check("tlt_buyback: no line without dates", "tlt_buyback" not in w.trades(tc, "2026-12-14"))
+# review 17 Dec: a missing non-holiday row (data gap) must not count as a post-holiday day
+gap = gc.drop(pd.Timestamp("2026-12-16"))
+check("gld_posthol: data gap on 16 Dec is not a holiday", list(w.trades(gap, "2026-12-14")["gld_posthol"].index) == [pd.Timestamp("2026-12-28"), pd.Timestamp("2027-01-04")])
 print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)

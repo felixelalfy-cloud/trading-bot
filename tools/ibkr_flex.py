@@ -72,19 +72,22 @@ def report(acct, target=None, **kw):
 
 def optd_args(acct):
     """17 Dec 2026 (run K, M5 step 2): statement -> arguments for tools/optd_ticket.py, so the monthly option D ticket starts from
-    what is REALLY held. Returns dict(held={UCITS: shares}, cash=EUR, frac=bool, other=[symbols outside option D]).
-    frac = True if the account holds the fraction-eligible line (XNAS/IS04) or any fractional quantity; positions outside
-    option D are reported and left alone (not counted as investable)."""
+    what is REALLY held. Returns dict(held={UCITS: shares}, cash=EUR, frac=bool, other=[symbols outside option D],
+    convert={sym: (qty, value)}). frac = True if the account holds XNAS (the fraction-eligible Nasdaq line) or any fractional
+    quantity. Mixed case (whole LYMS next to fractional lines): LYMS is to be SOLD and its value is counted as cash, so the
+    fractional ticket does not double the Nasdaq leg (independent review 17 Dec). Positions outside option D are left alone."""
     import optd_ticket as ot
     whole = {v[0] for v in ot.MAP.values()}; fr = {v[0] for v in ot.MAP_FRAC.values()}
-    held, other = {}, []
+    held, other, convert = {}, [], {}
     for sym, p in acct["positions"].items():
         if sym in whole | fr: held[sym] = p["qty"]
         else: other.append(sym)
     frac = any(s in fr - whole for s in held) or any(abs(q - round(q)) > 1e-9 for q in held.values())
-    if frac and any(s in whole - fr for s in held): other += [s for s in held if s in whole - fr]   # mixed lines: keep whole-share line aside
-    if frac: held = {s: q for s, q in held.items() if s in fr}
-    return dict(held=held, cash=acct["cash"], frac=frac, other=sorted(other))
+    cash = acct["cash"]
+    if frac:
+        for s in [s for s in held if s not in fr]:          # whole-only line (LYMS) next to fractional ones -> sell, use as cash
+            convert[s] = (held.pop(s), acct["positions"][s]["value_base"]); cash += convert[s][1]
+    return dict(held=held, cash=cash, frac=frac, other=sorted(other), convert=convert)
 
 
 def main():
@@ -99,6 +102,8 @@ def main():
         x = optd_args(acct)
         print(report(acct))
         if x["other"]: print("Not part of option D (left alone, not counted): " + ", ".join(x["other"]))
+        for sym, (q, v) in x["convert"].items():
+            print(f"FIRST: SELL {q:g} {sym} (~{v:,.2f} EUR; whole-share line next to fractional ones, its value is counted as cash below)")
         print(ot.report(acct["nav"], x["held"], x["cash"], a.preview, x["frac"]))
         return
     tgt = {k: float(v) for k, v in (x.split("=") for x in a.target.split(",") if x)} if a.target else None
