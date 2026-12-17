@@ -1492,3 +1492,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   -1.3% / -1.9%. SEC EDGAR still blocked: data.sec.gov refuses a non-personal UA ('undeclared automated tool') -> stays parked.
 - 17 Dec (run N) N6 IPO long-run short (m3_ipo_longrun.md): surviving 6-36-month-old IPOs beat IWM ~+5%/yr -> short -8%/yr. FAIL
   (survivorship too big to test cleanly). IPO data line closed.
+- 17 Dec (run N) N7 NEW DATA US macro surprises (Nasdaq economic calendar, econ_us.csv, 17.8k US rows 2010-26; m3_macro_surprise.md):
+  1,157 usable releases (NFP mostly missing). Reaction right sign (t ~2), drift after the close none (d+1 slight reversal t -1); 30-day
+  surprise index flips sign. FAIL. Fetch tip: api.nasdaq.com answers in ~10 s per call -> use timeout >= 45 s and 30-40 threads.
