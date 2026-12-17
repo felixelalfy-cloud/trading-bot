@@ -1485,3 +1485,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   Long-only beta 0.5-0.7, DD -50%. Next: liquid-only + spread estimate before any paper sleeve.
 - 17 Dec (run N) N3 CEF sleeve with fund-level costs (Abdi-Ranaldo spread, m3_cef_liquid.md): est. full spread ~0.55%; edge after costs
   Sharpe -0.65 / -0.96 (2006-15 / 2016-26); liquid half worse. FAIL = bid-ask bounce in illiquid funds. CEF line closed.
+- 17 Dec (run N) N4 aggregate CEF discount as sentiment (m3_cef_sentiment.md): month slope flips sign (SPY t +2.7 in 2006-15, -1.2 in
+  2016-26); MRD dip days no split in 2006-15. FAIL.
