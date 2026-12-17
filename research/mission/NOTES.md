@@ -1560,3 +1560,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   shadow 0 trades so far (big-gap line appears with the first trade). logs/bf_scorecard.md committed.
 - 17 Dec (run N) N35 MRD into mega-cap earnings reaction days (m3_mrd_megacap_earn.md): weaker 2014-19 (QQQ/XLK), stronger 2020-26 (all),
   n 24-41, t <= 1.5. No filter.
+- 17 Dec (run N) N36 first-5-days-of-January barometer (^GSPC 1951-2025, m3_jan_barometer.md): rest of year +11.7 vs +1.3% (t 2.0) then
+  +12.6 vs +5.6% (t 1.2); 1 obs/year, still positive after a down start. Not tradable.
