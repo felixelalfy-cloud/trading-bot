@@ -1283,3 +1283,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run K) K7 bf_live.yml summer-time coverage: from 14 Mar 2027 (US DST) all 20:xx UTC crons become 16:xx NY (guard stops them),
   leaving only 19:07-19:52 UTC (15:07-15:52 NY). Added cron "7,22,37,52 18 * * 1-5" (14:07-14:52 NY summer; 13:07-13:52 winter -> waits,
   hands over at 15:00 NY like any early start). Engine code untouched; yaml ok; early-close test green. Workflow still disabled (Felix).
+- 17 Dec (run K) K8 crypto calendar (BTC/ETH day-of-week, weekend, turn of month; m3_crypto_calendar.md): 0 cells pass. BTC Monday
+  (t 3.3) and BTC turn-of-month (+3.0%, t 3.5) only in 2015-20 (t 1.2 / 0.0 since 2021); ETH TOM +1.3 / +1.2% (t 1.8 / 1.3). FAIL.
