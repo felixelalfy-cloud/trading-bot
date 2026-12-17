@@ -1340,3 +1340,4 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   tools/run_tests.sh (sets BF_NOLOG; 53 tests now incl. test_workflow_crons, test_calendars); (5) new data reachable: AQR data sets
   (aqr.com xlsx) and Ken French library; (6) IBKR plan doc still names SXRC for the bond leg -> tickets use IS04 (Felix: read the log).
 - 17 Dec (run K) K25 BTC weekend move -> QQQ Monday open->close / Mon->Tue (m3_btc_weekend_qqq.md): all |t| <= 1.5. FAIL.
+- 17 Dec (run K) K26 IBKR fee re-check (interactivebrokers.ie stocks-europe page, 17 Dec): Germany Tiered 0.05%, min 1.25 EUR, max 29 EUR (+ Xetra exchange/clearing on top) -> FEE 1.40 in optd_ticket still right; Fixed = min 3.00 EUR -> on Fixed pricing option D fees would be ~2x (~2.6%/yr at 1k EUR): Felix must be on Tiered (already in the plan doc). Fractional orders: same 1.25 EUR minimum.
