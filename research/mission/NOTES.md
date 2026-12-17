@@ -1088,3 +1088,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec 06:05 Berlin (run H) tme shift check on 8 bond ETFs (m3_tme_shift.md): live block (last 3 days) beats the early block (days -6..-4)
   on 8 of 8 ETFs in 2019-26; live block still t 2.4-5.2 on IEF/AGG/BND/TIP/GOVT/SHY in 2019-26 (TLT 1.6, VGLT 1.9). The TLT 'shift' was noise;
   effect intact across the curve, weakest at the long end lately. Keep window as is (no refit). Softens H3: 2026 TLT loss = long-end noise.
+- 17 Dec 06:09 Berlin (run H) tme on IEF instead of VGLT (m3_tme_ief.md): IEF 1.0 (same duration dollars) core+sleeve Sharpe +0.007 / +0.025
+  vs live (2003-14 / 2015-26), 2022-26 +1.85 vs +0.79 %/yr, but doubles gross (1.0 vs 0.5) -> below the +0.03 rule, keep VGLT 0.5.
+  Re-check if the long end stays weak through mid-2027 (a split VGLT 0.25 + IEF 0.5 is the fallback, gross 0.75).
