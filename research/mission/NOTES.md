@@ -1172,3 +1172,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run I) US presidential cycle (m3_election_cycle.md, S&P price 1928-2025): year-3 (pre-election, = 2027) mean +11.8% (1928-75) /
   +16.2% (1976-2025) vs rest, t 1.07 / 1.73, up 19 of 24. Not significant (12 obs per half) -> context only (mild tailwind story for
   2027), no option-D tilt.
+- 17 Dec (run I) macro shock days (oil spike/crash, dollar spike/drop, rate spike; 5d z > 2, de-clustered) -> next 20d QQQ/SPY/TLT/GLD
+  (m3_macro_shocks.md): 0 of 20 cells t >= 2 same sign in both 2008-16 and 2017-26 (best: dollar spike -> QQQ -0.9/-1.5%, t -0.8/-1.0).
+  FAIL, closed.
