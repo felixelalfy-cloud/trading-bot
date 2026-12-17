@@ -1502,3 +1502,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   proxy, 7.5k events): live list +0.84%/trade (t 2.0) 2011-18 -> -0.07% (t -0.8) 2019-26. Weak events on the live list -1.32%/trade since
   2019 (t -3.6), strong +0.70%. -> pead w_weak 0.05 -> 0 (strong only, like peadw). Tests updated (smoke, pead_shadow, pead_refresh use
   strong events; test_pead_wide asserts w_weak 0). Suite 52/52 green. Pushed 08:40 NY (engine workflow still OFF anyway).
+- 17 Dec (run N) N10 CORRECTION of N9 + peadw check (m3_peadw_broad.md): N9's 'live list' included peadw names. pead names only: weak -0.60%
+  /trade since 2019 (t -0.9), strong +1.67%; peadw weak -1.64% (t -4.2, not traded anyway). w_weak 0 kept (weak <= 0 both lists), note +
+  test text fixed. peadw strong ~0 since 2019 (+0.26%, t 0.1) -> existing drop rule fits. Edge left = moves >= 10% (+1.7% since 2019, t 0.6).

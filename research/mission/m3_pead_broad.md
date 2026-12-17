@@ -65,3 +65,7 @@ Verdict: the live PEAD rule on independent data (Nasdaq surprises, causal close-
 the live list: +0.52% (2011-18, t 0.5) -> -1.32% (2019-26, t -3.6) and -1.45% (2022-26, t -3.2); strong +1.07 / +0.70 / +0.47%.
 ACTION (paper): pead w_weak 0.05 -> 0 (strong events only, like peadw) in research/brute/live_tomorrow.json; tests updated
 (test_pead_wide guards it). Expectation for PEAD stays ~0 to slightly positive; drop rules in the scorecard unchanged.
+
+CORRECTION (same run, m3_peadw_broad.md): "live list" above = pead + peadw names (both sleeves are kind pead). Split: pead names weak
+-0.60%/trade since 2019 (t -0.9), 2022-26 -1.13%; strong +1.67% (t 0.8). peadw names weak -1.64% (t -4.2, already not traded).
+The change w_weak -> 0 stands (weak <= 0 in both lists since 2019, strong > weak in all periods) but the evidence for the pead names alone is weak.
