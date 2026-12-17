@@ -1490,3 +1490,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run N) N5 NEW DATA Nasdaq IPO calendar (ipo_priced.csv, 5,039 priced deals 2008-26) -> IPO lock-up expiry (m3_ipo_lockup.md):
   841 clean events; day -5..0 vs IWM -0.90% / -0.12% / +0.23% (2010-17 / 2018-26 / 2021-26), t ~0. FAIL. Post-hoc watch: run-up names
   -1.3% / -1.9%. SEC EDGAR still blocked: data.sec.gov refuses a non-personal UA ('undeclared automated tool') -> stays parked.
+- 17 Dec (run N) N6 IPO long-run short (m3_ipo_longrun.md): surviving 6-36-month-old IPOs beat IWM ~+5%/yr -> short -8%/yr. FAIL
+  (survivorship too big to test cleanly). IPO data line closed.
