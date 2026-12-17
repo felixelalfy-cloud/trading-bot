@@ -1319,3 +1319,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   option D with a trend-fund leg (TSMOM at 10% vol, -1.5%/yr fee) instead of / next to the TLT/gold rotation (m7_optd_tsmom.md):
   Sharpe D_live 1.16 / 1.33, D_trend 1.24 / 1.18, D_mix 1.31 / 1.37 (2005-15 / 2016-26); trend alone 0.93 -> 0.21. Mix halves 2022
   loss but needs +0.10 in both halves -> FAIL, option D unchanged.
+- 17 Dec (run K) CLOCK: always stamp log entries with `TZ=Europe/Berlin date` - runs J and K first wrote guessed times 1-3 h ahead (fixed
+  for K in the doc: K1-K18 = 08:26-09:05 Berlin). pead_preopen_check run at 03:05 NY (before the releases): all 6 MISSING as expected;
+  the real check still needs a run 15:00-21:50 Berlin today.
