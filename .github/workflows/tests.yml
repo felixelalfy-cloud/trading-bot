@@ -66,3 +66,4 @@ jobs:
       - run: python tests/test_phantom.py
       - run: python tests/test_sleeve_off.py
       - run: python tests/test_workflow_crons.py
+      - run: python tests/test_calendars.py
