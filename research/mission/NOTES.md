@@ -1533,3 +1533,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   next month, revised data), 2015-26 nothing; switch below buy-and-hold. FAIL.
 - 17 Dec (run N) N22 foreign official custody holdings (H.4.1) -> TLT: FRED request for WMTSECL1 hangs (3 tries, other FRED ids fine;
   likely wrong id) -> not tested, parked. Idea stays open (series id needed).
+- 17 Dec (run N) N23 PEAD groups on later-removed S&P names (pead_removed_groups.md): all groups lose since 2013, weak worst every period
+  (-2.8 / -16.2%, small n). Ordering supports the existing 5% weak tilt. No change.
