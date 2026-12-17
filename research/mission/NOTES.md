@@ -1362,3 +1362,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   0.10%/side turnover; m3_reversal_pit.md): gross +21 / +19 %/yr (t 3.8) 2005-14 -> +5.4 / +5.5 %/yr (t 1.4 / 1.8) 2015-26; NET
   +12 / +10 (t 2.2 / 2.0) -> -3.6 / -3.5 %/yr. Costs (~9%/yr turnover) eat what is left. FAIL, closed. (PIT closes: /tmp/taxloss_close.pkl
   rebuilt with the m3_taxloss.py download, 841 symbols, ~3 min.)
+- 17 Dec (run M) M4 low-turnover stock anomalies on POINT-IN-TIME S&P 500 (monthly, decile vs EW, 0.10%/side; m3_lowturn_pit.md):
+  long-term reversal (36-12m losers) +3.1 / -0.8 %/yr (t 0.75 / -0.24; first half = 2008-14), 1-month reversal -0.3 / +0.2 (t ~0),
+  'frog in the pan' smooth momentum -4.6 / -1.0 (t -1.3 / -0.3). All FAIL. Stock-level price anomalies in large caps: closed.
