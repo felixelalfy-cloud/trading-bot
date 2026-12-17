@@ -1096,3 +1096,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   negative: realized vol far above implied, -10 pts on QQQ.)
 - 17 Dec 06:25 Berlin (run H) watch_shadow.mrd_cor1m (+ test): nightly scorecard now logs MRD entry-day results split by COR1M high/low from
   14 Dec 2026 (forward record for the COR1M watch). Jun-Dec 2026 (inside research data): high 21 days +113 bp, low 45 days -32 bp.
+- 17 Dec 06:32 Berlin (run H) unseen check of the COR1M watch (m3_rcorr_mrd.md): proxy = 21d realized avg correlation of 9 sector SPDRs (70%
+  agreement with hiCOR1M). Beyond VIX: 2000-06 +0.8 bp t 0.06, 2007-16 t 0.78, 2017-26 t 1.02 -> no support before 2006 and the realized
+  proxy is weak everywhere. COR1M stays watch-only, lower priority; no tilt.
