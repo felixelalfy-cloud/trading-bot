@@ -1347,3 +1347,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run L) L1 NEW data Ken French factors: factor momentum (m3_factor_mom.md). TSFM 1m minus equal-weight factors +4.5%/yr t 5.1
   (1964-94) / +2.5% t 2.0 (1995-2026) / +1.1% t 0.6 (2015-26); long-only ETF version (MTUM/VLUE/QUAL/USMV/IWM/SIZE vs SPY, 2014-26)
   -1.7%/yr vs SPY (t -0.9). FAIL.
+- 17 Dec (run L) L2 EUR investor FX hedge for option D's Nasdaq leg (m7_fx_hedge.md; FRED DEXUSEU + Euro 3m rate): always-hedged -3.3%/yr
+  vs unhedged 2013-26 (Sharpe 0.95 vs 1.12); FX-momentum hedge +2.7%/yr t 1.3 (2000-12) but -1.2..-1.8%/yr (2013-26). FAIL -> keep XNAS unhedged.
