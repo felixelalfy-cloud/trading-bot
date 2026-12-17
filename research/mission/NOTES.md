@@ -1539,3 +1539,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   0.37-0.52 < 0.8; calendar report dates show nothing (data doubt). Stays WATCH.
 - 17 Dec (run N) N25 tme in Treasury-futures roll months (Feb/May/Aug/Nov; m3_tme_roll.md): +47 vs +38 bp (2003-12), +41 vs +23 bp
   (2013-26), t 0.3 / 0.9. No tilt.
+- 17 Dec (run N) N26 IPO market heat as sentiment (m3_ipo_heat.md): hot -> slightly lower SPY/QQQ, t -0.2..-0.8. FAIL. (FRED now refuses
+  unknown/parallel series requests: money-fund and custody series not fetched; DGS10-type ids still work sequentially.)
