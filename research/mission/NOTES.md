@@ -1152,3 +1152,8 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   Alpha vs S&P TR 2007-16 / 2017-26: PUT +1.4 (t 0.7) / -0.1, BXM -0.4 / -1.2, BXMD +0.3 / -0.8, WPUT +1.3 / -4.3 (t -2.5); BXN vs QQQ -1.9 / -1.0;
   Sharpe 2017-26 PUT 0.84, BXM 0.72, BXN 0.79 vs S&P 0.96 / QQQ 1.03 (before ~0.35-0.6% ETF fees). Only less drawdown, same as holding less
   stock. FAIL; option D unchanged. Closed.
+- 17 Dec (run I) NEW data FRED NFCI / ICSA (jobless claims) / T10Y3M, month-end in/out with 7-day lag, 0.14%/switch (m3_macro_timing.md):
+  S&P Sharpe 1972-99 / 2000-26: B&H 0.39/0.44; NFCI<=0 0.51/0.50 (DD -17/-45 vs -44/-51) BUT NFCI is re-estimated with hindsight (look-ahead)
+  and on QQQ it loses (0.89 vs 0.96 2013-26); claims 4w > 1.15x 52w low = out: 0.38/0.49, DD -30/-29 (halves DD), QQQ 0.20 vs -0.02 (2000-12)
+  but 0.76 vs 0.96 (2013-26); curve < 0 = out: 0.70 (1983-99) / 0.34 vs 0.44. Inside option D (m7_optd_claims.md): claims rule 0.97->0.99 /
+  0.85->0.78 (x0.5), DD same (vol sizing already does it). FAIL, option D unchanged. Now: all IN except NFCI trend (B).
