@@ -5,28 +5,28 @@ import numpy as np, pandas as pd, optd_ticket as t
 ok = True
 def check(n, c):
     global ok; ok &= bool(c); print(("PASS " if c else "FAIL ") + n)
-P = {"LYMS": 100.0, "SXRC": 2.86, "4GLD": 110.0, "XEON": 151.0}
+P = {"LYMS": 100.0, "IS04": 2.86, "4GLD": 110.0, "XEON": 151.0}
 w = pd.Series({"QQQ": 0.5, "TLT": 0.0, "GLD": 0.5, "SHY": 0.0})
 tab, txt = t.ticket(w, P, 1000.0)
 o = dict(zip(tab.sym, tab.order))
 check("fresh 1,000 EUR: buys 4 LYMS (500 - fees reserve -> 4 whole shares)", o["LYMS"] == "BUY 4")
 check("fresh: buys 4 4GLD", o["4GLD"] == "BUY 4")
-check("fresh: no SXRC / XEON order at 0 weight", o["SXRC"] == "-" and o["XEON"] == "-")
+check("fresh: no IS04 / XEON order at 0 weight", o["IS04"] == "-" and o["XEON"] == "-")
 check("cash never negative after orders + fees", 1000 - (4 * 100 + 4 * 110) - 2 * t.FEE >= 0)
 check("text says nothing is placed", "nothing is placed" in txt)
 # held portfolio inside the band -> no orders
 w2 = pd.Series({"QQQ": 0.42, "TLT": 0.0, "GLD": 0.5, "SHY": 0.08})
 tab2, _ = t.ticket(w2, P, held={"LYMS": 4, "4GLD": 4}, cash=60.0)
 check("inside the 10-pt band -> no orders", (tab2.order == "-").all())
-# rotation switch GLD -> TLT: sell 4GLD, buy SXRC, XEON absorbs
+# rotation switch GLD -> TLT: sell 4GLD, buy IS04, XEON absorbs
 w3 = pd.Series({"QQQ": 0.42, "TLT": 0.5, "GLD": 0.0, "SHY": 0.08})
 tab3, txt3 = t.ticket(w3, P, held={"LYMS": 4, "4GLD": 4}, cash=60.0)
 o3 = dict(zip(tab3.sym, tab3.order))
 check("switch: SELL 4 4GLD", o3["4GLD"] == "SELL 4")
-check("switch: BUY SXRC (~0.5 x 900 / 2.86)", o3["SXRC"].startswith("BUY") and 140 <= int(o3["SXRC"].split()[1]) <= 160)
+check("switch: BUY IS04 (~0.5 x 900 / 2.86)", o3["IS04"].startswith("BUY") and 140 <= int(o3["IS04"].split()[1]) <= 160)
 check("switch: LYMS unchanged (inside band)", o3["LYMS"] == "-")
 lim = dict(zip(tab3.sym, tab3.limit))
-check("buy limit above close, sell limit below", lim["SXRC"] > P["SXRC"] and lim["4GLD"] < P["4GLD"])
+check("buy limit above close, sell limit below", lim["IS04"] > P["IS04"] and lim["4GLD"] < P["4GLD"])
 # preview/finished month-end selection on synthetic proxies
 idx = pd.bdate_range("2025-01-01", "2026-12-11"); rng = np.random.default_rng(2)
 px = pd.DataFrame({"QQQ": 100 * np.exp(np.cumsum(rng.normal(0, 0.006, len(idx)))), "TLT": np.linspace(100, 90, len(idx)),
@@ -44,7 +44,7 @@ check("fractional: uses XNAS / IS04 symbols", list(tf.sym) == ["XNAS", "IS04", "
 check("fractional: Nasdaq leg within 1 pt of the 18.3% target", abs(sh["XNAS"] * 57.0 / 1000 - 0.183) < 0.01 and of["XNAS"].startswith("BUY 3.1"))
 check("fractional: cash left < 1% (+ fee reserve)", 1000 - sum(sh[k] * PF[k] for k in PF) < 10 + 4 * t.FEE)
 check("fractional: text says fractional", "fractional shares" in txtf)
-tw_, _ = t.ticket(wf2, {"LYMS": 100.0, "SXRC": 2.86, "4GLD": 110.6, "XEON": 151.1}, 1000.0)
+tw_, _ = t.ticket(wf2, {"LYMS": 100.0, "IS04": 2.86, "4GLD": 110.6, "XEON": 151.1}, 1000.0)
 check("whole shares (default) unchanged: BUY 1 LYMS", dict(zip(tw_.sym, tw_.order))["LYMS"] == "BUY 1")
 
 

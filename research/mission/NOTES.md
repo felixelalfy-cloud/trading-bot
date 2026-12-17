@@ -1311,3 +1311,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   Decide on both new watch rules (gld_posthol, tlt_buyback) mid-2027 with ~10 / ~25 forward events.
 - 17 Dec (run K) K16 scorecard hygiene: option D ticket showed 'nan' in the limit column for legs without an order -> now blank
   (optd_ticket.ticket). Scorecard scan: no other error/missing lines. Tests green.
+- 17 Dec (run K) K17 BUG fixed in the option D whole-share ticket: bond leg was labelled SXRC but priced with IS04.DE. Yahoo 17 Dec:
+  IS04.DE = iShares $ Treasury Bond 20+yr UCITS USD (Dist) ~2.88 EUR; SXRC (Munich/gettex) = same index, other share class ~4.22 EUR
+  -> share count +47% too high and buy limit ~32% below market (order would never fill). Now IS04 (Xetra, fraction-eligible) in both
+  maps; tests renamed; green. The IBKR plan doc still says SXRC for the bond leg -> use IS04 (noted in the log doc).

@@ -1,6 +1,7 @@
 """12 Dec 2026 (mission M5/M7): IBKR option D ORDER TICKET preview for Felix's real account. Prints orders only; places NOTHING.
 Signal = tools/optd_shadow.py weights (frozen rule, US proxies QQQ/TLT/GLD/SHY). Orders are in the UCITS twins on Xetra:
-  QQQ -> LYMS (Nasdaq-100, Amundi), TLT -> SXRC (20+yr US Treasury; priced with IS04.DE, same index; confirm symbol in IBKR),
+  QQQ -> LYMS (Nasdaq-100, Amundi), TLT -> IS04 (iShares $ Treasury Bond 20+yr UCITS, USD Dist, Xetra; 17 Dec 2026: was SXRC priced with IS04.DE, but SXRC is a
+  different share class at ~4.2 EUR vs IS04 ~2.9 EUR -> wrong share count/limit; now IS04 in both maps),
   GLD -> 4GLD (Xetra-Gold), SHY -> XEON (EUR money market).
 Whole shares only, 10-point band per leg (no order if the leg's weight moves <= 10 pts), limit = last close +/- 0.3%.
 Fee estimate 1.40 EUR per order (IBKR fixed, ~1,000 EUR account). Felix checks the fee preview and places orders himself.
@@ -11,7 +12,7 @@ import numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import optd_shadow as o
 
-MAP = {"QQQ": ("LYMS", "LYMS.DE"), "TLT": ("SXRC", "IS04.DE"), "GLD": ("4GLD", "4GLD.DE"), "SHY": ("XEON", "XEON.DE")}
+MAP = {"QQQ": ("LYMS", "LYMS.DE"), "TLT": ("IS04", "IS04.DE"), "GLD": ("4GLD", "4GLD.DE"), "SHY": ("XEON", "XEON.DE")}
 # 13 Dec 2026 (run G): IBKR fractional list (ibkr.com/download/fracshare_stk.csv, fetched 13 Dec): XNAS (Xetra IBIS2), IS04
 # (Xetra IBIS2), 4GLD (Xetra), XEON (Xetra) are fraction-eligible; LYMS is NOT, SXRC only on gettex. With ~1,000 EUR, whole
 # shares leave the Nasdaq leg far off target (e.g. 1 LYMS = 10% instead of 18%) -> --fractional uses this map.
