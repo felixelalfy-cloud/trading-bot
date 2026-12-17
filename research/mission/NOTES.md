@@ -1266,3 +1266,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   M7 option-D decisions (target dial, high-vol insurance cost: m7_optd_target.md, m7_optd_highvol.md) remain useful.
 - 17 Dec (run K) K1 opening-gap reversal (buy gap-down open / short gap-up open, sell close; 0.10% round trip) on QQQ/SPY/SMH/XLK/IWM,
   gaps 0.5/1/1.5%/z>1 (m3_gap_reversal.md): 0 of 40 pass both halves; best t 1.79 (SMH down>1.5%, 2000-12), all t < 1.3 in 2013-26. FAIL.
+- 17 Dec (run K) full local CI suite 50/50 green (test_kill_stale takes ~2 min locally, network timeouts; GitHub CI green 06:45 UTC).
+  Workflows re-checked read-only via REST: all disabled_manually except 'Bot tests' -> Needs Felix unchanged.
+- 17 Dec (run K) K2 FX month-end hedge flow (SPY-EFA month-to-date at day -4 -> FXE/UUP/EURUSD to last day, m3_fx_monthend.md):
+  wrong sign (t -1.8 / -1.9 2006-15), ~0 in 2016-26 (|t| <= 0.6). FAIL.
