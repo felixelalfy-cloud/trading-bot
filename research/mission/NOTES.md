@@ -1483,3 +1483,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   Weekly: long the 20% cheapest by 252d discount z (signal lag 1 day), edge vs EW CEFs Sharpe 1.43 / 0.96, t 4.5 / 3.2 (2006-15 / 2016-26)
   at 0.10%/side; robust to weekday/lookback/share. Red flags: 0.20%/side -> 2016-26 0.32; lag 2 -> 0.94/0.39 (reversal part). Monthly FAIL.
   Long-only beta 0.5-0.7, DD -50%. Next: liquid-only + spread estimate before any paper sleeve.
+- 17 Dec (run N) N3 CEF sleeve with fund-level costs (Abdi-Ranaldo spread, m3_cef_liquid.md): est. full spread ~0.55%; edge after costs
+  Sharpe -0.65 / -0.96 (2006-15 / 2016-26); liquid half worse. FAIL = bid-ask bounce in illiquid funds. CEF line closed.
