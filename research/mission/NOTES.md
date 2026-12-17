@@ -1238,3 +1238,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run J) J10 option D after high-vol month-ends (QQQ 21d vol > 30%, 26 finished cases 2007-2025, ~8 independent episodes)
   (m7_optd_highvol.md): next 12m option D +11.3% mean / -6.4% worst vs QQQ +25.3% / -47.3%; D beats QQQ only 23% (12m), 41% (3m).
   Being ~80% cash now is insurance with a big premium in rebound years (2009, 2020, 2025). Rule unchanged (frozen); info for Felix.
+- 17 Dec (run J) J11 option D dial menu (m7_optd_target.md; first try had a NaN bug -> fixed with fillna, live row reproduces 9.3%/0.85):
+  CAGR/Sharpe/DD 2005-15 | 2016-26: target 10% 8.1/0.86/-15 | 7.1/0.75/-17; LIVE 15% 9.6/0.94/-16 | 9.3/0.85/-18; 20% 10.4/0.95/-16 |
+  10.2/0.87/-22; 25% 10.8/0.97/-17 | 11.0/0.89/-23; 70% Nasdaq share 15-25%: 9.1-10.9 | 10.6-12.8, DD to -29%. Sharpe flat 15-25% ->
+  live 15% is robust; a higher target is a risk choice for Felix (+~1%/yr per +5 pts target), not an edge. Rule unchanged.
