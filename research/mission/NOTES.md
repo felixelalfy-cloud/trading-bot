@@ -1358,3 +1358,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run M) M2 option D ticket now names the ORDER DAY: first Xetra trading day after the month-end signal (tools/optd_ticket.py
   XETRA_HOL 2026-28 + 1 Jan 2029: 24/25/31 Dec, New Year, Good Fri, Easter Mon, 1 May). Dec 2026 month-end -> Mon 4 Jan 2027 (Xetra shut
   31 Dec + 1 Jan); Mar 2027 -> Tue 30 Mar. 4 checks in tests/test_optd_ticket.py; green. Extend XETRA_HOL for 2029 in 2028.
+- 17 Dec (run M) M3 weekly short-term reversal on POINT-IN-TIME S&P 500 (bottom decile of last week, raw / GICS-sector-relative, vs EW;
+  0.10%/side turnover; m3_reversal_pit.md): gross +21 / +19 %/yr (t 3.8) 2005-14 -> +5.4 / +5.5 %/yr (t 1.4 / 1.8) 2015-26; NET
+  +12 / +10 (t 2.2 / 2.0) -> -3.6 / -3.5 %/yr. Costs (~9%/yr turnover) eat what is left. FAIL, closed. (PIT closes: /tmp/taxloss_close.pkl
+  rebuilt with the m3_taxloss.py download, 841 symbols, ~3 min.)
