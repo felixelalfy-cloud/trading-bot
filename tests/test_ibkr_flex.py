@@ -26,4 +26,17 @@ check("LYMS 10% -> 50%: buy 3 shares (395 EUR usable / 100)", lm and lm[0]["qty"
 s = f.drift(a, {"LYMS": 0.0}, band=0.05)
 check("target 0 -> sell all 1 LYMS", [o for o in s if o["sym"] == "LYMS" and o["side"] == "SELL" and o["qty"] == 1])
 check("report runs", "NAV 1,000.00" in f.report(a, {"LYMS": 0.5}))
+# 17 Dec 2026 (M5 step 2): statement -> option D ticket arguments
+x = f.optd_args(a)
+check("optd_args whole shares: LYMS held, DTLA outside option D, cash 864", x["held"] == {"LYMS": 1.0} and x["other"] == ["DTLA"] and not x["frac"] and abs(x["cash"] - 864) < 1e-9)
+Y = X.replace('symbol="LYMS" position="1"', 'symbol="XNAS" position="3.247"').replace('symbol="DTLA" position="10"', 'symbol="XEON" position="5.372"')
+y = f.optd_args(f.parse(Y))
+check("optd_args fractional: XNAS/XEON held, frac on", y["frac"] and set(y["held"]) == {"XNAS", "XEON"} and abs(y["held"]["XNAS"] - 3.247) < 1e-9)
+import optd_ticket as ot
+w = {"QQQ": 0.184, "TLT": 0.0, "GLD": 0.0, "SHY": 0.816}
+px = {"XNAS": 56.21, "IS04": 4.0, "4GLD": 80.0, "XEON": 151.12}
+t, _ = ot.ticket(w, px, 1000, {"XNAS": 3.247, "XEON": 5.372}, 2.0, frac=True)
+check("ticket from real fractional holdings on target -> no orders", (t.order == "-").all())
+t, _ = ot.ticket({"QQQ": 0.5, "TLT": 0.0, "GLD": 0.0, "SHY": 0.5}, px, 1000, {"XNAS": 3.247, "XEON": 5.372}, 2.0, frac=True)
+check("Nasdaq target 18% -> 50%: BUY XNAS, SELL XEON", t.set_index("sym").order["XNAS"].startswith("BUY") and t.set_index("sym").order["XEON"].startswith("SELL"))
 print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)

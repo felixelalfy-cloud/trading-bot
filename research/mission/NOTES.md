@@ -1298,3 +1298,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   engine lines into logs/bf_live/<today>.log -> bf_scorecard then showed '5 gross-cap trims' that never happened. Deleted the fake log;
   bf_live.log() now also skips file writes when the script runs from tests/ (_UNDER_TESTS; the engine runs as tools/bf_live.py, unaffected).
   Full suite via tools/run_tests.sh 51/51 green; scorecard re-run clean (16 Dec data). USE tools/run_tests.sh for the local suite.
+- 17 Dec (run K) K13 M5 step 2: tools/ibkr_flex.py --optd [--preview] turns a Flex statement into the option D ticket from the REAL
+  holdings (optd_args: picks option D lines, auto-detects fractional XNAS/IS04 vs whole LYMS/SXRC, cash from the Cash Report, lists
+  other positions as 'left alone'). End-to-end on a synthetic statement (XNAS 3.247 + XEON 5.372, 16 Dec preview) -> 0 orders (on target).
+  4 new checks in tests/test_ibkr_flex.py; green. Still waits for Felix's Flex email setup (Needs Felix).

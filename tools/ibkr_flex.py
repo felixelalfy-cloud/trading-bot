@@ -9,8 +9,10 @@ PRIVACY: the account id and amounts are personal data. This script never writes 
 for Felix's private Drive doc. It drops the accountId attribute on purpose.
 
 Usage: python tools/ibkr_flex.py statement.xml [--target LYMS=0.16,XEON=0.84] [--fee 1.40] [--band 0.10]
+       python tools/ibkr_flex.py statement.xml --optd [--preview]   (option D ticket from the real holdings, 17 Dec 2026)
 """
-import sys, argparse, xml.etree.ElementTree as ET
+import os, sys, argparse, xml.etree.ElementTree as ET
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 
 def parse(xml_text):
@@ -68,12 +70,39 @@ def report(acct, target=None, **kw):
     return "\n".join(lines)
 
 
+def optd_args(acct):
+    """17 Dec 2026 (run K, M5 step 2): statement -> arguments for tools/optd_ticket.py, so the monthly option D ticket starts from
+    what is REALLY held. Returns dict(held={UCITS: shares}, cash=EUR, frac=bool, other=[symbols outside option D]).
+    frac = True if the account holds the fraction-eligible line (XNAS/IS04) or any fractional quantity; positions outside
+    option D are reported and left alone (not counted as investable)."""
+    import optd_ticket as ot
+    whole = {v[0] for v in ot.MAP.values()}; fr = {v[0] for v in ot.MAP_FRAC.values()}
+    held, other = {}, []
+    for sym, p in acct["positions"].items():
+        if sym in whole | fr: held[sym] = p["qty"]
+        else: other.append(sym)
+    frac = any(s in fr - whole for s in held) or any(abs(q - round(q)) > 1e-9 for q in held.values())
+    if frac and any(s in whole - fr for s in held): other += [s for s in held if s in whole - fr]   # mixed lines: keep whole-share line aside
+    if frac: held = {s: q for s, q in held.items() if s in fr}
+    return dict(held=held, cash=acct["cash"], frac=frac, other=sorted(other))
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("xml"); ap.add_argument("--target", default="")
     ap.add_argument("--fee", type=float, default=1.40); ap.add_argument("--band", type=float, default=0.10)
+    ap.add_argument("--optd", action="store_true", help="print the option D ticket from the real holdings (month-end signal)")
+    ap.add_argument("--preview", action="store_true", help="with --optd: signal at the last close instead of the last month-end")
     a = ap.parse_args()
+    acct = parse(open(a.xml).read())
+    if a.optd:
+        import optd_ticket as ot
+        x = optd_args(acct)
+        print(report(acct))
+        if x["other"]: print("Not part of option D (left alone, not counted): " + ", ".join(x["other"]))
+        print(ot.report(acct["nav"], x["held"], x["cash"], a.preview, x["frac"]))
+        return
     tgt = {k: float(v) for k, v in (x.split("=") for x in a.target.split(",") if x)} if a.target else None
-    print(report(parse(open(a.xml).read()), tgt, fee=a.fee, band=a.band))
+    print(report(acct, tgt, fee=a.fee, band=a.band))
 
 
 if __name__ == "__main__":
