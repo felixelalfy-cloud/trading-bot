@@ -1563,3 +1563,11 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run N) N36 first-5-days-of-January barometer (^GSPC 1951-2025, m3_jan_barometer.md): rest of year +11.7 vs +1.3% (t 2.0) then
   +12.6 vs +5.6% (t 1.2); 1 obs/year, still positive after a down start. Not tradable.
 - 17 Dec (run N) N37 grain harvest seasonality (short CORN/WEAT/SOYB Jul-Sep, m3_grain_season.md): -6..-9% in 2011-18, ~+1% in 2019-26. FAIL.
+- NEXT (run N, 17 Dec ~14:00 Berlin): (1) engine still OFF -> Needs Felix unchanged; (2) after the 17 Dec close (~22:15 Berlin):
+  python tools/bf_scorecard.py + commit; (3) ~12 Jan 2027: python research/mission/pead_timing_check.py (season dates confirmed);
+  (4) run research/mission/pead_preopen_check.py on report days 09:00-15:50 NY (logs Yahoo + Nasdaq); (5) new reachable data this run:
+  Nasdaq IPO calendar (ipo_priced.csv), Nasdaq economic calendar (econ_us.csv, patchy), Nasdaq earnings history (earn_fetch.py ->
+  /tmp, 149k releases, GAAP-ish EPS), Yahoo CEF NAV tickers X<sym>X; FRED refuses unknown ids (hangs) - use known ids, one at a time;
+  SEC EDGAR needs a real contact e-mail (blocked). (6) PEAD rule unchanged after a same-day revert (N9 -> N16): always re-test with
+  the engine's own data (Yahoo + real opens) before touching a live rule. (7) 2026 facts: engine core +12% YTD with a -21.8% DD (MRD,
+  Jul-Nov); option D -4.5% YTD with a -17.9% DD (gold leg).
