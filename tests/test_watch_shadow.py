@@ -48,4 +48,6 @@ qq = pd.Series(np.linspace(100, 120, len(ix2)), index=ix2)
 sg, zz = w.etp_pc_signals(pcr, qq, "2026-12-14")
 check("etp_pc: signals only in the spike week (+ up to 4 days of 5d mean)", len(sg) > 0 and sg.index.min() >= pd.Timestamp("2027-01-04") and sg.index.max() <= pd.Timestamp("2027-01-14"))
 check("etp_pc: forward 20d return positive on a rising line", (sg.fwd.dropna() > 0).all())
+# 17 Dec 2026: revised 2027 Fed calendar (12 Nov 2026): Oct 2027 = strategy meeting without decision, no December meeting
+check("FOMC list: 7 decision days 2027, no 27 Oct, last 17 Nov", len(w.FOMC) == 7 and "2027-10-27" not in w.FOMC and w.FOMC[-1] == "2027-11-17")
 print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)

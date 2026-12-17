@@ -12,7 +12,9 @@ START = "2026-12-14"
 COST = 0.0003
 SYMS = ["UNG", "VNQ", "PFF", "TIP", "GLD", "TLT"]
 # FOMC statement days (2nd meeting day), official 2027 calendar fetched 13 Dec 2026. Refresh when the 2028 calendar is out.
-FOMC = ["2027-01-27", "2027-03-17", "2027-04-28", "2027-06-09", "2027-07-28", "2027-09-15", "2027-10-27", "2027-11-17"]
+# 17 Dec 2026 (run K): Fed release 12 Nov 2026 (revised 2027 schedule): the 26-27 Oct 2027 meeting is a strategy meeting with NO
+# policy decision announced -> 2027-10-27 removed (fomc_safe trades INTO decisions only). Last 2027 meeting 16-17 Nov (no December).
+FOMC = ["2027-01-27", "2027-03-17", "2027-04-28", "2027-06-09", "2027-07-28", "2027-09-15", "2027-11-17"]
 
 
 def last_n_mask(idx, n=3):

@@ -1275,3 +1275,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run K) K4 stock momentum re-check on POINT-IN-TIME S&P 500 (m3_mom_pit.md; 12-1 / 6-1 top decile, monthly, 0.10%/side turnover)
   vs equal weight: 12-1 -1.6 / +3.0 %/yr (t -0.4 / 0.8, 2005-14 / 2015-26), DD -54%; 6-1 t -0.2 / 0.5; low-MAX t -0.8 / -2.3. FAIL (closed;
   the 12 Dec 'survivorship' doubt resolved: no edge).
+- 17 Dec (run K) K5 2027 FOMC calendar check vs Fed releases (5 Sep 2025 original; 12 Nov 2026 REVISED): 2027 meetings Jan 27, Mar 17,
+  Apr 28, Jun 9, Jul 28, Sep 15, Oct 27 (strategy meeting, NO policy decision announced), Nov 17 (no December meeting). watch_shadow
+  fomc_safe list had Oct 27 as a decision day -> removed (7 decision days); test added in tests/test_watch_shadow.py. Green.
