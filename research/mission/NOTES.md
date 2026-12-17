@@ -1256,3 +1256,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   -1.1 / -1.6. Not a skip rule (t < 2, would be data-mining), but the year-end window is ~coin flip: ignore its result in the review.
 - 17 Dec (run J) J16 gold/silver and copper/gold ratio 63d change z -> next 21d QQQ/TLT/GLD (m3_gold_silver.md): gold/silver QQQ
   t -2.68 / +0.84, TLT +2.86 / +0.18 (2006-15 / 2016-26: 2008-only); copper/gold |t| <= 1.6, signs flip. FAIL.
+- 17 Dec (run J) J17 bf_scorecard: benchmark (QQQ/SPY) and fill-vs-close downloads now via tools/yfdl (retries); pead_shadow left on
+  plain yf.download on purpose (~350 names, sequential retries would take minutes and a delisted name would always 'miss').
+  scorecard + ledger tests green; live bench() call OK (16 Dec QQQ 638.94).

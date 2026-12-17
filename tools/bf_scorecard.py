@@ -57,9 +57,9 @@ def slippage(fills, closes=None):
     f = fills.copy(); f["sleeve"] = f["sid"]
     if closes is None:
         try:
-            import yfinance as yf
-            c = yf.download(sorted(f.sym.unique()), start=min(f.day), end=str(pd.Timestamp(max(f.day)) + pd.Timedelta(days=3))[:10],
-                            progress=False, auto_adjust=False)["Close"]
+            import yfdl   # 17 Dec 2026 (run J): retries if yfinance drops a symbol
+            c = yfdl.full(sorted(f.sym.unique()), start=min(f.day), end=str(pd.Timestamp(max(f.day)) + pd.Timedelta(days=3))[:10],
+                          auto_adjust=False)["Close"]
             if isinstance(c, pd.Series): c = c.to_frame(f.sym.iloc[0])
             c.index = c.index.strftime("%Y-%m-%d"); closes = c
         except Exception as e:
@@ -149,8 +149,8 @@ def mrd_signal_check(live, daily=None):
 
 def bench(start, days):
     try:
-        import yfinance as yf
-        px = yf.download(["QQQ", "SPY"], start=pd.Timestamp(start) - pd.Timedelta(days=7), progress=False, auto_adjust=True)["Close"]
+        import yfdl   # 17 Dec 2026 (run J): retries if yfinance drops a symbol
+        px = yfdl.close(["QQQ", "SPY"], start=pd.Timestamp(start) - pd.Timedelta(days=7))
         px.index = px.index.strftime("%Y-%m-%d")
         return px
     except Exception as e:
