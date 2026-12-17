@@ -1553,3 +1553,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   the way; in-DD autocorr +0.07; 63d window positive only from ~end Sep. The insurance would not have saved 2026. No change.
 - 17 Dec (run N) N31 option D in 2026 (m7_optd_2026.md): YTD -4.5% vs QQQ +4.4%; DD 28 Jan -> 20 Nov -17.9% (= backtest worst) from the
   gold leg (GLD -34.7%, rotation held 50% gold Jan-Jun, out end of Jul: -11.5 pts). Now QQQ 16% / cash 84%. Rule frozen, no change.
+- 17 Dec (run N) N32 option D rotation with a mid-month SMA stop (m7_optd_rotstop.md): saves 2026 (+3.9/+7.2% vs -4.5%) but hurts 2006-15
+  (Sharpe 0.97 -> 0.81/0.89, DD worse). FAIL; option D stays frozen.
