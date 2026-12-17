@@ -1505,3 +1505,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run N) N10 CORRECTION of N9 + peadw check (m3_peadw_broad.md): N9's 'live list' included peadw names. pead names only: weak -0.60%
   /trade since 2019 (t -0.9), strong +1.67%; peadw weak -1.64% (t -4.2, not traded anyway). w_weak 0 kept (weak <= 0 both lists), note +
   test text fixed. peadw strong ~0 since 2019 (+0.26%, t 0.1) -> existing drop rule fits. Edge left = moves >= 10% (+1.7% since 2019, t 0.6).
+- 17 Dec (run N) N11 pead_preopen_check.py now also logs the Nasdaq earnings calendar (eps, consensus, surprise) next to Yahoo's surprise.
+  First comparison (LEN, 16 Dec after close): Yahoo surprise -44.9% vs Nasdaq eps $2.03 vs $1.44 consensus (= +41%, surprise field N/A yet).
+  Sources can disagree in SIGN (GAAP vs adjusted EPS?) -> do NOT add Nasdaq as an engine fallback until the check log shows how often they
+  agree; ~2 weeks of checks in the Jan season. Run it 09:00-15:50 NY on report days.

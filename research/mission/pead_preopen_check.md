@@ -17,3 +17,4 @@ Engine decides at 15:50 NY. Pre-open reporters should show a surprise by then.
 | 2026-12-17 03:05 NY | KMX | 08:00 pre-open | MISSING |
 | 2026-12-17 03:05 NY | MU | 16:00 after-close | MISSING |
 | 2026-12-17 03:05 NY | NKE | 16:00 after-close | MISSING |
+| 2026-12-17 06:58 NY | LEN | 16:00 after-close | -44.90% | eps $2.03 vs $1.44, surprise N/A |
