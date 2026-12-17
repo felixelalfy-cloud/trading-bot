@@ -44,7 +44,7 @@ def trades(O, C, releases, start=START, gap=0.05, w=0.10, max_open=5, hold=40, b
             ps = (pmap or {}).get(sym, p)
             cw = pead.weight(o, pc, sp, ps) if ps else w
             cands.append(dict(sym=sym, day=rd, i=i, ok=ok and cw > 0, why=why if cw > 0 else "weak event (strong-only sleeve)", w=cw,
-                              rank=(rank or {}).get(sym, 0)))
+                              rank=(rank or {}).get(sym, 0), gap=o / pc - 1 if pc else np.nan))
     out = []
     for cd in sorted(cands, key=lambda x: (x["day"], x["rank"], x["sym"])):
         if not cd["ok"]: continue
@@ -57,8 +57,8 @@ def trades(O, C, releases, start=START, gap=0.05, w=0.10, max_open=5, hold=40, b
         r = C[cd["sym"]].iloc[j] / C[cd["sym"]].iloc[i_in] - 1 - 2 * COST
         b = C[bench].iloc[j] / C[bench].iloc[i_in] - 1 if bench in C.columns else np.nan
         out.append(dict(sym=cd["sym"], entry=days[i_in], exit=days[i_out] if done else None, i_in=i_in,
-                        i_out=i_out if done else 10**9, ret=r, excess=r - b, usd=50000 * cd["w"] * r, w=cd["w"], why=cd["why"]))
-    cols = ["sym", "entry", "exit", "i_in", "i_out", "ret", "excess", "usd", "w", "why"]
+                        i_out=i_out if done else 10**9, ret=r, excess=r - b, usd=50000 * cd["w"] * r, w=cd["w"], why=cd["why"], gap=cd.get("gap", np.nan)))
+    cols = ["sym", "entry", "exit", "i_in", "i_out", "ret", "excess", "usd", "w", "why", "gap"]
     return pd.DataFrame(out, columns=cols), cands
 
 
@@ -101,8 +101,9 @@ def report(px=None, releases=None, start=START, log=lambda *a: None):
     if len(t):
         s += (f", P&L {t['usd'].sum():+,.0f} USD on 50k, mean excess vs SPY {t['excess'].mean()*100:+.2f}%/trade"
               f"; {hedged_line(t)}.\n\n{decision_line(t, rank)}\n\n"
-              + t[["sym", "entry", "exit", "w", "ret", "excess", "usd"]].assign(
-                  ret=lambda d: (d.ret * 100).round(2), excess=lambda d: (d.excess * 100).round(2),
+              + biggap_line(t) + "\n\n"
+              + t[["sym", "entry", "exit", "w", "gap", "ret", "excess", "usd"]].assign(
+                  gap=lambda d: (d.gap * 100).round(1), ret=lambda d: (d.ret * 100).round(2), excess=lambda d: (d.excess * 100).round(2),
                   usd=lambda d: d.usd.round(0)).to_markdown(index=False))
     else:
         s += "."
@@ -110,6 +111,15 @@ def report(px=None, releases=None, start=START, log=lambda *a: None):
     if near:
         s += "\n\nNo-trade reaction days: " + "; ".join(f"{c['sym']} {c['day']}: {c['why']}" for c in near[-8:])
     return s
+
+
+def biggap_line(t):
+    """17 Dec 2026 (run N, research/mission/pead_gap10_long.md): forward check of the candidate 'strong = gap >= 10% only' (best group on
+    the pead names 2004-26, +5..8% per 40 days; not better on the peadw names). Pure (tested)."""
+    if t is None or not len(t) or "gap" not in t: return "big-gap check: no trades yet"
+    big = t[t["gap"] >= 0.10]; rest = t[t["gap"] < 0.10]
+    f = lambda x: f"{len(x)} trades, mean excess {x['excess'].mean()*100:+.2f}%" if len(x) else "0 trades"
+    return f"big-gap check (candidate 'strong = gap >= 10%'): gap >= 10%: {f(big)}; gap 5-10%: {f(rest)} (judge after ~20 each)"
 
 
 def hedged_line(t):

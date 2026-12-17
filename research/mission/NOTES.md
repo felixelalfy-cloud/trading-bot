@@ -1541,3 +1541,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   (2013-26), t 0.3 / 0.9. No tilt.
 - 17 Dec (run N) N26 IPO market heat as sentiment (m3_ipo_heat.md): hot -> slightly lower SPY/QQQ, t -0.2..-0.8. FAIL. (FRED now refuses
   unknown/parallel series requests: money-fund and custody series not fetched; DGS10-type ids still work sequentially.)
+- 17 Dec (run N) N27 PEAD shadow (scorecard, not the engine) now records the opening gap per trade and prints a 'big-gap check' line:
+  gap >= 10% vs 5-10% mean excess -> forward record for the candidate 'strong = gap >= 10%' (judge after ~20 trades each).
+  tools/pead_shadow.py biggap_line + 3 checks in tests/test_pead_shadow.py; suite 52/52.
