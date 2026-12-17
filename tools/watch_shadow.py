@@ -5,6 +5,8 @@ No orders, no keys, end-of-day data only. Each rule is frozen here so that 2027 
   tip_me  : LONG TIP over the last 3 trading days of each month (nearest-miss add-on, research/mission/m3_tme_tip_mbb.md)
   fomc_safe: LONG 50/50 GLD + TLT from the close 2 days before an FOMC decision day to that day's close (added 13 Dec 2026,
              research/mission/m3_fomc_gold.md; dates = Fed calendar, federalreserve.gov/monetarypolicy/fomccalendars.htm)
+  gld_posthol: LONG GLD close-to-close on the first trading day after a weekday market closure (holiday), added 17 Dec 2026
+             (research/mission/m3_postholiday.md: +51 / +18 bp vs +7 / +2 other days, t 2.3 / 1.7; WATCH since 13 Dec)
 Cost 0.03% per side. Output: one line per rule (trades, mean bp per trade, total %), used by tools/bf_scorecard.py."""
 import sys, numpy as np, pandas as pd
 
@@ -45,13 +47,18 @@ def trades(C, start=START):
         c2 = C[["GLD", "TLT"]].dropna(); r2 = (c2 / c2.shift(2) - 1).mean(axis=1)
         days = [pd.Timestamp(d) for d in FOMC if pd.Timestamp(d) in r2.index]
         out["fomc_safe"] = (r2.loc[days] - 2 * COST) if days else pd.Series(dtype=float, index=pd.DatetimeIndex([]))
+    if "GLD" in C:
+        g = C["GLD"].dropna(); rg = g.pct_change()
+        post = [d for p, d in zip(g.index[:-1], g.index[1:]) if len(pd.bdate_range(p, d)) > 2]   # a weekday missing in between
+        out["gld_posthol"] = (rg.loc[post] - 2 * COST) if post else pd.Series(dtype=float, index=pd.DatetimeIndex([]))
     return {k: v[v.index > pd.Timestamp(start)] for k, v in out.items()}
 
 
 EXPECT = {"ung_thu": "2007-26 ~ +21..28 bp/trade after costs, hit ~54%, ~50 trades/yr",
           "reit_me": "2008-26 ~ +25 bp/month-end window (8.8-12 bp/day x 3) before costs",
           "tip_me": "2006-26 ~ +15..20 bp/window before costs",
-          "fomc_safe": "2005-15 / 2016-26 ~ +13 / +27 bp per meeting after costs (t 1.0 / 2.5), 8 meetings/yr"}
+          "fomc_safe": "2005-15 / 2016-26 ~ +13 / +27 bp per meeting after costs (t 1.0 / 2.5), 8 meetings/yr",
+          "gld_posthol": "1995-2010 / 2011-26 ~ +51 / +18 bp per day before costs (t 2.3 / 1.7), ~9-10 days/yr"}
 
 
 def report(px=None, start=START):
@@ -60,7 +67,7 @@ def report(px=None, start=START):
         px = yf.download(SYMS, start="2026-06-01", auto_adjust=True, progress=False)
     C = px["Close"] if isinstance(px.columns, pd.MultiIndex) else px
     T = trades(C, start); lines = []
-    for k in ("ung_thu", "reit_me", "tip_me", "fomc_safe"):
+    for k in ("ung_thu", "reit_me", "tip_me", "fomc_safe", "gld_posthol"):
         t = T.get(k, pd.Series(dtype=float))
         if len(t) == 0: lines.append(f"- {k}: no finished trade since {start} yet (research: {EXPECT[k]})"); continue
         lines.append(f"- {k}: {len(t)} trades, mean {t.mean()*1e4:+.1f} bp, total {((1 + t).prod() - 1)*100:+.2f}%, hit {(t > 0).mean()*100:.0f}% (research: {EXPECT[k]})")

@@ -22,7 +22,7 @@ check("tip_me: Dec + Jan finished, Feb running -> 2 trades", len(t) == 2)
 check("tip_me: 3 days x 20 bp minus costs", abs(t.iloc[0] - (1.002 ** 3 - 1 - 0.0006)) < 1e-9)
 check("reit_me: flat prices -> only costs", abs(T["reit_me"].mean() + 0.0006) < 1e-12)
 rep = w.report(C, "2026-12-14")
-check("report has 4 rule lines", rep.count("\n- ") == 4 and "ung_thu" in rep and "fomc_safe" in rep)
+check("report has 5 rule lines", rep.count("\n- ") == 5 and "ung_thu" in rep and "fomc_safe" in rep and "gld_posthol" in rep)
 # 13 Dec 2026: fomc_safe = long GLD+TLT close(-2) -> close(FOMC day); both +1%/day on 26-27 Jan 2027 (FOMC 27 Jan)
 g = pd.Series(100.0, index=idx)
 for i in range(1, len(idx)):
@@ -50,4 +50,10 @@ check("etp_pc: signals only in the spike week (+ up to 4 days of 5d mean)", len(
 check("etp_pc: forward 20d return positive on a rising line", (sg.fwd.dropna() > 0).all())
 # 17 Dec 2026: revised 2027 Fed calendar (12 Nov 2026): Oct 2027 = strategy meeting without decision, no December meeting
 check("FOMC list: 7 decision days 2027, no 27 Oct, last 17 Nov", len(w.FOMC) == 7 and "2027-10-27" not in w.FOMC and w.FOMC[-1] == "2027-11-17")
+# 17 Dec 2026: gld_posthol = GLD on the first trading day after a weekday closure (e.g. Mon 28 Dec 2026 after Fri 25 Dec)
+ixh = pd.bdate_range("2026-12-01", "2027-01-08").drop([pd.Timestamp("2026-12-25"), pd.Timestamp("2027-01-01")])
+gc = pd.DataFrame({"GLD": np.linspace(100, 110, len(ixh))}, index=ixh)
+gp = w.trades(gc, "2026-12-14")["gld_posthol"]
+check("gld_posthol: trades on 28 Dec 2026 and 4 Jan 2027 only", list(gp.index) == [pd.Timestamp("2026-12-28"), pd.Timestamp("2027-01-04")])
+check("gld_posthol: return minus 6 bp", abs(gp.iloc[0] - (gc.GLD.pct_change().loc["2026-12-28"] - 0.0006)) < 1e-12)
 print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)

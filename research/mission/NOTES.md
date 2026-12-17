@@ -1302,3 +1302,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   holdings (optd_args: picks option D lines, auto-detects fractional XNAS/IS04 vs whole LYMS/SXRC, cash from the Cash Report, lists
   other positions as 'left alone'). End-to-end on a synthetic statement (XNAS 3.247 + XEON 5.372, 16 Dec preview) -> 0 orders (on target).
   4 new checks in tests/test_ibkr_flex.py; green. Still waits for Felix's Flex email setup (Needs Felix).
+- 17 Dec (run K) K14 watch_shadow + gld_posthol (frozen WATCH rule from m3_postholiday.md: long GLD close-to-close on the first trading
+  day after a weekday closure; t 2.3 / 1.7): first trades Mon 28 Dec 2026 and Mon 4 Jan 2027, ~9-10/yr; shown nightly in the scorecard.
+  Tests updated (5 rule lines, holiday detection); green. Gmail check: no IBKR Flex email yet (M5 still waits for Felix).
