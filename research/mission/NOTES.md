@@ -1466,3 +1466,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run M) M30 test speed: tests/test_kill_stale.py took 2+ min (claude_bot's mover scan downloaded ~300 symbols from yfinance inside the
   test; result was always 0 for the fake date). Stubbed mover_scan.fetch_yf in the test -> 0.7 s, ALL PASS. Every other test < 8 s except
   test_auct (19 s). Local suite now well under 2 min. claude_bot.py itself untouched.
+- 17 Dec (run M) M31 CFD shadow (M7 real-money candidate) now also tracks 'MRD autocorr-insured' (cfd_shadow.ac_scale: x1 / x0.5 / x0 for
+  QQQ 252d autocorr < 0 / 0..+0.10 / > +0.10; legs(insured=True)); nightly line shows its P&L and today's scale (x1.0 now, autocorr -0.10).
+  Builds the forward record of the version that would go real. 4 checks in tests/test_cfd_shadow.py; scorecard test green.

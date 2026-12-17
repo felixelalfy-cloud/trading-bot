@@ -31,4 +31,14 @@ _C = pd.DataFrame({"QQQ": 100.0, "TLT": np.linspace(90, 95, len(_ix))}, index=_i
 _o = cf.legs(_C, _C * 1.01, _C * 0.99, [])
 _on = set(_o["tme"][_o["tme"] != 0].index.strftime("%Y-%m-%d"))
 check("tme: Nov window 26/27/30 Nov (+ exit cost 1 Dec), nothing in running Dec", _on == {"2026-11-26", "2026-11-27", "2026-11-30", "2026-12-01"})
+# 17 Dec 2026 (run M): autocorr insurance scale (m1_mrd_acscale.md)
+_t = pd.bdate_range("2020-01-01", periods=400)
+_e = np.random.default_rng(7).normal(0, 0.01, 400); _a = np.zeros(400)
+for _i in range(1, 400): _a[_i] = 0.5 * _a[_i - 1] + _e[_i]                                            # AR(1) phi 0.5 = trending
+_trend = pd.Series(100 * np.cumprod(1 + _a), index=_t)
+_rev = pd.Series(100 * np.cumprod(1 + np.r_[0.0, np.tile([0.01, -0.01], 199), 0.01]), index=_t)        # negative autocorr
+check("ac_scale: mean-reverting -> x1", cf.ac_scale(_rev).iloc[-1] == 1.0)
+check("ac_scale: trending (autocorr > +0.10) -> x0", cf.ac_scale(_trend).iloc[-1] == 0.0)
+check("ac_scale: x1 while history < 252 days", cf.ac_scale(_trend).iloc[100] == 1.0)
+check("report shows the insured MRD line", "autocorr-insured" in rep)
 print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)

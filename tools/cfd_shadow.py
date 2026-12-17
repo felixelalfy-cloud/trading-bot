@@ -19,7 +19,14 @@ def rsi2(c):
     return 100 - 100 / (1 + up / dn)
 
 
-def legs(C, H, L, auctions, ff=None, acct=ACCT):
+def ac_scale(c, n=252):
+    """17 Dec 2026 (run M, m1_mrd_acscale.md): real-money MRD insurance - x1 if QQQ lag-1 autocorr over n days < 0, x0.5 if 0..+0.10,
+    x0 above (known at the close, used next day). 1 while there is not enough history."""
+    r = c.pct_change(); ac = r.rolling(n).corr(r.shift(1))
+    return pd.Series(np.where(ac < 0, 1.0, np.where(ac <= 0.10, 0.5, 0.0)), index=c.index).where(ac.notna(), 1.0)
+
+
+def legs(C, H, L, auctions, ff=None, acct=ACCT, insured=False):
     """C/H/L: DataFrames with QQQ and TLT. auctions: list of dates. ff: Fed funds in decimals (Series) or None.
     -> DataFrame of daily returns per leg (mrd, tme, auct) on the account, decisions at each close."""
     idx = C.index; R = C[["QQQ", "TLT"]].pct_change().fillna(0)
@@ -27,7 +34,9 @@ def legs(C, H, L, auctions, ff=None, acct=ACCT):
     nights = pd.Series(idx, index=idx).diff().dt.days.fillna(1)
     fl = (ff + FIN) / 360 * nights; fs = -(ff - FIN) / 360 * nights
     c = C["QQQ"]; ibs = (c - L["QQQ"]) / (H["QQQ"] - L["QQQ"]).replace(0, np.nan)
-    m = ((ibs < 0.3) | ((rsi2(c) < 20) & (c > c.rolling(200).mean()))).astype(float).shift(1).fillna(0)
+    m = ((ibs < 0.3) | ((rsi2(c) < 20) & (c > c.rolling(200).mean()))).astype(float)
+    if insured: m = m * ac_scale(c)
+    m = m.shift(1).fillna(0)
     pos = pd.Series(idx, index=idx).groupby([idx.year, idx.month]).transform(lambda g: np.arange(len(g))[::-1])
     # 13 Dec 2026: in the month still running, add the trading days left after the last bar (else the last 3 bars of a
     # running month always looked like the month-end window and the nightly shadow booked tme P&L mid-month)
@@ -67,9 +76,11 @@ def report(px=None, start=START, ff=None):
     per = {k: f"{((1 + v).prod() - 1) * 100:+.2f}%" for k, v in L_.items()}
     # 13 Dec 2026 (research/mission/m3_auct_1979.md): a real-money start would use MRD + tme only (auct unproven before 2003)
     core = L_[[c for c in ("mrd", "tme") if c in L_]].sum(axis=1); ce = (1 + core).cumprod()
+    Li = legs(px["Close"], px["High"], px["Low"], dates, ff, insured=True); Li = Li[Li.index > pd.Timestamp(start)]
+    ins = f"{((1 + Li['mrd']).prod() - 1) * 100:+.2f}% (scale now x{ac_scale(px['Close']['QQQ']).iloc[-1]:.1f})"
     return (f"CFD engine shadow (3,000 USD, M7 candidate, EOD, no orders): {len(L_)} days since {start}: "
             f"{(eq.iloc[-1] - 1) * 100:+.2f}% (= {ACCT * (eq.iloc[-1] - 1):+.0f} USD), max DD {((eq / eq.cummax()) - 1).min() * 100:.1f}%, "
-            f"QQQ {(qe.iloc[-1] - 1) * 100:+.2f}%; legs {per}; MRD+tme only {(ce.iloc[-1] - 1) * 100:+.2f}% (max DD {((ce / ce.cummax()) - 1).min() * 100:.1f}%). Yardstick: backtest Sharpe 0.77/1.20 (retail financing), ~+13-22%/yr, DD ~-17%.")
+            f"QQQ {(qe.iloc[-1] - 1) * 100:+.2f}%; legs {per}; MRD+tme only {(ce.iloc[-1] - 1) * 100:+.2f}% (max DD {((ce / ce.cummax()) - 1).min() * 100:.1f}%); MRD autocorr-insured {ins}. Yardstick: backtest Sharpe 0.77/1.20 (retail financing), ~+13-22%/yr, DD ~-17%.")
 
 
 if __name__ == "__main__":
