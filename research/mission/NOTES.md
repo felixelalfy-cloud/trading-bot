@@ -36,6 +36,10 @@
   ROT = gold trend bet now (corr to MRD positive). New Cboe data (VVIX, COR1M/3M, DSPX, VXN, VRP) and 30y auction quality: all FAIL
   (COR1M watch, forward record in scorecard). Option D: VXN sizing / quarterly / wider bands FAIL -> live rule stays.
   Tool: research/mission/pead_preopen_check.py (run during NY hours on reporter days).
+- Run M (17 Dec 10:22- Berlin): option D ticket = order day (first Xetra day after month-end; Dec -> Mon 4 Jan), top-up of new cash,
+  stale-price guard (review-fixed). MRD understood: a big-growth, negative-autocorrelation regime bet (lost 1947-98, Asia-Pac; works since
+  1999, Japan since 2008; industries/small/value fail); autocorr size rule = real-money insurance only. New data: ECB API (yields, CISS),
+  ECB dates, Ken French intl/industry/size: all FAILs except confirmations (euro month-end yields support tme).
 - Time stamps: use `TZ=Europe/Berlin date` (earlier runs guessed stamps that ran hours ahead).
 
 ## M1 – verify MRD (12 Dec 2026, chat) – DONE
