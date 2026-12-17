@@ -14,7 +14,7 @@ import yfinance as yf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CLOSE = time(15, 35)
-HALF_DAYS = {"2026-11-27", "2026-12-24", "2027-11-26", "2027-12-24"}   # 28 Nov 2026: bot flattens 12:35 NY on 13:00-close days
+HALF_DAYS = {"2026-11-27", "2026-12-24", "2027-11-26", "2028-07-03", "2028-11-24"}   # 17 Dec: 24 Dec 2027 = holiday (NYSE)   # 28 Nov 2026: bot flattens 12:35 NY on 13:00-close days
 
 
 def close_for(day):

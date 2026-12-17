@@ -14,6 +14,11 @@ on:
     - cron: "20 20 * * 1-5"
     - cron: "35 17 24 12 *"   # 10 Dec 2026: half day 24 Dec (close 13:00 NY) -> MRD runs at 12:50 NY; start 12:35 NY
     - cron: "42 17 24 12 *"   # backup start for the half day
+    # 17 Dec 2026 (run J): other half days from NYSE's 2026-28 calendar (ICE press release): 26 Nov 2027, 3 Jul 2028, 24 Nov 2028
+    # (24 Dec 2027 is a full holiday). On a normal weekday these slots just start the wait-and-hand-over chain early (harmless).
+    - cron: "35 17 26 11 *"
+    - cron: "35 16 3 7 *"     # summer time: 16:35 UTC = 12:35 NY
+    - cron: "35 17 24 11 *"
     # 12 Dec 2026 (mission worker): the 20:35/20:42 crons fired 8-14 h LATE on 9-12 Dec (guard stopped them), so the only
     # reliable start is Claude's 14:52 NY idea push. Extra cheap slots inside the window (public repo = free minutes; the guard
     # stops anything outside 14:40-15:55 NY in ~2 s; concurrency queues duplicates and the guard stops them after 16:00).
@@ -44,7 +49,7 @@ jobs:
         run: |
           t=$(TZ=America/New_York date +%H%M); d=$(TZ=America/New_York date +%F); go=true; lo=1440; hi=1555
           # half days (13:00 NY close): MRD at 12:50 -> window 11:40-12:55 (11:52 idea push or the 24 Dec crons start it)
-          case "$d" in 2026-12-24|2027-11-26) lo=1140; hi=1255;; esac
+          case "$d" in 2026-12-24|2027-11-26|2028-07-03|2028-11-24) lo=1140; hi=1255;; esac
           # 13 Dec 2026 (mission worker): GitHub crons fire hours late (9-12 Dec: next morning 00:00-05:45 NY) and the Claude
           # 14:52 NY idea push is switched off -> a SCHEDULED run may now start any time on a NY weekday before the window ends;
           # the engine waits and hands over to fresh jobs (see BF_MAX_MIN below) until the 15:50 decisions. Weekends: stop.
@@ -74,7 +79,7 @@ jobs:
           # 13 Dec 2026: early starts hand over by 15:00 NY (11:00 on half days) so the job that makes the 15:50 decisions
           # starts fresh (fresh PEAD releases, no hand-over gap inside 15:20-16:02).
           t=$(TZ=America/New_York date +%H%M); m=$((10#${t:0:2} * 60 + 10#${t:2:2})); mm=${BF_MAX_MIN%.*}; a=870; b=900
-          case "$(TZ=America/New_York date +%F)" in 2026-12-24|2027-11-26) a=630; b=660;; esac
+          case "$(TZ=America/New_York date +%F)" in 2026-12-24|2027-11-26|2028-07-03|2028-11-24) a=630; b=660;; esac
           if [ $m -lt $a ] && [ $((m + mm)) -gt $b ]; then export BF_MAX_MIN=$((b - m)); echo "early start $t NY -> hand over after $BF_MAX_MIN min"; fi
           python tools/bf_live.py
       - name: Hand over to a fresh job
@@ -91,7 +96,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           t=$(TZ=America/New_York date +%H%M); d=$(TZ=America/New_York date +%F); end=1600
-          case "$d" in 2026-12-24|2027-11-26) end=1300;; esac
+          case "$d" in 2026-12-24|2027-11-26|2028-07-03|2028-11-24) end=1300;; esac
           if [ ! -f .bf_handover ] && [ "$t" -ge $end ]; then
             for w in nq_log.yml hq_data.yml eval_forward.yml ledger.yml; do
               gh api -X POST repos/${{ github.repository }}/actions/workflows/$w/dispatches -f ref=main && echo "started $w" || echo "could not start $w"

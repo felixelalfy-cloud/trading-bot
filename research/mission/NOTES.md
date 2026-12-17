@@ -1216,3 +1216,8 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run J) J2 multiple-testing haircut (m1_haircut.md, Bonferroni over M tests on the honest t's): tme pooled t ~4.1 clears even
   M=150 (haircut Sharpe 0.66); auct (t 2.4) and rot (t 2.4) pass only if counted as single literature tests; mrd (unseen t 2.06) is
   'plausible' only (one unseen test); pead ~0. Order of proof unchanged: tme > auct/rot > mrd > pead. No engine change.
+- 17 Dec (run J) J3 half-day calendar check vs NYSE's official 2026-28 list (ICE press release): 2027 early close only Fri 26 Nov
+  (24 Dec 2027 is a FULL holiday), 2028: 3 Jul + 24 Nov. Holiday lists in bf_scorecard/cfd_shadow match exactly. bf_live.yml: guard /
+  hand-over / evening cases now include 2028-07-03 and 2028-11-24; added half-day start crons for 26 Nov, 3 Jul (16:35 UTC, summer)
+  and 24 Nov (harmless early chain starts on normal weekdays). live_scorecard HALF_DAYS: 24 Dec 2027 removed (holiday). Engine itself
+  takes half days from the Alpaca calendar (unchanged). yaml ok, early-close test green.
