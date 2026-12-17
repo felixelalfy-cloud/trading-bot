@@ -1166,3 +1166,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run I) VXN/VIX ratio (Nasdaq-specific fear) -> QQQ minus SPY next 21d (m3_vxn_spread.md): beta -24 bp/z (t -1.1, 2002-13),
   -38 bp/z (t -2.1, 2014-26); quintile spread t 0.1 / -1.3. Wrong sign vs the risk-premium idea and weak early. FAIL, no QQQ tilt.
   auctions_30y.json re-checked against Treasury's tentative PDF: still 7 dates, last 2027-04-13 (stamp refreshed).
+- 17 Dec (run I) MRD overnight vs next-day split (m1_mrd_overnight.md): gross %/yr overnight + day = 5.2 + 6.5 (2006-15), 11.0 + 14.6
+  (2016-26), 16.4 + 8.1 (2023-26). Both halves of the bounce matter; 'exit at next open' (round trip every held night) Sharpe 0.03 / 0.59
+  vs live 0.67 / 1.38. FAIL, keep the 15:50 exit. (Recent years lean overnight -> watch, no change.)
