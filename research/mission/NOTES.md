@@ -1476,3 +1476,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   -40% (1929-32; static 50% stocks -57%), worst 12 months -22% (static -39%); 1946-72 -17%, 1973-98 -19%; CAGR ~0.3%/yr below static.
   So in a 1929-type crash option D could lose ~40% even with vol targeting (the rotation half, untestable before 1975, may cushion).
   Felix's 1k EUR: plan for a possible -40% (-400 EUR) in an extreme crash; typical bad case -15..-20%. Rule unchanged.
+- 17 Dec (run N) N1 muni calendar (MUB/TFI/HYD/SHM/VTEB 2008-26, m3_muni_calendar.md): last-3 / first-3 / mid-month / Jun-Aug windows.
+  FAIL: best MUB sleeve Sharpe 0.56 (Jun-Aug 2016-26); first-3-days up since 2016 in all munis (t 1.9-3.2) but not 2008-15, sleeves < 0.5
+  after 0.03%/side. Watch only.
