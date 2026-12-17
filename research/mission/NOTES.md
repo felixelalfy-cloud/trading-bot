@@ -1334,3 +1334,8 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run K) K22 tests/test_calendars.py (in CI): official NYSE 2026-28 holidays/half days vs cfd_shadow, bf_scorecard, live_scorecard and the bf_live.yml half-day guard -> all in step; catches future drift between the copies.
 - 17 Dec (run K) K23 scorecard re-run (16 Dec data) and committed: option D ticket now IS04 with blank limits, watch list shows gld_posthol + tlt_buyback.
 - 17 Dec (run K) K24 quad-witching weeks (witching week / week after vs other weeks, SPY/QQQ/IWM, m3_quad_witching.md): all |t| <= 1.25, folklore 'week after is weak' only 2000-12. FAIL.
+- NEXT (run K, 17 Dec 09:16 Berlin, real clock): (1) a run between 15:00 and 21:50 Berlin today: python research/mission/pead_preopen_check.py
+  + commit (ACN, CTAS, GIS, KMX pre-open; MU, NKE after close); (2) after the 17 Dec close (~22:15 Berlin+): python tools/bf_scorecard.py
+  + commit; (3) engine still OFF (all workflows disabled_manually except tests) -> Needs Felix unchanged; (4) local suite: bash
+  tools/run_tests.sh (sets BF_NOLOG; 53 tests now incl. test_workflow_crons, test_calendars); (5) new data reachable: AQR data sets
+  (aqr.com xlsx) and Ken French library; (6) IBKR plan doc still names SXRC for the bond leg -> tickets use IS04 (Felix: read the log).
