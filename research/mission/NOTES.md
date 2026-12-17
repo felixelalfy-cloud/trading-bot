@@ -1549,3 +1549,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   the whole history (-21.8%, old worst -17.9% in 2011). Expect less than the table (fit period).
 - 17 Dec (run N) N29 2026 drawdown decomposition (m4_dd2026.md): Jul 21 -> Nov 20 2026 engine -18.5%, of which MRD -15.9% (QQQ -14.1%),
   ROT -1.0%, tme -2.6%, auct +0.6%; still -9.9% below the peak. It is the dip-buy sleeve in a falling tech market.
+- 17 Dec (run N) N30 autocorr insurance vs the 2026 DD: 252d QQQ autocorr stayed < 0 until the trough (+0.01 on 20 Nov) -> x1 almost all
+  the way; in-DD autocorr +0.07; 63d window positive only from ~end Sep. The insurance would not have saved 2026. No change.
