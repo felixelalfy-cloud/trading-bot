@@ -1235,3 +1235,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   (best +1.33), low-sentiment quartile lags the rest in 6 of 8 cells. FAIL. Now 48 vs 5y median 61.5 (very low) = context only.
 - 17 Dec (run J) J9 NEW data NY Fed Weekly Economic Index (FRED WEI, +7d lag) -> next 20d SPY/QQQ/TLT (m3_wei.md): 13w change ~0
   (|t| <= 1.1); level t -2.3/-2.7 for SPY/QQQ only in 2017-26 (Covid swing), ~0 in 2008-16. FAIL.
+- 17 Dec (run J) J10 option D after high-vol month-ends (QQQ 21d vol > 30%, 26 finished cases 2007-2025, ~8 independent episodes)
+  (m7_optd_highvol.md): next 12m option D +11.3% mean / -6.4% worst vs QQQ +25.3% / -47.3%; D beats QQQ only 23% (12m), 41% (3m).
+  Being ~80% cash now is insurance with a big premium in rebound years (2009, 2020, 2025). Rule unchanged (frozen); info for Felix.
