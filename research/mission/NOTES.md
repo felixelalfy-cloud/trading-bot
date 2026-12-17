@@ -1076,3 +1076,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   now mostly a gold trend bet, not a hedge; 2026 -5.3%. Keep (MRD+ROT 1.42 vs 1.19 in 2023-26) but do not count on it as crash protection.
 - 17 Dec 05:47 Berlin (run H) option D sized by implied vol VXN instead of 21d realized (m7_optd_vxn.md; target 0.19 matched on 2010-16):
   unseen 2017-26 Sharpe 0.92 -> 0.90, DD -17.9% -> -20.2% (2022 worse) -> FAIL, keep realized vol. Today VXN 30.5% < realized 40.9%.
+- 17 Dec 05:52 Berlin (run H) option D quarterly / wider bands (m7_optd_quarterly.md): quarterly worse in both halves (Sharpe 0.68-0.72 vs 0.85
+  in 2016-26, DD -22% vs -18%); band 15/20 = no robust gain. Monthly + band 10 (live) stays. Frequency question closed both ways (with G22).
