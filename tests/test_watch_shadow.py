@@ -49,7 +49,7 @@ sg, zz = w.etp_pc_signals(pcr, qq, "2026-12-14")
 check("etp_pc: signals only in the spike week (+ up to 4 days of 5d mean)", len(sg) > 0 and sg.index.min() >= pd.Timestamp("2027-01-04") and sg.index.max() <= pd.Timestamp("2027-01-14"))
 check("etp_pc: forward 20d return positive on a rising line", (sg.fwd.dropna() > 0).all())
 # 17 Dec 2026: revised 2027 Fed calendar (12 Nov 2026): Oct 2027 = strategy meeting without decision, no December meeting
-check("FOMC list: 7 decision days 2027, no 27 Oct, last 17 Nov", len(w.FOMC) == 7 and "2027-10-27" not in w.FOMC and w.FOMC[-1] == "2027-11-17")
+check("FOMC list: 7 decision days 2027, no 27 Oct, then 26 Jan 2028", len([d for d in w.FOMC if d[:4] == "2027"]) == 7 and "2027-10-27" not in w.FOMC and w.FOMC[-2:] == ["2027-11-17", "2028-01-26"])
 # 17 Dec 2026: gld_posthol = GLD on the first trading day after a weekday closure (e.g. Mon 28 Dec 2026 after Fri 25 Dec)
 ixh = pd.bdate_range("2026-12-01", "2027-01-08").drop([pd.Timestamp("2026-12-25"), pd.Timestamp("2027-01-01")])
 gc = pd.DataFrame({"GLD": np.linspace(100, 110, len(ixh))}, index=ixh)

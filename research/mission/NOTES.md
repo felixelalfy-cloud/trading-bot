@@ -1330,3 +1330,4 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run K) K20 NYSE 2028 holidays added to cfd_shadow.NYSE_HOL and bf_scorecard.NYSE_HOLIDAYS (ICE release 23 Dec 2025: 17 Jan,
   21 Feb, 14 Apr, 29 May, 19 Jun, 4 Jul, 4 Sep, 23 Nov, 25 Dec; NO New Year holiday 2028 (1 Jan = Saturday)). gld_posthol and the CFD
   shadow now run correctly through 2028. Tests green.
+- 17 Dec (run K) K21 fomc_safe list + 26 Jan 2028 (first 2028 meeting, same Fed release); rest of 2028 when the Fed posts it (~Aug 2027).
