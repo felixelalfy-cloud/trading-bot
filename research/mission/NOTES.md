@@ -1071,3 +1071,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   but real-money/CFD expectation cut to ~+15 bp/window. Decision rule: if the 6 paper windows Dec 2026-May 2027 sum < 0 -> review (no refit to a wider window).
 - 17 Dec 05:38 Berlin (run H) auct fading check (m3_auct_decay.md, short TLT days -4..0, 2006-26): steady ~+30 bp/window in every era
   (2010-16 +33 t 1.8, 2017-22 +29 t 1.5, 2023-26 +29 t 1.1), 2026 +6 bp (12 windows). Not fading, just noisy (sd ~110 bp/window). Keep.
+- 17 Dec 05:42 Berlin (run H) ROT per year (m3_rot_recent.md): 2006-15 Sharpe 0.63 corr -0.13 (MRD 0.66 -> 0.95 with ROT); 2016-22 Sharpe 0.10
+  (adds nothing); 2023-26 Sharpe 0.96 but held IAU ~95% of days and corr with MRD turned POSITIVE (+0.13; 2024-26 +0.10..+0.19) -> ROT is
+  now mostly a gold trend bet, not a hedge; 2026 -5.3%. Keep (MRD+ROT 1.42 vs 1.19 in 2023-26) but do not count on it as crash protection.
