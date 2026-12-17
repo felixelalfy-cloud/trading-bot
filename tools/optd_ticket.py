@@ -26,6 +26,14 @@ XETRA_HOL = {pd.Timestamp(d) for d in (
     "2028-04-14", "2028-04-17", "2028-05-01", "2028-12-25", "2028-12-26", "2029-01-01")}
 
 
+def month_end_day(today):
+    """Last NYSE trading day of `today`'s month (cfd_shadow.NYSE_HOL, 2026-28) = the option D decision day."""
+    from cfd_shadow import NYSE_HOL
+    d = (pd.Timestamp(today).normalize() + pd.offsets.MonthEnd(0))
+    while d.weekday() >= 5 or d.strftime("%Y-%m-%d") in NYSE_HOL: d -= pd.Timedelta(days=1)
+    return d
+
+
 def next_xetra_day(after):
     """First Xetra trading day strictly after `after` (weekends + XETRA_HOL skipped). Extend XETRA_HOL for 2029 in 2028."""
     d = pd.Timestamp(after).normalize() + pd.Timedelta(days=1)
@@ -94,7 +102,8 @@ def report(eur=1000.0, held=None, cash=None, preview=True, frac=False):
     eur_px = {MAP[k][0]: float(ep[MAP[k][1]]) for k in MAP}
     w, d = target_weights(px, preview)
     t, txt = ticket(w, eur_px, eur, held or {}, cash, frac=frac, mp=MAP)
-    when = ("for the coming month-end: place on the first Xetra day after it" if preview else
+    me = month_end_day(px.index[-1])
+    when = (f"coming decision {me:%a %d %b} US close -> place on Xetra {next_xetra_day(me):%a %d %b %Y}" if preview else
             f"place on Xetra {next_xetra_day(d):%a %d %b %Y} (first Xetra trading day after the signal)")
     return (f"IBKR option D ticket ({'PREVIEW, signal at ' if preview else 'month-end signal of '}{d:%Y-%m-%d}; prices = last close; {when})\n\n" + txt)
 

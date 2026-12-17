@@ -1368,3 +1368,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run M) M5 option D top-ups: optd_ticket.ticket now turns free cash >= 150 EUR (MIN_ADD; fee 1.40 = <1%) into ONE buy of the most
   under-weight leg when no leg breaks the 10-pt band (before: new money sat idle until a band break). Use: optd_ticket.py --held ... --cash 200
   (or ibkr_flex --optd, which passes the Cash Report). 3 checks in tests/test_optd_ticket.py; ibkr_flex tests green.
+- 17 Dec (run M) M6 option D PREVIEW (nightly scorecard) now prints the exact dates: 'coming decision Thu 31 Dec US close -> place on Xetra
+  Mon 04 Jan 2027' (optd_ticket.month_end_day = last NYSE day of the month via cfd_shadow.NYSE_HOL). 3 checks added; green.

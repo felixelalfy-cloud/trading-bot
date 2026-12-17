@@ -66,6 +66,9 @@ check("download retries until all symbols are present", list(_c.columns) == ["QQ
 check("Xetra day after 31 Dec 2026 = Mon 4 Jan 2027", t.next_xetra_day("2026-12-31") == pd.Timestamp("2027-01-04"))
 check("Xetra day after 25 Mar 2027 skips Good Friday + Easter Monday", t.next_xetra_day("2027-03-25") == pd.Timestamp("2027-03-30"))
 check("Xetra day after 30 Nov 2026 = 1 Dec", t.next_xetra_day("2026-11-30") == pd.Timestamp("2026-12-01"))
+check("Dec 2026 decision day = Thu 31 Dec (NYSE open)", t.month_end_day("2026-12-17") == pd.Timestamp("2026-12-31"))
+check("Dec 2027 decision day = Fri 31 Dec 2027", t.month_end_day("2027-12-02") == pd.Timestamp("2027-12-31"))
+check("Jan 2027 decision day = Fri 29 Jan", t.month_end_day("2027-01-05") == pd.Timestamp("2027-01-29"))
 check("Xetra day after 28 Apr 2028 skips 1 May", t.next_xetra_day("2028-04-28") == pd.Timestamp("2028-05-02"))
 
 # 17 Dec 2026 (run M): new money with no band breach -> one buy into the most under-weight leg
