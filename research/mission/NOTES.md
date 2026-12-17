@@ -1451,3 +1451,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   (4) new reachable data this run: ECB data API (yield curves, CISS), ECB decision dates (ecb_dates.csv), Ken French international + 49
   industry daily (data_kf/, industries in /tmp only); SEC EDGAR needs a declared contact UA (parked). (5) Option D ticket: order day, top-up,
   stale guard all live in tools/optd_ticket.py (review-fixed). (6) MRD lesson: regime bet on negative daily autocorrelation (M22-M25).
+- 17 Dec (run M) M28 MRD autocorr SIZE rule (1 if QQQ 252d autocorr < 0, 0.5 if 0..+0.10, 0 above; m1_mrd_acscale.md): Sharpe 0.42 -> 0.42 /
+  0.70 -> 0.63 / 1.37 -> 1.30 (2001-07 / 2008-15 / 2016-26; DD 2001-07 -34 -> -21%); on the US market 1927-98 RSI path losses -39% -> -21%
+  and -153% -> -13%. Pre-registered adoption needed a Sharpe loss <= 0.05 -> NOT adopted on paper (cost 0.07). Strong case as real-money
+  insurance (CFD route): costs ~0.07 Sharpe in good regimes, removes most losses in trending ones. Felix decides if MRD ever goes real.
