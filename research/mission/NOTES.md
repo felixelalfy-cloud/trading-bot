@@ -1136,3 +1136,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   12m average (rule OUT) - fits the high-vol regime; no action.
 - 17 Dec (run H) option D + margin-debt trend (m7_optd_margin.md): cutting the Nasdaq part when debt < 12m avg makes option D WORSE in both
   halves (Sharpe 0.97/0.85 -> 0.90/0.73 at x0.5, 0.85/0.60 at x0), DD unchanged (vol sizing already does the job). FAIL; option D unchanged.
+- 17 Dec (run H) FINRA leverage ratio (debit / free credits; credits only from 2010) -> next 3m (m3_margin_ratio.md): right sign (high leverage
+  -> weaker) but t -0.7/-1.4 in 2015-26 and only 8 quarters before. FAIL/too short. Now z +1.9 (high leverage) = context only.
