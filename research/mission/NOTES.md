@@ -1110,3 +1110,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec 06:48 Berlin (run H) IBKR fraction list re-checked (www.ibkr.com/download/fracshare_stk.csv, 17 Dec): XNAS, IS04, 4GLD, XEON (Xetra IBIS/IBIS2)
   still fraction-eligible, no scheduled ineligibility date; SXRV also eligible (Nasdaq-100 acc alternative). optd_ticket.py --fractional stays valid.
   Basket shadow -1.2% vs MRD +1.05% since 14 Dec checked: real (AAPL/MSFT/AMZN/GOOGL lagged semis on 15-16 Dec), no bug.
+- 17 Dec 06:55 Berlin (run H) FOMC minutes day (m3_fomc_minutes.md, 174 minutes days 2005-26): 0 of 5 ETFs pass; QQQ/SPY +38/+28 bp only in
+  2016-26 (t 1.8/1.6; ~0 in 2005-15), TLT flips sign. FAIL, minutes path closed.
