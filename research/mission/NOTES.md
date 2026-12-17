@@ -1074,3 +1074,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec 05:42 Berlin (run H) ROT per year (m3_rot_recent.md): 2006-15 Sharpe 0.63 corr -0.13 (MRD 0.66 -> 0.95 with ROT); 2016-22 Sharpe 0.10
   (adds nothing); 2023-26 Sharpe 0.96 but held IAU ~95% of days and corr with MRD turned POSITIVE (+0.13; 2024-26 +0.10..+0.19) -> ROT is
   now mostly a gold trend bet, not a hedge; 2026 -5.3%. Keep (MRD+ROT 1.42 vs 1.19 in 2023-26) but do not count on it as crash protection.
+- 17 Dec 05:47 Berlin (run H) option D sized by implied vol VXN instead of 21d realized (m7_optd_vxn.md; target 0.19 matched on 2010-16):
+  unseen 2017-26 Sharpe 0.92 -> 0.90, DD -17.9% -> -20.2% (2022 worse) -> FAIL, keep realized vol. Today VXN 30.5% < realized 40.9%.
