@@ -1558,3 +1558,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run N) N33 per-sleeve 2026 YTD (m4_dd2026.md): MRD +24.4, ROT -5.1, tme -2.9, auct +0.7 (2025: +28.8 / +27.8 / +1.6 / +3.4).
 - 17 Dec (run N) N34 scorecard re-run 12:45 UTC (tools/bf_scorecard.py, 3.5 min) with the new PEAD-shadow code: runs end to end; PEAD
   shadow 0 trades so far (big-gap line appears with the first trade). logs/bf_scorecard.md committed.
+- 17 Dec (run N) N35 MRD into mega-cap earnings reaction days (m3_mrd_megacap_earn.md): weaker 2014-19 (QQQ/XLK), stronger 2020-26 (all),
+  n 24-41, t <= 1.5. No filter.
