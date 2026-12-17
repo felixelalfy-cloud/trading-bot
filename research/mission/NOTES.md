@@ -1081,3 +1081,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec 05:58 Berlin (run H) 30y auction QUALITY (m3_auct_quality.md, NEW fields from fiscaldata: bid-to-cover, primary-dealer share, 209 auctions
   2006-26 -> auctions_30y_quality.csv): after a weak auction the next pre-auction short is NOT stronger (t +0.05/-1.53, -0.15/-0.62), and TLT
   days +1..+3 after a weak auction show no follow-through (t -1.3/-0.5). FAIL, auction-quality path closed. auct stays flat-sized.
+- 17 Dec 06:00 Berlin (run H) NEW tool research/mission/pead_preopen_check.py (appends to pead_preopen_check.md). Today's PEAD-universe reporters:
+  pre-open ACN, CTAS, GIS, KMX (08:00 NY), after-close MU, NKE. Baseline logged 23:37 NY (all MISSING, as expected).
+  OPEN for any run between 15:00 and 21:50 Berlin today: `python research/mission/pead_preopen_check.py` and commit -> if the 4 pre-open
+  names still show MISSING after ~14:00 NY, the 15:50 re-fetch is the only safety net (then look at a second source).
