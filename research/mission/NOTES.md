@@ -1061,3 +1061,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 13 Dec 09:35 Berlin: tme by bond implied vol (m3_tme_bondvol.md; NEW Cboe VXTLT 2004+): window TLT +43/+48 bp (high/low vol, 2008-16), +38/+20 (2017-26), diff t -0.2/+0.8 -> no size tilt; tme works in both regimes (run G).
 - 13 Dec 09:36 Berlin: auct by bond implied vol (m3_auct_bondvol.md, VXTLT): high-vol windows better in both halves (+48/+65 vs +12/+8 bp same-day vol; tradable lag-1: +42/+60 vs +18/+12, diff t 0.7/1.5), terciles not monotonic (+29/-6/+71) -> no tilt, WATCH mid-2027 (run G).
 - 13 Dec 09:36 Berlin: ROT months by implied vol of the pick (m3_rot_vol.md; Cboe GVZ/VXTLT): high-vol +0.10/+0.85% vs low-vol +1.30/+0.82% next month (2008-16/2017-26, t -1.0/0.0) -> no tilt (run G).
+- 17 Dec 05:50 Berlin (run H) NEW Cboe data (cdn.cboe.com, needs curl -L): VVIX 2006+, COR1M/COR3M implied correlation 2006+, DSPX 2014+,
+  VIX3M 2009+, VXN 2009+. m3_cboe_new.md: pooled MRD entries look much better when VVIX/COR1M/COR3M are above their 1y median (t 2-4 both halves)
+  but QQQ 20d timing = nothing. m3_cboe_tilt.md (day level, controlled for VIX): COR1M adds beyond VIX (t +2.43/+1.96) but a same-average-size
+  tilt (1.5x/0.5x) gives Sharpe +0.10/+0.00, DD worse (-21/-24 vs -16/-19) -> FAIL (it is vol scaling: more return, same Sharpe). COR3M/VVIX FAIL. WATCH COR1M.
