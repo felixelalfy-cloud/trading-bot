@@ -1418,3 +1418,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   -44% at 15%, -34% at 10%), but Sharpe higher only in 3-4 of 8 (US 1927-62, Europe/AsiaPac 1990-2007; lower since 2008 everywhere).
   -> Vol management = drawdown cutter at a return cost, NOT a Sharpe booster. Option D's Sharpe comes from the TLT/gold rotation + Nasdaq;
   its vol leg is insurance. Expectation unchanged (yardstick ~0.8 Sharpe), rule unchanged.
+- 17 Dec (run M) M21 tests/test_calendars.py (CI): + Xetra closures list vs optd_ticket.XETRA_HOL, + tripwire that fails CI from 1 Jul 2028 so a
+  worker extends all calendar copies (NYSE/half days/Xetra/fomc_safe) for 2029 in time. Green.
