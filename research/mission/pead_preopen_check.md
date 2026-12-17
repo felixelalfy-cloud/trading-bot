@@ -35,3 +35,7 @@ Engine decides at 15:50 NY. Pre-open reporters should show a surprise by then.
 | 2026-12-17 08:41 NY | KMX | 05:00 pre-open | +46.24% | eps - vs $0.40, surprise - |
 | 2026-12-17 08:41 NY | MU | 16:00 after-close | MISSING | eps - vs $38.22, surprise - |
 | 2026-12-17 08:41 NY | NKE | 16:00 after-close | MISSING | eps - vs $0.36, surprise - |
+
+Note 17 Dec 08:50 NY (run N): Yahoo's ACN table no longer lists today's release at all (newest row 1 Oct; at 07:12 NY it showed
+'17 Dec 08:00'); Nasdaq still lists ACN for 17 Dec pre-market. CTAS row present, surprise still empty. The engine loads releases at its
+~15:20 NY start, so ACN counts only if Yahoo shows the row again by then. Watch for this 'vanishing row' in January.

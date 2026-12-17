@@ -1574,3 +1574,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run N) N38 PEAD pre-open check answered (pead_preopen_check.md): at 08:22 NY nothing filled; at 08:41 NY Yahoo had GIS +13.35%
   and KMX +46.24% (release times updated to the real 07:00 / 05:00); Nasdaq still empty. -> Yahoo fills pre-open surprises within
   ~1-3 h, long before the engine's 15:50 decision (plus the 15:50 re-fetch). Open item CLOSED; keep the check on Jan report days.
+- 17 Dec (run N) N39 Yahoo 'vanishing row': ACN's 17 Dec release disappeared from Yahoo's earnings table between 07:12 and 08:50 NY
+  (Nasdaq still lists it). Engine sees it only if the row is back by its ~15:20 NY load. Logged in pead_preopen_check.md; watch in Jan.
