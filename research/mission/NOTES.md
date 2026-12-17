@@ -1443,3 +1443,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   (2000-07 / 2008-15 / 2016-26, 0.03%/side; 0.45 at 0.05%); pre-registered Asia basket (EWJ EWA EWH EWS EWT EWY) 2.61 / 0.98 / 0.77 (t 2.6),
   0.57 at 0.05%/side; per year +40%/yr 2001-03 -> ~+5%/yr since 2011 = the old 'stale Asian NAV' effect, mostly arbitraged away. Corr to live
   MRD 0.69; adding 0.5x to the live MRD book: Sharpe 0.26->0.83 (2000-07) but 1.37->1.30 (2016-26). FAIL (recent < 0.8 and hurts the book).
+- 17 Dec (run M) M27 live MRD decay check (m1_mrd_decay.md; QQQ/SMH/XLK, per-year alpha vs beta x QQQ): mean alpha +6.7 / +4.0 / +14.7 / +12.7
+  %/yr (2001-07 / 2008-15 / 2016-20 / 2021-26), alpha > 0 in 3/7, 5/8, 4/5, 5/6 years; 2025 +14.9, 2026 +17.7 (t ~1.1 each). No decay
+  (unlike the Asia ETFs); 2016-26 is the brute-force fit period, so expect less, but no fading signal. Beta rising (0.43 -> 0.64 in 2025-26).
