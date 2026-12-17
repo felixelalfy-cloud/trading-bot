@@ -1078,3 +1078,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   unseen 2017-26 Sharpe 0.92 -> 0.90, DD -17.9% -> -20.2% (2022 worse) -> FAIL, keep realized vol. Today VXN 30.5% < realized 40.9%.
 - 17 Dec 05:52 Berlin (run H) option D quarterly / wider bands (m7_optd_quarterly.md): quarterly worse in both halves (Sharpe 0.68-0.72 vs 0.85
   in 2016-26, DD -22% vs -18%); band 15/20 = no robust gain. Monthly + band 10 (live) stays. Frequency question closed both ways (with G22).
+- 17 Dec 05:58 Berlin (run H) 30y auction QUALITY (m3_auct_quality.md, NEW fields from fiscaldata: bid-to-cover, primary-dealer share, 209 auctions
+  2006-26 -> auctions_30y_quality.csv): after a weak auction the next pre-auction short is NOT stronger (t +0.05/-1.53, -0.15/-0.62), and TLT
+  days +1..+3 after a weak auction show no follow-through (t -1.3/-0.5). FAIL, auction-quality path closed. auct stays flat-sized.
