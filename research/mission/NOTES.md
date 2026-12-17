@@ -1377,3 +1377,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run M) M8 option D ticket: stale-price guard (optd_ticket.stale_warning): Yahoo EUR quotes are forward-filled, so a twin with no real
   price for > 4 calendar days now prints 'WARNING stale EUR price: ... check the live quote in IBKR'. 2 checks; green. (Seen 17 Dec intraday:
   IS04.DE 2.786 vs 2.883 the day before, -3.4% -> check for a distribution / bad tick before the 4 Jan order.)
+- 17 Dec (run M) M9 IS04 -3.4% on 17 Dec explained: semiannual distribution ex-date (Yahoo IS04.DE dividends: 11 Dec 2025 0.0625,
+  18 Jun 2026 0.0652; Dec ex-date ~0.065 = ~2.3%) + TLT -0.85% on 16 Dec. Not a bad tick. IS04 is the Dist class -> distributions
+  land as EUR cash (~4.5%/yr of the bond leg); option D research uses TLT total return, so reinvest them: the M5 top-up rule does it once
+  free cash >= 150 EUR, below that the cash just waits (at 1k EUR and 0-50% bond weight: <= ~25 EUR/yr, negligible).
