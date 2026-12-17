@@ -1515,3 +1515,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   mean-surprise slope flips sign. FAIL.
 - 17 Dec (run N) N14 early IPO drift (buy day 1 or 5 close, hold 20d vs IWM, m3_ipo_early.md): means +1..+7% from outliers, medians
   ~-1%, t <= 1.5. FAIL.
+- 17 Dec (run N) N15 energy inventory surprises (Nasdaq calendar; crude -> USO, gas storage -> UNG; m3_energy_surprise.md): no same-day
+  reaction (t ~0) = data doubt; no drift. FAIL. Nasdaq econ calendar = weak source for weekly series.
