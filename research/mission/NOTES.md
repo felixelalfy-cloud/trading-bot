@@ -1576,3 +1576,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   ~1-3 h, long before the engine's 15:50 decision (plus the 15:50 re-fetch). Open item CLOSED; keep the check on Jan report days.
 - 17 Dec (run N) N39 Yahoo 'vanishing row': ACN's 17 Dec release disappeared from Yahoo's earnings table between 07:12 and 08:50 NY
   (Nasdaq still lists it). Engine sees it only if the row is back by its ~15:20 NY load. Logged in pead_preopen_check.md; watch in Jan.
+- 17 Dec (run O, from 15:21 Berlin) O1 NEW DATA foreign official custody Treasuries (H.4.1, FRED WMTSECL1 - id works via fredgraph.csv;
+  closes N22) -> TLT (m3_custody_tlt.md): 4-week change, Friday trade: next-week TLT-SHY diff -8 bp (t -0.4) 2008-16, +1 bp (t 0.05)
+  2017-26; switch Sharpe 0.31 / 0.04 vs b&h 0.48 / -0.01. FAIL.
