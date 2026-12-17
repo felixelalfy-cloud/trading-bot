@@ -1115,3 +1115,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec 07:05 Berlin (run H) Wikipedia attention test (m3_wiki_attention.py, written, NOT run): Wikimedia pageviews API answered once, then
   429 'too many requests' for every try (3 ways: wikimedia.org REST with 2 User-Agents + 45 s waits, en.wikipedia.org path = 404). Shared
   proxy IP likely rate-limited. A later run can retry once (script caches to wiki_pageviews.csv); do not hammer it.
+- 17 Dec 07:12 Berlin (run H) tme on yields (m7_tme_5y_recent.md, FRED DGS5/DGS30, last 3 days): 5y -2.9/-3.5/-3.5 bp (t ~-4) in 1986-2005/
+  2006-15/2016-21, but 2022-26 -1.8 (t -1.5) and 2026 +0.6; 30y 2022-26 only -0.6. Weakening since 2022 on the whole curve (5y holds best ->
+  supports 5YY for the M7 futures route). Same review rule as H3 (Dec-May paper windows).
