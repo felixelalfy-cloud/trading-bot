@@ -1177,3 +1177,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   FAIL, closed.
 - 17 Dec (run I) bond 'hangover' on new-month days 1-3 (m3_bond_newmonth.md): TLT d1-3 -17 bp/day (t -3.5, 2003-05), -13 (t -3.0, 2006-15)
   but +1.0 (t +0.5, 2016-26); 30y yields 1986-05 flat. Gone in the recent decade while tme (last 3 days) stays t +2.6..4.1. FAIL, no short add-on.
+- 17 Dec (run I) independent re-check of the core shadow's +2.48% (14-16 Dec, engine off): yfinance bars -> all 3 MRD legs IBS 0.00-0.01
+  at the 14 Dec close (IBS path, below SMA200), held 15 Dec (IBS 0.01-0.02), exit 16 Dec (IBS ~0.8). Leg returns 15 Dec -0.96% avg,
+  16 Dec +3.50% avg -> ~+2.5% at 1.0 gross. Shadow number CONFIRMED (no bug); the Needs-Felix line is accurate.
+  Tried: gold post-holiday deeper check on pre-GLD history -> FRED London gold fix series removed (HTML page), no other free daily source; skipped.
