@@ -1221,3 +1221,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   hand-over / evening cases now include 2028-07-03 and 2028-11-24; added half-day start crons for 26 Nov, 3 Jul (16:35 UTC, summer)
   and 24 Nov (harmless early chain starts on normal weekdays). live_scorecard HALF_DAYS: 24 Dec 2027 removed (holiday). Engine itself
   takes half days from the Alpaca calendar (unchanged). yaml ok, early-close test green.
+- 17 Dec (run J) J4 NEW data Korea exports (FRED XTEXVA01KRM664S, OECD SA; Korea releases on day 1 of next month) -> rest-of-month
+  SMH/QQQ/SPY/EEM (m3_korea_exports.md): high yoy growth -> weaker next month (contrarian) t -1.8..-2.5 (2003-13, crisis-driven) but
+  -0.8..-1.4 (2014-26); acceleration in/out rule below B&H in all 8 cells. FAIL. Context: Oct 2026 exports +60% yoy (z +1.4, AI chips).
