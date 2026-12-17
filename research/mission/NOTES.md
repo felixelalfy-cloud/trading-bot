@@ -1400,3 +1400,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   TLH (2007+) 0.85 | 0.87. No candidate wins both halves -> keep TLT/IS04. (2022 about the same for all: -15%.)
 - 17 Dec (run M) M15 option D vol lookback (m7_optd_vollb.md): Sharpe 2005-15 | 2016-26: 10d 0.92 | 0.86, 21d (live) 0.94 | 0.85, 42d 0.95 | 0.79,
   63d 0.95 | 0.80, EWMA 0.91 | 0.82. Flat plateau 0.79-0.95; live 21d robust. No change.
+- 17 Dec (run M) M16 MRD entries by ECB CISS stress (m3_mrd_ciss.md): next-day return when yesterday's CISS > its 1y median vs below:
+  higher in 12/12 cells (QQQ/SMH/XLK x US/EA CISS x 2000-12/2013-26), e.g. QQQ +31 vs +9 bp / +32-34 vs +15 bp; t 0.6-2.2 (EA CISS
+  2013-26 all >= 2.0, 2000-12 <= 1.8). Same message as VVIX/COR1M: dips pay more in stressed markets (partly just bigger moves = more risk).
+  WATCH (third independent confirmation), no sizing rule: a stress size-up would raise risk exactly in crashes; re-judge with forward data.
