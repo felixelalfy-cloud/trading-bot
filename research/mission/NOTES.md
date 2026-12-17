@@ -1192,3 +1192,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   cap). 30 peadw trades take ~9+ months; sd of the 40d excess per trade 14% -> after 30 trades the 95% band of the mean is +-5 pp, so the
   pre-registered 'drop peadw if flat after ~30 trades' cannot tell +1%/trade from 0. => the PEAD paper test is an execution check only;
   keep/drop decisions must come from the point-in-time research (pead ~0..+1%/trade), not from 30 paper trades.
+- 17 Dec (run I) tme per window 2010-26 (m3_tme_windows.md, VGLT day -4 close -> last day close): mean +40 / +39 / +19 bp per window
+  (2010-15 / 2016-21 / 2022-26, t 2.9 / 3.0 / 1.2), median +36 / +36 / +23, hit 65% / 68% / 58%; 2026 -37 bp (hit 5/11). Unlike auct, tme
+  wins in most windows (median > 0) -> a run of losing windows is more telling for tme than for auct. Consistent with the H3 review rule.
