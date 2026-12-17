@@ -1138,3 +1138,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   halves (Sharpe 0.97/0.85 -> 0.90/0.73 at x0.5, 0.85/0.60 at x0), DD unchanged (vol sizing already does the job). FAIL; option D unchanged.
 - 17 Dec (run H) FINRA leverage ratio (debit / free credits; credits only from 2010) -> next 3m (m3_margin_ratio.md): right sign (high leverage
   -> weaker) but t -0.7/-1.4 in 2015-26 and only 8 quarters before. FAIL/too short. Now z +1.9 (high leverage) = context only.
+- 17 Dec (run H) credit spread BAA-10y (FRED BAA10Y daily 1986+, 1-day lag) (m3_credit_spread.md): 'out when spread +30 bp in 21d' = no gain
+  (SPY 0.67->0.57 / 0.60->0.65, QQQ ~same); MRD on widening days beyond VIX t -0.8 / +1.5 (sign flips). FAIL. (FRED HY OAS only 3 yrs now;
+  NY Fed CMDI blocked by a bot page.)
