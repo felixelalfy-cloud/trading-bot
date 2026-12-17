@@ -1544,3 +1544,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run N) N27 PEAD shadow (scorecard, not the engine) now records the opening gap per trade and prints a 'big-gap check' line:
   gap >= 10% vs 5-10% mean excess -> forward record for the candidate 'strong = gap >= 10%' (judge after ~20 trades each).
   tools/pead_shadow.py biggap_line + 3 checks in tests/test_pead_shadow.py; suite 52/52.
+- 17 Dec (run N) N28 engine core per year to 16 Dec 2026 (m4_core_years.md; MRD + 0.5 ROT + 0.5 tme + 0.5 auct, no PEAD): 2006-26 CAGR
+  25.6%, Sharpe 1.43, DD -21.8% (QQQ 15.0% / -53%), beat QQQ 12/21 years. 2026 YTD +12.0% vs QQQ +4.4%, but 2026 holds the deepest DD of
+  the whole history (-21.8%, old worst -17.9% in 2011). Expect less than the table (fit period).
