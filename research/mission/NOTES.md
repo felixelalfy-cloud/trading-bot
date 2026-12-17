@@ -1531,3 +1531,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   but not in the other ~2,000 liquid names since 2019 (-0.7%, median -2.2%). No widening; big-gap lean confirmed.
 - 17 Dec (run N) N21 NEW DATA Fed H.8 bank Treasury holdings (FRED TASACBW027SBOG) -> TLT (m3_bank_bonds.md): 2004-14 t 2.7 (4w change,
   next month, revised data), 2015-26 nothing; switch below buy-and-hold. FAIL.
+- 17 Dec (run N) N22 foreign official custody holdings (H.4.1) -> TLT: FRED request for WMTSECL1 hangs (3 tries, other FRED ids fine;
+  likely wrong id) -> not tested, parked. Idea stays open (series id needed).
