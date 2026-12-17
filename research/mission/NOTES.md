@@ -1309,3 +1309,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   (10-30Y buckets) buyback operation days, dates live from fiscaldata buybacks_operations (reachable; schedule posted ahead, e.g.
   17 Dec 5-7Y op listed before it ran). None long-end since 14 Dec yet. report(bb=...) keeps tests offline; tests green.
   Decide on both new watch rules (gld_posthol, tlt_buyback) mid-2027 with ~10 / ~25 forward events.
+- 17 Dec (run K) K16 scorecard hygiene: option D ticket showed 'nan' in the limit column for legs without an order -> now blank
+  (optd_ticket.ticket). Scorecard scan: no other error/missing lines. Tests green.

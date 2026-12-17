@@ -48,6 +48,7 @@ def ticket(w, eur_px, eur=1000.0, held=None, cash=None, frac=False, mp=None):
                          now_sh=held.get(sym, 0), order=(("BUY" if d > 0 else "SELL") + f" {round(abs(d), 3):g}") if trade and abs(d) > 1e-9 else "-",
                          limit=round(p * (1 + LIMIT if d > 0 else 1 - LIMIT), 2) if trade and abs(d) > 1e-9 else None))
     t = pd.DataFrame(rows)
+    t["limit"] = t["limit"].astype(object).where(t["limit"].notna(), "")   # 17 Dec 2026: blank instead of 'nan' when no order
     n = int((t.order != "-").sum())
     spend = sum((r["target_sh"] if r["order"] != "-" else r["now_sh"]) * r["price_eur"] for r in rows)
     txt = (t.to_markdown(index=False) + f"\n\nOrders: {n} -> fees ~{n * FEE:.2f} EUR ({n * FEE / total * 100:.2f}% of {total:,.0f} EUR). "
