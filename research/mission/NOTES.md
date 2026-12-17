@@ -31,6 +31,11 @@
   New reachable data: api.finra.org (short interest 2017+), markets.newyorkfed.org/api/pd, Wikipedia OLD revisions (w/index.php?oldid=...)
   still hold the S&P 500 (oldid 1329075976) and Nasdaq-100 (oldid 1330182941) change tables, cdn.cboe.com index histories (VIX9D...),
   www.ibkr.com/download/fracshare_stk.csv.
+- Run H (17 Dec 05:21- Berlin): engine STILL OFF (missed 14-16 Dec; core shadow +2.5% in those days). Fading checks: tme weak on long bonds
+  2022-26 (t 0.85, 2026 negative) but intact on mid/short bonds and no front-running shift -> keep, review rule Dec-May; auct steady ~+30 bp;
+  ROT = gold trend bet now (corr to MRD positive). New Cboe data (VVIX, COR1M/3M, DSPX, VXN, VRP) and 30y auction quality: all FAIL
+  (COR1M watch, forward record in scorecard). Option D: VXN sizing / quarterly / wider bands FAIL -> live rule stays.
+  Tool: research/mission/pead_preopen_check.py (run during NY hours on reporter days).
 - Time stamps: use `TZ=Europe/Berlin date` (earlier runs guessed stamps that ran hours ahead).
 
 ## M1 – verify MRD (12 Dec 2026, chat) – DONE
