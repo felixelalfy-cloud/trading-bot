@@ -1251,3 +1251,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   The engine (bf_live, Alpaca data) is NOT touched.
 - 17 Dec (run J) J14 TSMC monthly-revenue window (calendar days 8-12, release ~10th) on SMH / TSM / SMH-QQQ (m3_tsmc_revenue.md):
   all |t| < 1, signs flip 2005-15 vs 2016-26. FAIL.
+- 17 Dec (run J) J15 tme in December (first paper window 28-31 Dec) (m3_tme_december.md): Dec windows hit 50% / 45% (TLT 2003-14 /
+  2015-26), 47% (30y yield 1986-2002) vs 62-65% other months; mean +0.56 / -0.02% / -0.1 bp vs +0.38 / +0.31% / +3.0 bp; diff t +0.4 /
+  -1.1 / -1.6. Not a skip rule (t < 2, would be data-mining), but the year-end window is ~coin flip: ignore its result in the review.
