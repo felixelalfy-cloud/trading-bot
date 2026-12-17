@@ -1134,3 +1134,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   (in market if debt > 12m avg) = classic trend filter: 1998-2011 Sharpe 0.58 vs 0.30, DD -16% vs -51%, but 2012-26 0.92 vs 1.01 (QQQ 0.87 vs
   1.07); froth rule and yoy regression ~0 (t -0.8..+0.2). FAIL (not above buy & hold in both halves). Context: Nov 2026 debt fell below its
   12m average (rule OUT) - fits the high-vol regime; no action.
+- 17 Dec (run H) option D + margin-debt trend (m7_optd_margin.md): cutting the Nasdaq part when debt < 12m avg makes option D WORSE in both
+  halves (Sharpe 0.97/0.85 -> 0.90/0.73 at x0.5, 0.85/0.60 at x0), DD unchanged (vol sizing already does the job). FAIL; option D unchanged.
