@@ -1127,3 +1127,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   (m3_pc_oos.md, same rule as 12 Dec): 5d SPY t -0.65, QQQ -0.51 in 2020-26 (was +2.9/+3.1 in 2013-19) -> FAIL, closed.
   MRD x P/C (m3_pc_mrd.md): pc z > 1 entry days better beyond VIX in all 3 periods (+20/+12/+47 bp, t 0.9/0.9/1.6) but a 1.5x tilt
   (MRD gross capped 1.0) adds Sharpe only +0.01/+0.05/+0.01 -> no change; watch (consistent sign).
+- 17 Dec (run H) how often does the tme review rule fire by pure chance? TLT window sd ~124 bp (2015-26). With a true edge of +15 bp/window,
+  6 windows sum < 0 with p ~0.37 (p ~0.26 at +29 bp). auct: 13 windows at +30 bp still lose in sum p ~0.16. -> a review hit is NOT a stop;
+  only switch tme off if 12+ windows (Dec 2026-Nov 2027) are negative in sum (p ~0.18 if the edge were +29 bp, ~0.32 at +15 bp).
