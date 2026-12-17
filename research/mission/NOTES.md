@@ -1130,3 +1130,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run H) how often does the tme review rule fire by pure chance? TLT window sd ~124 bp (2015-26). With a true edge of +15 bp/window,
   6 windows sum < 0 with p ~0.37 (p ~0.26 at +29 bp). auct: 13 windows at +30 bp still lose in sum p ~0.16. -> a review hit is NOT a stop;
   only switch tme off if 12+ windows (Dec 2026-Nov 2027) are negative in sum (p ~0.18 if the edge were +29 bp, ~0.32 at +15 bp).
+- 17 Dec (run H) NEW data FINRA margin debt (finra_margin.xlsx, monthly 1997-2026, 1-month publication lag) (m3_margin_debt.md): trend rule
+  (in market if debt > 12m avg) = classic trend filter: 1998-2011 Sharpe 0.58 vs 0.30, DD -16% vs -51%, but 2012-26 0.92 vs 1.01 (QQQ 0.87 vs
+  1.07); froth rule and yoy regression ~0 (t -0.8..+0.2). FAIL (not above buy & hold in both halves). Context: Nov 2026 debt fell below its
+  12m average (rule OUT) - fits the high-vol regime; no action.
