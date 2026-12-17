@@ -4,7 +4,7 @@ _Built by tools/bf_scorecard.py from the repo ledger + fill logs; benchmarks fro
 
 Trading days: 1 (last 2026-12-11)
 
-engine runs: 1 of 1 trading days recorded
+engine runs: 1 of 4 trading days recorded -> MISSED 3: 2026-12-14, 2026-12-15, 2026-12-16 (workflow off or late start; core shadow keeps the record)
 
 | what         |   ret_pct |   max_dd_pct | sharpe   |   last |
 |:-------------|----------:|-------------:|:---------|-------:|
@@ -42,22 +42,35 @@ No PEAD gap decisions logged yet.
 
 ## IBKR option D shadow (no orders; the real-money candidate)
 
-Option D shadow: starts 2026-12-14 (no data yet).
+Option D shadow since 2026-12-14 (3 days): +0.04% (QQQ -0.25%), max DD -0.1%. Current weights: {'QQQ': 0.16, 'TLT': 0.0, 'GLD': 0.0, 'SHY': 0.84}
 
-IBKR option D ticket (PREVIEW, signal at 2026-12-11; prices = last close)
+IBKR option D ticket (PREVIEW, signal at 2026-12-16; prices = last close)
 
 | sym   |   target_w |   now_w |   price_eur |   target_sh |   now_sh | order   |   limit |
 |:------|-----------:|--------:|------------:|------------:|---------:|:--------|--------:|
-| LYMS  |      0.183 |       0 |     100     |           1 |        0 | BUY 1   |  100.3  |
-| SXRC  |      0     |       0 |       2.864 |           0 |        0 | -       |  nan    |
-| 4GLD  |      0     |       0 |     110.63  |           0 |        0 | -       |  nan    |
-| XEON  |      0.817 |       0 |     151.102 |           5 |        0 | BUY 5   |  151.56 |
+| LYMS  |      0.184 |       0 |      98.62  |           1 |        0 | BUY 1   |   98.92 |
+| SXRC  |      0     |       0 |       2.875 |           0 |        0 | -       |  nan    |
+| 4GLD  |      0     |       0 |     110.54  |           0 |        0 | -       |  nan    |
+| XEON  |      0.816 |       0 |     151.119 |           5 |        0 | BUY 5   |  151.57 |
 
-Orders: 2 -> fees ~2.80 EUR (0.28% of 1,000 EUR). Invested after orders ~856 EUR, left in cash ~144 EUR (whole shares). Sell orders first, then buys. Limit orders, Xetra, DAY. Check IBKR's fee preview; nothing is placed by Claude.
+Orders: 2 -> fees ~2.80 EUR (0.28% of 1,000 EUR). Invested after orders ~854 EUR, left in cash ~146 EUR (whole shares). Sell orders first, then buys. Limit orders, Xetra, DAY. Check IBKR's fee preview; nothing is placed by Claude.
+
+Fractional version (needs IBKR 'Trade in Fractions' permission):
+
+IBKR option D ticket (PREVIEW, signal at 2026-12-16; prices = last close)
+
+| sym   |   target_w |   now_w |   price_eur |   target_sh |   now_sh | order     |   limit |
+|:------|-----------:|--------:|------------:|------------:|---------:|:----------|--------:|
+| XNAS  |      0.184 |       0 |      56.21  |       3.247 |        0 | BUY 3.247 |   56.38 |
+| IS04  |      0     |       0 |       2.875 |       0     |        0 | -         |  nan    |
+| 4GLD  |      0     |       0 |     110.54  |       0     |        0 | -         |  nan    |
+| XEON  |      0.816 |       0 |     151.119 |       5.372 |        0 | BUY 5.372 |  151.57 |
+
+Orders: 2 -> fees ~2.80 EUR (0.28% of 1,000 EUR). Invested after orders ~994 EUR, left in cash ~6 EUR (fractional shares, IBKR). Sell orders first, then buys. Limit orders, Xetra, DAY. Check IBKR's fee preview; nothing is placed by Claude.
 
 ## IBKR CFD engine shadow (M7 candidate from ~3k USD; research/mission/m7_cfd_engine.md)
 
-CFD engine shadow (3,000 USD, M7 candidate): starts 2026-12-14 (no data yet).
+CFD engine shadow (3,000 USD, M7 candidate, EOD, no orders): 2 days since 2026-12-14: +1.05% (= +31 USD), max DD 0.0%, QQQ +1.13%; legs {'mrd': '+1.05%', 'tme': '+0.00%', 'auct': '+0.00%'}; MRD+tme only +1.05% (max DD 0.0%). Yardstick: backtest Sharpe 0.77/1.20 (retail financing), ~+13-22%/yr, DD ~-17%.
 
 ## Watch-list shadow (near-miss research rules, frozen 12 Dec 2026; out-of-sample record)
 
@@ -69,19 +82,27 @@ Watch-list shadow (EOD, no orders; rules frozen 12 Dec 2026):
 
 ## IBKR basket shadow (possible real-money MRD route from ~5k USD; research/mission/m7_mrd_basket.md)
 
-IBKR basket shadow (QQQ dip signal -> AAPL/MSFT/AMZN/GOOGL, 0.05%/side): starts 2026-12-14 (no data yet).
+IBKR basket shadow since 2026-12-14 (2 days): -1.20% , max DD 0.0%, 1 entries. Holding after last close: cash.
 
 ## Core shadow from end-of-day data (keeps the record when the engine misses days)
 
-Core shadow (MRD + 0.5 ROT, EOD): starts 2026-12-14 (no data yet).
+Core shadow (MRD + 0.5 ROT, EOD, no PEAD) since 2026-12-14 (2 days): +2.48% = +1,239 USD on 50k (QQQ +1.13%), max DD 0.0%. Holding after last close: cash
+
+M4 band: 0.1 months, max DD 0.0% vs limit -12.5% -> OK (inside the band). Pass check mid-March 2027.
+
+TME shadow (VGLT 0.5, last 3 trading days of each finished month, separate from the band): +0.00% = +0 USD on 50k over 0 month(s).
+
+AUCT shadow (SPTL 0.5 short, days -4..0 of each 30y auction, separate from the band): +0.00% = +0 USD on 50k (0 active days).
 
 ## PEAD shadow from end-of-day data (same rules as the engine; entry at the close)
 
-PEAD shadow (EOD): starts 2026-12-14 (no data yet).
+PEAD shadow (EOD, 346 names) since 2026-12-14: 1 reaction days seen, 0 trades (0 closed).
+
+No-trade reaction days: ORCL 2026-12-15: gap +4.5% < 5%
 
 ## Engine shadow = core + PEAD shadows (what the whole paper engine would have made from EOD data)
 
-Engine shadow: no data yet.
+Engine shadow since 2026-12-15 (2 days): +2.48% = +1,239 USD on 50k, max DD 0.0%.
 
 ## Calendar sleeves: planned trades in the next 30 trading days (engine date logic; MRD/PEAD are signal-driven)
 
@@ -90,13 +111,12 @@ Engine shadow: no data yet.
 - 2027-01-06 (Wed): auct SHORT SPTL (30y auction 2027-01-13)
 - 2027-01-13 (Wed): auct COVER SPTL (auction day)
 - 2027-01-26 (Tue): tme BUY VGLT (sell 2027-01-29)
+- 2027-01-29 (Fri): ROT month-end decision (TLT/IAU/cash); tme SELL VGLT
 
 ## PEAD: earnings in the next 8 days (both sleeves; holidays not removed from reaction days)
 
 | release (NY) | sym | sleeve | reaction day |
 |---|---|---|---|
-| Mon 14 Dec 16:00 | ORCL | pead | Tue 15 Dec |
-| Wed 16 Dec 16:00 | LEN | peadw | Thu 17 Dec |
 | Thu 17 Dec 08:00 | ACN | peadw | Thu 17 Dec |
 | Thu 17 Dec 08:00 | CTAS | peadw | Thu 17 Dec |
 | Thu 17 Dec 08:00 | GIS | pead | Thu 17 Dec |
@@ -104,6 +124,7 @@ Engine shadow: no data yet.
 | Thu 17 Dec 16:00 | MU | pead | Fri 18 Dec |
 | Thu 17 Dec 16:00 | NKE | pead | Fri 18 Dec |
 | Fri 18 Dec 08:00 | DRI | peadw | Fri 18 Dec |
+| Tue 22 Dec 08:00 | PAYX | peadw | Tue 22 Dec |
 
 ## Treasury auction short (auct): next windows
 
@@ -113,11 +134,11 @@ Engine shadow: no data yet.
 | Thu 11 Feb 2027 | Thu 04 Feb | Thu 11 Feb |
 | Thu 18 Feb 2027 | Wed 10 Feb | Thu 18 Feb |
 
-auct date list: last known 30y auction 2027-04-13 (121 days ahead, 5 left) -> OK
+auct date list: last known 30y auction 2027-04-13 (117 days ahead, 5 left) -> OK
 
-bond regime: 5y yield -6 bp over 63 days (falling) -> tme/auct historically strongest (~-5 bp per month-end window)
+bond regime: 5y yield -8 bp over 63 days (falling) -> tme/auct historically strongest (~-5 bp per month-end window)
 
-MRD autocorr: QQQ lag-1 daily autocorrelation over 252 days -0.09 -> mean-reverting -> normal MRD conditions
+MRD autocorr: QQQ lag-1 daily autocorrelation over 252 days -0.10 -> mean-reverting -> normal MRD conditions
 
 macro regime: CPI y/y 3.7% (high), Fed balance sheet +0.0% over 13 weeks (flat) -> historical Sharpe MRD 0.55/0.64, ROT 0.58/0.46 (by CPI / by balance sheet); tme works in every regime (t <= -2.4); engine core Sharpe only 0.28 in this exact regime (CPI > 3% + flat balance sheet, ~2 yrs of days, month median +0.5%) -> weak months are normal here
 
@@ -138,9 +159,9 @@ Yield-futures shadow (1 contract per trade, after 3.7 USD costs) since 2026-12-1
 
 | sym | data to | last close | RSI2 now | RSI2<20 if 15:50 price below | SMA200 | RSI path possible |
 |---|---|---|---|---|---|---|
-| QQQ | 2026-12-11 | 640.57 | 45 | 626.80 (-2.2%) | 686.21 | no (below SMA200: only the IBS path can buy) |
-| SMH | 2026-12-11 | 427.03 | 56 | 399.51 (-6.4%) | 527.12 | no (below SMA200: only the IBS path can buy) |
-| XLK | 2026-12-11 | 156.07 | 40 | 152.83 (-2.1%) | 172.72 | no (below SMA200: only the IBS path can buy) |
+| QQQ | 2026-12-16 | 638.94 | 68 | 614.81 (-3.8%) | 686.53 | no (below SMA200: only the IBS path can buy) |
+| SMH | 2026-12-16 | 432.29 | 77 | 386.27 (-10.6%) | 527.35 | no (below SMA200: only the IBS path can buy) |
+| XLK | 2026-12-16 | 156.54 | 73 | 147.71 (-5.6%) | 172.92 | no (below SMA200: only the IBS path can buy) |
 
 IBS path: buy also whenever the 15:50 price is in the bottom 30% of the day's high-low range (any trend).
 
