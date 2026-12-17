@@ -1201,3 +1201,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run I) ROT preview for the 31 Dec decision (126d momentum, 16 Dec closes): TLT -3.2%, IAU -13.7% -> both negative = CASH. To flip,
   TLT must close 31 Dec >= ~83.81 (+2.7% from 81.64); IAU would need +12.8% (no chance). Most likely ROT stays in cash for January;
   TLT is the only candidate. (The engine is off anyway until Felix re-enables it.)
+- 17 Dec (run I) Treasury mid-month (15th) coupon settlement (m3_bond_settle15.md): no supply dip before settlement - if anything bonds
+  were UP into refunding settlements in 2003-14 (TLT +13.6 bp/day t 1.8), nothing in 2015-26 (t -0.2) or on 30y yields 1986-2002 (t 1.3).
+  FAIL, closed (the auction-day effect, not settlement, is where supply shows).
