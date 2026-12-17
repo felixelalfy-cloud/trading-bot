@@ -1285,3 +1285,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   hands over at 15:00 NY like any early start). Engine code untouched; yaml ok; early-close test green. Workflow still disabled (Felix).
 - 17 Dec (run K) K8 crypto calendar (BTC/ETH day-of-week, weekend, turn of month; m3_crypto_calendar.md): 0 cells pass. BTC Monday
   (t 3.3) and BTC turn-of-month (+3.0%, t 3.5) only in 2015-20 (t 1.2 / 0.0 since 2021); ETH TOM +1.3 / +1.2% (t 1.8 / 1.3). FAIL.
+- 17 Dec (run K) K9 DST-gap check of the M7 yield tickets: in the US-summer/EU-winter week (14-28 Mar 2027) the US close is 21:00 Berlin.
+  yield_ticket prints Thu 25 Mar 20:50 for the March tme entry (Good Friday 26 Mar skipped correctly), 21:50 after 28 Mar; auct 6 -> 13 Apr.
+  Correct, no change.
