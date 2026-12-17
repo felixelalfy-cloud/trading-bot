@@ -1291,3 +1291,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run K) K10 closed the OPEN 'Alpaca live for a German resident' (m7_alpaca_live_de.md): non-US individual live = invite-only
   beta, $30k minimum, wire only (Alpaca blog 2020); 2026 EEA passporting is for broker partners, not retail; US ETFs blocked for EU retail
   (no KID). Not a route at ~1k EUR -> no need to ask Alpaca support.
+- 17 Dec (run K) K11 tests/test_workflow_crons.py (in tests.yml; CI now also runs on bf_live.yml changes): parses the bf_live.yml crons
+  (UTC) and checks >= 4 starts 13:00-15:45 NY on winter, summer and US-summer/EU-winter weekdays plus a start before 12:40 NY on the 4
+  half days. Now 15 (winter) / 7 (summer) starts; without K7's 18:xx slots summer had only 3 -> test would fail. Green.

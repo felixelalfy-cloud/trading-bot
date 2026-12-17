@@ -1,7 +1,7 @@
 name: Bot tests (fake broker)
 on:
   push:
-    paths: ["claude_bot.py", "swing_v3.py", "tests/**", "tools/regime.py", "tools/audit.py", "tools/swing_audit.py", "tools/mover_scan.py", "tools/bf_live.py", "tools/**", "research/brute/live_tomorrow.json", ".github/workflows/tests.yml"]
+    paths: ["claude_bot.py", "swing_v3.py", "tests/**", "tools/regime.py", "tools/audit.py", "tools/swing_audit.py", "tools/mover_scan.py", "tools/bf_live.py", "tools/**", "research/brute/live_tomorrow.json", ".github/workflows/tests.yml", ".github/workflows/bf_live.yml"]
   workflow_dispatch:
 jobs:
   test:
@@ -65,3 +65,4 @@ jobs:
       - run: python tests/test_startup_retry.py
       - run: python tests/test_phantom.py
       - run: python tests/test_sleeve_off.py
+      - run: python tests/test_workflow_crons.py
