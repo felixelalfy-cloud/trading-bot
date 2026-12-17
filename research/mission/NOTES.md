@@ -1231,3 +1231,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   tme sizing stays flat. Now 0.85% (-0.07 in 1m).
 - 17 Dec (run J) J7 yen carry-unwind shocks (USDJPY 5d z < -2, 63 events 2004-26) -> QQQ/SPY/SMH next 5/20d (m3_yen_carry.md): all
   |t| < 1, 20d excess slightly negative both halves (QQQ -1.0 / -0.55%). No overshoot to buy. FAIL.
+- 17 Dec (run J) J8 NEW data Michigan consumer sentiment (FRED UMCSENT) contrarian -> S&P / QQQ next 3/6m (m3_umich.md): no cell t >= 2
+  (best +1.33), low-sentiment quartile lags the rest in 6 of 8 cells. FAIL. Now 48 vs 5y median 61.5 (very low) = context only.
