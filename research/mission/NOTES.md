@@ -1370,3 +1370,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   (or ibkr_flex --optd, which passes the Cash Report). 3 checks in tests/test_optd_ticket.py; ibkr_flex tests green.
 - 17 Dec (run M) M6 option D PREVIEW (nightly scorecard) now prints the exact dates: 'coming decision Thu 31 Dec US close -> place on Xetra
   Mon 04 Jan 2027' (optd_ticket.month_end_day = last NYSE day of the month via cfd_shadow.NYSE_HOL). 3 checks added; green.
+- 17 Dec (run M) M7 NEW data ECB decision dates 1999-2026 (ecb.europa.eu mopo include pages, research/mission/ecb_dates_fetch.py ->
+  ecb_dates.csv; ECB data API data-api.ecb.europa.eu also reachable). ECB-day drift (m3_ecb_day.md): day -1 positive in all 8 cells
+  (Euro Stoxx/DAX/EZU, 2002-13 / 2014-26) but t 0.6-1.6; pooled 2002-26 +18 bp vs +4 (t 1.4-1.7); day 0 negative (t -0.2..-1.8).
+  0 cells pass. FAIL (weak watch only; not added).
