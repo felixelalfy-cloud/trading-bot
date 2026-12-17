@@ -1391,3 +1391,8 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   (EA CISS helped mainly in 2020/2022; same family as NFCI / credit spread / Sahm, all FAIL.)
 - 17 Dec (run M) M12 tme size tilt for refunding months (Feb/May/Aug/Nov, biggest index extension; m3_tme_refunding.md): TLT window +0.49 vs
   +0.35% (t 0.6, 2003-14), +0.37 vs +0.25% (t 0.6, 2015-26), 30y yield 1986-2002 +1.7 vs +3.3 bp (t -1.1, sign flips). No tilt; tme stays flat 50%.
+- 17 Dec (run M) SEC EDGAR XBRL frames (fundamentals, e.g. gross profitability on PIT S&P 500) need a declared contact User-Agent;
+  not using an invented identity -> path parked (would need Felix's OK for a contact string). Not a blocker.
+- 17 Dec (run M) M13 option D equity leg swap (m7_optd_equity_leg.md; same frozen rule, live row reproduces 9.6/0.94 | 9.3/0.85):
+  CAGR/Sharpe/DD 2005-15 | 2016-26: QQQ 9.6/0.94/-16 | 9.3/0.85/-18; SPY 8.5/0.87/-14 | 7.9/0.81/-16; 50/50 9.0/0.91/-15 | 8.8/0.85/-17;
+  ACWI (2008-15) 3.5/0.40 | 6.7/0.67. Nasdaq leg best in both halves (vol targeting tames its extra risk) -> keep XNAS. No change.
