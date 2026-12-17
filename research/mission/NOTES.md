@@ -1579,3 +1579,8 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run O, from 15:21 Berlin) O1 NEW DATA foreign official custody Treasuries (H.4.1, FRED WMTSECL1 - id works via fredgraph.csv;
   closes N22) -> TLT (m3_custody_tlt.md): 4-week change, Friday trade: next-week TLT-SHY diff -8 bp (t -0.4) 2008-16, +1 bp (t 0.05)
   2017-26; switch Sharpe 0.31 / 0.04 vs b&h 0.48 / -0.01. FAIL.
+- 17 Dec (run O) O2 option D broker cost (m7_broker_fees.md, 1,000 EUR start, 2006-26 proxies, fees web-checked via justETF):
+  IBKR ~10 orders/yr, ~14.6 EUR/yr (~1.4% of 1k; money-market leg must be XEON because IBKR pays no interest on the first 10k cash);
+  Trade Republic (1 EUR/order, cash earns interest -> no XEON orders) 6.5 orders, 6.5 EUR/yr; Scalable FREE (0.99/order, Amundi/
+  iShares/Xtrackers ETFs free from 250 EUR) ~2.4 EUR/yr. CAGR 10.7 / 11.1 / 11.2%. At Felix's size the broker choice is worth ~1%/yr
+  of the account early on. Info for Felix (his decision; IBKR stays the plan unless he opens another depot). Re-check fees before acting.
