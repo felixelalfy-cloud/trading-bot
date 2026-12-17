@@ -61,4 +61,10 @@ import time as _time; _sleep = _time.sleep; _time.sleep = lambda s: None
 _c = t.o.download(["QQQ", "TLT", "GLD", "SHY"], start="2025-01-01")
 _time.sleep = _sleep
 check("download retries until all symbols are present", list(_c.columns) == ["QQQ", "TLT", "GLD", "SHY"] and _calls["n"] == 2)
+
+# 17 Dec 2026 (run M): order day = first Xetra trading day after the month-end signal (Xetra shut 24/25/31 Dec, Good Fri, Easter Mon)
+check("Xetra day after 31 Dec 2026 = Mon 4 Jan 2027", t.next_xetra_day("2026-12-31") == pd.Timestamp("2027-01-04"))
+check("Xetra day after 25 Mar 2027 skips Good Friday + Easter Monday", t.next_xetra_day("2027-03-25") == pd.Timestamp("2027-03-30"))
+check("Xetra day after 30 Nov 2026 = 1 Dec", t.next_xetra_day("2026-11-30") == pd.Timestamp("2026-12-01"))
+check("Xetra day after 28 Apr 2028 skips 1 May", t.next_xetra_day("2028-04-28") == pd.Timestamp("2028-05-02"))
 print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)

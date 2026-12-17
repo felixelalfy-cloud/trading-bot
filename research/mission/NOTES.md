@@ -1355,3 +1355,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   touches realized returns or the 'Current weights' line. No bug, no change.
 - 17 Dec (run M) M1 Lunar New Year windows on Asia ETFs (EWH/EWT/EWS/EWY/FXI/EWM; 5 days before / after CNY, m3_lunar_newyear.md):
   pre-CNY positive in all 12 ETF x half cells, but 0 pass; pooled basket net +216 bp t 2.7 (2000-12) -> +47 bp t 0.7 (2013-26). Faded. FAIL.
+- 17 Dec (run M) M2 option D ticket now names the ORDER DAY: first Xetra trading day after the month-end signal (tools/optd_ticket.py
+  XETRA_HOL 2026-28 + 1 Jan 2029: 24/25/31 Dec, New Year, Good Fri, Easter Mon, 1 May). Dec 2026 month-end -> Mon 4 Jan 2027 (Xetra shut
+  31 Dec + 1 Jan); Mar 2027 -> Tue 30 Mar. 4 checks in tests/test_optd_ticket.py; green. Extend XETRA_HOL for 2029 in 2028.

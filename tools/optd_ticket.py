@@ -18,6 +18,19 @@ MAP = {"QQQ": ("LYMS", "LYMS.DE"), "TLT": ("IS04", "IS04.DE"), "GLD": ("4GLD", "
 # shares leave the Nasdaq leg far off target (e.g. 1 LYMS = 10% instead of 18%) -> --fractional uses this map.
 MAP_FRAC = {"QQQ": ("XNAS", "XNAS.DE"), "TLT": ("IS04", "IS04.DE"), "GLD": ("4GLD", "4GLD.DE"), "SHY": ("XEON", "XEON.DE")}
 FEE = 1.40; BAND = 0.10; LIMIT = 0.003
+# 17 Dec 2026 (run M): Xetra trading holidays (Deutsche Boerse calendar: New Year, Good Friday, Easter Monday, 1 May, 24-26 Dec,
+# 31 Dec). The month-end signal is known after the US close (22:00 Berlin), so orders go in on the NEXT Xetra trading day.
+XETRA_HOL = {pd.Timestamp(d) for d in (
+    "2026-01-01", "2026-04-03", "2026-04-06", "2026-05-01", "2026-12-24", "2026-12-25", "2026-12-31",
+    "2027-01-01", "2027-03-26", "2027-03-29", "2027-12-24", "2027-12-31",
+    "2028-04-14", "2028-04-17", "2028-05-01", "2028-12-25", "2028-12-26", "2029-01-01")}
+
+
+def next_xetra_day(after):
+    """First Xetra trading day strictly after `after` (weekends + XETRA_HOL skipped). Extend XETRA_HOL for 2029 in 2028."""
+    d = pd.Timestamp(after).normalize() + pd.Timedelta(days=1)
+    while d.weekday() >= 5 or d in XETRA_HOL: d += pd.Timedelta(days=1)
+    return d
 
 
 def target_weights(px, preview=False):
@@ -73,7 +86,9 @@ def report(eur=1000.0, held=None, cash=None, preview=True, frac=False):
     eur_px = {MAP[k][0]: float(ep[MAP[k][1]]) for k in MAP}
     w, d = target_weights(px, preview)
     t, txt = ticket(w, eur_px, eur, held or {}, cash, frac=frac, mp=MAP)
-    return f"IBKR option D ticket ({'PREVIEW, signal at ' if preview else 'month-end signal of '}{d:%Y-%m-%d}; prices = last close)\n\n" + txt
+    when = ("for the coming month-end: place on the first Xetra day after it" if preview else
+            f"place on Xetra {next_xetra_day(d):%a %d %b %Y} (first Xetra trading day after the signal)")
+    return (f"IBKR option D ticket ({'PREVIEW, signal at ' if preview else 'month-end signal of '}{d:%Y-%m-%d}; prices = last close; {when})\n\n" + txt)
 
 
 if __name__ == "__main__":
