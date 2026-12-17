@@ -1229,3 +1229,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run J) J6 NEW data Kim-Wright 10y term premium (FRED THREEFYTP10) (m3_term_premium.md): level -> next-month TLT t +1.89 (2003-14)
   / +0.55 (2015-26), 1m change +-0.5; tme window high vs low term premium diff t +1.0 / -0.9 (level), +0.4 / +0.55 (change). FAIL,
   tme sizing stays flat. Now 0.85% (-0.07 in 1m).
+- 17 Dec (run J) J7 yen carry-unwind shocks (USDJPY 5d z < -2, 63 events 2004-26) -> QQQ/SPY/SMH next 5/20d (m3_yen_carry.md): all
+  |t| < 1, 20d excess slightly negative both halves (QQQ -1.0 / -0.55%). No overshoot to buy. FAIL.
