@@ -1529,3 +1529,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   PEAD-like 'beat + up 5%' negative in low/mid coverage since 2019. FAIL.
 - 17 Dec (run N) N20 earnings big-move drift broad (m3_bigmove_broad.md): moves >= 10% drift in the pead/peadw large caps (+2.4..2.9%/40d)
   but not in the other ~2,000 liquid names since 2019 (-0.7%, median -2.2%). No widening; big-gap lean confirmed.
+- 17 Dec (run N) N21 NEW DATA Fed H.8 bank Treasury holdings (FRED TASACBW027SBOG) -> TLT (m3_bank_bonds.md): 2004-14 t 2.7 (4w change,
+  next month, revised data), 2015-26 nothing; switch below buy-and-hold. FAIL.
