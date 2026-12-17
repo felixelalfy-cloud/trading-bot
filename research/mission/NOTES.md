@@ -1181,3 +1181,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   at the 14 Dec close (IBS path, below SMA200), held 15 Dec (IBS 0.01-0.02), exit 16 Dec (IBS ~0.8). Leg returns 15 Dec -0.96% avg,
   16 Dec +3.50% avg -> ~+2.5% at 1.0 gross. Shadow number CONFIRMED (no bug); the Needs-Felix line is accurate.
   Tried: gold post-holiday deeper check on pre-GLD history -> FRED London gold fix series removed (HTML page), no other free daily source; skipped.
+- 17 Dec (run I) option D as Felix really holds it (EUR account, unhedged UCITS, XEON cash) (m7_optd_eur.md): live rule (signals from USD
+  proxies) in EUR Sharpe 0.83 / 0.81, CAGR 11.7 / 9.6%, DD -14 / -16% (2008-15 / 2016-26); signals on EUR prices 0.79 / 0.79 -> keep USD
+  signals (optd_ticket as is). Nasdaq B&H in EUR 0.69 / 0.83, DD -41 / -31%. In EUR, option D = about Nasdaq's Sharpe with half the drawdown.
