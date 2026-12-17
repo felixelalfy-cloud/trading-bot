@@ -1288,3 +1288,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run K) K9 DST-gap check of the M7 yield tickets: in the US-summer/EU-winter week (14-28 Mar 2027) the US close is 21:00 Berlin.
   yield_ticket prints Thu 25 Mar 20:50 for the March tme entry (Good Friday 26 Mar skipped correctly), 21:50 after 28 Mar; auct 6 -> 13 Apr.
   Correct, no change.
+- 17 Dec (run K) K10 closed the OPEN 'Alpaca live for a German resident' (m7_alpaca_live_de.md): non-US individual live = invite-only
+  beta, $30k minimum, wire only (Alpaca blog 2020); 2026 EEA passporting is for broker partners, not retail; US ETFs blocked for EU retail
+  (no KID). Not a route at ~1k EUR -> no need to ask Alpaca support.
