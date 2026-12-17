@@ -1430,3 +1430,8 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   'only if < 0' kept 67/33/34, ~flat (+3/-0.3/-1.5%), and 599 of 855 since 1999 (+77% vs +97% summed). So the +0.10 alarm is late; 0..+0.10 is
   already a danger zone. Not an engine gate (on QQQ 2016-26 a gate cut Sharpe 1.14 -> 0.86), but the scorecard text for 0..+0.10 now says
   so, and a real-money MRD (CFD route) should require autocorr < 0. Scorecard test green.
+- 17 Dec (run M) M24 MRD RSI path on NEVER-USED intl markets (KF daily USD, 1991-2026; m1_rsi2_intl.md): works where the market's daily
+  autocorr is negative (Japan 2008-26: +26 bp next day, t 4.0, autocorr -0.14), fails where positive (Asia-Pac ex Japan both halves:
+  -9/-10 bp, t -3.1/-3.4, autocorr +0.12/+0.13), Europe ~0 (autocorr ~+0.02). Within-market split by trailing autocorr is noisy (Europe
+  flips). Confirms M22: MRD = bet on a mean-reverting market; the edge is not universal. No rule change; keep the alarm, expect MRD only in
+  negative-autocorr regimes (QQQ now -0.10).
