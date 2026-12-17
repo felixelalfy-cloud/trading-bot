@@ -1413,3 +1413,8 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   gap (before: all cash into one leg could overshoot its target by ~26 pts -> forced sell next month), sized at the LIMIT price so cost +
   fee <= cash, price-0 legs skipped (was ZeroDivisionError), stale check counts Xetra trading days (> 2) instead of calendar days (no false
   alarm after Christmas/Easter). Holiday dates confirmed. 5 new checks; tests green.
+- 17 Dec (run M) M20 option D's core idea re-checked on NEVER-USED data (Ken French daily market, US 1927-98, Europe/Japan/AsiaPac 1990-2026;
+  data_kf/; m7_volmanage_intl.md): monthly min(1, target/21d vol) vs buy & hold: max DD smaller in 16/16 blocks (e.g. Europe 2008-26 -61 ->
+  -44% at 15%, -34% at 10%), but Sharpe higher only in 3-4 of 8 (US 1927-62, Europe/AsiaPac 1990-2007; lower since 2008 everywhere).
+  -> Vol management = drawdown cutter at a return cost, NOT a Sharpe booster. Option D's Sharpe comes from the TLT/gold rotation + Nasdaq;
+  its vol leg is insurance. Expectation unchanged (yardstick ~0.8 Sharpe), rule unchanged.
