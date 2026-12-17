@@ -1118,3 +1118,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec 07:12 Berlin (run H) tme on yields (m7_tme_5y_recent.md, FRED DGS5/DGS30, last 3 days): 5y -2.9/-3.5/-3.5 bp (t ~-4) in 1986-2005/
   2006-15/2016-21, but 2022-26 -1.8 (t -1.5) and 2026 +0.6; 30y 2022-26 only -0.6. Weakening since 2022 on the whole curve (5y holds best ->
   supports 5YY for the M7 futures route). Same review rule as H3 (Dec-May paper windows).
+- 17 Dec 07:20 Berlin (run H) Wikipedia fear attention RAN on retry (m3_wiki_attention.md; NEW data cached in wiki_pageviews.csv: daily views
+  2015-07..2026-12 for Recession / Stock_market_crash / Bear_market / Stock_market; API works with a mail-style User-Agent, slow pace).
+  Top-decile attention days: QQQ next 5d t -0.30 / +1.06; MRD entries beyond VIX t -0.40 / +1.57 (signs flip). FAIL.

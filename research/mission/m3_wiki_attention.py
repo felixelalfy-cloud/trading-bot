@@ -8,7 +8,7 @@ import statsmodels.api as sm
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../tools"))
 import core_shadow as cs
 HERE = os.path.dirname(os.path.abspath(__file__))
-UA = {"User-Agent": "trading-bot-research/1.0 (github felixelalfy-cloud/trading-bot)"}
+UA = {"User-Agent": "FelixTradingResearch/1.0 (felixelalfy-cloud@users.noreply.github.com)"}
 pages = ['Recession', 'Stock_market_crash', 'Bear_market', 'Stock_market']
 cache = os.path.join(HERE, 'wiki_pageviews.csv')
 if os.path.exists(cache):
@@ -16,14 +16,14 @@ if os.path.exists(cache):
 else:
     V = {}
     for p in pages:
-        u = f"https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/{p}/daily/2015070100/2026121600"
+        u = f"https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/{p}/daily/20150701/20261216"
         for k in range(3):
             r = requests.get(u, headers=UA, timeout=60)
             if r.status_code == 200: break
-            time.sleep(5)
+            time.sleep(30)
         it = r.json()['items']
         V[p] = pd.Series({pd.Timestamp(x['timestamp'][:8]): x['views'] for x in it})
-        time.sleep(1)
+        time.sleep(8)
     V = pd.DataFrame(V); V.to_csv(cache)
 L = np.log(V.clip(lower=1))
 Z = (L - L.rolling(60, min_periods=40).mean()) / L.rolling(60, min_periods=40).std()
