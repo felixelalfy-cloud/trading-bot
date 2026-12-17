@@ -67,4 +67,13 @@ check("Xetra day after 31 Dec 2026 = Mon 4 Jan 2027", t.next_xetra_day("2026-12-
 check("Xetra day after 25 Mar 2027 skips Good Friday + Easter Monday", t.next_xetra_day("2027-03-25") == pd.Timestamp("2027-03-30"))
 check("Xetra day after 30 Nov 2026 = 1 Dec", t.next_xetra_day("2026-11-30") == pd.Timestamp("2026-12-01"))
 check("Xetra day after 28 Apr 2028 skips 1 May", t.next_xetra_day("2028-04-28") == pd.Timestamp("2028-05-02"))
+
+# 17 Dec 2026 (run M): new money with no band breach -> one buy into the most under-weight leg
+wq = pd.Series({"QQQ": 0.183, "TLT": 0.0, "GLD": 0.0, "SHY": 0.817})
+ta, _ = t.ticket(wq, PF, held={"XNAS": 3.5, "XEON": 6.2}, cash=160.0, frac=True)
+oa = dict(zip(ta.sym, ta.order))
+check("top-up 160 EUR, no band breach: exactly one order", sum(v != "-" for v in oa.values()) == 1)
+check("top-up goes to the most under-weight leg (XEON, ~123 EUR short)", oa["XEON"] == "BUY 1.049")
+tb, _ = t.ticket(wq, PF, held={"XNAS": 3.5, "XEON": 6.2}, cash=100.0, frac=True)
+check("cash below 150 EUR: no top-up order", all(v == "-" for v in tb.order))
 print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)

@@ -1365,3 +1365,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run M) M4 low-turnover stock anomalies on POINT-IN-TIME S&P 500 (monthly, decile vs EW, 0.10%/side; m3_lowturn_pit.md):
   long-term reversal (36-12m losers) +3.1 / -0.8 %/yr (t 0.75 / -0.24; first half = 2008-14), 1-month reversal -0.3 / +0.2 (t ~0),
   'frog in the pan' smooth momentum -4.6 / -1.0 (t -1.3 / -0.3). All FAIL. Stock-level price anomalies in large caps: closed.
+- 17 Dec (run M) M5 option D top-ups: optd_ticket.ticket now turns free cash >= 150 EUR (MIN_ADD; fee 1.40 = <1%) into ONE buy of the most
+  under-weight leg when no leg breaks the 10-pt band (before: new money sat idle until a band break). Use: optd_ticket.py --held ... --cash 200
+  (or ibkr_flex --optd, which passes the Cash Report). 3 checks in tests/test_optd_ticket.py; ibkr_flex tests green.

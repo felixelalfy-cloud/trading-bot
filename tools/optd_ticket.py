@@ -17,7 +17,7 @@ MAP = {"QQQ": ("LYMS", "LYMS.DE"), "TLT": ("IS04", "IS04.DE"), "GLD": ("4GLD", "
 # (Xetra IBIS2), 4GLD (Xetra), XEON (Xetra) are fraction-eligible; LYMS is NOT, SXRC only on gettex. With ~1,000 EUR, whole
 # shares leave the Nasdaq leg far off target (e.g. 1 LYMS = 10% instead of 18%) -> --fractional uses this map.
 MAP_FRAC = {"QQQ": ("XNAS", "XNAS.DE"), "TLT": ("IS04", "IS04.DE"), "GLD": ("4GLD", "4GLD.DE"), "SHY": ("XEON", "XEON.DE")}
-FEE = 1.40; BAND = 0.10; LIMIT = 0.003
+FEE = 1.40; BAND = 0.10; LIMIT = 0.003; MIN_ADD = 150.0
 # 17 Dec 2026 (run M): Xetra trading holidays (Deutsche Boerse calendar: New Year, Good Friday, Easter Monday, 1 May, 24-26 Dec,
 # 31 Dec). The month-end signal is known after the US close (22:00 Berlin), so orders go in on the NEXT Xetra trading day.
 XETRA_HOL = {pd.Timestamp(d) for d in (
@@ -61,6 +61,14 @@ def ticket(w, eur_px, eur=1000.0, held=None, cash=None, frac=False, mp=None):
         rows.append(dict(sym=sym, target_w=round(tw, 3), now_w=round(cur_w, 3), price_eur=round(p, 3), target_sh=tgt_sh,
                          now_sh=held.get(sym, 0), order=(("BUY" if d > 0 else "SELL") + f" {round(abs(d), 3):g}") if trade and abs(d) > 1e-9 else "-",
                          limit=round(p * (1 + LIMIT if d > 0 else 1 - LIMIT), 2) if trade and abs(d) > 1e-9 else None))
+    # 17 Dec 2026 (run M): new money (cash >= MIN_ADD) with no band breach would sit idle -> ONE buy order into the most
+    # under-weight leg (fee 1.40 EUR = <1% of 150 EUR). Uses only the free cash, keeps the fee reserve.
+    if held and cash >= MIN_ADD and all(r["order"] == "-" for r in rows):
+        gap = {r["sym"]: r["target_w"] * total - r["now_sh"] * r["price_eur"] for r in rows}
+        sym = max(gap, key=gap.get); r = next(r for r in rows if r["sym"] == sym)
+        buy = (cash - FEE) / r["price_eur"]; buy = float(np.floor(buy * 1000) / 1000) if frac else int(np.floor(buy))
+        if buy > 0:
+            r.update(target_sh=r["now_sh"] + buy, order=f"BUY {buy:g}", limit=round(r["price_eur"] * (1 + LIMIT), 2))
     t = pd.DataFrame(rows)
     t["limit"] = t["limit"].astype(object).where(t["limit"].notna(), "")   # 17 Dec 2026: blank instead of 'nan' when no order
     n = int((t.order != "-").sum())
