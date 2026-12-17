@@ -1065,3 +1065,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   VIX3M 2009+, VXN 2009+. m3_cboe_new.md: pooled MRD entries look much better when VVIX/COR1M/COR3M are above their 1y median (t 2-4 both halves)
   but QQQ 20d timing = nothing. m3_cboe_tilt.md (day level, controlled for VIX): COR1M adds beyond VIX (t +2.43/+1.96) but a same-average-size
   tilt (1.5x/0.5x) gives Sharpe +0.10/+0.00, DD worse (-21/-24 vs -16/-19) -> FAIL (it is vol scaling: more return, same Sharpe). COR3M/VVIX FAIL. WATCH COR1M.
+- 17 Dec 05:40 Berlin (run H) tme fading check (m3_tme_decay.md, TLT 2002-26): 2003-14 +40 bp/window t 3.4, 2015-26 +29 t 2.8, but 2022-26 +15 t 0.85
+  and 2026 = first negative year since 2004 (-17 bp/day vs other days; Jun-Sep 2026 all negative). Position table: in 2019-26 the gain spread to
+  days -6..-4 and the last day weakened (+5 vs +31 bp in 2003-10) = possible front-running. Keep on paper (still strongest by mechanism),
+  but real-money/CFD expectation cut to ~+15 bp/window. Decision rule: if the 6 paper windows Dec 2026-May 2027 sum < 0 -> review (no refit to a wider window).
