@@ -1469,3 +1469,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run M) M31 CFD shadow (M7 real-money candidate) now also tracks 'MRD autocorr-insured' (cfd_shadow.ac_scale: x1 / x0.5 / x0 for
   QQQ 252d autocorr < 0 / 0..+0.10 / > +0.10; legs(insured=True)); nightly line shows its P&L and today's scale (x1.0 now, autocorr -0.10).
   Builds the forward record of the version that would go real. 4 checks in tests/test_cfd_shadow.py; scorecard test green.
+- 17 Dec (run M) M32 MRD IBS path on NEVER-USED S&P 500 history (^GSPC real high/low 1962+; m1_ibs_1962.md): next day after IBS < 0.3:
+  1962-80 -28 vs +7 bp (t -9.0; old H/L data are rough, only 698 signals), 1981-98 -1 vs +8 (t -2.6), 1999-2026 +13 vs -1 (t +3.9);
+  autocorr +0.22 / +0.04 / -0.10. Both MRD paths (IBS and RSI) are post-1999 phenomena -> same regime lesson (M22); keep the alarm.
