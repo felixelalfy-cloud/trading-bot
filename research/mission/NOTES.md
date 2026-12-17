@@ -1455,3 +1455,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   0.70 -> 0.63 / 1.37 -> 1.30 (2001-07 / 2008-15 / 2016-26; DD 2001-07 -34 -> -21%); on the US market 1927-98 RSI path losses -39% -> -21%
   and -153% -> -13%. Pre-registered adoption needed a Sharpe loss <= 0.05 -> NOT adopted on paper (cost 0.07). Strong case as real-money
   insurance (CFD route): costs ~0.07 Sharpe in good regimes, removes most losses in trending ones. Felix decides if MRD ever goes real.
+- 17 Dec (run M) M29 dip effect by size/value (KF 6 portfolios daily, m1_rsi2_size.md): since 1999 ONLY big growth (BIG LoBM) pays
+  (+8.8 bp next day, t 2.3); big value -2.3 (t -0.6), mid -1.5, small growth -7.1 (t -1.3), small value -3.4. Before 1999 all lose
+  (t -1.4..-13.7; autocorr +0.06..+0.35). So MRD = a big-growth (Nasdaq-type) effect, matching QQQ/SMH/XLK; the mega-cap basket route
+  (M7) is consistent; no small/value variants worth testing.
