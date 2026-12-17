@@ -69,6 +69,9 @@ check("Xetra day after 30 Nov 2026 = 1 Dec", t.next_xetra_day("2026-11-30") == p
 check("Dec 2026 decision day = Thu 31 Dec (NYSE open)", t.month_end_day("2026-12-17") == pd.Timestamp("2026-12-31"))
 check("Dec 2027 decision day = Fri 31 Dec 2027", t.month_end_day("2027-12-02") == pd.Timestamp("2027-12-31"))
 check("Jan 2027 decision day = Fri 29 Jan", t.month_end_day("2027-01-05") == pd.Timestamp("2027-01-29"))
+_raw = pd.DataFrame({"XNAS.DE": [1.0, 2.0, np.nan, np.nan], "XEON.DE": [1.0, 2.0, 3.0, 4.0]}, index=pd.to_datetime(["2026-12-07", "2026-12-08", "2026-12-14", "2026-12-15"]))
+check("stale price warning names the stale twin only", "XNAS.DE last 08 Dec" in t.stale_warning(_raw, "2026-12-15") and "XEON" not in t.stale_warning(_raw, "2026-12-15"))
+check("no warning when fresh", t.stale_warning(_raw[["XEON.DE"]], "2026-12-16") == "")
 check("Xetra day after 28 Apr 2028 skips 1 May", t.next_xetra_day("2028-04-28") == pd.Timestamp("2028-05-02"))
 
 # 17 Dec 2026 (run M): new money with no band breach -> one buy into the most under-weight leg

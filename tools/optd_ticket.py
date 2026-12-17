@@ -26,6 +26,15 @@ XETRA_HOL = {pd.Timestamp(d) for d in (
     "2028-04-14", "2028-04-17", "2028-05-01", "2028-12-25", "2028-12-26", "2029-01-01")}
 
 
+def stale_warning(raw, now=None, days=4):
+    """17 Dec 2026 (run M): Yahoo EUR prices are forward-filled; warn when a twin's last real price is older than `days` calendar days
+    (holidays/outage) so Felix does not size orders off a stale quote."""
+    now = pd.Timestamp(now or pd.Timestamp.now().normalize())
+    old = {c: raw[c].last_valid_index() for c in raw.columns}
+    bad = [f"{c} last {d:%d %b}" if d is not None else f"{c} no price" for c, d in old.items() if d is None or (now - pd.Timestamp(d).tz_localize(None)).days > days]
+    return ("WARNING stale EUR price: " + ", ".join(bad) + " - check the live quote in IBKR before ordering.\n\n") if bad else ""
+
+
 def month_end_day(today):
     """Last NYSE trading day of `today`'s month (cfd_shadow.NYSE_HOL, 2026-28) = the option D decision day."""
     from cfd_shadow import NYSE_HOL
@@ -98,14 +107,16 @@ def report(eur=1000.0, held=None, cash=None, preview=True, frac=False):
     """Ticket text with live yfinance prices (used by tools/bf_scorecard.py as a nightly preview)."""
     MAP = MAP_FRAC if frac else globals()["MAP"]
     px = o.download(list(MAP), start="2025-01-01").dropna()
-    ep = o.download([v[1] for v in MAP.values()], period="10d").ffill().iloc[-1]
+    raw = o.download([v[1] for v in MAP.values()], period="10d")
+    ep = raw.ffill().iloc[-1]
+    warn = stale_warning(raw)
     eur_px = {MAP[k][0]: float(ep[MAP[k][1]]) for k in MAP}
     w, d = target_weights(px, preview)
     t, txt = ticket(w, eur_px, eur, held or {}, cash, frac=frac, mp=MAP)
     me = month_end_day(px.index[-1])
     when = (f"coming decision {me:%a %d %b} US close -> place on Xetra {next_xetra_day(me):%a %d %b %Y}" if preview else
             f"place on Xetra {next_xetra_day(d):%a %d %b %Y} (first Xetra trading day after the signal)")
-    return (f"IBKR option D ticket ({'PREVIEW, signal at ' if preview else 'month-end signal of '}{d:%Y-%m-%d}; prices = last close; {when})\n\n" + txt)
+    return warn + (f"IBKR option D ticket ({'PREVIEW, signal at ' if preview else 'month-end signal of '}{d:%Y-%m-%d}; prices = last close; {when})\n\n" + txt)
 
 
 if __name__ == "__main__":

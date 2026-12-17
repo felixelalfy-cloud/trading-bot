@@ -1374,3 +1374,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   ecb_dates.csv; ECB data API data-api.ecb.europa.eu also reachable). ECB-day drift (m3_ecb_day.md): day -1 positive in all 8 cells
   (Euro Stoxx/DAX/EZU, 2002-13 / 2014-26) but t 0.6-1.6; pooled 2002-26 +18 bp vs +4 (t 1.4-1.7); day 0 negative (t -0.2..-1.8).
   0 cells pass. FAIL (weak watch only; not added).
+- 17 Dec (run M) M8 option D ticket: stale-price guard (optd_ticket.stale_warning): Yahoo EUR quotes are forward-filled, so a twin with no real
+  price for > 4 calendar days now prints 'WARNING stale EUR price: ... check the live quote in IBKR'. 2 checks; green. (Seen 17 Dec intraday:
+  IS04.DE 2.786 vs 2.883 the day before, -3.4% -> check for a distribution / bad tick before the 4 Jan order.)
