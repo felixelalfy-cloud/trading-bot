@@ -1425,3 +1425,8 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   Lag-1 autocorr +0.07 / +0.19 / +0.16 vs -0.08 since 1999. Dip-buying LOST money for 50 years when daily returns trended -> MRD is a
   regime bet on negative autocorrelation. The scorecard's mrd_autocorr alarm (> +0.10) is the key guard; it stays. No rule change, but
   real-money MRD (CFD route) must keep that alarm as a hard stop.
+- 17 Dec (run M) M23 does the autocorr alarm protect on never-used history? (m1_rsi2_1927.md part 2, trailing 252d autocorr at the close):
+  'trade only if < +0.10' kept 347/163/242 of 650/861/934 signals 1927-46/47-72/73-98, still -47% / -3% / -21% summed (t -2.0/-1.1/-2.3);
+  'only if < 0' kept 67/33/34, ~flat (+3/-0.3/-1.5%), and 599 of 855 since 1999 (+77% vs +97% summed). So the +0.10 alarm is late; 0..+0.10 is
+  already a danger zone. Not an engine gate (on QQQ 2016-26 a gate cut Sharpe 1.14 -> 0.86), but the scorecard text for 0..+0.10 now says
+  so, and a real-money MRD (CFD route) should require autocorr < 0. Scorecard test green.

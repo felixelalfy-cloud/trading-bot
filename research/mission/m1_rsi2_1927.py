@@ -20,3 +20,16 @@ for p, a, b in (("1927-46", "1927", "1946"), ("1947-72", "1947", "1972"), ("1973
 t = pd.DataFrame(rows)
 open(__file__.replace(".py", ".md"), "w").write("# MRD RSI path on the US market 1927-2026 (17 Dec 2026, run M)\n\n" + __doc__.split("\n", 1)[1] + "\n\n" + t.to_markdown(index=False) + "\n")
 print(t.to_string())
+# 17 Dec run M (M23): does the scorecard alarm (trailing 252d lag-1 autocorr, known at the close) switch the signal off in time?
+ac = ex.rolling(252).apply(lambda x: pd.Series(x).autocorr(), raw=True)
+rows2 = []
+for thr in (0.10, 0.0):
+    g = sig & (ac < thr)
+    for p, a, b in (("1927-46", "1927", "1946"), ("1947-72", "1947", "1972"), ("1973-98", "1973", "1998"), ("1999-2026", "1999", "2026")):
+        s, n = g[a:b], nxt[a:b]; e, o = n[s], n[~sig[a:b]]
+        tt = (e.mean() - o.mean()) / np.sqrt(e.var() / max(len(e), 2) + o.var() / len(o)) if len(e) > 5 else np.nan
+        rows2.append(dict(alarm=f"trade only if autocorr < {thr:+.2f}", period=p, signals_kept=len(e), of=int(sig[a:b].sum()),
+                          sig_bp=round(e.mean() * 1e4, 1) if len(e) else None, t_vs_nonsignal=round(tt, 2), sum_pct=round(e.sum() * 100, 1)))
+t2 = pd.DataFrame(rows2)
+open(__file__.replace(".py", ".md"), "a").write("\n## With the autocorrelation alarm (M23)\n\n" + t2.to_markdown(index=False) + "\n")
+print(t2.to_string())

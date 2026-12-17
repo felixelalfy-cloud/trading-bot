@@ -195,7 +195,7 @@ def mrd_autocorr(closes, n=252):
     if len(r) < n: return None, "MRD autocorr: not enough data"
     ac = float(r.iloc[-n:].autocorr(1))
     if ac > 0.10: verdict = "ALARM: trending like 1986-94 (MRD lost money then) -> review MRD"
-    elif ac > 0.0: verdict = "slightly positive -> expect a weak MRD year"
+    elif ac > 0.0: verdict = "slightly positive -> expect a weak MRD year (US market 1927-98: dip signals with autocorr 0..+0.10 still lost money, m1_rsi2_1927.md)"
     else: verdict = "mean-reverting -> normal MRD conditions"
     return ac, f"MRD autocorr: QQQ lag-1 daily autocorrelation over {n} days {ac:+.2f} -> {verdict}"
 
