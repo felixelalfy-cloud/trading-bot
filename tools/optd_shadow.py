@@ -36,10 +36,27 @@ def run(px, start=START, band=0.10, acct=1000.0, fee=1.40, spread=0.0005):
     return r.loc[start:], W.loc[start:], R["QQQ"].loc[start:]
 
 
+def download(syms, tries=3, **kw):
+    """17 Dec 2026 (run J): yfinance with retries. A threaded download can drop one symbol ('database is locked' in the
+    tz cache) -> the close frame lost SHY and optd_ticket crashed (IndexError). Retry until every symbol has data."""
+    import time, yfinance as yf
+    out = None
+    for i in range(tries):
+        try:
+            c = yf.download(list(syms), auto_adjust=True, progress=False, threads=False, **kw)["Close"]
+            if isinstance(c, pd.Series): c = c.to_frame(list(syms)[0])
+            if all(s in c.columns and c[s].notna().any() for s in syms): return c
+            out = c
+        except Exception as e:
+            print("download retry", i + 1, e)
+        time.sleep(2 * (i + 1))
+    if out is None: raise RuntimeError(f"no data for {list(syms)}")
+    return out
+
+
 def report(px=None, start=START):
     if px is None:
-        import yfinance as yf
-        px = yf.download(["QQQ", "TLT", "GLD", "SHY"], start="2025-01-01", auto_adjust=True, progress=False)["Close"]
+        px = download(["QQQ", "TLT", "GLD", "SHY"], start="2025-01-01")
     r, W, q = run(px, start)
     if len(r) == 0: return "Option D shadow: starts " + start + " (no data yet)."
     eq = (1 + r).cumprod(); qe = (1 + q).cumprod()

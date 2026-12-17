@@ -1208,3 +1208,11 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   commit (ACN, CTAS, GIS, KMX); (2) tonight/tomorrow: python tools/bf_scorecard.py + commit (17 Dec close; core shadow, MRD watch);
   (3) new-data ideas left untried: none strong - daily ETF/macro space looks exhausted (run I: 13 more FAIL/context); priority stays on
   forward-record upkeep and M5 once Felix sets up Flex. Blocked from cloud: GDELT, SEC EDGAR, AAII, FRED London gold fix (removed).
+- 17 Dec (run J) J1 FIX optd download: yfinance threaded download dropped SHY ('database is locked') -> optd_ticket crashed (IndexError),
+  same path feeds the nightly scorecard's option D preview. New optd_shadow.download(): threads=False + 3 retries until every symbol
+  has data; used by optd_shadow.report and optd_ticket.report; test added to tests/test_optd_ticket.py. Full suite 49/49 green.
+  Ticket PREVIEW (16 Dec close, fractional): XNAS 18.4% (BUY 3.247 @ <=56.38), XEON 81.6% (BUY 5.372 @ <=151.57), bonds/gold 0
+  -> option D is mostly in cash now (high Nasdaq vol, TLT/gold trends negative). Real decision = 31 Dec close.
+- 17 Dec (run J) J2 multiple-testing haircut (m1_haircut.md, Bonferroni over M tests on the honest t's): tme pooled t ~4.1 clears even
+  M=150 (haircut Sharpe 0.66); auct (t 2.4) and rot (t 2.4) pass only if counted as single literature tests; mrd (unseen t 2.06) is
+  'plausible' only (one unseen test); pead ~0. Order of proof unchanged: tme > auct/rot > mrd > pead. No engine change.

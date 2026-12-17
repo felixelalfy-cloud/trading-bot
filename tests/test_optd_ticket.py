@@ -46,4 +46,19 @@ check("fractional: cash left < 1% (+ fee reserve)", 1000 - sum(sh[k] * PF[k] for
 check("fractional: text says fractional", "fractional shares" in txtf)
 tw_, _ = t.ticket(wf2, {"LYMS": 100.0, "SXRC": 2.86, "4GLD": 110.6, "XEON": 151.1}, 1000.0)
 check("whole shares (default) unchanged: BUY 1 LYMS", dict(zip(tw_.sym, tw_.order))["LYMS"] == "BUY 1")
+
+
+# 17 Dec 2026 (run J): optd_shadow.download retries when yfinance drops a symbol (seen: SHY 'database is locked')
+import types as _types
+_calls = {"n": 0}
+def _fake_dl(syms, **kw):
+    _calls["n"] += 1
+    idx = pd.date_range("2026-01-01", periods=5, freq="B")
+    cols = list(syms) if _calls["n"] > 1 else list(syms)[:-1]
+    return {"Close": pd.DataFrame({c: np.arange(5.0) + 1 for c in cols}, index=idx)}
+sys.modules["yfinance"] = _types.SimpleNamespace(download=_fake_dl)
+import time as _time; _sleep = _time.sleep; _time.sleep = lambda s: None
+_c = t.o.download(["QQQ", "TLT", "GLD", "SHY"], start="2025-01-01")
+_time.sleep = _sleep
+check("download retries until all symbols are present", list(_c.columns) == ["QQQ", "TLT", "GLD", "SHY"] and _calls["n"] == 2)
 print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)

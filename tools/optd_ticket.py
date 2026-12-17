@@ -65,10 +65,9 @@ def main(argv=None):
 
 def report(eur=1000.0, held=None, cash=None, preview=True, frac=False):
     """Ticket text with live yfinance prices (used by tools/bf_scorecard.py as a nightly preview)."""
-    import yfinance as yf
     MAP = MAP_FRAC if frac else globals()["MAP"]
-    px = yf.download(list(MAP), start="2025-01-01", auto_adjust=True, progress=False)["Close"].dropna()
-    ep = yf.download([v[1] for v in MAP.values()], period="10d", auto_adjust=True, progress=False)["Close"].ffill().iloc[-1]
+    px = o.download(list(MAP), start="2025-01-01").dropna()
+    ep = o.download([v[1] for v in MAP.values()], period="10d").ffill().iloc[-1]
     eur_px = {MAP[k][0]: float(ep[MAP[k][1]]) for k in MAP}
     w, d = target_weights(px, preview)
     t, txt = ticket(w, eur_px, eur, held or {}, cash, frac=frac, mp=MAP)
