@@ -1535,3 +1535,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   likely wrong id) -> not tested, parked. Idea stays open (series id needed).
 - 17 Dec (run N) N23 PEAD groups on later-removed S&P names (pead_removed_groups.md): all groups lose since 2013, weak worst every period
   (-2.8 / -16.2%, small n). Ordering supports the existing 5% weak tilt. No change.
+- 17 Dec (run N) N24 UNG report-day WATCH re-check (m3_ung_report_day.md): plain Thursday -21/-31 bp (t -1.1/-1.7), short Sharpe
+  0.37-0.52 < 0.8; calendar report dates show nothing (data doubt). Stays WATCH.
