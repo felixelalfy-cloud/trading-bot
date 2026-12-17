@@ -1198,3 +1198,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run I) MRD per trade (m1_mrd_trades.md; one leg's holding spell, after costs): ~150 leg-trades/yr (median 13/month), avg hold
   1.6 days; mean +0.17 / +0.50 / +0.36% per trade, median +0.30 / +0.49 / +0.47%, hit 60 / 69 / 64% (2006-15 / 2016-21 / 2022-26);
   avg win +1.2..1.6% vs avg loss -1.2..-1.8%, worst -12%. Paper yardstick: ~6 of 10 trades win; a month with hit < 50% is normal noise.
+- 17 Dec (run I) ROT preview for the 31 Dec decision (126d momentum, 16 Dec closes): TLT -3.2%, IAU -13.7% -> both negative = CASH. To flip,
+  TLT must close 31 Dec >= ~83.81 (+2.7% from 81.64); IAU would need +12.8% (no chance). Most likely ROT stays in cash for January;
+  TLT is the only candidate. (The engine is off anyway until Felix re-enables it.)
