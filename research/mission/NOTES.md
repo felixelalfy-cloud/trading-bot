@@ -1242,3 +1242,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   CAGR/Sharpe/DD 2005-15 | 2016-26: target 10% 8.1/0.86/-15 | 7.1/0.75/-17; LIVE 15% 9.6/0.94/-16 | 9.3/0.85/-18; 20% 10.4/0.95/-16 |
   10.2/0.87/-22; 25% 10.8/0.97/-17 | 11.0/0.89/-23; 70% Nasdaq share 15-25%: 9.1-10.9 | 10.6-12.8, DD to -29%. Sharpe flat 15-25% ->
   live 15% is robust; a higher target is a risk choice for Felix (+~1%/yr per +5 pts target), not an edge. Rule unchanged.
+- 17 Dec (run J) J12 NEW data real-time Sahm rule (FRED SAHMREALTIME, first-release unemployment = no look-ahead) as S&P/QQQ out-switch
+  (m3_sahm.md): Sharpe 1960-92 0.50 -> 0.23/0.24, 1993-2026 0.63 -> 0.75 (DD -53 -> -25%), QQQ 2000-12 0.07 -> 0.20-0.25 but 2013-26
+  1.06 -> 0.88-0.91 (-4%/yr). Works only in 2001/2008. FAIL. Now -0.03 (no recession signal).
