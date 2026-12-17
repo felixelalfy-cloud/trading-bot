@@ -1509,3 +1509,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   First comparison (LEN, 16 Dec after close): Yahoo surprise -44.9% vs Nasdaq eps $2.03 vs $1.44 consensus (= +41%, surprise field N/A yet).
   Sources can disagree in SIGN (GAAP vs adjusted EPS?) -> do NOT add Nasdaq as an engine fallback until the check log shows how often they
   agree; ~2 weeks of checks in the Jan season. Run it 09:00-15:50 NY on report days.
+- 17 Dec (run N) N12 Yahoo vs Nasdaq surprise agreement on the 107 pead names (pead_source_agree.md): 4,815 matched releases 2014-26, sign
+  agrees 94%, strong class 93%, corr 0.38 (Nasdaq often GAAP EPS). Keep Yahoo (adjusted EPS) in the engine; Nasdaq = cross-check only.
