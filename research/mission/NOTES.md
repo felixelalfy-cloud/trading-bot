@@ -1487,3 +1487,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   Sharpe -0.65 / -0.96 (2006-15 / 2016-26); liquid half worse. FAIL = bid-ask bounce in illiquid funds. CEF line closed.
 - 17 Dec (run N) N4 aggregate CEF discount as sentiment (m3_cef_sentiment.md): month slope flips sign (SPY t +2.7 in 2006-15, -1.2 in
   2016-26); MRD dip days no split in 2006-15. FAIL.
+- 17 Dec (run N) N5 NEW DATA Nasdaq IPO calendar (ipo_priced.csv, 5,039 priced deals 2008-26) -> IPO lock-up expiry (m3_ipo_lockup.md):
+  841 clean events; day -5..0 vs IWM -0.90% / -0.12% / +0.23% (2010-17 / 2018-26 / 2021-26), t ~0. FAIL. Post-hoc watch: run-up names
+  -1.3% / -1.9%. SEC EDGAR still blocked: data.sec.gov refuses a non-personal UA ('undeclared automated tool') -> stays parked.
