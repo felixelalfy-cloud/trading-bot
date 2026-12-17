@@ -1439,3 +1439,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   next-day excess (day-clustered) 1927-62 +2.5 bp (t 1.5), 1963-98 -13.7 (t -11.4), 1999-2026 -4.3 (t -2.3). Own-autocorr gate (< 0) helps
   only in 1927-62 (+9.8 vs -4.6), not since 1963 (-9.8 / -4.7). So dip-buying is NOT a general industry effect even since 1999; it lives in
   broad / tech indexes (QQQ, SMH, XLK, SPY). 'Sector-ETF MRD with autocorr gate' idea: dead before a full test. Live MRD unchanged.
+- 17 Dec (run M) M26 MRD on EWJ / Asia country ETFs (follow-up of M24; m3_mrd_japan.md, m3_mrd_japan_wide.md): EWJ Sharpe 1.19 / 1.04 / 0.65
+  (2000-07 / 2008-15 / 2016-26, 0.03%/side; 0.45 at 0.05%); pre-registered Asia basket (EWJ EWA EWH EWS EWT EWY) 2.61 / 0.98 / 0.77 (t 2.6),
+  0.57 at 0.05%/side; per year +40%/yr 2001-03 -> ~+5%/yr since 2011 = the old 'stale Asian NAV' effect, mostly arbitraged away. Corr to live
+  MRD 0.69; adding 0.5x to the live MRD book: Sharpe 0.26->0.83 (2000-07) but 1.37->1.30 (2016-26). FAIL (recent < 0.8 and hurts the book).
