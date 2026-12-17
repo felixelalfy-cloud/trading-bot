@@ -1398,3 +1398,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   ACWI (2008-15) 3.5/0.40 | 6.7/0.67. Nasdaq leg best in both halves (vol targeting tames its extra risk) -> keep XNAS. No change.
 - 17 Dec (run M) M14 option D bond candidate (m7_optd_bond_leg.md): Sharpe 2005-15 | 2016-26: TLT 0.94 | 0.85 (live), IEF 0.84 | 0.91,
   TLH (2007+) 0.85 | 0.87. No candidate wins both halves -> keep TLT/IS04. (2022 about the same for all: -15%.)
+- 17 Dec (run M) M15 option D vol lookback (m7_optd_vollb.md): Sharpe 2005-15 | 2016-26: 10d 0.92 | 0.86, 21d (live) 0.94 | 0.85, 42d 0.95 | 0.79,
+  63d 0.95 | 0.80, EWMA 0.91 | 0.82. Flat plateau 0.79-0.95; live 21d robust. No change.
