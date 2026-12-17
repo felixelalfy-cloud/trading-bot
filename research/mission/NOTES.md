@@ -1446,3 +1446,8 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run M) M27 live MRD decay check (m1_mrd_decay.md; QQQ/SMH/XLK, per-year alpha vs beta x QQQ): mean alpha +6.7 / +4.0 / +14.7 / +12.7
   %/yr (2001-07 / 2008-15 / 2016-20 / 2021-26), alpha > 0 in 3/7, 5/8, 4/5, 5/6 years; 2025 +14.9, 2026 +17.7 (t ~1.1 each). No decay
   (unlike the Asia ETFs); 2016-26 is the brute-force fit period, so expect less, but no fading signal. Beta rising (0.43 -> 0.64 in 2025-26).
+- NEXT (run M, 17 Dec ~11:05 Berlin, real clock): (1) a run 15:00-21:50 Berlin today: python research/mission/pead_preopen_check.py + commit;
+  (2) after the 17 Dec close (~22:15 Berlin+): python tools/bf_scorecard.py (~6 min) + commit; (3) engine still OFF -> Needs Felix unchanged;
+  (4) new reachable data this run: ECB data API (yield curves, CISS), ECB decision dates (ecb_dates.csv), Ken French international + 49
+  industry daily (data_kf/, industries in /tmp only); SEC EDGAR needs a declared contact UA (parked). (5) Option D ticket: order day, top-up,
+  stale guard all live in tools/optd_ticket.py (review-fixed). (6) MRD lesson: regime bet on negative daily autocorrelation (M22-M25).
