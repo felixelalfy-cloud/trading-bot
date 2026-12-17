@@ -1521,3 +1521,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   since 2019 (t 1.0), +0.65% 2014-18 -> the Nasdaq proxy result does not hold; w_weak back to 0.05, test line removed (other test edits
   kept: they use strong events and pass either way). Suite 52/52. Lesson: re-test with the engine's own data before changing a rule.
   peadw weak -1.8% (t -1.8, not traded); peadw strong ~0 since 2019. Gap >= 10% leads on pead names (+5..+8%/trade, t ~1.7, small n).
+- 17 Dec (run N) N17 PEAD groups on the long research files 2004-26 (pead_gap10_long.md): gap >= 10% best on pead names every period
+  (+5.4/+7.8/+5.4%, t 2.7/2.5/1.7), not on unseen peadw names; weak positive on pead names, negative on peadw since 2013. Tilt kept.
