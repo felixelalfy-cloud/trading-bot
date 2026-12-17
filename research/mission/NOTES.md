@@ -1294,3 +1294,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run K) K11 tests/test_workflow_crons.py (in tests.yml; CI now also runs on bf_live.yml changes): parses the bf_live.yml crons
   (UTC) and checks >= 4 starts 13:00-15:45 NY on winter, summer and US-summer/EU-winter weekdays plus a start before 12:40 NY on the 4
   half days. Now 15 (winter) / 7 (summer) starts; without K7's 18:xx slots summer had only 3 -> test would fail. Green.
+- 17 Dec (run K) K12 FOOTGUN fixed: running a test by hand ('python tests/test_x.py' without BF_NOLOG, as run K did first) wrote fake
+  engine lines into logs/bf_live/<today>.log -> bf_scorecard then showed '5 gross-cap trims' that never happened. Deleted the fake log;
+  bf_live.log() now also skips file writes when the script runs from tests/ (_UNDER_TESTS; the engine runs as tools/bf_live.py, unaffected).
+  Full suite via tools/run_tests.sh 51/51 green; scorecard re-run clean (16 Dec data). USE tools/run_tests.sh for the local suite.

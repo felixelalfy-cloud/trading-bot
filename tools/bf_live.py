@@ -20,12 +20,16 @@ MAX_MIN = float(os.environ.get("BF_MAX_MIN", "345"))       # GitHub job limit 36
 DRY = os.environ.get("BF_DRY", "false").lower() == "true"
 LEDGER = os.path.join(ROOT, "state/bf_ledger.json")
 T0 = time.time()
+# 17 Dec 2026 (run K): a test run by hand as 'python tests/test_x.py' (no BF_NOLOG) wrote fake trades into logs/bf_live/<today>.log
+# and the nightly scorecard then counted fake gross-cap trims. The live engine runs as tools/bf_live.py, never from tests/.
+_UNDER_TESTS = os.path.basename(os.path.dirname(os.path.abspath(sys.argv[0] if sys.argv and sys.argv[0] else "."))) == "tests"
 
 
 def log(*a):
     s = f"{datetime.now(NY):%H:%M:%S} " + " ".join(str(x) for x in a)
     print(s, flush=True)
     if os.environ.get("BF_NOLOG") == "1": return      # 13 Dec 2026: tests (tests.yml, tools/run_tests.sh) must not write log files
+    if _UNDER_TESTS: return                            # 17 Dec 2026: also when a test file is run directly without BF_NOLOG
     try:
         d = os.path.join(ROOT, "logs/bf_live"); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, f"{datetime.now(NY):%Y-%m-%d}.log"), "a").write(s + "\n")
