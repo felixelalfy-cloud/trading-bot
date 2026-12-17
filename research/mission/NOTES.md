@@ -1272,3 +1272,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   wrong sign (t -1.8 / -1.9 2006-15), ~0 in 2016-26 (|t| <= 0.6). FAIL.
 - 17 Dec (run K) K3 year-end tax-loss reversal (S&P 500 point-in-time, bottom YTD decile on 18 Dec -> 10th trading day of Jan,
   m3_taxloss.md): losers - all +0.6% (t 0.6, 2005-14) / +1.3% (t 1.4, 2015-25), losers - winners ~0 (t -0.1). Mostly beta. FAIL.
+- 17 Dec (run K) K4 stock momentum re-check on POINT-IN-TIME S&P 500 (m3_mom_pit.md; 12-1 / 6-1 top decile, monthly, 0.10%/side turnover)
+  vs equal weight: 12-1 -1.6 / +3.0 %/yr (t -0.4 / 0.8, 2005-14 / 2015-26), DD -54%; 6-1 t -0.2 / 0.5; low-MAX t -0.8 / -2.3. FAIL (closed;
+  the 12 Dec 'survivorship' doubt resolved: no edge).
