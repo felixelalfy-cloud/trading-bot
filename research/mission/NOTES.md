@@ -1184,3 +1184,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run I) option D as Felix really holds it (EUR account, unhedged UCITS, XEON cash) (m7_optd_eur.md): live rule (signals from USD
   proxies) in EUR Sharpe 0.83 / 0.81, CAGR 11.7 / 9.6%, DD -14 / -16% (2008-15 / 2016-26); signals on EUR prices 0.79 / 0.79 -> keep USD
   signals (optd_ticket as is). Nasdaq B&H in EUR 0.69 / 0.83, DD -41 / -31%. In EUR, option D = about Nasdaq's Sharpe with half the drawdown.
+- 17 Dec (run I) auct per year 2010-26 incl. Nov/Dec 2026 (m3_auct_recent.md, SPTL short day -5 -> auction day): mean +20 / +30 / +31 bp
+  per window (2010-15 / 2016-21 / 2022-26, t 1.2 / 1.6 / 1.4), 2025-26 +23 bp (t 0.7); BUT median only -9 / +20 / +5 bp and hit rate ~50%:
+  the edge lives in a few big windows (Nov 2026 +256, Dec 2026 -192 bp). Not fading; expect many small losers -> judge auct only on
+  12+ months of windows (same logic as the tme review rule). No change.
