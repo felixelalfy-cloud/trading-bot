@@ -1547,3 +1547,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run N) N28 engine core per year to 16 Dec 2026 (m4_core_years.md; MRD + 0.5 ROT + 0.5 tme + 0.5 auct, no PEAD): 2006-26 CAGR
   25.6%, Sharpe 1.43, DD -21.8% (QQQ 15.0% / -53%), beat QQQ 12/21 years. 2026 YTD +12.0% vs QQQ +4.4%, but 2026 holds the deepest DD of
   the whole history (-21.8%, old worst -17.9% in 2011). Expect less than the table (fit period).
+- 17 Dec (run N) N29 2026 drawdown decomposition (m4_dd2026.md): Jul 21 -> Nov 20 2026 engine -18.5%, of which MRD -15.9% (QQQ -14.1%),
+  ROT -1.0%, tme -2.6%, auct +0.6%; still -9.9% below the peak. It is the dip-buy sleeve in a falling tech market.
