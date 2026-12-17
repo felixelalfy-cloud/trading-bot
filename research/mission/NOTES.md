@@ -1107,3 +1107,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec 06:40 Berlin (run H) auct nominal vs 30y TIPS windows (m3_auct_tips30.md): nominal 2006-15 +27 bp t 1.4, 2016-26 +39 t 2.3 (130 windows);
   TIPS 30y 2006-15 +44 t 1.1, 2016-26 +4 t 0.1, 2021-26 -18 (12 windows). Still flat -> keep the pre-registered mid-2027 decision (drop TIPS
   dates from auctions_30y.json + auction_dates.py ROW/upcoming filter + test_auct if still flat). Not changed now: ~2 windows/yr, EV ~0, engine risk.
+- 17 Dec 06:48 Berlin (run H) IBKR fraction list re-checked (www.ibkr.com/download/fracshare_stk.csv, 17 Dec): XNAS, IS04, 4GLD, XEON (Xetra IBIS/IBIS2)
+  still fraction-eligible, no scheduled ineligibility date; SXRV also eligible (Nasdaq-100 acc alternative). optd_ticket.py --fractional stays valid.
+  Basket shadow -1.2% vs MRD +1.05% since 14 Dec checked: real (AAPL/MSFT/AMZN/GOOGL lagged semis on 15-16 Dec), no bug.
