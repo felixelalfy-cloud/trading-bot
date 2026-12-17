@@ -1495,3 +1495,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run N) N7 NEW DATA US macro surprises (Nasdaq economic calendar, econ_us.csv, 17.8k US rows 2010-26; m3_macro_surprise.md):
   1,157 usable releases (NFP mostly missing). Reaction right sign (t ~2), drift after the close none (d+1 slight reversal t -1); 30-day
   surprise index flips sign. FAIL. Fetch tip: api.nasdaq.com answers in ~10 s per call -> use timeout >= 45 s and 30-40 threads.
+- 17 Dec (run N) N8 NEW DATA Nasdaq earnings history (149k releases 2010-26, EPS/consensus/% surprise) -> broad SUE drift without the gap
+  rule (m3_sue_broad.md): 44k liquid events; BEAT 60d excess -0.3% / -0.1%, BEAT-MISS t -0.05 / 0.9 (2011-18 / 2019-26). FAIL.
+  Possible later use: point-in-time EPS surprises for the PEAD universe (yfinance-free) -> earn_fetch.py.
