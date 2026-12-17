@@ -1163,3 +1163,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   Sharpe 0.03-0.29 in both 2008-16 and 2017-26 (t <= 0.9), UNG negative. Avoids the big crashes but no edge. FAIL, closed.
 - 17 Dec (run I) BLOCKED: GDELT news-tone API (api.gdeltproject.org) - proxy closes the tunnel, 3 tries with 2 query forms; SEC EDGAR
   (efts full-text + full-index) 403. Do not retry GDELT/EDGAR from the cloud. Full CI suite local: 49/49 green.
+- 17 Dec (run I) VXN/VIX ratio (Nasdaq-specific fear) -> QQQ minus SPY next 21d (m3_vxn_spread.md): beta -24 bp/z (t -1.1, 2002-13),
+  -38 bp/z (t -2.1, 2014-26); quintile spread t 0.1 / -1.3. Wrong sign vs the risk-premium idea and weak early. FAIL, no QQQ tilt.
+  auctions_30y.json re-checked against Treasury's tentative PDF: still 7 dates, last 2027-04-13 (stamp refreshed).
