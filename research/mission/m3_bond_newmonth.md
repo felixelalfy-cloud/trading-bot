@@ -5,6 +5,7 @@ trading days of the new month (index-extension demand gone)? If yes, a short (or
 Daily returns of TLT/IEF/AGG (and 30y yields DGS30 1986+ for a long sample, sign flipped: falling yield = bond up) on new-month day
 1, 2, 3 and days 1-3 vs other days (excluding the tme window). Periods 1986-2005 (yields only) / 2006-15 / 2016-26. Pass = same sign,
 t >= 2 in all available periods.
+Note: ETF rows labelled 1986-05 cover 2003-05 (ETF start).
 
 Units: bp per day (ETF return, or yield change with sign flipped). t = vs other days.
 

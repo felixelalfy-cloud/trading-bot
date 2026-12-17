@@ -25,4 +25,4 @@ for k, s in ser.items():
             r[lab] = f'{z.mean():+.1f} (t {t:+.1f})'
         r['other'] = round(other.mean(), 1); rows.append(r)
 T = pd.DataFrame(rows); o = T.to_markdown(index=False); print(o)
-open(os.path.join(H, 'm3_bond_newmonth.md'), 'w').write('# Bonds on the first days of the month (17 Dec 2026, run I)\n\n' + __doc__ + '\n\nUnits: bp per day (ETF return, or yield change with sign flipped). t = vs other days.\n\n' + o + '\n')
+open(os.path.join(H, 'm3_bond_newmonth.md'), 'w').write('# Bonds on the first days of the month (17 Dec 2026, run I)\n\n' + __doc__ + '\nNote: ETF rows labelled 1986-05 cover 2003-05 (ETF start).\n\nUnits: bp per day (ETF return, or yield change with sign flipped). t = vs other days.\n\n' + o + '\n')
