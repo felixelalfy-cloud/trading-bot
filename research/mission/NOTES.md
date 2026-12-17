@@ -1525,3 +1525,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   (+5.4/+7.8/+5.4%, t 2.7/2.5/1.7), not on unseen peadw names; weak positive on pead names, negative on peadw since 2013. Tilt kept.
 - 17 Dec (run N) N18 PEAD release-timing cross-check Yahoo vs Nasdaq, 17 Dec - 5 Feb (pead_timing_check.py/.md): 197 names, 136 same date;
   all mismatches are unconfirmed late-Jan/Feb dates, none before 5 Jan. OPEN: re-run ~12 Jan 2027 (confirmed dates, session check).
+- 17 Dec (run N) N19 surprise drift by analyst coverage (m3_sue_coverage.md): beat-minus-miss t <= 1.5 in every coverage group;
+  PEAD-like 'beat + up 5%' negative in low/mid coverage since 2019. FAIL.
