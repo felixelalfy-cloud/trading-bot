@@ -1463,3 +1463,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   (+8.8 bp next day, t 2.3); big value -2.3 (t -0.6), mid -1.5, small growth -7.1 (t -1.3), small value -3.4. Before 1999 all lose
   (t -1.4..-13.7; autocorr +0.06..+0.35). So MRD = a big-growth (Nasdaq-type) effect, matching QQQ/SMH/XLK; the mega-cap basket route
   (M7) is consistent; no small/value variants worth testing.
+- 17 Dec (run M) M30 test speed: tests/test_kill_stale.py took 2+ min (claude_bot's mover scan downloaded ~300 symbols from yfinance inside the
+  test; result was always 0 for the fake date). Stubbed mover_scan.fetch_yf in the test -> 0.7 s, ALL PASS. Every other test < 8 s except
+  test_auct (19 s). Local suite now well under 2 min. claude_bot.py itself untouched.

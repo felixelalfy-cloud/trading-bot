@@ -6,6 +6,8 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, "tests")); sys.path.insert(0, os.path.join(HERE, "tools"))
 import claude_bot as cb
 import audit as au
+# 17 Dec 2026 (run M): no network in tests - the mover scan downloaded ~300 symbols from yfinance (2+ min, result always 0 for 2026-11-16)
+cb.mover_scan.fetch_yf = lambda syms, today: ({}, {})
 from alpaca.trading.enums import OrderSide, QueryOrderStatus
 from alpaca.data.timeframe import TimeFrameUnit
 import pandas as pd
