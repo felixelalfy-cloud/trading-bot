@@ -1479,3 +1479,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run N) N1 muni calendar (MUB/TFI/HYD/SHM/VTEB 2008-26, m3_muni_calendar.md): last-3 / first-3 / mid-month / Jun-Aug windows.
   FAIL: best MUB sleeve Sharpe 0.56 (Jun-Aug 2016-26); first-3-days up since 2016 in all munis (t 1.9-3.2) but not 2008-15, sleeves < 0.5
   after 0.03%/side. Watch only.
+- 17 Dec (run N) N2 NEW DATA: CEF discount mean reversion (76 CEFs, Yahoo NAV tickers X<sym>X, 2005-26; m3_cef_discount.md, m3_cef_robust.md).
+  Weekly: long the 20% cheapest by 252d discount z (signal lag 1 day), edge vs EW CEFs Sharpe 1.43 / 0.96, t 4.5 / 3.2 (2006-15 / 2016-26)
+  at 0.10%/side; robust to weekday/lookback/share. Red flags: 0.20%/side -> 2016-26 0.32; lag 2 -> 0.94/0.39 (reversal part). Monthly FAIL.
+  Long-only beta 0.5-0.7, DD -50%. Next: liquid-only + spread estimate before any paper sleeve.
