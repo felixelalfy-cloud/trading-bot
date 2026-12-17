@@ -1112,3 +1112,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   Basket shadow -1.2% vs MRD +1.05% since 14 Dec checked: real (AAPL/MSFT/AMZN/GOOGL lagged semis on 15-16 Dec), no bug.
 - 17 Dec 06:55 Berlin (run H) FOMC minutes day (m3_fomc_minutes.md, 174 minutes days 2005-26): 0 of 5 ETFs pass; QQQ/SPY +38/+28 bp only in
   2016-26 (t 1.8/1.6; ~0 in 2005-15), TLT flips sign. FAIL, minutes path closed.
+- 17 Dec 07:05 Berlin (run H) Wikipedia attention test (m3_wiki_attention.py, written, NOT run): Wikimedia pageviews API answered once, then
+  429 'too many requests' for every try (3 ways: wikimedia.org REST with 2 User-Agents + 45 s waits, en.wikipedia.org path = 404). Shared
+  proxy IP likely rate-limited. A later run can retry once (script caches to wiki_pageviews.csv); do not hammer it.
