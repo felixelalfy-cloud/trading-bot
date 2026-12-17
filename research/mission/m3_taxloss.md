@@ -1,35 +1,48 @@
-# Tax-loss reversal: YTD losers mid-Dec -> end Jan (12 Dec 2026 pm, worker)
+# Year-end tax-loss reversal, S&P 500 point-in-time (17 Dec 2026, run K)
 
-| period   |   n |   losers_ex |    t |   losers_minus_all |   t_vs_all |   winners_ex |
-|:---------|----:|------------:|-----:|-------------------:|-----------:|-------------:|
-| 2004-12  |   9 |        4.98 | 1.31 |               3.67 |       1    |         2.85 |
-| 2013-19  |   7 |        2.98 | 1.55 |               2.03 |       1.26 |         4.91 |
-| 2020-25  |   6 |        4.09 | 1.15 |               3.54 |       1.11 |         5.93 |
-| all      |  22 |        4.1  | 2.21 |               3.11 |       1.79 |         4.35 |
+Rule fixed in advance: entry at the close of the last trading day <= 18 Dec; losers = bottom decile of the point-in-time S&P 500
+by return from the last close of the previous year to entry (needs >= 200 days of data); exit at the close of the 10th trading
+day of January. Measure: equal-weight loser basket minus equal-weight all members (same window), after 0.10% round trip.
+Also winners decile and the loser-minus-winner spread. Point-in-time membership = Dec 2025 Wikipedia list with later adds
+removed and later removals put back (sp500_changes_wiki.csv); names with no Yahoo data (mostly acquired) are missing ->
+some survivorship left (bankrupt losers missing biases losers UP). Pass = t >= 2 in both 2005-14 and 2015-25 (one obs per year
+-> use per-stock clustered by year? no: one basket return per year, t over years; so need a big effect).
 
-|   year |   losers |   winners |   all |   spy | loser_names              |
-|-------:|---------:|----------:|------:|------:|:-------------------------|
-|   2004 |    -6.75 |      3.56 |  0.14 | -1.85 | NFLX SNPS REGN TER ON    |
-|   2005 |    -1.41 |     11.59 |  3.34 |  1.17 | SWKS F INCY VRSN BIIB    |
-|   2006 |    -4.13 |      7.3  |  1.49 |  1.5  | AMD DXCM BSX EBAY ZBRA   |
-|   2007 |    14.11 |     -5.67 |  1.07 | -7.26 | PHM LEN AMD JCI MU       |
-|   2008 |    -7.42 |      3.32 |  0.05 | -6.08 | AIG LVS MGM LULU STX     |
-|   2009 |     7.64 |     -5.68 |  1.07 | -3.54 | TMUS C KEY MGM RF        |
-|   2010 |    10.01 |      1.67 | -0.09 |  2.62 | PHM WDC EQIX MU V        |
-|   2011 |    27.57 |      4.7  |  2.94 |  5.76 | BAC NFLX ILMN AIG RCL    |
-|   2012 |     5.17 |      4.89 |  1.77 |  4.84 | AMD BBY HPQ EXC NEM      |
-|   2013 |     4.91 |      8.96 |  2.09 | -1.86 | NEM EW DLR ISRG LULU     |
-|   2014 |     5.99 |      6.49 |  1.76 | -3.42 | FCX AMD LVS AMZN APA     |
-|   2015 |    -3.17 |     -9.58 | -0.41 | -3.94 | FCX KMI MU WYNN OKE      |
-|   2016 |     9.05 |      3.31 |  1.48 |  0.78 | VRTX ILMN REGN PANW MCK  |
-|   2017 |    -4.24 |      5.05 |  0.12 |  5.35 | GE APA NWL BKR PCG       |
-|   2018 |     6.63 |     17.74 |  1.79 | 12.14 | SNAP MHK GE WDC PCG      |
-|   2019 |     1.67 |      2.42 | -0.18 |  0.31 | PCG OXY MOS KHC DD       |
-|   2020 |     3.51 |      2.86 | -0.63 |  0.6  | OXY UAL FANG RCL SLB     |
-|   2021 |    -1.54 |     -0.95 |  0.82 | -2.84 | PINS GPN LVS DOCU WYNN   |
-|   2022 |    19.3  |     -0.15 |  1.81 |  5.24 | TWLO SNAP LYFT SHOP OKTA |
-|   2023 |    -6.53 |      7.13 | -1.45 |  2.15 | MRNA DG PFE EL NWL       |
-|   2024 |     5    |      8.04 |  1.66 |  1.8  | INTC MRNA DLTR EL HUM    |
-|   2025 |     4.8  |     18.65 |  1.09 |  1.67 | NWL KMX IT LULU CHTR     |
-## Verdict: FAIL (not distinguishable from survivorship)
-- YTD losers +4.1% vs SPY mid-Dec -> end-Jan (t 2.2, 22 years), but YTD WINNERS +4.35% too and all names +1%; losers minus all t 1.8; small n and survivorship bias up for losers (dead losers missing). No trade. For the record, 2026 YTD worst: WHR, FIS, INTU, LULU, BSX, NOW, ORCL, NKE, HOOD, ADBE.
+| stat                          | period   |   years |   mean_pct |   hit |     t |
+|:------------------------------|:---------|--------:|-----------:|------:|------:|
+| losers - all (after cost)     | 2005-14  |      10 |       0.63 |    50 |  0.57 |
+| losers - winners (after cost) | 2005-14  |      10 |      -0.16 |    40 | -0.1  |
+| losers - all (after cost)     | 2015-25  |      11 |       1.26 |    64 |  1.41 |
+| losers - winners (after cost) | 2015-25  |      11 |      -0.12 |    64 | -0.08 |
+| losers - all (after cost)     | all      |      21 |       0.96 |    57 |  1.4  |
+| losers - winners (after cost) | all      |      21 |      -0.14 |    52 | -0.13 |
+
+Per year (% over ~3.5 weeks):
+
+|   year |   n |    ew |   losers |   winners |   los_x |   lmw |   los_ytd |
+|-------:|----:|------:|---------:|----------:|--------:|------:|----------:|
+|   2005 | 319 |  1.93 |     0.79 |      7.01 |   -1.24 | -6.42 |    -20.02 |
+|   2006 | 323 |  1.56 |    -0.88 |      3.7  |   -2.54 | -4.77 |    -14.67 |
+|   2007 | 330 | -6.07 |    -8.19 |     -5.41 |   -2.22 | -2.97 |    -44.46 |
+|   2008 | 334 | -3.48 |    -2.24 |     -5.21 |    1.14 |  2.77 |    -73.61 |
+|   2009 | 344 |  3.57 |     4.81 |      4.79 |    1.14 | -0.18 |    -16.13 |
+|   2010 | 347 |  3.96 |     6.67 |      2.67 |    2.61 |  3.81 |    -16.39 |
+|   2011 | 356 |  7.64 |    16.5  |      4.66 |    8.77 | 11.64 |    -42.81 |
+|   2012 | 370 |  2.87 |     2.48 |      4.63 |   -0.49 | -2.35 |    -16.63 |
+|   2013 | 378 |  2.64 |     4.73 |      3.25 |    2    |  1.28 |     -9.06 |
+|   2014 | 388 | -3.03 |    -5.81 |     -1.56 |   -2.87 | -4.45 |    -22.04 |
+|   2015 | 401 | -6.77 |   -11.39 |     -6.33 |   -4.72 | -5.26 |    -45.17 |
+|   2016 | 422 |  0.76 |     3.34 |      0.53 |    2.48 |  2.61 |    -20.29 |
+|   2017 | 436 |  2.86 |     5.84 |      5.04 |    2.89 |  0.61 |    -20.43 |
+|   2018 | 447 |  3.32 |     5.52 |      4.54 |    2.1  |  0.78 |    -40.77 |
+|   2019 | 458 |  2.56 |     4.79 |      3.53 |    2.13 |  1.06 |    -11.62 |
+|   2020 | 464 |  3.6  |     7.8  |      3.58 |    4.1  |  4.02 |    -35.16 |
+|   2021 | 471 |  2.67 |     4.31 |      3.7  |    1.53 |  0.4  |    -16.39 |
+|   2022 | 478 |  5.67 |    11.77 |      1.62 |    6    |  9.95 |    -51.5  |
+|   2023 | 485 | -0.31 |    -0.64 |      0.35 |   -0.43 | -1.19 |    -23.98 |
+|   2024 | 488 |  2.95 |     2.64 |      7.33 |   -0.41 | -4.88 |    -31.16 |
+|   2025 | 497 |  4.41 |     2.65 |     11.91 |   -1.86 | -9.46 |    -29.29 |
+
+Verdict: FAIL. Losers minus all +0.63% (t 0.57, 2005-14) / +1.26% (t 1.41, 2015-25); losers minus winners ~0 (t -0.1 both).
+Members per year only ~320-500 (Wikipedia change table incomplete before ~2010) and ~200 removed names lack Yahoo data.
+The loser 'bounce' is mostly beta (big in rebound Januaries 2011/2022, negative in 2007/2014/2015). Closed.

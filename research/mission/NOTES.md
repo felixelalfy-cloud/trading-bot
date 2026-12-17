@@ -1270,3 +1270,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   Workflows re-checked read-only via REST: all disabled_manually except 'Bot tests' -> Needs Felix unchanged.
 - 17 Dec (run K) K2 FX month-end hedge flow (SPY-EFA month-to-date at day -4 -> FXE/UUP/EURUSD to last day, m3_fx_monthend.md):
   wrong sign (t -1.8 / -1.9 2006-15), ~0 in 2016-26 (|t| <= 0.6). FAIL.
+- 17 Dec (run K) K3 year-end tax-loss reversal (S&P 500 point-in-time, bottom YTD decile on 18 Dec -> 10th trading day of Jan,
+  m3_taxloss.md): losers - all +0.6% (t 0.6, 2005-14) / +1.3% (t 1.4, 2015-25), losers - winners ~0 (t -0.1). Mostly beta. FAIL.
