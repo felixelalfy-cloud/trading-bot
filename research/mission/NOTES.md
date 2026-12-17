@@ -1278,3 +1278,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run K) K5 2027 FOMC calendar check vs Fed releases (5 Sep 2025 original; 12 Nov 2026 REVISED): 2027 meetings Jan 27, Mar 17,
   Apr 28, Jun 9, Jul 28, Sep 15, Oct 27 (strategy meeting, NO policy decision announced), Nov 17 (no December meeting). watch_shadow
   fomc_safe list had Oct 27 as a decision day -> removed (7 decision days); test added in tests/test_watch_shadow.py. Green.
+- 17 Dec (run K) K6 live-config universe health: all 354 symbols of live_tomorrow.json (mrd 3, pead 107, peadw 239, rot 2, tme 1, auct 2)
+  have Yahoo closes up to 16 Dec 2026 - no delisted/renamed/acquired name. No change.
