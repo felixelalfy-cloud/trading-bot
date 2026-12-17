@@ -1327,3 +1327,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   holdings (whole LYMS next to fractional lines) -> 'FIRST: SELL LYMS', its value counted as cash (no double Nasdaq leg); (2) docstring;
   (3) gld_posthol now needs a KNOWN NYSE holiday in the gap (cfd_shadow.NYSE_HOL, runs to 2027 -> extend with 2028 holidays in 2027),
   a missing Yahoo row no longer makes a fake trade; tlt_buyback doc says the TIPS buckets are included (same as research). Tests green.
+- 17 Dec (run K) K20 NYSE 2028 holidays added to cfd_shadow.NYSE_HOL and bf_scorecard.NYSE_HOLIDAYS (ICE release 23 Dec 2025: 17 Jan,
+  21 Feb, 14 Apr, 29 May, 19 Jun, 4 Jul, 4 Sep, 23 Nov, 25 Dec; NO New Year holiday 2028 (1 Jan = Saturday)). gld_posthol and the CFD
+  shadow now run correctly through 2028. Tests green.
