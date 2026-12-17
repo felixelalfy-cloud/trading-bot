@@ -65,5 +65,36 @@ def report(px=None, start=START):
     return "Watch-list shadow (EOD, no orders; rules frozen 12 Dec 2026):\n" + "\n".join(lines)
 
 
+# 17 Dec 2026 (run H, research/mission/m3_cboe_tilt.md): WATCH - MRD entries when Cboe 1-month implied correlation (COR1M) is above
+# its trailing 252d median earned more beyond the VIX effect (t +2.43 / +1.96), but a size tilt did not raise Sharpe. Forward record only.
+def mrd_cor1m(mrd_w, R, cor, start=START):
+    """mrd_w: MRD target weights decided at each close (QQQ/SMH/XLK); R: next-day returns aligned to the decision day;
+    cor: COR1M closes. Returns (hi Series, lo Series) of MRD book next-day returns on entry days after start."""
+    med = cor.rolling(252, min_periods=200).median()
+    hi = (cor > med).where(med.notna()).reindex(mrd_w.index).ffill()
+    act = (mrd_w.sum(axis=1) > 0) & hi.notna() & (mrd_w.index > pd.Timestamp(start))
+    r = (mrd_w[act] * R[mrd_w.columns][act]).sum(axis=1)
+    r = r[R[mrd_w.columns][act].notna().all(axis=1)]
+    h = hi.reindex(r.index).astype(bool)
+    return r[h], r[~h]
+
+
+def mrd_cor1m_line(start=START):
+    try:
+        import io, requests, yfinance as yf
+        import core_shadow as cs
+        t = requests.get("https://cdn.cboe.com/api/global/us_indices/daily_prices/COR1M_History.csv", timeout=30).text
+        d = pd.read_csv(io.StringIO(t)); d.columns = [c.upper() for c in d.columns]
+        cor = pd.Series(pd.to_numeric(d["CLOSE"], errors="coerce").values, index=pd.to_datetime(d["DATE"])).sort_index().dropna()
+        px = yf.download(cs.MRD, start="2025-06-01", auto_adjust=True, progress=False)
+        C, H, L = px["Close"], px["High"], px["Low"]
+        w = cs.weights(C.assign(TLT=C.QQQ, IAU=C.QQQ), H.assign(TLT=H.QQQ, IAU=H.QQQ), L.assign(TLT=L.QQQ, IAU=L.QQQ), start="2025-07-01")[cs.MRD]
+        a, b = mrd_cor1m(w, C.pct_change().shift(-1), cor, start)
+        f = lambda x: f"{len(x)} days, {x.mean()*1e4:+.1f} bp" if len(x) else "0 days"
+        return f"- mrd_cor1m (MRD entry days by COR1M vs 1y median): high {f(a)} / low {f(b)} (research 2007-26: high +16..21 bp/day more beyond VIX; watch only)"
+    except Exception as e:
+        return f"- mrd_cor1m: no data ({e})"
+
+
 if __name__ == "__main__":
     print(report(start=sys.argv[1] if len(sys.argv) > 1 else START))

@@ -402,6 +402,7 @@ def main():
     try:
         import watch_shadow
         lines.append(watch_shadow.report() + "\n")
+        lines.append(watch_shadow.mrd_cor1m_line() + "\n")
     except Exception as e:
         lines.append(f"watch shadow failed: {e}\n")
     lines.append("## IBKR basket shadow (possible real-money MRD route from ~5k USD; research/mission/m7_mrd_basket.md)\n")

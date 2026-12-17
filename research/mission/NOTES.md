@@ -1094,3 +1094,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec 06:14 Berlin (run H) variance risk premium timing (m3_vrp.md; VIX-21d realized for SPY 1994-2026, VXN for QQQ 2010-26): 21d fwd
   t +0.5/+0.5 (SPY), +1.2/+1.3 (QQQ); 63d flips sign; in/out timing Sharpe below buy & hold in 3 of 4 halves. FAIL. (Today VRP deeply
   negative: realized vol far above implied, -10 pts on QQQ.)
+- 17 Dec 06:25 Berlin (run H) watch_shadow.mrd_cor1m (+ test): nightly scorecard now logs MRD entry-day results split by COR1M high/low from
+  14 Dec 2026 (forward record for the COR1M watch). Jun-Dec 2026 (inside research data): high 21 days +113 bp, low 45 days -32 bp.

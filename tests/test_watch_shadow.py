@@ -32,4 +32,12 @@ f = T2["fomc_safe"]
 check("fomc_safe: one trade (27 Jan 2027) inside the test range", len(f) == 1 and f.index[0] == pd.Timestamp("2027-01-27"))
 check("fomc_safe: 2 days x 1% minus 6 bp", abs(f.iloc[0] - (1.01 ** 2 - 1 - 0.0006)) < 1e-9)
 check("before start -> no trades text", "no finished trade" in w.report(C, "2027-03-01"))
+# 17 Dec 2026: mrd_cor1m splits MRD entry days by COR1M vs its trailing 252d median (point-in-time)
+ix = pd.bdate_range("2025-01-01", "2027-01-29")
+cor = pd.Series(np.where(np.arange(len(ix)) % 2 == 0, 10.0, 30.0), index=ix)     # alternates low / high, median 20
+mw = pd.DataFrame({"QQQ": 1/3, "SMH": 0.0, "XLK": 0.0}, index=ix)
+Rn = pd.DataFrame({"QQQ": np.where(cor.values > 20, 0.03, -0.03), "SMH": 0.0, "XLK": 0.0}, index=ix)
+hi_r, lo_r = w.mrd_cor1m(mw, Rn, cor, "2026-12-14")
+check("mrd_cor1m: high days earn +1%, low days -1%", len(hi_r) > 0 and len(lo_r) > 0 and abs(hi_r.mean() - 0.01) < 1e-12 and abs(lo_r.mean() + 0.01) < 1e-12)
+check("mrd_cor1m: only days after start", hi_r.index.min() > pd.Timestamp("2026-12-14"))
 print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)
