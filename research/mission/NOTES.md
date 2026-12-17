@@ -1069,3 +1069,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   and 2026 = first negative year since 2004 (-17 bp/day vs other days; Jun-Sep 2026 all negative). Position table: in 2019-26 the gain spread to
   days -6..-4 and the last day weakened (+5 vs +31 bp in 2003-10) = possible front-running. Keep on paper (still strongest by mechanism),
   but real-money/CFD expectation cut to ~+15 bp/window. Decision rule: if the 6 paper windows Dec 2026-May 2027 sum < 0 -> review (no refit to a wider window).
+- 17 Dec 05:38 Berlin (run H) auct fading check (m3_auct_decay.md, short TLT days -4..0, 2006-26): steady ~+30 bp/window in every era
+  (2010-16 +33 t 1.8, 2017-22 +29 t 1.5, 2023-26 +29 t 1.1), 2026 +6 bp (12 windows). Not fading, just noisy (sd ~110 bp/window). Keep.
