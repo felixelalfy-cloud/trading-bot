@@ -1259,3 +1259,8 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run J) J17 bf_scorecard: benchmark (QQQ/SPY) and fill-vs-close downloads now via tools/yfdl (retries); pead_shadow left on
   plain yf.download on purpose (~350 names, sequential retries would take minutes and a delisted name would always 'miss').
   scorecard + ledger tests green; live bench() call OK (16 Dec QQQ 638.94).
+- NEXT (run J, 17 Dec ~09:45 Berlin): (1) a run between 15:00 and 21:50 Berlin today: python research/mission/pead_preopen_check.py
+  + commit (ACN, CTAS, GIS, KMX); (2) after the 17 Dec close: python tools/bf_scorecard.py + commit; (3) engine still OFF (all
+  workflows disabled_manually except tests, API check 07:25 Berlin) -> Needs Felix unchanged; (4) research: run J added 9 more FAILs
+  (Korea exports, EPU, term premium, yen, UMich, WEI, Sahm, TSMC window, metal ratios); only forward-record upkeep, M5 (Flex) and
+  M7 option-D decisions (target dial, high-vol insurance cost: m7_optd_target.md, m7_optd_highvol.md) remain useful.
