@@ -1188,3 +1188,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   per window (2010-15 / 2016-21 / 2022-26, t 1.2 / 1.6 / 1.4), 2025-26 +23 bp (t 0.7); BUT median only -9 / +20 / +5 bp and hit rate ~50%:
   the edge lives in a few big windows (Nov 2026 +256, Dec 2026 -192 bp). Not fading; expect many small losers -> judge auct only on
   12+ months of windows (same logic as the tme review rule). No change.
+- 17 Dec (run I) PEAD forward-test clock (m4_pead_review_clock.md): rule events 2022-26 ~19/yr pead, ~40/yr peadw-strong (before the 5-slot
+  cap). 30 peadw trades take ~9+ months; sd of the 40d excess per trade 14% -> after 30 trades the 95% band of the mean is +-5 pp, so the
+  pre-registered 'drop peadw if flat after ~30 trades' cannot tell +1%/trade from 0. => the PEAD paper test is an execution check only;
+  keep/drop decisions must come from the point-in-time research (pead ~0..+1%/trade), not from 30 paper trades.
