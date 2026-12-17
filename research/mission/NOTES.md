@@ -1349,3 +1349,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   -1.7%/yr vs SPY (t -0.9). FAIL.
 - 17 Dec (run L) L2 EUR investor FX hedge for option D's Nasdaq leg (m7_fx_hedge.md; FRED DEXUSEU + Euro 3m rate): always-hedged -3.3%/yr
   vs unhedged 2013-26 (Sharpe 0.95 vs 1.12); FX-momentum hedge +2.7%/yr t 1.3 (2000-12) but -1.2..-1.8%/yr (2013-26). FAIL -> keep XNAS unhedged.
+- 17 Dec (run L) L3 option D rotation + broad commodities (DBC) as 3rd candidate (m7_optd_dbc.md): 2007-16 Sharpe 0.70 -> 0.67, DD -12 -> -23%;
+  2017-26 0.78 -> 1.08 (+4.7%/yr t 2.1) but +1.6%/yr t 0.8 without 2021-22. FAIL (one-half, boom-driven), option D unchanged.
+- 17 Dec (run L) checked optd_shadow: weights() includes a running-month preview row, but run() shifts weights by 1 day, so it never
+  touches realized returns or the 'Current weights' line. No bug, no change.
