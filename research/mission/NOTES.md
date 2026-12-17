@@ -1305,3 +1305,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run K) K14 watch_shadow + gld_posthol (frozen WATCH rule from m3_postholiday.md: long GLD close-to-close on the first trading
   day after a weekday closure; t 2.3 / 1.7): first trades Mon 28 Dec 2026 and Mon 4 Jan 2027, ~9-10/yr; shown nightly in the scorecard.
   Tests updated (5 rule lines, holiday detection); green. Gmail check: no IBKR Flex email yet (M5 still waits for Felix).
+- 17 Dec (run K) K15 watch_shadow + tlt_buyback (frozen WATCH from m3_buyback.md, t 1.3): TLT close-to-close on Treasury long-end
+  (10-30Y buckets) buyback operation days, dates live from fiscaldata buybacks_operations (reachable; schedule posted ahead, e.g.
+  17 Dec 5-7Y op listed before it ran). None long-end since 14 Dec yet. report(bb=...) keeps tests offline; tests green.
+  Decide on both new watch rules (gld_posthol, tlt_buyback) mid-2027 with ~10 / ~25 forward events.

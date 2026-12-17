@@ -22,7 +22,7 @@ check("tip_me: Dec + Jan finished, Feb running -> 2 trades", len(t) == 2)
 check("tip_me: 3 days x 20 bp minus costs", abs(t.iloc[0] - (1.002 ** 3 - 1 - 0.0006)) < 1e-9)
 check("reit_me: flat prices -> only costs", abs(T["reit_me"].mean() + 0.0006) < 1e-12)
 rep = w.report(C, "2026-12-14")
-check("report has 5 rule lines", rep.count("\n- ") == 5 and "ung_thu" in rep and "fomc_safe" in rep and "gld_posthol" in rep)
+check("report has 6 rule lines", rep.count("\n- ") == 6 and "ung_thu" in rep and "fomc_safe" in rep and "gld_posthol" in rep)
 # 13 Dec 2026: fomc_safe = long GLD+TLT close(-2) -> close(FOMC day); both +1%/day on 26-27 Jan 2027 (FOMC 27 Jan)
 g = pd.Series(100.0, index=idx)
 for i in range(1, len(idx)):
@@ -56,4 +56,9 @@ gc = pd.DataFrame({"GLD": np.linspace(100, 110, len(ixh))}, index=ixh)
 gp = w.trades(gc, "2026-12-14")["gld_posthol"]
 check("gld_posthol: trades on 28 Dec 2026 and 4 Jan 2027 only", list(gp.index) == [pd.Timestamp("2026-12-28"), pd.Timestamp("2027-01-04")])
 check("gld_posthol: return minus 6 bp", abs(gp.iloc[0] - (gc.GLD.pct_change().loc["2026-12-28"] - 0.0006)) < 1e-12)
+# 17 Dec 2026: tlt_buyback = TLT on long-end buyback days (dates passed in, no network)
+tc = pd.DataFrame({"TLT": np.linspace(80, 84, len(ixh))}, index=ixh)
+tb = w.trades(tc, "2026-12-14", ["2026-12-08", "2026-12-17", "2027-01-05", "2026-12-25"])["tlt_buyback"]
+check("tlt_buyback: only trading days after start (17 Dec, 5 Jan)", list(tb.index) == [pd.Timestamp("2026-12-17"), pd.Timestamp("2027-01-05")])
+check("tlt_buyback: no line without dates", "tlt_buyback" not in w.trades(tc, "2026-12-14"))
 print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)

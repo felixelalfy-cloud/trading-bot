@@ -5,6 +5,8 @@ No orders, no keys, end-of-day data only. Each rule is frozen here so that 2027 
   tip_me  : LONG TIP over the last 3 trading days of each month (nearest-miss add-on, research/mission/m3_tme_tip_mbb.md)
   fomc_safe: LONG 50/50 GLD + TLT from the close 2 days before an FOMC decision day to that day's close (added 13 Dec 2026,
              research/mission/m3_fomc_gold.md; dates = Fed calendar, federalreserve.gov/monetarypolicy/fomccalendars.htm)
+  tlt_buyback: LONG TLT close-to-close on Treasury long-end (10-30Y) buyback operation days (fiscaldata buybacks_operations, the
+             schedule is posted ahead), added 17 Dec 2026 (research/mission/m3_buyback.md: +11 bp vs -0.6, t 1.3, 77 ops 2024-26)
   gld_posthol: LONG GLD close-to-close on the first trading day after a weekday market closure (holiday), added 17 Dec 2026
              (research/mission/m3_postholiday.md: +51 / +18 bp vs +7 / +2 other days, t 2.3 / 1.7; WATCH since 13 Dec)
 Cost 0.03% per side. Output: one line per rule (trades, mean bp per trade, total %), used by tools/bf_scorecard.py."""
@@ -25,7 +27,7 @@ def last_n_mask(idx, n=3):
     return ((cnt - rank) < n).values
 
 
-def trades(C, start=START):
+def trades(C, start=START, buyback_days=None):
     """dict rule -> Series of per-trade returns (indexed by exit day), only trades whose exit is after start.
     Month-end rules only count FINISHED months (the last 3 days of a running month are unknown until it ends)."""
     out = {}
@@ -51,23 +53,46 @@ def trades(C, start=START):
         g = C["GLD"].dropna(); rg = g.pct_change()
         post = [d for p, d in zip(g.index[:-1], g.index[1:]) if len(pd.bdate_range(p, d)) > 2]   # a weekday missing in between
         out["gld_posthol"] = (rg.loc[post] - 2 * COST) if post else pd.Series(dtype=float, index=pd.DatetimeIndex([]))
+    if "TLT" in C and buyback_days is not None:
+        rt = C["TLT"].dropna().pct_change()
+        bd = [pd.Timestamp(d) for d in buyback_days if pd.Timestamp(d) in rt.index]
+        out["tlt_buyback"] = (rt.loc[bd] - 2 * COST) if bd else pd.Series(dtype=float, index=pd.DatetimeIndex([]))
     return {k: v[v.index > pd.Timestamp(start)] for k, v in out.items()}
+
+
+LONG_BUCKETS = ("10Y to 20Y", "20Y to 30Y", "10Y to 30Y", "7.5Y to 30Y")
+
+
+def buyback_days(start=START):
+    """Long-end buyback operation dates >= start from fiscaldata (scheduled ones included). None if unreachable."""
+    try:
+        import json, urllib.request
+        u = ("https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/buybacks_operations"
+             f"?filter=operation_date:gte:{start}&fields=operation_date,maturity_bucket&page%5Bsize%5D=500")
+        d = json.load(urllib.request.urlopen(u, timeout=20))["data"]
+        return sorted({x["operation_date"] for x in d if x.get("maturity_bucket") in LONG_BUCKETS})
+    except Exception:
+        return None
 
 
 EXPECT = {"ung_thu": "2007-26 ~ +21..28 bp/trade after costs, hit ~54%, ~50 trades/yr",
           "reit_me": "2008-26 ~ +25 bp/month-end window (8.8-12 bp/day x 3) before costs",
           "tip_me": "2006-26 ~ +15..20 bp/window before costs",
           "fomc_safe": "2005-15 / 2016-26 ~ +13 / +27 bp per meeting after costs (t 1.0 / 2.5), 8 meetings/yr",
+          "tlt_buyback": "2024-26 ~ +11 bp per operation day before costs vs -0.6 other days (t 1.3, 77 ops), ~25-30 ops/yr",
           "gld_posthol": "1995-2010 / 2011-26 ~ +51 / +18 bp per day before costs (t 2.3 / 1.7), ~9-10 days/yr"}
 
 
-def report(px=None, start=START):
+def report(px=None, start=START, bb="fetch"):
+    """bb: list of buyback dates, None (no data) or 'fetch' (fiscaldata, only for live data: px is None)."""
+    if bb == "fetch": bb = buyback_days(start) if px is None else None
     if px is None:
         import yfinance as yf
         px = yf.download(SYMS, start="2026-06-01", auto_adjust=True, progress=False)
     C = px["Close"] if isinstance(px.columns, pd.MultiIndex) else px
-    T = trades(C, start); lines = []
-    for k in ("ung_thu", "reit_me", "tip_me", "fomc_safe", "gld_posthol"):
+    T = trades(C, start, bb); lines = []
+    for k in ("ung_thu", "reit_me", "tip_me", "fomc_safe", "gld_posthol", "tlt_buyback"):
+        if k == "tlt_buyback" and bb is None: lines.append("- tlt_buyback: no buyback dates (fiscaldata unreachable)"); continue
         t = T.get(k, pd.Series(dtype=float))
         if len(t) == 0: lines.append(f"- {k}: no finished trade since {start} yet (research: {EXPECT[k]})"); continue
         lines.append(f"- {k}: {len(t)} trades, mean {t.mean()*1e4:+.1f} bp, total {((1 + t).prod() - 1)*100:+.2f}%, hit {(t > 0).mean()*100:.0f}% (research: {EXPECT[k]})")
