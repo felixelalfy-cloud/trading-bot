@@ -1551,3 +1551,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   ROT -1.0%, tme -2.6%, auct +0.6%; still -9.9% below the peak. It is the dip-buy sleeve in a falling tech market.
 - 17 Dec (run N) N30 autocorr insurance vs the 2026 DD: 252d QQQ autocorr stayed < 0 until the trough (+0.01 on 20 Nov) -> x1 almost all
   the way; in-DD autocorr +0.07; 63d window positive only from ~end Sep. The insurance would not have saved 2026. No change.
+- 17 Dec (run N) N31 option D in 2026 (m7_optd_2026.md): YTD -4.5% vs QQQ +4.4%; DD 28 Jan -> 20 Nov -17.9% (= backtest worst) from the
+  gold leg (GLD -34.7%, rotation held 50% gold Jan-Jun, out end of Jul: -11.5 pts). Now QQQ 16% / cash 84%. Rule frozen, no change.
