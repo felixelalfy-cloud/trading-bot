@@ -1141,3 +1141,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run H) credit spread BAA-10y (FRED BAA10Y daily 1986+, 1-day lag) (m3_credit_spread.md): 'out when spread +30 bp in 21d' = no gain
   (SPY 0.67->0.57 / 0.60->0.65, QQQ ~same); MRD on widening days beyond VIX t -0.8 / +1.5 (sign flips). FAIL. (FRED HY OAS only 3 yrs now;
   NY Fed CMDI blocked by a bot page.)
+- 17 Dec (run H) Cboe daily volumes 2019-26 (cboe_daily_volumes.csv; m3_call_euphoria.md): equity call-volume / call-put frenzy -> weaker QQQ
+  20d only in 2023-26 (t -2.6/-2.3; 2020-22 +0.6/+0.4); ETP put/call high -> stronger QQQ 20d only in 2023-26 (t +3.2, 2020-22 -0.5). Both
+  recent-only -> FAIL by rule; WATCH ETP put/call (hedging spike = buy) for 2027 data.
