@@ -1145,3 +1145,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   20d only in 2023-26 (t -2.6/-2.3; 2020-22 +0.6/+0.4); ETP put/call high -> stronger QQQ 20d only in 2023-26 (t +3.2, 2020-22 -0.5). Both
   recent-only -> FAIL by rule; WATCH ETP put/call (hedging spike = buy) for 2027 data.
 - 17 Dec (run H) watch_shadow.etp_pc_line (+test): nightly scorecard logs ETF-option put/call spikes (z>1) and QQQ next 20d from 14 Dec 2026; fetches missing Cboe days into cboe_daily_volumes.csv.
+- 17 Dec (run H) MRD per leg (m1_mrd_legs.md): SMH ~43-45% of MRD P&L in every era (not a recent concentration), all 3 legs positive in
+  2023-26 (leg Sharpe QQQ 1.34, SMH 1.09, XLK 1.02); leg correlation rising (0.55-0.7 -> 0.78-0.85 in 2022-26) = less diversification inside MRD. No change.
