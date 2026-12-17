@@ -1226,3 +1226,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   -0.8..-1.4 (2014-26); acceleration in/out rule below B&H in all 8 cells. FAIL. Context: Oct 2026 exports +60% yoy (z +1.4, AI chips).
 - 17 Dec (run J) J5 NEW data daily Economic Policy Uncertainty (FRED USEPUINDXD) -> next 21d SPY/QQQ/TLT/GLD (m3_epu.md): no cell
   t >= 2, signs flip between 1994-2009 and 2010-26 (best GLD +1.8 recent only). FAIL. Now EPU z +1.25 (high) = context.
+- 17 Dec (run J) J6 NEW data Kim-Wright 10y term premium (FRED THREEFYTP10) (m3_term_premium.md): level -> next-month TLT t +1.89 (2003-14)
+  / +0.55 (2015-26), 1m change +-0.5; tme window high vs low term premium diff t +1.0 / -0.9 (level), +0.4 / +0.55 (change). FAIL,
+  tme sizing stays flat. Now 0.85% (-0.07 in 1m).
