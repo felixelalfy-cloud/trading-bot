@@ -1435,3 +1435,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   -9/-10 bp, t -3.1/-3.4, autocorr +0.12/+0.13), Europe ~0 (autocorr ~+0.02). Within-market split by trailing autocorr is noisy (Europe
   flips). Confirms M22: MRD = bet on a mean-reverting market; the edge is not universal. No rule change; keep the alarm, expect MRD only in
   negative-autocorr regimes (QQQ now -0.10).
+- 17 Dec (run M) M25 MRD RSI path on 49 US industries (KF daily VW 1927-2026, 146k signals; m3_mrd_industry_ac.md; 21 MB file not committed):
+  next-day excess (day-clustered) 1927-62 +2.5 bp (t 1.5), 1963-98 -13.7 (t -11.4), 1999-2026 -4.3 (t -2.3). Own-autocorr gate (< 0) helps
+  only in 1927-62 (+9.8 vs -4.6), not since 1963 (-9.8 / -4.7). So dip-buying is NOT a general industry effect even since 1999; it lives in
+  broad / tech indexes (QQQ, SMH, XLK, SPY). 'Sector-ETF MRD with autocorr gate' idea: dead before a full test. Live MRD unchanged.
