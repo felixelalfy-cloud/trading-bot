@@ -1159,3 +1159,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   0.85->0.78 (x0.5), DD same (vol sizing already does it). FAIL, option D unchanged. Now: all IN except NFCI trend (B).
 - 17 Dec (run I) NEW data FRED WALCL/WTREGEN/RRPONTSYD 'net liquidity' (m3_net_liquidity.md): 4w change z -> next 4w QQQ t -1.95 (2003-14) vs
   +2.09 (2015-26), SPY -1.85 / +2.25 (sign FLIPS); weekly in/out on QQQ Sharpe 0.73/0.58 vs B&H 0.67/0.77. FAIL (the 2021-23 story is recent-only).
+- 17 Dec (run I) commodity backwardation proxy (front fund vs 12-month fund 21d, m3_cmdty_carry.md): USO/USL/DBC when 'backwardated'
+  Sharpe 0.03-0.29 in both 2008-16 and 2017-26 (t <= 0.9), UNG negative. Avoids the big crashes but no edge. FAIL, closed.
+- 17 Dec (run I) BLOCKED: GDELT news-tone API (api.gdeltproject.org) - proxy closes the tunnel, 3 tries with 2 query forms; SEC EDGAR
+  (efts full-text + full-index) 403. Do not retry GDELT/EDGAR from the cloud. Full CI suite local: 49/49 green.
