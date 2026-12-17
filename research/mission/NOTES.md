@@ -1517,3 +1517,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   ~-1%, t <= 1.5. FAIL.
 - 17 Dec (run N) N15 energy inventory surprises (Nasdaq calendar; crude -> USO, gas storage -> UNG; m3_energy_surprise.md): no same-day
   reaction (t ~0) = data doubt; no drift. FAIL. Nasdaq econ calendar = weak source for weekly series.
+- 17 Dec (run N) N16 REVERT N9 (pead_yahoo_groups.md): engine's own data (Yahoo + real opens) shows pead-name weak events +1.70%/trade
+  since 2019 (t 1.0), +0.65% 2014-18 -> the Nasdaq proxy result does not hold; w_weak back to 0.05, test line removed (other test edits
+  kept: they use strong events and pass either way). Suite 52/52. Lesson: re-test with the engine's own data before changing a rule.
+  peadw weak -1.8% (t -1.8, not traded); peadw strong ~0 since 2019. Gap >= 10% leads on pead names (+5..+8%/trade, t ~1.7, small n).

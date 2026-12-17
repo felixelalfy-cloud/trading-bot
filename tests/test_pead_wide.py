@@ -14,7 +14,6 @@ def check(n, c):
 cfg = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "research/brute/live_tomorrow.json")))
 by = {s["id"]: s for s in cfg["strategies"]}
 check("peadw sleeve in config, kind pead, strong-only", "peadw" in by and by["peadw"]["kind"] == "pead" and by["peadw"]["p"]["w_weak"] == 0)
-check("pead sleeve strong-only since 17 Dec 2026 (m3_peadw_broad.md: weak events -0.6% (pead names) / -1.6% (peadw names) per trade since 2019)", by["pead"]["p"]["w_weak"] == 0)
 check("peadw names do not overlap pead names", not set(by["peadw"]["symbols"]) & set(by["pead"]["symbols"]))
 TODAY = date(2026, 12, 14)
 syms = sorted({s for st in cfg["strategies"] for s in st["symbols"]})
