@@ -1381,3 +1381,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   18 Jun 2026 0.0652; Dec ex-date ~0.065 = ~2.3%) + TLT -0.85% on 16 Dec. Not a bad tick. IS04 is the Dist class -> distributions
   land as EUR cash (~4.5%/yr of the bond leg); option D research uses TLT total return, so reinvest them: the M5 top-up rule does it once
   free cash >= 150 EUR, below that the cash just waits (at 1k EUR and 0-50% bond weight: <= ~25 EUR/yr, negligible).
+- 17 Dec (run M) M10 NEW data ECB AAA euro govt yield curve (data-api.ecb.europa.eu YC, daily 2004+, saved ecb_yc_aaa.csv; m3_ecb_yc_monthend.md):
+  last-3-day yield change (tme mechanism) 10y -0.44 vs -0.08 bp/day (t -1.7, 2004-14) / -0.27 vs +0.14 (t -2.0, 2015-26); 30y -0.94 vs 0.00
+  (t -3.8) / -0.23 vs +0.12 (t -1.6) -> month-end extension flow CONFIRMED in euro bonds too (supports tme), weaker since 2015 like the US.
+  ECB day -1 / day 0 in yields: |t| <= 1.9, signs flip. Research only (no euro long-bond route at 1k EUR).
