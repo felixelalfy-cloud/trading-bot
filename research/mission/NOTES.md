@@ -1122,3 +1122,8 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   2015-07..2026-12 for Recession / Stock_market_crash / Bear_market / Stock_market; API works with a mail-style User-Agent, slow pace).
   Top-decile attention days: QQQ next 5d t -0.30 / +1.06; MRD entries beyond VIX t -0.40 / +1.57 (signs flip). FAIL.
 - NOTE (run H): the 'HH:MM Berlin' stamps in run H lines above (05:38 .. 07:20) ran ahead; git commit times are correct (run H items 05:28-05:55). From now: stamp = output of TZ=Europe/Berlin date.
+- 17 Dec (run H, commit time) NEW data: Cboe daily market statistics JSON (cdn.cboe.com/data/us/options/market_statistics/daily/<date>_daily_options)
+  still publishes the EQUITY PUT/CALL RATIO daily -> fills the 2019-26 gap (cboe_equity_pc.csv, 1809 days). TRUE OOS test of the P/C contrarian
+  (m3_pc_oos.md, same rule as 12 Dec): 5d SPY t -0.65, QQQ -0.51 in 2020-26 (was +2.9/+3.1 in 2013-19) -> FAIL, closed.
+  MRD x P/C (m3_pc_mrd.md): pc z > 1 entry days better beyond VIX in all 3 periods (+20/+12/+47 bp, t 0.9/0.9/1.6) but a 1.5x tilt
+  (MRD gross capped 1.0) adds Sharpe only +0.01/+0.05/+0.01 -> no change; watch (consistent sign).
