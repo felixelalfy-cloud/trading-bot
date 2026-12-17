@@ -1527,3 +1527,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   all mismatches are unconfirmed late-Jan/Feb dates, none before 5 Jan. OPEN: re-run ~12 Jan 2027 (confirmed dates, session check).
 - 17 Dec (run N) N19 surprise drift by analyst coverage (m3_sue_coverage.md): beat-minus-miss t <= 1.5 in every coverage group;
   PEAD-like 'beat + up 5%' negative in low/mid coverage since 2019. FAIL.
+- 17 Dec (run N) N20 earnings big-move drift broad (m3_bigmove_broad.md): moves >= 10% drift in the pead/peadw large caps (+2.4..2.9%/40d)
+  but not in the other ~2,000 liquid names since 2019 (-0.7%, median -2.2%). No widening; big-gap lean confirmed.
