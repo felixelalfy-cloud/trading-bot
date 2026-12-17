@@ -1,25 +1,31 @@
-# Time-series factor momentum (13 Dec 2026)
+# L1 factor momentum (Ken French factors, gross, long-short paper factors)
 
-Time-series factor momentum (Ehsani-Linnainmaa 2019; Gupta-Kelly 2019) - 13 Dec 2026, worker.
-Ken French daily factors (SMB HML RMW CMA MOM; data to Oct 2026, fetched from mba.tuck.dartmouth.edu).
-Rule: each month hold each factor (equal weight) only if its prior 12-month return > 0, else 0. Compare to always-on.
-Pre-registered periods: 1975-2004 / 2005-15 / 2016-26 (published 2019 -> 2020-26 is post-publication).
-Then: tradable ETF version 2014-26: 'factor ETFs' MTUM/QUAL/USMV/VLUE/IJR minus SPY (long-only tilt, 12m rule).
+lb  1m TSFM                 1964-1994: mean  9.47%/yr  Sharpe  1.56  t  8.64  n 369
+lb  1m TSFM                 1995-2026: mean  5.09%/yr  Sharpe  0.60  t  3.33  n 373
+lb  1m equal-weight all 5   1964-1994: mean  5.07%/yr  Sharpe  1.49  t  8.27  n 372
+lb  1m equal-weight all 5   1995-2026: mean  2.52%/yr  Sharpe  0.46  t  2.58  n 382
+lb  1m TSFM - EW            1964-1994: mean  4.46%/yr  Sharpe  0.92  t  5.11  n 369
+lb  1m TSFM - EW            1995-2026: mean  2.48%/yr  Sharpe  0.35  t  1.97  n 373
+lb  1m CSFM top-bottom      1964-1994: mean 10.24%/yr  Sharpe  1.05  t  5.84  n 372
+lb  1m CSFM top-bottom      1995-2026: mean  3.02%/yr  Sharpe  0.22  t  1.24  n 382
 
-| rule                  | period    |   ret_yr |   sharpe |    t |   diff_vs_always |   diff_t |
-|:----------------------|:----------|---------:|---------:|-----:|-----------------:|---------:|
-| TS factor mom (12m>0) | 1975-2004 |     4.94 |     0.96 | 5.25 |            -0.67 |    -1.24 |
-| always-on 5 factors   | 1975-2004 |     5.61 |     1.08 | 5.91 |           nan    |   nan    |
-| TS factor mom (12m>0) | 2005-15   |     1.2  |     0.33 | 1.1  |            -0.19 |    -0.28 |
-| always-on 5 factors   | 2005-15   |     1.39 |     0.37 | 1.23 |           nan    |   nan    |
-| TS factor mom (12m>0) | 2016-26   |     1.09 |     0.24 | 0.8  |             0.76 |     0.76 |
-| always-on 5 factors   | 2016-26   |     0.33 |     0.07 | 0.22 |           nan    |   nan    |
-| TS factor mom (12m>0) | 2020-26   |     2.23 |     0.44 | 1.15 |             1.22 |     0.85 |
-| always-on 5 factors   | 2020-26   |     1.01 |     0.17 | 0.44 |           nan    |   nan    |
+lb 12m TSFM                 1964-1994: mean  6.81%/yr  Sharpe  1.18  t  6.54  n 366
+lb 12m TSFM                 1995-2026: mean  3.93%/yr  Sharpe  0.45  t  2.51  n 380
+lb 12m equal-weight all 5   1964-1994: mean  5.07%/yr  Sharpe  1.49  t  8.27  n 372
+lb 12m equal-weight all 5   1995-2026: mean  2.52%/yr  Sharpe  0.46  t  2.58  n 382
+lb 12m TSFM - EW            1964-1994: mean  1.76%/yr  Sharpe  0.47  t  2.61  n 366
+lb 12m TSFM - EW            1995-2026: mean  1.38%/yr  Sharpe  0.21  t  1.16  n 380
+lb 12m CSFM top-bottom      1964-1994: mean  6.35%/yr  Sharpe  0.65  t  3.61  n 366
+lb 12m CSFM top-bottom      1995-2026: mean  3.55%/yr  Sharpe  0.29  t  1.61  n 382
 
-| rule                    | period   |   ret_yr |   sharpe |     t |
-|:------------------------|:---------|---------:|---------:|------:|
-| ETF tilt vs SPY (12m>0) | 2014-19  |    -0.52 |    -0.27 | -0.65 |
-| ETF all-on vs SPY       | 2014-19  |    -0.18 |    -0.08 | -0.2  |
-| ETF tilt vs SPY (12m>0) | 2020-26  |    -0.53 |    -0.16 | -0.41 |
-| ETF all-on vs SPY       | 2020-26  |    -1.92 |    -0.38 | -1.01 |
+
+## ETF version (MTUM VLUE QUAL USMV IWM SIZE vs SPY, 1m relative momentum, 0.03%/side)
+rule CAGR  11.2%  Sharpe 0.78  n 159
+SPY  CAGR  13.2%  Sharpe 0.93  n 159
+rule-SPY mean -1.68%/yr t -0.94
+  2014-2019: rule-SPY -0.19%/yr t -0.13
+  2020-2026: rule-SPY -2.76%/yr t -0.88
+
+French TSFM-EW 1m in recent years: 2010-26 +1.07%/yr t 0.8; 2015-26 +1.08%/yr t 0.6 (edge faded).
+VERDICT L1: FAIL. Strong on paper long-short factors before 1995 (t 5), weak since (t 2.0 -> 0.6 after 2015),
+and the long-only ETF version lags SPY (-1.7%/yr, t -0.9). Not usable for IBKR or the paper engine.

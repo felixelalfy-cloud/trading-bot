@@ -1344,3 +1344,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run K) K27 option D timing luck (m7_optd_offset.md, decision day shifted -10..+10 trading days): Sharpe 0.71-1.00 / 0.71-0.85 (2006-15 / 2016-26), mean ~0.86 / ~0.78; month-end (k=0) is the best of 11 in 2016-26 -> honest yardstick Sharpe ~0.8, ~8-9%/yr, DD to ~-20% (was 0.85 / 9.3% / -18%). Rule unchanged.
 - 17 Dec (run K) K28 ROT timing luck (m3_rot_offset.md): Sharpe by decision offset 0.46-0.72 (2006-15, k=0 0.67) / 0.41-0.51 (2016-26, k=0 0.47) -> not date-lucky recently; yardstick holds. No change.
 - 17 Dec (run K) K29 auct window grid (m3_auct_offset.md, entry -8..-2 x exit -1..+1, TLT short): plateau, entries -8..-4 all positive both halves; live -5->0 +24 / +27 bp mid-plateau; entry at -3 or later ~0 (late catch-up adds little). No change.
+- 17 Dec (run L) L1 NEW data Ken French factors: factor momentum (m3_factor_mom.md). TSFM 1m minus equal-weight factors +4.5%/yr t 5.1
+  (1964-94) / +2.5% t 2.0 (1995-2026) / +1.1% t 0.6 (2015-26); long-only ETF version (MTUM/VLUE/QUAL/USMV/IWM/SIZE vs SPY, 2014-26)
+  -1.7%/yr vs SPY (t -0.9). FAIL.
