@@ -1204,3 +1204,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run I) Treasury mid-month (15th) coupon settlement (m3_bond_settle15.md): no supply dip before settlement - if anything bonds
   were UP into refunding settlements in 2003-14 (TLT +13.6 bp/day t 1.8), nothing in 2015-26 (t -0.2) or on 30y yields 1986-2002 (t 1.3).
   FAIL, closed (the auction-day effect, not settlement, is where supply shows).
+- NEXT (run I, 17 Dec ~06:50 Berlin): (1) a run between 15:00 and 21:50 Berlin today must run research/mission/pead_preopen_check.py and
+  commit (ACN, CTAS, GIS, KMX); (2) tonight/tomorrow: python tools/bf_scorecard.py + commit (17 Dec close; core shadow, MRD watch);
+  (3) new-data ideas left untried: none strong - daily ETF/macro space looks exhausted (run I: 13 more FAIL/context); priority stays on
+  forward-record upkeep and M5 once Felix sets up Flex. Blocked from cloud: GDELT, SEC EDGAR, AAII, FRED London gold fix (removed).
