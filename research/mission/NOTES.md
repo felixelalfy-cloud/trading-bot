@@ -1121,3 +1121,4 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec 07:20 Berlin (run H) Wikipedia fear attention RAN on retry (m3_wiki_attention.md; NEW data cached in wiki_pageviews.csv: daily views
   2015-07..2026-12 for Recession / Stock_market_crash / Bear_market / Stock_market; API works with a mail-style User-Agent, slow pace).
   Top-decile attention days: QQQ next 5d t -0.30 / +1.06; MRD entries beyond VIX t -0.40 / +1.57 (signs flip). FAIL.
+- NOTE (run H): the 'HH:MM Berlin' stamps in run H lines above (05:38 .. 07:20) ran ahead; git commit times are correct (run H items 05:28-05:55). From now: stamp = output of TZ=Europe/Berlin date.
