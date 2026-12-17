@@ -1085,3 +1085,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   pre-open ACN, CTAS, GIS, KMX (08:00 NY), after-close MU, NKE. Baseline logged 23:37 NY (all MISSING, as expected).
   OPEN for any run between 15:00 and 21:50 Berlin today: `python research/mission/pead_preopen_check.py` and commit -> if the 4 pre-open
   names still show MISSING after ~14:00 NY, the 15:50 re-fetch is the only safety net (then look at a second source).
+- 17 Dec 06:05 Berlin (run H) tme shift check on 8 bond ETFs (m3_tme_shift.md): live block (last 3 days) beats the early block (days -6..-4)
+  on 8 of 8 ETFs in 2019-26; live block still t 2.4-5.2 on IEF/AGG/BND/TIP/GOVT/SHY in 2019-26 (TLT 1.6, VGLT 1.9). The TLT 'shift' was noise;
+  effect intact across the curve, weakest at the long end lately. Keep window as is (no refit). Softens H3: 2026 TLT loss = long-end noise.
