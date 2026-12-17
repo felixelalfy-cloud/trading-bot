@@ -1224,3 +1224,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run J) J4 NEW data Korea exports (FRED XTEXVA01KRM664S, OECD SA; Korea releases on day 1 of next month) -> rest-of-month
   SMH/QQQ/SPY/EEM (m3_korea_exports.md): high yoy growth -> weaker next month (contrarian) t -1.8..-2.5 (2003-13, crisis-driven) but
   -0.8..-1.4 (2014-26); acceleration in/out rule below B&H in all 8 cells. FAIL. Context: Oct 2026 exports +60% yoy (z +1.4, AI chips).
+- 17 Dec (run J) J5 NEW data daily Economic Policy Uncertainty (FRED USEPUINDXD) -> next 21d SPY/QQQ/TLT/GLD (m3_epu.md): no cell
+  t >= 2, signs flip between 1994-2009 and 2010-26 (best GLD +1.8 recent only). FAIL. Now EPU z +1.25 (high) = context.
