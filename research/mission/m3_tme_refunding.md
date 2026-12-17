@@ -1,10 +1,12 @@
-# tme window: refunding months vs others (3-day sum, bp) (13 Dec 2026)
+# tme in refunding months (17 Dec 2026, run M)
 
-| sym   | per   |   refunding_bp |   other_bp |   diff_t |   n_ref |
-|:------|:------|---------------:|-----------:|---------:|--------:|
-| AGG   | 03-15 |           18.6 |       18.1 |     0.07 |      49 |
-| AGG   | 16-26 |           18.4 |       15.3 |     0.41 |      44 |
-| IEF   | 03-15 |           25   |       17.5 |     0.62 |      52 |
-| IEF   | 16-26 |           24.3 |       22.4 |     0.16 |      44 |
-| TLT   | 03-15 |           46   |       34.3 |     0.49 |      52 |
-| TLT   | 16-26 |           40.3 |       25.9 |     0.64 |      44 |
+largest in quarterly REFUNDING months (Feb/May/Aug/Nov: new 10y/30y bonds enter the index) and in quarter-end months? Pre-registered:
+refunding months vs other months, window = day -4 close -> last day close (live tme window). TLT 2003-14 / 2015-26, 30y yield
+(^TYX) 1986-2002 (never used for the rule). Pass for a 'double size in refunding months' tilt = refunding mean > other mean with
+diff t >= 2 in at least 2 of 3 periods and same sign in all 3.
+
+| series | period | refunding mean (n) | hit | other mean (n) | hit | diff t |
+|---|---|---|---|---|---|---|
+| TLT % | 2003-2014 | +0.49 (48) | 67% | +0.35 (96) | 62% | +0.58 |
+| TLT % | 2015-2026 | +0.37 (48) | 67% | +0.25 (95) | 58% | +0.59 |
+| -30y yield bp | 1986-2002 | +1.65 (68) | 65% | +3.29 (136) | 62% | -1.09 |

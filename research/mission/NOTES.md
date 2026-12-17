@@ -1389,3 +1389,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   CISS > trailing-3y 80th pct and rising (1-day lag, ~12-15% of days out): EA CISS on EZU Sharpe +0.03 / +0.18, on SPY +0.06 / +0.18
   (2001-13 / 2014-26; DD 2014-26 -34 -> -19%); US CISS on SPY +0.06 / +0.02, QQQ -0.02 / -0.06. Needs +0.10 in both halves -> FAIL.
   (EA CISS helped mainly in 2020/2022; same family as NFCI / credit spread / Sahm, all FAIL.)
+- 17 Dec (run M) M12 tme size tilt for refunding months (Feb/May/Aug/Nov, biggest index extension; m3_tme_refunding.md): TLT window +0.49 vs
+  +0.35% (t 0.6, 2003-14), +0.37 vs +0.25% (t 0.6, 2015-26), 30y yield 1986-2002 +1.7 vs +3.3 bp (t -1.1, sign flips). No tilt; tme stays flat 50%.
