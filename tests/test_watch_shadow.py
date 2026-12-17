@@ -40,4 +40,12 @@ Rn = pd.DataFrame({"QQQ": np.where(cor.values > 20, 0.03, -0.03), "SMH": 0.0, "X
 hi_r, lo_r = w.mrd_cor1m(mw, Rn, cor, "2026-12-14")
 check("mrd_cor1m: high days earn +1%, low days -1%", len(hi_r) > 0 and len(lo_r) > 0 and abs(hi_r.mean() - 0.01) < 1e-12 and abs(lo_r.mean() + 0.01) < 1e-12)
 check("mrd_cor1m: only days after start", hi_r.index.min() > pd.Timestamp("2026-12-14"))
+# 17 Dec 2026: etp_pc_signals flags z > 1 days after start and gives the forward 20d QQQ return
+ix2 = pd.bdate_range("2025-06-02", "2027-02-26")
+pcr = pd.Series(1.0, index=ix2); spike = (ix2 >= "2027-01-04") & (ix2 <= "2027-01-08"); pcr[spike] = 3.0
+pcr = pcr + np.random.default_rng(0).normal(0, 0.01, len(ix2))
+qq = pd.Series(np.linspace(100, 120, len(ix2)), index=ix2)
+sg, zz = w.etp_pc_signals(pcr, qq, "2026-12-14")
+check("etp_pc: signals only in the spike week (+ up to 4 days of 5d mean)", len(sg) > 0 and sg.index.min() >= pd.Timestamp("2027-01-04") and sg.index.max() <= pd.Timestamp("2027-01-14"))
+check("etp_pc: forward 20d return positive on a rising line", (sg.fwd.dropna() > 0).all())
 print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)

@@ -1144,3 +1144,4 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec (run H) Cboe daily volumes 2019-26 (cboe_daily_volumes.csv; m3_call_euphoria.md): equity call-volume / call-put frenzy -> weaker QQQ
   20d only in 2023-26 (t -2.6/-2.3; 2020-22 +0.6/+0.4); ETP put/call high -> stronger QQQ 20d only in 2023-26 (t +3.2, 2020-22 -0.5). Both
   recent-only -> FAIL by rule; WATCH ETP put/call (hedging spike = buy) for 2027 data.
+- 17 Dec (run H) watch_shadow.etp_pc_line (+test): nightly scorecard logs ETF-option put/call spikes (z>1) and QQQ next 20d from 14 Dec 2026; fetches missing Cboe days into cboe_daily_volumes.csv.

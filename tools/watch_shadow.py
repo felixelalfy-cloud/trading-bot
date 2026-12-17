@@ -96,5 +96,48 @@ def mrd_cor1m_line(start=START):
         return f"- mrd_cor1m: no data ({e})"
 
 
+# 17 Dec 2026 (run H, research/mission/m3_call_euphoria.md): WATCH - ETF-option put/call spike (z of 5d mean vs 252d > 1) -> QQQ next 20d
+# higher in 2023-26 (t +3.2) but not in 2020-22. Forward record only; data = Cboe daily market statistics JSON (cache in the repo).
+VOL_CACHE = "research/mission/cboe_daily_volumes.csv"
+
+
+def etp_pc_signals(etp_pc, qqq, start=START, h=20):
+    """etp_pc: daily ETP put/call ratio; qqq: closes. Returns DataFrame of signal days (z > 1) after start with fwd h-day QQQ return (NaN if open)."""
+    s = etp_pc.reindex(qqq.index).ffill(limit=3)
+    z = (s.rolling(5).mean() - s.rolling(252, min_periods=200).mean()) / s.rolling(252, min_periods=200).std()
+    fwd = qqq.shift(-h) / qqq - 1
+    d = pd.DataFrame({"z": z, "fwd": fwd})
+    return d[(d.z > 1) & (d.index > pd.Timestamp(start))], z
+
+
+def etp_pc_line(start=START, root=None):
+    try:
+        import os, requests, yfinance as yf
+        root = root or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        p = os.path.join(root, VOL_CACHE)
+        V = pd.read_csv(p, index_col=0, parse_dates=True)
+        miss = [d for d in pd.bdate_range(V.index.max() + pd.Timedelta(days=1), pd.Timestamp.today().normalize())][:40]
+        rows = []
+        for d in miss:
+            try:
+                r = requests.get(f"https://cdn.cboe.com/data/us/options/market_statistics/daily/{d:%Y-%m-%d}_daily_options", timeout=15)
+                if r.status_code != 200: continue
+                j = r.json(); eq = {x["name"]: x for x in j.get("EQUITY OPTIONS", [])}.get("VOLUME")
+                et = {x["name"]: x for x in j.get("EXCHANGE TRADED PRODUCTS", [])}.get("VOLUME")
+                if eq and et: rows.append(dict(d=d, eq_call=eq["call"], eq_put=eq["put"], etp_call=et["call"], etp_put=et["put"]))
+            except Exception:
+                continue
+        if rows:
+            V = pd.concat([V, pd.DataFrame(rows).set_index("d")]).sort_index(); V = V[~V.index.duplicated()]; V.to_csv(p)
+        V = V.astype(float)
+        q = yf.download("QQQ", start=str((V.index.min()).date()), auto_adjust=True, progress=False)["Close"].squeeze()
+        sig, z = etp_pc_signals(V.etp_put / V.etp_call, q, start)
+        done = sig.fwd.dropna()
+        res = f"{len(done)} finished, mean QQQ 20d {done.mean()*100:+.2f}%" if len(done) else "none finished"
+        return f"- etp_pc (ETF-option put/call z > 1 -> QQQ next 20d): today z {z.dropna().iloc[-1]:+.2f}; {len(sig)} signal days since {start} ({res}); research 2023-26 +10.3% vs +1.7%, 2020-22 none; watch only"
+    except Exception as e:
+        return f"- etp_pc: no data ({e})"
+
+
 if __name__ == "__main__":
     print(report(start=sys.argv[1] if len(sys.argv) > 1 else START))
