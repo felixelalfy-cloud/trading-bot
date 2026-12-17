@@ -1315,3 +1315,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   IS04.DE = iShares $ Treasury Bond 20+yr UCITS USD (Dist) ~2.88 EUR; SXRC (Munich/gettex) = same index, other share class ~4.22 EUR
   -> share count +47% too high and buy limit ~32% below market (order would never fill). Now IS04 (Xetra, fraction-eligible) in both
   maps; tests renamed; green. The IBKR plan doc still says SXRC for the bond leg -> use IS04 (noted in the log doc).
+- 17 Dec (run K) K18 NEW data AQR TSMOM factors (monthly 1985-May 2026, aqr.com xlsx reachable; also Ken French library reachable):
+  option D with a trend-fund leg (TSMOM at 10% vol, -1.5%/yr fee) instead of / next to the TLT/gold rotation (m7_optd_tsmom.md):
+  Sharpe D_live 1.16 / 1.33, D_trend 1.24 / 1.18, D_mix 1.31 / 1.37 (2005-15 / 2016-26); trend alone 0.93 -> 0.21. Mix halves 2022
+  loss but needs +0.10 in both halves -> FAIL, option D unchanged.
