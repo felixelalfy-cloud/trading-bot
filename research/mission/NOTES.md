@@ -1409,3 +1409,7 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   MRD equal sizing stays; the VVIX/COR1M/CISS 'watch' is downgraded to 'explained by vol'.
 - 17 Dec (run M) M18 scorecard re-run (16 Dec data, ~6 min locally) and committed: option D previews now show 'decision Thu 31 Dec -> Xetra
   Mon 04 Jan 2027'; core shadow +2.48% since 14 Dec (QQQ +1.13%), now cash; engine missed 14-16 Dec (workflow off).
+- 17 Dec (run M) M19 independent review (fresh agent) of today's optd_ticket changes -> 4 findings, all fixed: top-up now capped at the leg's
+  gap (before: all cash into one leg could overshoot its target by ~26 pts -> forced sell next month), sized at the LIMIT price so cost +
+  fee <= cash, price-0 legs skipped (was ZeroDivisionError), stale check counts Xetra trading days (> 2) instead of calendar days (no false
+  alarm after Christmas/Easter). Holiday dates confirmed. 5 new checks; tests green.

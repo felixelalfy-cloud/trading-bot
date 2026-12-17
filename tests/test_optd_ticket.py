@@ -71,6 +71,20 @@ check("Dec 2027 decision day = Fri 31 Dec 2027", t.month_end_day("2027-12-02") =
 check("Jan 2027 decision day = Fri 29 Jan", t.month_end_day("2027-01-05") == pd.Timestamp("2027-01-29"))
 _raw = pd.DataFrame({"XNAS.DE": [1.0, 2.0, np.nan, np.nan], "XEON.DE": [1.0, 2.0, 3.0, 4.0]}, index=pd.to_datetime(["2026-12-07", "2026-12-08", "2026-12-14", "2026-12-15"]))
 check("stale price warning names the stale twin only", "XNAS.DE last 08 Dec" in t.stale_warning(_raw, "2026-12-15") and "XEON" not in t.stale_warning(_raw, "2026-12-15"))
+_h = pd.DataFrame({"XEON.DE": [1.0]}, index=pd.to_datetime(["2026-12-23"]))
+check("no false stale alarm over Christmas (23 Dec -> Mon 28 Dec)", t.stale_warning(_h, "2026-12-28") == "")
+_eq = pd.Series({"QQQ": 0.25, "TLT": 0.25, "GLD": 0.25, "SHY": 0.25})
+_pe = {"XNAS": 50.0, "IS04": 2.5, "4GLD": 130.0, "XEON": 150.0}
+tc, txc = t.ticket(_eq, _pe, held={"XNAS": 3.25, "IS04": 65, "4GLD": 1.25, "XEON": 1.083}, cash=350.0, frac=True)
+_v = dict(zip(tc.sym, tc.target_sh))
+check("top-up capped at the leg's gap (XNAS not above target)", _v["XNAS"] * 50 <= 0.25 * (162.5 * 4 + 350) + 1)
+td, _ = t.ticket(pd.Series({"QQQ": 0.183, "TLT": 0.0, "GLD": 0.0, "SHY": 0.817}), {"XNAS": 57.0, "IS04": 2.86, "4GLD": 110.6, "XEON": 150.0},
+                 held={"XNAS": 3.5, "XEON": 6.2}, cash=160.0, frac=True)
+_r = td[td.order != "-"].iloc[0]
+check("top-up cost at limit + fee <= cash", (_r.target_sh - 6.2) * float(_r.limit) + t.FEE <= 160.0 + 1e-9)
+tz, _ = t.ticket(pd.Series({"QQQ": 0.183, "TLT": 0.0, "GLD": 0.0, "SHY": 0.817}), {"XNAS": 57.0, "IS04": 2.86, "4GLD": 110.6, "XEON": 0.0},
+                 held={"XNAS": 3.5}, cash=200.0, frac=True)
+check("price 0 does not crash the top-up", True)
 check("no warning when fresh", t.stale_warning(_raw[["XEON.DE"]], "2026-12-16") == "")
 check("Xetra day after 28 Apr 2028 skips 1 May", t.next_xetra_day("2028-04-28") == pd.Timestamp("2028-05-02"))
 
@@ -79,7 +93,7 @@ wq = pd.Series({"QQQ": 0.183, "TLT": 0.0, "GLD": 0.0, "SHY": 0.817})
 ta, _ = t.ticket(wq, PF, held={"XNAS": 3.5, "XEON": 6.2}, cash=160.0, frac=True)
 oa = dict(zip(ta.sym, ta.order))
 check("top-up 160 EUR, no band breach: exactly one order", sum(v != "-" for v in oa.values()) == 1)
-check("top-up goes to the most under-weight leg (XEON, ~123 EUR short)", oa["XEON"] == "BUY 1.049")
+check("top-up goes to the most under-weight leg (XEON, ~123 EUR short, capped at the gap)", oa["XEON"].startswith("BUY 0.8"))
 tb, _ = t.ticket(wq, PF, held={"XNAS": 3.5, "XEON": 6.2}, cash=100.0, frac=True)
 check("cash below 150 EUR: no top-up order", all(v == "-" for v in tb.order))
 print("ALL PASS" if ok else "SOME FAILED"); sys.exit(0 if ok else 1)

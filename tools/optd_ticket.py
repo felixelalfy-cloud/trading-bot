@@ -26,12 +26,17 @@ XETRA_HOL = {pd.Timestamp(d) for d in (
     "2028-04-14", "2028-04-17", "2028-05-01", "2028-12-25", "2028-12-26", "2029-01-01")}
 
 
-def stale_warning(raw, now=None, days=4):
-    """17 Dec 2026 (run M): Yahoo EUR prices are forward-filled; warn when a twin's last real price is older than `days` calendar days
-    (holidays/outage) so Felix does not size orders off a stale quote."""
+def _xdays(a, b):
+    """Xetra trading days after a up to and including b."""
+    return sum(1 for d in pd.date_range(a + pd.Timedelta(days=1), b) if d.weekday() < 5 and d not in XETRA_HOL)
+
+
+def stale_warning(raw, now=None, days=2):
+    """17 Dec 2026 (run M): Yahoo EUR prices are forward-filled; warn when a twin's last real price is more than `days` XETRA TRADING
+    days old (weekends and XETRA_HOL do not count) so Felix does not size orders off a stale quote."""
     now = pd.Timestamp(now or pd.Timestamp.now().normalize())
     old = {c: raw[c].last_valid_index() for c in raw.columns}
-    bad = [f"{c} last {d:%d %b}" if d is not None else f"{c} no price" for c, d in old.items() if d is None or (now - pd.Timestamp(d).tz_localize(None)).days > days]
+    bad = [f"{c} last {d:%d %b}" if d is not None else f"{c} no price" for c, d in old.items() if d is None or _xdays(pd.Timestamp(d).tz_localize(None).normalize(), now) > days]
     return ("WARNING stale EUR price: " + ", ".join(bad) + " - check the live quote in IBKR before ordering.\n\n") if bad else ""
 
 
@@ -81,11 +86,14 @@ def ticket(w, eur_px, eur=1000.0, held=None, cash=None, frac=False, mp=None):
     # 17 Dec 2026 (run M): new money (cash >= MIN_ADD) with no band breach would sit idle -> ONE buy order into the most
     # under-weight leg (fee 1.40 EUR = <1% of 150 EUR). Uses only the free cash, keeps the fee reserve.
     if held and cash >= MIN_ADD and all(r["order"] == "-" for r in rows):
-        gap = {r["sym"]: r["target_w"] * total - r["now_sh"] * r["price_eur"] for r in rows}
-        sym = max(gap, key=gap.get); r = next(r for r in rows if r["sym"] == sym)
-        buy = (cash - FEE) / r["price_eur"]; buy = float(np.floor(buy * 1000) / 1000) if frac else int(np.floor(buy))
-        if buy > 0:
-            r.update(target_sh=r["now_sh"] + buy, order=f"BUY {buy:g}", limit=round(r["price_eur"] * (1 + LIMIT), 2))
+        gap = {r["sym"]: r["target_w"] * total - r["now_sh"] * r["price_eur"] for r in rows if r["price_eur"] > 0}
+        sym = max(gap, key=gap.get) if gap else None
+        if sym and gap[sym] > 0:
+            r = next(r for r in rows if r["sym"] == sym); lim = round(r["price_eur"] * (1 + LIMIT), 2)
+            eur_ = min(gap[sym], cash - FEE)                 # review fix: never past the leg's target, never more than the cash
+            buy = eur_ / lim; buy = float(np.floor(buy * 1000) / 1000) if frac else int(np.floor(buy))   # sized at the LIMIT price
+            if buy > 0:
+                r.update(target_sh=r["now_sh"] + buy, order=f"BUY {buy:g}", limit=lim)
     t = pd.DataFrame(rows)
     t["limit"] = t["limit"].astype(object).where(t["limit"].notna(), "")   # 17 Dec 2026: blank instead of 'nan' when no order
     n = int((t.order != "-").sum())
