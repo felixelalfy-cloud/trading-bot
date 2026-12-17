@@ -1249,3 +1249,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   after 3 tries) now used by core_shadow, cfd_shadow, basket_shadow and optd_shadow/optd_ticket (same dropped-symbol risk as J1).
   tests/test_yfdl.py added to tests.yml; full suite 50/50 green; live calls of all 4 shadows OK (core +2.48% since 14 Dec, optd +0.04%).
   The engine (bf_live, Alpaca data) is NOT touched.
+- 17 Dec (run J) J14 TSMC monthly-revenue window (calendar days 8-12, release ~10th) on SMH / TSM / SMH-QQQ (m3_tsmc_revenue.md):
+  all |t| < 1, signs flip 2005-15 vs 2016-26. FAIL.
