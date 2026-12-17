@@ -1537,3 +1537,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   (-2.8 / -16.2%, small n). Ordering supports the existing 5% weak tilt. No change.
 - 17 Dec (run N) N24 UNG report-day WATCH re-check (m3_ung_report_day.md): plain Thursday -21/-31 bp (t -1.1/-1.7), short Sharpe
   0.37-0.52 < 0.8; calendar report dates show nothing (data doubt). Stays WATCH.
+- 17 Dec (run N) N25 tme in Treasury-futures roll months (Feb/May/Aug/Nov; m3_tme_roll.md): +47 vs +38 bp (2003-12), +41 vs +23 bp
+  (2013-26), t 0.3 / 0.9. No tilt.
