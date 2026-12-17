@@ -1511,3 +1511,5 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   agree; ~2 weeks of checks in the Jan season. Run it 09:00-15:50 NY on report days.
 - 17 Dec (run N) N12 Yahoo vs Nasdaq surprise agreement on the 107 pead names (pead_source_agree.md): 4,815 matched releases 2014-26, sign
   agrees 94%, strong class 93%, corr 0.38 (Nasdaq often GAAP EPS). Keep Yahoo (adjusted EPS) in the engine; Nasdaq = cross-check only.
+- 17 Dec (run N) N13 aggregate earnings surprise (trailing 63d, Nasdaq data) -> next-month SPY/QQQ (m3_agg_surprise.md): |t| <= 1.5,
+  mean-surprise slope flips sign. FAIL.
