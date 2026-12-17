@@ -1091,3 +1091,6 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
 - 17 Dec 06:09 Berlin (run H) tme on IEF instead of VGLT (m3_tme_ief.md): IEF 1.0 (same duration dollars) core+sleeve Sharpe +0.007 / +0.025
   vs live (2003-14 / 2015-26), 2022-26 +1.85 vs +0.79 %/yr, but doubles gross (1.0 vs 0.5) -> below the +0.03 rule, keep VGLT 0.5.
   Re-check if the long end stays weak through mid-2027 (a split VGLT 0.25 + IEF 0.5 is the fallback, gross 0.75).
+- 17 Dec 06:14 Berlin (run H) variance risk premium timing (m3_vrp.md; VIX-21d realized for SPY 1994-2026, VXN for QQQ 2010-26): 21d fwd
+  t +0.5/+0.5 (SPY), +1.2/+1.3 (QQQ); 63d flips sign; in/out timing Sharpe below buy & hold in 3 of 4 halves. FAIL. (Today VRP deeply
+  negative: realized vol far above implied, -10 pts on QQQ.)
