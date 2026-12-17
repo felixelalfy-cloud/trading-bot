@@ -1339,3 +1339,4 @@ Files: m3_trend_hedge.py/.md, m3_rot_robust.py/.md, m3_rot_engine.py/.md
   + commit; (3) engine still OFF (all workflows disabled_manually except tests) -> Needs Felix unchanged; (4) local suite: bash
   tools/run_tests.sh (sets BF_NOLOG; 53 tests now incl. test_workflow_crons, test_calendars); (5) new data reachable: AQR data sets
   (aqr.com xlsx) and Ken French library; (6) IBKR plan doc still names SXRC for the bond leg -> tickets use IS04 (Felix: read the log).
+- 17 Dec (run K) K25 BTC weekend move -> QQQ Monday open->close / Mon->Tue (m3_btc_weekend_qqq.md): all |t| <= 1.5. FAIL.
